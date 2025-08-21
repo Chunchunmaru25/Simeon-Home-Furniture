@@ -1,0 +1,39 @@
+.session-alert {
+    position: fixed !important;
+    top: 1.25rem;
+    right: 1.25rem;
+    opacity: 0;
+    transform: translateX(100%);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-weight: 500;
+    z-index: 50;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    max-width: 90vw;
+}
+
+.session-alert.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.session-alert.slide-out {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.session-alert.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.session-alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.session-alert.warning {
+    background-color: #fff3cd;
+    color: #856404;
+}

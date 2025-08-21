@@ -1,0 +1,21 @@
+    <!-- Js Plugins -->
+
+    <script src="{{ asset('male-fashion/js/jquery-3.3.1.min.js') }}"></script>
+    <script src="{{ asset('male-fashion/js/bootstrap.min.js') }}"></script> {{-- Bootstrap components --}}
+    {{-- <script src="{{ asset('male-fashion/js/jquery.nice-select.min.js') }}"></script> custom select boxes --}}
+    {{-- <script src="{{ asset('male-fashion/js/jquery.nicescroll.min.js') }}"></script>  --}}
+    <script src="{{ asset('male-fashion/js/jquery.magnific-popup.min.js') }}"></script> {{-- image/video lightbox popups --}}
+    <script src="{{ asset('male-fashion/js/jquery.slicknav.js') }}"></script> {{-- mobile nav menu --}}
+    <script src="{{ asset('male-fashion/js/mixitup.min.js') }}"></script> {{-- filtering/sorting grids --}}
+    <script src="{{ asset('male-fashion/js/owl.carousel.min.js') }}"></script> {{-- Owl Carousel sliders --}}
+    <script src="{{ asset('male-fashion/js/main.js') }}"></script> {{-- main --}}
+
+    <!-- Cozastore Scripts -->
+    <script src="{{ asset('cozastore-master/vendor/animsition/js/animsition.min.js') }}"></script>
+    <script src="{{ asset('cozastore-master/js/main.js') }}"></script>
+
+    <script src="{{ asset('js/main.js') }}"></script>
+
+    <script>
+        const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
+    </script>
