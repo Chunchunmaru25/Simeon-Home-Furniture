@@ -245,9 +245,9 @@
   align-items: center;
   height: 65%;
   margin-right: 55px;
-                          text-decoration: none;
-                        display: inline-block;
-                        text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
 }
 
 .logo img {

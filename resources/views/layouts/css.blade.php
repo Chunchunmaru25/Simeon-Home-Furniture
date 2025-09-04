@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="{{ asset('male-fashion/css/magnific-popup.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('male-fashion/css/nice-select.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('male-fashion/css/owl.carousel.min.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('male-fashion/css/slicknav.min.css') }}" type="text/css">
+    {{-- <link rel="stylesheet" href="{{ asset('male-fashion/css/slicknav.min.css') }}" type="text/css"> --}}
     <link rel="stylesheet" href="{{ asset('male-fashion/css/style.css') }}" type="text/css">
 
     <!-- Cozastore CSS -->

@@ -23,8 +23,7 @@
         opacity: 1;
         visibility: visible;
     }
-
-        .products-container {
+    .products-container {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;

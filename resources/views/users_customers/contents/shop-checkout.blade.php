@@ -1,6 +1,6 @@
 <!-- Breadcrumb Section Begin -->
 <section class="breadcrumb-option">
-    <div class="container">
+    <div class="container breadcrumb-margin">
         <div class="row">
             <div class="col-lg-12 breadcumb-margin">
                 <div class="breadcrumb__text">
@@ -29,12 +29,14 @@
                                 here</a> to enter your code</h6>
                         <h6 class="checkout__title">Billing Details</h6>
                         <div class="row">
+                            {{-- FIRSTNAME --}}
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Fist Name<span>*</span></p>
                                     <input type="text">
                                 </div>
                             </div>
+                            {{-- LASTNAME --}}
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Last Name<span>*</span></p>
@@ -42,34 +44,15 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="checkout__input">
-                            <p>Country<span>*</span></p>
-                            <input type="text">
-                        </div>
-                        <div class="checkout__input">
-                            <p>Address<span>*</span></p>
-                            <input type="text" placeholder="Street Address" class="checkout__input__add">
-                            <input type="text" placeholder="Apartment, suite, unite ect (optinal)">
-                        </div>
-                        <div class="checkout__input">
-                            <p>Town/City<span>*</span></p>
-                            <input type="text">
-                        </div>
-                        <div class="checkout__input">
-                            <p>Country/State<span>*</span></p>
-                            <input type="text">
-                        </div>
-                        <div class="checkout__input">
-                            <p>Postcode / ZIP<span>*</span></p>
-                            <input type="text">
-                        </div>
                         <div class="row">
+                            {{-- CONTACT --}}
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Phone<span>*</span></p>
                                     <input type="text">
                                 </div>
                             </div>
+                            {{-- EMAIL --}}
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Email<span>*</span></p>
@@ -77,22 +60,39 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="checkout__input__checkbox">
-                            <label for="acc">
-                                Create an account?
-                                <input type="checkbox" id="acc">
-                                <span class="checkmark"></span>
-                            </label>
-                            <p>Create an account by entering the information below. If you are a returning customer
-                                please login at the top of the page</p>
-                        </div>
+                        {{-- REGION --}}
                         <div class="checkout__input">
-                            <p>Account Password<span>*</span></p>
+                            <p>Region<span>*</span></p>
+                            <input type="text">
+                        </div>
+                        {{-- PROVINCE --}}
+                        <div class="checkout__input">
+                            <p>Province <span>*<span> </p>
+                            <input type="text">
+                        </div>
+                        {{-- CITY --}}
+                        <div class="checkout__input">
+                            <p>City<span>*</span></p>
+                            <input type="text">
+                        </div>
+                        {{-- BARANGAY --}}
+                        <div class="checkout__input">
+                            <p>Barangay<span>*</span></p>
+                            <input type="text">
+                        </div>
+                        {{-- POSTCODE / ZIP --}}
+                        <div class="checkout__input">
+                            <p>Postal<span>*</span></p>
+                            <input type="text">
+                        </div>
+                        {{-- STREET NAME, BUILDING, HOUSE NO. --}}
+                        <div class="checkout__input">
+                            <p>Street name, Building, House No.<span>*</span></p>
                             <input type="text">
                         </div>
                         <div class="checkout__input__checkbox">
                             <label for="diff-acc">
-                                Note about your order, e.g, special noe for delivery
+                                Note about your order, e.g, special note for delivery
                                 <input type="checkbox" id="diff-acc">
                                 <span class="checkmark"></span>
                             </label>
@@ -108,14 +108,14 @@
                             <h4 class="order__title">Your order</h4>
                             <div class="checkout__order__products">Product <span>Total</span></div>
                             <ul class="checkout__total__products">
-                                <li>01. Vanilla salted caramel <span>$ 300.0</span></li>
-                                <li>02. German chocolate <span>$ 170.0</span></li>
-                                <li>03. Sweet autumn <span>$ 170.0</span></li>
-                                <li>04. Cluten free mini dozen <span>$ 110.0</span></li>
+                                <li>01. Vanilla salted caramel <span>&#x20B1; 300.0</span></li>
+                                <li>02. German chocolate <span>&#x20B1; 170.0</span></li>
+                                <li>03. Sweet autumn <span>&#x20B1; 170.0</span></li>
+                                <li>04. Cluten free mini dozen <span>&#x20B1; 110.0</span></li>
                             </ul>
                             <ul class="checkout__total__all">
-                                <li>Subtotal <span>$750.99</span></li>
-                                <li>Total <span>$750.99</span></li>
+                                <li>Subtotal <span>&#x20B1;750.99</span></li>
+                                <li>Total <span>&#x20B1;750.99</span></li>
                             </ul>
                             <div class="checkout__input__checkbox">
                                 <label for="acc-or">

@@ -1,7 +1,7 @@
 <!-- Hero Section Begin -->
 <section class="hero">
     <div class="hero__slider owl-carousel">
-        <div class="hero__items set-bg" data-setbg="{{ asset('images/furnitures/landscape.jpg') }}">
+        <div class="hero__items set-bg" data-setbg="{{ asset('images/landscape.jpeg') }}">
             <div class="container">
                 <div class="row">
                     <div class="col-xl-5 col-lg-7 col-md-8">
@@ -565,7 +565,7 @@
 
             <div class="col-lg-5">
                 <div class="img-wrap">
-                    <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                    <img src="{{ asset('images/landscape.jpeg') }}" alt="Image" class="img-fluid">
                 </div>
             </div>
 
