@@ -19,10 +19,7 @@
 
 
 <body>
-    <!-- Page Preloder -->
-    <div id="preloder">
-        <div class="loader"></div>
-    </div>
+    @include('layouts.additional-sessions')
 
     <!-- Page Scroll to Top -->
     <div id="backToTop">
@@ -34,6 +31,8 @@
     @include('users_customers.contents.index');
 
     @include('layouts.footer')
+
+    @include('layouts.additional-layouts')
 
     @include('layouts.js')
 </body>

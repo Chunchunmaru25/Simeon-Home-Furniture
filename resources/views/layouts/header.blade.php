@@ -19,7 +19,7 @@
                             My Account
                         </a>
                     @else
-                        <a href="login" class="flex-c-m trans-04 p-lr-25">
+                        <a class="js-my-account flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
                             My Account
                         </a>
                     @endauth
@@ -354,3 +354,5 @@
         </div>
     </div>
 </div>
+
+<script src="{{ asset('cozastore-master/js/main.js') }}"></script>

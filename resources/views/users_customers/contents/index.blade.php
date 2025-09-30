@@ -55,7 +55,7 @@
             <div class="col-lg-7 offset-lg-4">
                 <div class="banner__item">
                     <div class="banner__item__pic">
-                        <img src="{{ asset('images/furnitures/chair-1.webp') }}" alt="">
+                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
                     </div>
                     <div class="banner__item__text">
                         <h2>Clothing Collections 2030</h2>
@@ -66,7 +66,7 @@
             <div class="col-lg-5">
                 <div class="banner__item banner__item--middle">
                     <div class="banner__item__pic">
-                        <img src="{{ asset('images/furnitures/chair-2.png') }}" alt="">
+                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
                     </div>
                     <div class="banner__item__text">
                         <h2>Accessories</h2>
@@ -77,7 +77,7 @@
             <div class="col-lg-7">
                 <div class="banner__item banner__item--last">
                     <div class="banner__item__pic">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="">
+                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
                     </div>
                     <div class="banner__item__text">
                         <h2>Shoes Spring 2030</h2>
@@ -698,17 +698,17 @@
     <div class="container">
         <!-- Header -->
         <div class="row align-items-center mb-5">
-            <div class="col-md-6">
+            <div class="col-md-6" data-aos="fade-up">
                 <h2 class="fw-bold" style="font-family:'Poppins', sans-serif; color:#2e2e2e;">Blogs</h2>
             </div>
-            <div class="col-md-6 text-start text-md-end">
+            <div class="col-md-6 text-start text-md-end" data-aos="fade-up">
                 <a href="#" class="view-all">Browse All →</a>
             </div>
         </div>
 
         <!-- Blog Cards -->
         <div class="row g-4 aesthetic-images" style="margin-bottom: 100px;">
-            <div class="col-12 col-sm-6 col-lg-4">
+            <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
                         <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
@@ -720,7 +720,7 @@
                 </a>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4">
+            <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
                         <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
@@ -732,7 +732,7 @@
                 </a>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4">
+            <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
                         <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">

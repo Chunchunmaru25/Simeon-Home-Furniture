@@ -1,7 +1,0 @@
-.fit-container {
-    width: 100%;
-    overflow-x: auto;
-    border: 2px solid rgb(3, 121, 255);
-    min-height: 100vh; 
-    box-sizing: border-box;
-}

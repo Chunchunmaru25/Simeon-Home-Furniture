@@ -191,17 +191,25 @@
     });
 
 
-
-
     /*==================================================================
     [ Cart ]*/
     $('.js-show-cart').on('click', function (e) {
         if (!isLoggedIn) {
-            e.preventDefault();
-            window.location.href = '/login';
+            modal.style.display = "flex";
         } else {
             e.preventDefault();
             $('.js-panel-cart').addClass('show-header-cart');
+        }
+    });
+
+
+    /*==================================================================
+   [ MyAccount ]*/
+    $('.js-my-account').on('click', function (e) {
+        if (!isLoggedIn) {
+            modal.style.display = "flex";
+        } else {
+            location.href = "{{ route('account') }}";
         }
     });
 

@@ -11,6 +11,7 @@ use App\Http\Controllers\Shop\ShopController;
 Route::get('/', function () {
     return view('welcome');
 });
+
 Route::get('/welcome', [AuthController::class, 'welcome'])->name('welcome.index');
 
 Route::get('/dashboard', function () {
@@ -21,7 +22,7 @@ Route::get('/dashboard', function () {
     }
 
     if ($user->role === 'Client') {
-        return redirect()->route('client.dashboard');
+        return redirect()->route('/');
     }
 
     abort(403);
@@ -34,10 +35,6 @@ Route::get('/jump-handler', function () {
 route:: get('/darkmode', function () {
     return view('components/darkmode');
 })->name('darkmode.darkmode');
-
-// Route::get('/returnback-js', function () {
-//     return view('components/returnback-js');
-// })->name('returnback-js');
 
 Route::middleware([])->group(function () {
     Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');

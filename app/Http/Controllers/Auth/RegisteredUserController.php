@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Str;
 
 class RegisteredUserController extends Controller
 {
@@ -41,22 +42,16 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $firstLetter = strtoupper(substr($request->firstname, 0, 1));
-        $year = now()->format('y'); 
-        $month = now()->format('m');
-        $prefix = "{$firstLetter}{$year}{$month}-";
+        $firstLetterFirst = strtoupper(substr($request->firstname, 0, 1));
+        $firstLetterLast  = strtoupper(substr($request->lastname, 0, 1));
+        $datePart = now()->format('Ymd'); 
+        $randomPart = strtoupper(Str::random(4)); 
 
-        $maxAttempts = 9999;
-        $number = 1;
-        do {
-            $incrementNumber = str_pad($number, 3, '0', STR_PAD_LEFT);
-            $userId = $prefix . $incrementNumber;
-            $exists = User::where('user_id', $userId)->exists();
-            $number++;
-        } while ($exists && $number < $maxAttempts);
+        $userId = "{$firstLetterFirst}{$firstLetterLast}{$datePart}-{$randomPart}";
 
-        if ($number >= $maxAttempts) {
-            return back()->withErrors(['user_id' => 'Unable to generate a unique user ID. Try again later.']);
+        while (User::where('user_id', $userId)->exists()) {
+            $randomPart = strtoupper(Str::random(4));
+            $userId = "{$firstLetterFirst}{$firstLetterLast}{$datePart}-{$randomPart}";
         }
 
         $firstname = ucfirst(strtolower($request->firstname));
@@ -136,6 +131,11 @@ class RegisteredUserController extends Controller
         // $user->setEmailForVerification(strtolower($request->email));
 
         // $user->sendEmailVerificationNotification();
-        return redirect(route('login'));
+        return redirect()
+            ->route('shop.index')
+            ->with('openModal', true)
+            ->with('success', 'Your order has been placed successfully!');
+
+
     }
 }

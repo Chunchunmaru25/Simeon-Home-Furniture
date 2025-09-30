@@ -20,6 +20,8 @@
 
 
 <body>
+    @include('layouts.additional-sessions')
+
     <!-- Page Preloder -->
     <div id="preloder">
         <div class="loader"></div>
@@ -36,6 +38,8 @@
     @include('users_customers.contents.shop-contents');
 
     @include('layouts.footer')
+
+    @include('layouts.additional-layouts')
 
     @include('layouts.js')
 </body>

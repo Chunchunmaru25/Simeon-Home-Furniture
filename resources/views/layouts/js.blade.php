@@ -1,5 +1,4 @@
     <!-- Js Plugins -->
-
     <script src="{{ asset('male-fashion/js/jquery-3.3.1.min.js') }}"></script>
     <script src="{{ asset('male-fashion/js/bootstrap.min.js') }}"></script> {{-- Bootstrap components --}}
     {{-- <script src="{{ asset('male-fashion/js/jquery.nice-select.min.js') }}"></script> custom select boxes --}}
@@ -16,6 +15,17 @@
 
     <script src="{{ asset('js/main.js') }}"></script>
 
+    {{-- AOS --}}
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
     <script>
         const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
+    </script>
+
+    <script>
+        AOS.init({
+            // Global settings here (optional)
+            duration: 1000, // values from 0 to 3000, with step 50ms
+            once: false, // whether animation should happen only once - while scrolling down
+        });
     </script>
