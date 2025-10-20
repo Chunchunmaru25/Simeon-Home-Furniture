@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Cozier - Discover the perfect balance of beauty and comfort with Cozier Designs.</title>
+    <title>@include('layouts.client_info.bussname') - @include('layouts.client_info.hashtag')</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +20,11 @@
 
 <body>
     @include('layouts.additional-sessions')
+
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
 
     <!-- Page Scroll to Top -->
     <div id="backToTop">

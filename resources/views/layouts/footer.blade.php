@@ -1,9 +1,9 @@
 <!-- Start Footer Section -->
-<footer class="footer-section">
+<footer class="footer-section" style="margin-top: 200px;">
     <div class="container relative">
 
         <div class="sofa-img">
-            <img src="{{ asset('images/furnitures/chair-2.png') }}" alt="Image" class="img-fluid">
+            <img src="{{ asset('images/assets/sofa-png.png') }}" alt="Image" class="img-fluid">
         </div>
 
         <div class="row">
@@ -32,7 +32,8 @@
 
         <div class="row mb-5">
             <div class="col-lg-4">
-                <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Furni<span>.</span></a>
+                <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Betis
+                        Furniture<span>.</span></a>
                 </div>
                 <p class="mb-4">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus
                     malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
@@ -99,8 +100,8 @@
                         <script>
                             document.write(new Date().getFullYear());
                         </script>. All Rights Reserved. &mdash;
-                        Designed with love by <a href="https://untree.co">Untree.co</a> Distributed By <a
-                            hreff="https://themewagon.com">ThemeWagon</a>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, harum.<a
+                            href="https://untree.co">Lorem.</a> Distributed By <a>Lorem, ipsum.</a>
                         <!-- License information: https://untree.co/license/ -->
                     </p>
                 </div>

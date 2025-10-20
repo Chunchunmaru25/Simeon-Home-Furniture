@@ -15,7 +15,7 @@
                     </a>
 
                     @auth
-                        <a href="index.html" class="flex-c-m trans-04 p-lr-25">
+                        <a href="index.html" class="flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
                             My Account
                         </a>
                     @else
@@ -31,6 +31,13 @@
                     <a href="#" class="flex-c-m trans-04 p-lr-25">
                         USD
                     </a>
+
+                    @auth
+                        <a href="{{ route('logout') }}" class="flex-c-m trans-04 p-lr-25">
+                            Logout
+                        </a>
+                    @endauth
+
                 </div>
             </div>
         </div>
@@ -40,8 +47,9 @@
 
                 <!-- Logo desktop -->
                 <a href="" class="logo">
-                    <h1>COZIER</h1>
-                    <span>Designs</span>
+                    {{-- <img src="{{ asset('images/main/logo.png') }}" alt=""> --}}
+                    <h1>SIMEON</h1>
+                    <span>HOME FURNITURE</span>
                 </a>
 
                 <!-- Menu desktop -->
@@ -121,8 +129,9 @@
     <div class="wrap-header-mobile">
         <!-- Logo moblie -->
         <a href="" class="logo-mobile">
-            <h1>COZIER</h1>
-            <span>Designs</span>
+            {{-- <img src="{{ asset('images/main/logo.png') }}" alt=""> --}}
+            <h1>SIMEON</h1>
+            <span>HOME FURNITURE</span>
         </a>
 
 

@@ -10,7 +10,7 @@
 
     <script>
         // Go back to the very first page
-        window.location.href = window.history.length > 1 ? history.go(-(history.length - 1)) : '/';
+        window.location.href = window.history.length > 1 ? history.go(-(history.length - 2)) : '/';
     </script>
 </body>
 

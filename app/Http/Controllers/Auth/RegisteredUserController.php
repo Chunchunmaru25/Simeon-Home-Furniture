@@ -134,7 +134,7 @@ class RegisteredUserController extends Controller
         return redirect()
             ->route('shop.index')
             ->with('openModal', true)
-            ->with('success', 'Your order has been placed successfully!');
+            ->with('success', 'You have registered successfully.');
 
 
     }

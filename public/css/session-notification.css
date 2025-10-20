@@ -1,39 +1,118 @@
-.session-alert {
-    position: fixed !important;
-    top: 1.25rem;
-    right: 1.25rem;
-    opacity: 0;
-    transform: translateX(100%);
-    padding: 0.75rem 1.25rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    font-weight: 500;
-    z-index: 50;
-    transition: transform 0.5s ease, opacity 0.5s ease;
-    max-width: 90vw;
+/* --- Base Toast Styling --- */
+.toast {
+    position: fixed; /* Use fixed for better placement on scroll */
+    top: 25px;
+    right: 30px;
+    border-radius: 12px;
+    background: #fff;
+    /* Adjust padding to make room for the new action buttons */
+    padding: 20px 65px 20px 25px; 
+    box-shadow: 0 6px 20px -5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transform: translateX(calc(100% + 30px));
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.35);
+    z-index: 99999;
 }
 
-.session-alert.visible {
+.toast.active {
+    transform: translateX(0%);
+}
+
+.toast .toast-content {
+    display: flex;
+    align-items: center;
+}
+
+/* Icon Container */
+.toast-content i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    min-width: 35px;
+    color: #fff;
+    font-size: 20px;
+    border-radius: 50%;
+}
+
+.toast-content .message {
+    display: flex;
+    flex-direction: column;
+    margin: 0 20px;
+}
+
+.message .text {
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+}
+
+.message .text.text-1 {
+    font-weight: 600;
+    color: #333;
+}
+
+/* New Action Container */
+.toast .toast-actions {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    display: flex;
+    gap: 8px; /* Spacing between the buttons */
+    align-items: center;
+}
+
+/* Back and Close Buttons */
+.toast .back-button,
+.toast .close {
+    padding: 5px;
+    cursor: pointer;
+    opacity: 0.7;
+    color: #666;
+    font-size: 16px; /* Slightly smaller for action icons */
+    transition: opacity 0.3s;
+    position: static; /* Override absolute positioning */
+}
+
+.toast .back-button:hover,
+.toast .close:hover {
     opacity: 1;
-    transform: translateX(0);
 }
 
-.session-alert.slide-out {
-    opacity: 0;
-    transform: translateX(100%);
+/* Progress Bar (Keep the same) */
+.toast .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
 }
 
-.session-alert.success {
-    background-color: #d4edda;
-    color: #155724;
+.toast .progress:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
 }
 
-.session-alert.error {
-    background-color: #f8d7da;
-    color: #721c24;
+.progress.active:before {
+    animation: progress-slide 5s linear forwards;
 }
 
-.session-alert.warning {
-    background-color: #fff3cd;
-    color: #856404;
+@keyframes progress-slide {
+    100% {
+        right: 100%;
+    }
 }
+
+/* --- Type-Specific Styles (Keep the same color logic) --- */
+.toast.success .toast-content i { background-color: #4CAF50; }
+.toast.success .progress:before, .toast.success .progress.success:before { background-color: #4CAF50; }
+
+.toast.error .toast-content i { background-color: #f44336; }
+.toast.error .progress:before, .toast.error .progress.error:before { background-color: #f44336; }
+
+.toast.warning .toast-content i { background-color: #ff9800; }
+.toast.warning .progress:before, .toast.warning .progress.warning:before { background-color: #ff9800; }

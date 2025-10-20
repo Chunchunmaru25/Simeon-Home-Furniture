@@ -24,8 +24,7 @@
 
     <script>
         AOS.init({
-            // Global settings here (optional)
-            duration: 1000, // values from 0 to 3000, with step 50ms
-            once: false, // whether animation should happen only once - while scrolling down
+            duration: 1000,
+            once: false,
         });
     </script>

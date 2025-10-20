@@ -13,8 +13,8 @@ class AuthController extends Controller
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return view('/welcome');
-    // return view("components.web-logout");
+    // return view('/welcome');
+    return view("components.web-logout");
     }
 
     public function welcome(){

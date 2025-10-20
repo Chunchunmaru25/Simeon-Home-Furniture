@@ -12,20 +12,21 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/welcome', [AuthController::class, 'welcome'])->name('welcome.index');
+Route::get('/', [AuthController::class, 'welcome'])->name('welcome.index');
 
 Route::get('/dashboard', function () {
     $user = Auth::user();
 
-    if ($user->role === 'Admin') {
-        return redirect()->route('admin.dashboard');
-    }
+    // if ($user->role === 'Admin') {
+    //     return redirect()->route('admin.dashboard');
+    // }
 
     if ($user->role === 'Client') {
-        return redirect()->route('/');
+        return redirect()->route('welcome.index');
     }
-
-    abort(403);
+    else{
+        abort(403);
+    }
 })->middleware(['auth'])->name('dashboard.dashboard');
 
 Route::get('/jump-handler', function () {

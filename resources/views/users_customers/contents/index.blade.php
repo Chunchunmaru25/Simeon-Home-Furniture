@@ -1,18 +1,19 @@
 <!-- Hero Section Begin -->
 <section class="hero">
     <div class="hero__slider owl-carousel">
-        <div class="hero__items set-bg" data-setbg="{{ asset('images/landscape.jpeg') }}">
+        <div class="hero__items set-bg" data-setbg="{{ asset('images/landscape.jpg') }}">
             <div class="container">
                 <div class="row">
                     <div class="col-xl-5 col-lg-7 col-md-8">
                         <div class="hero__text">
-                            <h6>Summer Collection</h6>
-                            <h2>Fall - Winter Collections 2030</h2>
-                            <p>A specialist label creating luxury essentials. Ethically crafted with an unwavering
-                                commitment to exceptional quality.asdasasgagagahahah</p>
+                            <h6>ASDASDASD</h6>
+                            <h2>ASDASDASDASD</h2>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vero sunt placeat dolor
+                                inventore, dolore nostrum? Inventore ex autem quo! Natus unde ducimus eveniet in amet ea
+                                inventore quo quod error?</p>
                             <a href="#" class="primary-btn">Shop now <span class="arrow_right"></span></a>
                             <div class="hero__social">
-                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="{{ route('admin.auth') }}"><i class="fa fa-facebook"></i></a>
                                 <a href="#"><i class="fa fa-twitter"></i></a>
                                 <a href="#"><i class="fa fa-pinterest"></i></a>
                                 <a href="#"><i class="fa fa-instagram"></i></a>
@@ -22,15 +23,16 @@
                 </div>
             </div>
         </div>
-        <div class="hero__items set-bg" data-setbg="{{ asset('images/furnitures/landscape-2.jpg') }}">
+        <div class="hero__items set-bg" data-setbg="{{ asset('images/landscape.jpg') }}">
             <div class="container">
                 <div class="row">
                     <div class="col-xl-5 col-lg-7 col-md-8">
                         <div class="hero__text">
-                            <h6>Summer Collection</h6>
-                            <h2>Fall - Winter Collections 2030</h2>
-                            <p>A specialist label creating luxury essentials. Ethically crafted with an unwavering
-                                commitment to exceptional quality.</p>
+                            <h6>ASDASDASDASDSAD</h6>
+                            <h2>ASDASDSADADSSAD</h2>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi quisquam porro
+                                accusantium explicabo, quasi nulla nesciunt voluptatum dicta repellat consectetur
+                                asperiores quos earum fugiat, a reprehenderit tempore? Eos, voluptates sint.</p>
                             <a href="#" class="primary-btn">Shop now <span class="arrow_right"></span></a>
                             <div class="hero__social">
                                 <a href="#"><i class="fa fa-facebook"></i></a>
@@ -54,33 +56,36 @@
         <div class="row">
             <div class="col-lg-7 offset-lg-4">
                 <div class="banner__item">
-                    <div class="banner__item__pic">
-                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
+                    <div class="banner__item__pic" data-aos="fade-left">
+                        <img src="{{ asset('images/assets/banner-bed.jpg') }}" alt=""
+                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;" loading="lazy">
                     </div>
-                    <div class="banner__item__text">
-                        <h2>Clothing Collections 2030</h2>
+                    <div class="banner__item__text" data-aos="fade-right">
+                        <h2>SOFA</h2>
                         <a href="#">Shop now</a>
                     </div>
                 </div>
             </div>
             <div class="col-lg-5">
                 <div class="banner__item banner__item--middle">
-                    <div class="banner__item__pic">
-                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
+                    <div class="banner__item__pic" data-aos="fade-right">
+                        <img src="{{ asset('images/assets/banner-sofa.jpg') }}" alt=""
+                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;" loading="lazy">
                     </div>
-                    <div class="banner__item__text">
-                        <h2>Accessories</h2>
+                    <div class="banner__item__text" data-aos="fade-right">
+                        <h2>TABLES</h2>
                         <a href="#">Shop now</a>
                     </div>
                 </div>
             </div>
             <div class="col-lg-7">
                 <div class="banner__item banner__item--last">
-                    <div class="banner__item__pic">
-                        <img src="{{ asset('images/landscape.jpg') }}" alt="">
+                    <div class="banner__item__pic" data-aos="fade-left">
+                        <img src="{{ asset('images/assets/banner-table.jpg') }}" alt=""
+                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;" loading="lazy">
                     </div>
-                    <div class="banner__item__text">
-                        <h2>Shoes Spring 2030</h2>
+                    <div class="banner__item__text" data-aos="fade-left">
+                        <h2>CHAIRS</h2>
                         <a href="#">Shop now</a>
                     </div>
                 </div>
@@ -97,51 +102,55 @@
         <div class="row">
 
             <!-- Start Column 1 -->
-            <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+            <div class="col-md-12 col-lg-3 mb-5 mb-lg-0" data-aos="fade-right">
                 <h2 class="mb-4 section-title">Crafted with excellent material.</h2>
-                <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                    vulputate velit imperdiet dolor tempor tristique. </p>
-                <p><a href="shop.html" class="btn">Explore</a></p>
+                <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea laborum fugit iure quod,
+                    sunt ducimus voluptatibus quisquam aut mollitia obcaecati, quae, ipsam vel fugiat? Quia inventore
+                    hic aliquid cupiditate quaerat.</p>
+                <p><a herf="#" class="explore-btn">Explore</a></p>
             </div>
             <!-- End Column 1 -->
 
             <!-- Start Column 2 -->
-            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
                 <a class="product-item" href="cart.html">
-                    <img src="{{ asset('images/furnitures/chair-1.webp') }}" class="img-fluid product-thumbnail">
+                    <img src="{{ asset('images/assets/product-bed.jpg') }}" class="img-fluid product-thumbnail"
+                        style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
                     <h3 class="product-title">Nordic Chair</h3>
-                    <strong class="product-price">$50.00</strong>
+                    <strong class="product-price">123</strong>
 
                     <span class="icon-cross">
-                        <img src="images/cross.svg" class="img-fluid">
+                        <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid" loading="lazy">
                     </span>
                 </a>
             </div>
             <!-- End Column 2 -->
 
             <!-- Start Column 3 -->
-            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
                 <a class="product-item" href="cart.html">
-                    <img src="{{ asset('images/furnitures/chair-4.webp') }}" class="img-fluid product-thumbnail">
+                    <img src="{{ asset('images/assets/product-sofa.jpg') }}" class="img-fluid product-thumbnail"
+                        style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
                     <h3 class="product-title">Kruzo Aero Chair</h3>
-                    <strong class="product-price">$78.00</strong>
+                    <strong class="product-price">123</strong>
 
                     <span class="icon-cross">
-                        <img src="images/cross.svg" class="img-fluid">
+                        <img src="{{ asset('images/svg/plus.svg') }}" loading="lazy">
                     </span>
                 </a>
             </div>
             <!-- End Column 3 -->
 
             <!-- Start Column 4 -->
-            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
                 <a class="product-item" href="cart.html">
-                    <img src="{{ asset('images/furnitures/chair-3.webp') }}" class="img-fluid product-thumbnail">
+                    <img src="{{ asset('images/assets/product-table.jpg') }}" class="img-fluid product-thumbnail"
+                        style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
                     <h3 class="product-title">Ergonomic Chair</h3>
-                    <strong class="product-price">$43.00</strong>
+                    <strong class="product-price">123</strong>
 
                     <span class="icon-cross">
-                        <img src="img/about/testimonial-pic.jpg" class="img-fluid">
+                        <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid" loading="lazy">
                     </span>
                 </a>
             </div>
@@ -153,29 +162,30 @@
 <!-- End Product Section -->
 
 
-<!-- Categories Section Begin -->
+<!-- Deals Section Begin -->
 <section class="categories spad">
     <div class="container">
         <div class="row">
-            <div class="col-lg-3">
+            <div class="col-lg-3" data-aos="fade-right">
                 <div class="categories__text">
-                    <h2>Clothings Hot <br /> <span>Shoe Collection</span> <br /> Accessories</h2>
+                    <h2>Sofa<br /> <span>Bed Collection</span> <br /> Accessories</h2>
                 </div>
             </div>
-            <div class="col-lg-4">
+            <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
                 <div class="categories__hot__deal">
-                    <img src="{{ asset('images/furnitures/chair-4.webp') }}" alt="">
+                    <img src="{{ asset('images/assets/deals-table.jpg') }}" alt=""
+                        style="width: 400px; height: 400px; object-fit: cover;">
                     <div class="hot__deal__sticker">
                         <span>Sale Of</span>
-                        <h5>$29.99</h5>
+                        <h5>123</h5>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4 offset-lg-1">
                 <div class="categories__deal__countdown">
-                    <span>Deal Of The Week</span>
-                    <h2>Multi-pocket Chest Bag Black</h2>
-                    <div class="categories__deal__countdown__timer" id="countdown">
+                    <span data-aos="fade-left">Deal Of The Week</span>
+                    <h2 data-aos="fade-left">Multi-pocket Chest Bag Black</h2>
+                    <div class="categories__deal__countdown__timer" id="countdown" data-aos="fade-left">
                         <div class="cd-item">
                             <span>3</span>
                             <p>Days</p>
@@ -193,13 +203,13 @@
                             <p>Seconds</p>
                         </div>
                     </div>
-                    <a href="#" class="primary-btn">Shop now</a>
+                    <a href="#" class="primary-btn" data-aos="fade-up">Shop now</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
-<!-- Categories Section End -->
+<!-- Deals Section End -->
 
 
 
@@ -238,7 +248,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$67.24</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-1">
                                 <input type="radio" id="pc-1">
@@ -273,7 +283,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$67.24</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-4">
                                 <input type="radio" id="pc-4">
@@ -309,7 +319,7 @@
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$43.48</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-7">
                                 <input type="radio" id="pc-7">
@@ -344,7 +354,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$60.9</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-10">
                                 <input type="radio" id="pc-10">
@@ -379,7 +389,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$31.37</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-13">
                                 <input type="radio" id="pc-13">
@@ -415,7 +425,7 @@
                             <i class="fa fa-star"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$98.49</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-16">
                                 <input type="radio" id="pc-16">
@@ -450,7 +460,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$49.66</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-19">
                                 <input type="radio" id="pc-19">
@@ -485,7 +495,7 @@
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
                         </div>
-                        <h5>$26.28</h5>
+                        <h5>123</h5>
                         <div class="product__color__select">
                             <label for="pc-22">
                                 <input type="radio" id="pc-22">
@@ -510,10 +520,11 @@
 <div class="why-choose-section">
     <div class="container">
         <div class="row justify-content-between">
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-aos="fade-right">
                 <h2 class="section-title">Why Choose Us</h2>
-                <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit
-                    imperdiet dolor tempor tristique.</p>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem numquam neque sapiente animi,
+                    voluptatibus cum velit soluta expedita aspernatur necessitatibus, obcaecati et aliquid delectus
+                    accusantium cupiditate, maiores dolorum earum magni.</p>
 
                 <div class="row my-5">
                     <div class="col-6 col-md-6">
@@ -522,8 +533,9 @@
                                 <img src="{{ asset('images/svg/truck.svg') }}" alt="Image" class="imf-fluid">
                             </div>
                             <h3>Fast &amp; Free Shipping</h3>
-                            <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                                vulputate.</p>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem, fugit! Eligendi,
+                                expedita rerum sed voluptatem veniam odit dignissimos. Assumenda quibusdam voluptatibus
+                                obcaecati ratione inventore nam ad cumque consectetur nulla sunt.</p>
                         </div>
                     </div>
 
@@ -533,8 +545,9 @@
                                 <img src="{{ asset('images/svg/cart.svg') }}" alt="Image" class="imf-fluid">
                             </div>
                             <h3>Easy to Shop</h3>
-                            <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                                vulputate.</p>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore neque quisquam nulla quos
+                                eligendi ipsum esse reiciendis! Voluptatem saepe magnam voluptatibus, in modi ex
+                                repellat, vitae velit suscipit laborum necessitatibus?</p>
                         </div>
                     </div>
 
@@ -544,8 +557,9 @@
                                 <img src="{{ asset('images/svg/support.svg') }}" alt="Image" class="imf-fluid">
                             </div>
                             <h3>24/7 Support</h3>
-                            <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                                vulputate.</p>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis sapiente placeat alias
+                                iusto? Quam, aliquid eveniet magni fugiat magnam culpa numquam blanditiis sapiente a,
+                                omnis, debitis eaque. Eius, odit dignissimos?</p>
                         </div>
                     </div>
 
@@ -555,17 +569,18 @@
                                 <img src="{{ asset('images/svg/return.svg') }}" alt="Image" class="imf-fluid">
                             </div>
                             <h3>Hassle Free Returns</h3>
-                            <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                                vulputate.</p>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo, facere. Aperiam dolorum
+                                quam voluptatum sint, qui accusantium laborum voluptatem velit natus voluptates vel
+                                fuga. At, velit expedita! Recusandae, fugiat a!</p>
                         </div>
                     </div>
 
                 </div>
             </div>
 
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-aos="fade-left">
                 <div class="img-wrap">
-                    <img src="{{ asset('images/landscape.jpeg') }}" alt="Image" class="img-fluid">
+                    <img src="{{ asset('images/assets/why-choose-us.png') }}" alt="Image" class="img-fluid">
                 </div>
             </div>
 
@@ -581,12 +596,15 @@
         <div class="row justify-content-between">
             <div class="col-lg-7 mb-5 mb-lg-0">
                 <div class="imgs-grid">
-                    <div class="grid grid-1"><img src="{{ asset('images/furnitures/chair-1.webp') }}"
-                            alt="Untree.co"></div>
-                    <div class="grid grid-2"><img src="{{ asset('images/furnitures/chair-2.png') }}"
-                            alt="Untree.co"></div>
-                    <div class="grid grid-3"><img src="{{ asset('images/furnitures/chair-3.webp') }}"
-                            alt="Untree.co"></div>
+                    <div class="grid grid-1"><img src="{{ asset('images/assets/interior-bed.jpg') }}"
+                            alt="">
+                    </div>
+                    <div class="grid grid-2"><img src="{{ asset('images/assets/interior-sofa.jpg') }}"
+                            alt="">
+                    </div>
+                    <div class="grid grid-3"><img src="{{ asset('images/assets/interior-table.jpg') }}"
+                            alt="">
+                    </div>
                 </div>
             </div>
             <div class="col-lg-5 ps-lg-5">
@@ -596,10 +614,18 @@
                     habitant morbi tristique senectus et netus et malesuada</p>
 
                 <ul class="list-unstyled custom-list my-4">
-                    <li>Donec vitae odio quis nisl dapibus malesuada</li>
-                    <li>Donec vitae odio quis nisl dapibus malesuada</li>
-                    <li>Donec vitae odio quis nisl dapibus malesuada</li>
-                    <li>Donec vitae odio quis nisl dapibus malesuada</li>
+                    <li>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis similique laboriosam, impedit
+                        assumenda voluptas nostrum repellendus rem veritatis fugit facilis quam a deleniti, quia beatae
+                        dolorum aspernatur consectetur doloremque eaque?</li>
+                    <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Suscipit a molestias vero temporibus
+                        hic voluptas, velit laborum optio consequatur aut modi deleniti culpa perspiciatis, voluptate
+                        possimus consectetur perferendis cupiditate cum.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus architecto et odio
+                        nostrum suscipit atque repudiandae sapiente voluptatibus voluptates aliquam nihil possimus quam
+                        fugit temporibus laudantium similique officia, dolor iure?</li>
+                    <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore aspernatur porro tempora
+                        dolorum perspiciatis libero modi aut cum neque consequuntur hic, tenetur nulla impedit, aliquam
+                        laborum quos nisi, quaerat similique.</li>
                 </ul>
                 <p><a herf="#" class="explore-btn">Explore</a></p>
             </div>
@@ -617,7 +643,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0">
                 <div class="product-item-sm d-flex">
                     <div class="thumbnail">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/popular-bed.jpg') }}" alt="Image" class="img-fluid"
+                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
                     </div>
                     <div class="pt-3">
                         <h3>Nordic Chair</h3>
@@ -630,7 +657,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0">
                 <div class="product-item-sm d-flex">
                     <div class="thumbnail">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/popular-sofa.jpg') }}" alt="Image" class="img-fluid"
+                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
                     </div>
                     <div class="pt-3">
                         <h3>Kruzo Aero Chair</h3>
@@ -643,7 +671,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0">
                 <div class="product-item-sm d-flex">
                     <div class="thumbnail">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/popular-table.jpg') }}" alt="Image" class="img-fluid"
+                            style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
                     </div>
                     <div class="pt-3">
                         <h3>Ergonomic Chair</h3>
@@ -665,18 +694,18 @@
         <div class="row">
             <div class="col-lg-8">
                 <div class="instagram__pic">
+                    <div class="instagram__pic__item set-bg" data-setbg="{{ asset('images/assets/inst-bed.jpg') }}">
+                    </div>
+                    <div class="instagram__pic__item set-bg" data-setbg="{{ asset('images/assets/inst-bed2.jpg') }}">
+                    </div>
+                    <div class="instagram__pic__item set-bg" data-setbg="{{ asset('images/assets/inst-sofa.jpg') }}">
+                    </div>
                     <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
+                        data-setbg="{{ asset('images/assets/inst-sofa2.jpg') }}"></div>
                     <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
+                        data-setbg="{{ asset('images/assets/inst-table.jpg') }}"></div>
                     <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
-                    <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
-                    <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
-                    <div class="instagram__pic__item set-bg"
-                        data-setbg="{{ asset('images/furnitures/chair-3.webp') }}"></div>
+                        data-setbg="{{ asset('images/assets/inst-table2.jpg') }}"></div>
                 </div>
             </div>
             <div class="col-lg-4">
@@ -711,7 +740,7 @@
             <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/banner-bed.jpg') }}" alt="Image" class="img-fluid">
                     </div>
                     <div class="aesthetic-body">
                         <p class="blog-date">Dec 19, 2021 · Kristin Watson</p>
@@ -723,7 +752,7 @@
             <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/banner-sofa.jpg') }}" alt="Image" class="img-fluid">
                     </div>
                     <div class="aesthetic-body">
                         <p class="blog-date">Dec 15, 2021 · Robert Fox</p>
@@ -735,7 +764,7 @@
             <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">
                 <a href="#" class="aesthetic-card text-decoration-none d-block">
                     <div class="aesthetic-img">
-                        <img src="{{ asset('images/furnitures/chair-3.webp') }}" alt="Image" class="img-fluid">
+                        <img src="{{ asset('images/assets/banner-table.jpg') }}" alt="Image" class="img-fluid">
                     </div>
                     <div class="aesthetic-body">
                         <p class="blog-date">Dec 12, 2021 · Kristin Watson</p>
