@@ -1,0 +1,115 @@
+    /* Skeleton Loading Styles - Reusable for All Pages */
+
+    /* Base skeleton class with shimmer animation */
+    .skeleton {
+        background: #e2e2e2 !important;
+        /* Light gray background */
+        color: transparent !important;
+        /* Hide any text */
+        border-radius: 4px;
+        /* Rounded corners for smoothness */
+        position: relative;
+        overflow: hidden;
+        /* Contain the shimmer */
+        display: block;
+        /* Ensure block display */
+    }
+
+    /* Shimmer effect overlay */
+    .skeleton::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -150%;
+        /* Start off-screen */
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        /* Light shimmer */
+        animation: shimmer 1.5s infinite;
+        /* Continuous shimmer */
+    }
+
+    /* Shimmer animation keyframes */
+    @keyframes shimmer {
+        100% {
+            left: 150%;
+            /* Move across the element */
+        }
+    }
+
+    /* Predefined skeleton sizes for common elements */
+    .skeleton-small {
+        height: 14px;
+        /* E.g., small text or labels */
+        width: 40%;
+        margin-bottom: 8px;
+    }
+
+    .skeleton-medium {
+        height: 18px;
+        /* E.g., paragraphs or links */
+        width: 70%;
+        margin-bottom: 10px;
+    }
+
+    .skeleton-large {
+        height: 28px;
+        /* E.g., headings */
+        width: 80%;
+        margin-bottom: 14px;
+    }
+
+    .skeleton-button {
+        height: 40px;
+        /* E.g., buttons */
+        width: 140px;
+        border-radius: 20px;
+        margin-top: 12px;
+    }
+
+    .skeleton-icon {
+        height: 24px;
+        /* E.g., icons or avatars */
+        width: 24px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .skeleton-image {
+        height: 200px;
+        /* Default image height - adjust as needed */
+        width: 100%;
+        /* Full width for responsiveness */
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    /* Fade-in animation for real content after loading */
+    .loaded .real-content {
+        animation: fadeIn 0.6s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Optional: Responsive adjustments (e.g., for mobile) */
+    @media (max-width: 768px) {
+        .skeleton-large {
+            width: 90%;
+            /* Wider on small screens */
+        }
+
+        .skeleton-image {
+            height: 150px;
+            /* Shorter images on mobile */
+        }
+    }

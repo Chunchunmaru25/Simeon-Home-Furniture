@@ -32,7 +32,7 @@
 
         <div class="row mb-5">
             <div class="col-lg-4">
-                <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Betis
+                <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Simeon Home
                         Furniture<span>.</span></a>
                 </div>
                 <p class="mb-4">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus

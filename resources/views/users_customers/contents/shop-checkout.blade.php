@@ -108,10 +108,11 @@
                             <h4 class="order__title">Your order</h4>
                             <div class="checkout__order__products">Product <span>Total</span></div>
                             <ul class="checkout__total__products">
-                                <li>01. Vanilla salted caramel <span>&#x20B1; 300.0</span></li>
-                                <li>02. German chocolate <span>&#x20B1; 170.0</span></li>
-                                <li>03. Sweet autumn <span>&#x20B1; 170.0</span></li>
-                                <li>04. Cluten free mini dozen <span>&#x20B1; 110.0</span></li>
+                                <li>01. Wooden Bed Frame <span>&#x20B1; 7,500.00</span></li>
+                                <li>02. Modern Dining Table <span>&#x20B1; 5,200.00</span></li>
+                                <li>03. Fabric Sofa Set <span>&#x20B1; 8,900.00</span></li>
+                                <li>04. Office Chair <span>&#x20B1; 2,800.00</span></li>
+                                <li>05. Wardrobe Cabinet <span>&#x20B1; 6,300.00</span></li>
                             </ul>
                             <ul class="checkout__total__all">
                                 <li>Subtotal <span>&#x20B1;750.99</span></li>

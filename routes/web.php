@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Shop\ShopController;
+use App\Http\Controllers\Error\Error;
+use Symfony\Component\HttpKernel\Controller\ErrorController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -14,29 +16,26 @@ Route::get('/', function () {
 
 Route::get('/', [AuthController::class, 'welcome'])->name('welcome.index');
 
+
 Route::get('/dashboard', function () {
     $user = Auth::user();
-
-    // if ($user->role === 'Admin') {
-    //     return redirect()->route('admin.dashboard');
-    // }
 
     if ($user->role === 'Client') {
         return redirect()->route('welcome.index');
     }
     else{
-        abort(403);
+        return redirect()->route('diffuser.logout');
     }
 })->middleware(['auth'])->name('dashboard.dashboard');
 
+
+// JUMP HANDLER ROUTE
 Route::get('/jump-handler', function () {
     return view('components.returnback-js');
 })->name('jump.handler');
 
-route:: get('/darkmode', function () {
-    return view('components/darkmode');
-})->name('darkmode.darkmode');
 
+// SHOP ROUTES
 Route::middleware([])->group(function () {
     Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 
@@ -48,6 +47,20 @@ Route::middleware([])->group(function () {
 })->name('shop.shop');
 
 
+// ERROR ROUTES
+Route::middleware([])->group(function () {
+        Route::get('/404', [Error::class, 'Error_404'])->name('error.404');
+        Route::get('/403', [Error::class, 'Error_403'])->name('error.403');
+})->name('error');
+
+
+// LOGOUT ROUTES
+Route::middleware([])->group(function () {
+        route::get('/logout', [AuthController::class, 'logout'])->name('web.logout');
+        route::get('/d-logout', [AuthController::class, 'DiffUser'])->name('diffuser.logout');
+})->name('logout');
+
+// PROFILE ROUTES
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
 
@@ -63,8 +76,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 //     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 //     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 // });
-
-
-route::get('/logout', [AuthController::class, 'logout'])->name('web.logout');
+// route:: get('/darkmode', function () {
+//     return view('components/darkmode');
+// })->name('darkmode.darkmode');
 
 require __DIR__.'/auth.php';

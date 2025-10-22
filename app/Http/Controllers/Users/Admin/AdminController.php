@@ -34,14 +34,12 @@ class AdminController extends Controller
             } else {
                 return redirect()
                 ->route('admin.login')
-                ->with('openModal', true)
                 ->with(['error' => 'Access denied. You are not an admin.']);
             }
         }
 
         return redirect()
                 ->route('admin.login')
-                ->with('openModal', false)
                 ->with(['error' => 'Invalid credentials.']);
     }
     
@@ -68,7 +66,6 @@ class AdminController extends Controller
 
           return redirect()
                     ->route('admin.login') 
-                    ->with('openModal', true)
                     ->with('error', 'Invalid Verification Code.');
     }
 

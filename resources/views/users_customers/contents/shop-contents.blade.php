@@ -74,7 +74,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -83,7 +83,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
@@ -107,7 +107,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -116,7 +116,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
@@ -140,7 +140,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -149,7 +149,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
@@ -173,7 +173,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -182,7 +182,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
@@ -206,7 +206,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -215,7 +215,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
@@ -239,7 +239,7 @@
                     </ul>
                 </div>
                 <div class="product__item__text">
-                    <h6>Piqué Biker Jacket</h6>
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
                     <a href="#" class="add-cart">+ Add To Cart</a>
                     <div class="rating">
                         <i class="fa fa-star-o"></i>
@@ -248,7 +248,7 @@
                         <i class="fa fa-star-o"></i>
                         <i class="fa fa-star-o"></i>
                     </div>
-                    <h5>$67.24</h5>
+                    <h5>67.24</h5>
                     <div class="product__color__select">
                         <label for="pc-4"><input type="radio" id="pc-4"></label>
                         <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
