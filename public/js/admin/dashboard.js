@@ -35,13 +35,32 @@ overlay.addEventListener('click', () => {
     overlay.classList.remove('active');
 });
 
-function toggleMenu() {
-    const button = document.getElementById('DropdownBtn');
-    const menu = document.getElementById('DropdownMenu');
+function toggleMenu(button) {
+    const menu = button.nextElementSibling;
+    const isOpen = menu.classList.contains('show');
 
-    menu.classList.toggle('show');
-    button.classList.toggle('rotate');
+    document.querySelectorAll('.DropdownMenu').forEach(m => m.classList.remove('show'));
+    document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('rotate'));
+
+    if (!isOpen) {
+        menu.classList.add('show');
+        button.classList.add('rotate');
+    }
 }
+
+document.addEventListener('click', function (event) {
+    if (!event.target.closest('.menu-item') && !event.target.closest('.DropdownMenu')) {
+        document.querySelectorAll('.DropdownMenu').forEach(m => m.classList.remove('show'));
+        document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('rotate'));
+    }
+});
+// function toggleMenu() {
+//     const button = document.getElementById('DropdownBtn');
+//     const menu = document.getElementById('DropdownMenu');
+
+//     menu.classList.toggle('show');
+//     button.classList.toggle('rotate');
+// }
 // END SIDEBAR TOOGLE
 
 

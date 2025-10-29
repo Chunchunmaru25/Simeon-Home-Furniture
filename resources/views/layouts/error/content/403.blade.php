@@ -1,14 +1,40 @@
 <style>
-    /* =============================
-           403 FORBIDDEN - Gateway + Lock (Enhanced)
-           ============================= */
+    /* ============================= 403 FORBIDDEN - Gateway + Lock (Enhanced) ============================= */
     :root {
         --primary-gradient: linear-gradient(45deg, #ff8a65, #ff7043);
         --secondary-bg: rgba(255, 255, 255, 0.95);
         --glow-color: rgba(255, 112, 67, 0.4);
+        --background-color: #f7f7f7;
+        --particle-base: rgba(255, 255, 255, 0.6);
+        --particle-color-1: rgba(255, 179, 77, 0.7);
+        --particle-color-2: rgba(255, 112, 67, 0.7);
+        --particle-color-3: rgba(255, 138, 101, 0.7);
+        --particle-color-4: rgba(255, 87, 34, 0.7);
+        --text-primary: #222;
+        --text-secondary: #555;
+        --text-muted: #777;
+        --button-border: #e1e1e1;
+        --button-text: #555;
+        --button-hover-bg: #f5f5f5;
+        --button-hover-border: #ccc;
+        --svg-bg-start: #fff;
+        --svg-bg-end: #f3f3f4;
+        --svg-lock-start: #ffb74d;
+        --svg-lock-end: #ff7043;
+        --svg-gate-fill: #ececec;
+        --svg-gate-stroke: #e0e0e0;
+        --svg-bars-fill: #d7d7d7;
+        --svg-posts-fill: #cfcfcf;
+        --svg-lock-stroke: #d35400;
+        --svg-keyhole-fill: #fff;
+        --svg-shackle-stroke: #b04622;
+        --svg-badge-fill: #ff7043;
+        --svg-cross-stroke: #fff;
+        --box-shadow-base: rgba(0, 0, 0, 0.18);
+        --box-shadow-hover: rgba(0, 0, 0, 0.25);
+        --glow-shadow: rgba(255, 112, 67, 0.18);
+        --glow-shadow-hover: rgba(255, 112, 67, 0.22);
     }
-
-
 
     @keyframes bgShift {
         0% {
@@ -36,7 +62,7 @@
         justify-content: center;
         align-items: center;
         min-height: 100vh;
-        background: #f7f7f7;
+        background: var(--background-color);
         overflow: hidden;
         background: url('{{ asset('images/assets/banner-bed.jpg') }}') no-repeat center center fixed;
         background-size: cover;
@@ -47,7 +73,7 @@
         position: absolute;
         width: 8px;
         height: 8px;
-        background: rgba(255, 255, 255, 0.6);
+        background: var(--particle-base);
         border-radius: 50%;
         animation: forbid-float 6s infinite ease-in-out, pulse 2s infinite;
         box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
@@ -57,49 +83,49 @@
         top: 10%;
         left: 12%;
         animation-delay: 0s;
-        background: rgba(255, 179, 77, 0.7);
+        background: var(--particle-color-1);
     }
 
     .forbid-particle:nth-child(2) {
         top: 22%;
         left: 78%;
         animation-delay: 1.1s;
-        background: rgba(255, 112, 67, 0.7);
+        background: var(--particle-color-2);
     }
 
     .forbid-particle:nth-child(3) {
         top: 55%;
         left: 18%;
         animation-delay: 2.2s;
-        background: rgba(255, 138, 101, 0.7);
+        background: var(--particle-color-3);
     }
 
     .forbid-particle:nth-child(4) {
         top: 72%;
         left: 88%;
         animation-delay: 3.1s;
-        background: rgba(255, 87, 34, 0.7);
+        background: var(--particle-color-4);
     }
 
     .forbid-particle:nth-child(5) {
         top: 34%;
         left: 50%;
         animation-delay: 4.3s;
-        background: rgba(255, 179, 77, 0.7);
+        background: var(--particle-color-1);
     }
 
     .forbid-particle:nth-child(6) {
         top: 15%;
         left: 65%;
         animation-delay: 5s;
-        background: rgba(255, 112, 67, 0.7);
+        background: var(--particle-color-2);
     }
 
     .forbid-particle:nth-child(7) {
         top: 60%;
         left: 30%;
         animation-delay: 6s;
-        background: rgba(255, 138, 101, 0.7);
+        background: var(--particle-color-3);
     }
 
     @keyframes forbid-float {
@@ -139,14 +165,14 @@
         grid-template-columns: 320px 1fr;
         gap: 28px;
         align-items: center;
-        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18), 0 0 30px var(--glow-color);
+        box-shadow: 0 24px 50px var(--box-shadow-base), 0 0 30px var(--glow-color);
         animation: cardEntrance 1s ease-out;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .forbid-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25), 0 0 40px var(--glow-color);
+        box-shadow: 0 30px 60px var(--box-shadow-hover), 0 0 40px var(--glow-color);
     }
 
     @keyframes cardEntrance {
@@ -175,27 +201,33 @@
 
     .forbid-art svg {
         filter: drop-shadow(0 0 20px var(--glow-color));
-        transition: transform 0.3s ease;
-    }
-
-    .forbid-art:hover svg {
-        transform: scale(1.05);
-        animation: lockShake 0.5s ease-in-out;
+        animation: lockShake 2s infinite;
     }
 
     @keyframes lockShake {
-
-        0%,
-        100% {
+        0% {
             transform: translateX(0);
         }
 
-        25% {
+        6.25% {
             transform: translateX(-5px);
         }
 
-        75% {
+        12.5% {
             transform: translateX(5px);
+        }
+
+        18.75% {
+            transform: translateX(-5px);
+        }
+
+        25% {
+            transform: translateX(0);
+        }
+
+        25.01%,
+        100% {
+            transform: translateX(0);
         }
     }
 
@@ -204,12 +236,12 @@
         margin: 0 0 8px;
         font-size: 3.2rem;
         letter-spacing: -1px;
-        color: #222;
+        color: var(--text-primary);
         animation: textFade 1.2s ease-out;
     }
 
     .forbid-body p {
-        color: #555;
+        color: var(--text-secondary);
         margin: 0 0 20px;
         line-height: 1.5;
         font-size: 1rem;
@@ -243,7 +275,7 @@
         border-radius: 999px;
         text-decoration: none;
         font-weight: 600;
-        box-shadow: 0 8px 22px rgba(255, 112, 67, 0.18);
+        box-shadow: 0 8px 22px var(--glow-shadow);
         transition: transform 0.18s ease, box-shadow 0.18s, background 0.3s;
         position: relative;
         overflow: hidden;
@@ -269,14 +301,14 @@
 
     .forbid-btn:hover {
         transform: translateY(-4px);
-        box-shadow: 0 14px 30px rgba(255, 112, 67, 0.22);
+        box-shadow: 0 14px 30px var(--glow-shadow-hover);
         background: linear-gradient(45deg, #ff7043, #ff8a65);
     }
 
     .forbid-secondary {
         background: transparent;
-        border: 1px solid #e1e1e1;
-        color: #555;
+        border: 1px solid var(--button-border);
+        color: var(--button-text);
         padding: 10px 16px;
         border-radius: 10px;
         text-decoration: none;
@@ -285,14 +317,14 @@
     }
 
     .forbid-secondary:hover {
-        background: #f5f5f5;
-        border-color: #ccc;
+        background: var(--button-hover-bg);
+        border-color: var(--button-hover-border);
     }
 
     /* Small help text */
     .forbid-meta {
         font-size: 0.9rem;
-        color: #777;
+        color: var(--text-muted);
         margin-top: 10px;
         animation: textFade 1.6s ease-out;
     }
@@ -316,10 +348,7 @@
         }
     }
 </style>
-
-
-<div class="forbid-wrapper">
-    <!-- Particles (purely decorative) -->
+<div class="forbid-wrapper"> <!-- Particles (purely decorative) -->
     <div class="forbid-particle"></div>
     <div class="forbid-particle"></div>
     <div class="forbid-particle"></div>
@@ -327,7 +356,6 @@
     <div class="forbid-particle"></div>
     <div class="forbid-particle"></div>
     <div class="forbid-particle"></div>
-
     <div class="forbid-card" role="region" aria-labelledby="forbid-title" aria-describedby="forbid-desc">
         <!-- SVG Gateway + Lock -->
         <div class="forbid-art" aria-hidden="false">
@@ -335,12 +363,12 @@
                 aria-label="Gateway with lock illustration">
                 <defs>
                     <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
-                        <stop offset="0" stop-color="#fff" />
-                        <stop offset="1" stop-color="#f3f3f4" />
+                        <stop offset="0" stop-color="var(--svg-bg-start)" />
+                        <stop offset="1" stop-color="var(--svg-bg-end)" />
                     </linearGradient>
                     <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
-                        <stop offset="0" stop-color="#ffb74d" />
-                        <stop offset="1" stop-color="#ff7043" />
+                        <stop offset="0" stop-color="var(--svg-lock-start)" />
+                        <stop offset="1" stop-color="var(--svg-lock-end)" />
                     </linearGradient>
                     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
                         <feDropShadow dx="0" dy="10" stdDeviation="20" flood-color="#000"
@@ -354,41 +382,42 @@
                 <!-- gateway base (arch) -->
                 <g transform="translate(0,10)">
                     <!-- arch outline -->
-                    <path d="M40 210 L40 120 C40 88 72 60 140 60 C208 60 240 88 240 120 L240 210 Z" fill="#ececec"
-                        stroke="#e0e0e0" stroke-width="2" />
+                    <path d="M40 210 L40 120 C40 88 72 60 140 60 C208 60 240 88 240 120 L240 210 Z"
+                        fill="var(--svg-gate-fill)" stroke="var(--svg-gate-stroke)" stroke-width="2" />
                     <!-- inside gate (bars) -->
                     <g transform="translate(56,120)">
                         <!-- 5 vertical bars -->
-                        <rect x="0" y="0" width="10" height="90" rx="4" fill="#d7d7d7" />
-                        <rect x="30" y="0" width="10" height="90" rx="4" fill="#d7d7d7" />
-                        <rect x="60" y="0" width="10" height="90" rx="4" fill="#d7d7d7" />
-                        <rect x="90" y="0" width="10" height="90" rx="4" fill="#d7d7d7" />
-                        <rect x="120" y="0" width="10" height="90" rx="4" fill="#d7d7d7" />
+                        <rect x="0" y="0" width="10" height="90" rx="4" fill="var(--svg-bars-fill)" />
+                        <rect x="30" y="0" width="10" height="90" rx="4" fill="var(--svg-bars-fill)" />
+                        <rect x="60" y="0" width="10" height="90" rx="4" fill="var(--svg-bars-fill)" />
+                        <rect x="90" y="0" width="10" height="90" rx="4" fill="var(--svg-bars-fill)" />
+                        <rect x="120" y="0" width="10" height="90" rx="4" fill="var(--svg-bars-fill)" />
                     </g>
 
                     <!-- gate posts -->
-                    <rect x="32" y="108" width="12" height="104" rx="6" fill="#cfcfcf" />
-                    <rect x="236" y="108" width="12" height="104" rx="6" fill="#cfcfcf" />
+                    <rect x="32" y="108" width="12" height="104" rx="6" fill="var(--svg-posts-fill)" />
+                    <rect x="236" y="108" width="12" height="104" rx="6" fill="var(--svg-posts-fill)" />
                 </g>
 
                 <!-- lock (in front, centered) -->
                 <g transform="translate(90,80)" filter="url(#shadow)">
                     <!-- lock body -->
-                    <rect x="40" y="70" width="100" height="76" rx="12" fill="url(#g2)" stroke="#d35400"
-                        stroke-width="1" />
+                    <rect x="40" y="70" width="100" height="76" rx="12" fill="url(#g2)"
+                        stroke="var(--svg-lock-stroke)" stroke-width="1" />
                     <!-- lock keyhole circle -->
-                    <circle cx="90" cy="110" r="14" fill="#fff" opacity="0.95" />
+                    <circle cx="90" cy="110" r="14" fill="var(--svg-keyhole-fill)" opacity="0.95" />
                     <!-- keyhole stem -->
-                    <rect x="86" y="116" width="8" height="18" rx="3" fill="#fff" opacity="0.95" />
+                    <rect x="86" y="116" width="8" height="18" rx="3" fill="var(--svg-keyhole-fill)"
+                        opacity="0.95" />
                     <!-- shackle -->
-                    <path d="M60 78 C60 54 84 40 110 40 C136 40 160 54 160 78" stroke="#b04622" stroke-width="10"
-                        fill="none" stroke-linecap="round" />
+                    <path d="M60 78 C60 54 84 40 110 40 C136 40 160 54 160 78" stroke="var(--svg-shackle-stroke)"
+                        stroke-width="10" fill="none" stroke-linecap="round" />
                 </g>
 
                 <!-- small badge or crossbar to emphasize locked state -->
                 <g transform="translate(0,0)">
-                    <circle cx="216" cy="54" r="12" fill="#ff7043" opacity="0.95" />
-                    <path d="M210 50 L222 58 M222 50 L210 58" stroke="#fff" stroke-width="2"
+                    <circle cx="216" cy="54" r="12" fill="var(--svg-badge-fill)" opacity="0.95" />
+                    <path d="M210 50 L222 58 M222 50 L210 58" stroke="var(--svg-cross-stroke)" stroke-width="2"
                         stroke-linecap="round" />
                 </g>
             </svg>

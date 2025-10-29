@@ -23,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
         ->group(base_path('routes/admin.php'));
         Route::middleware('web') // or 'api'
         ->group(base_path('routes/client.php'));
+        Route::middleware('web') // or 'api'
+        ->group(base_path('routes/AR.php'));
 
     //     parent::boot();
 

@@ -62,7 +62,43 @@
     <div class="products-container">
         <div class="product-card-wrapper">
             <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('3D/images/AR-table.png') }}">
+                    <span class="label">Sale</span>
+                    <ul class="product__hover">
+                        <li><a href="#"><img src="{{ asset('malefashion/img/icon/heart.png') }}"
+                                    alt=""><span>Details</span></a>
+                        </li>
+                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
+                                    alt=""><span>Compare</span></a>
+                        </li>
+                        <li><a href="{{ url('/ar-view') }}"><img src="malefashion/img/icon/compare.png"
+                                    alt=""><span>View</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="product__item__text">
+                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
+                    <a href="#" class="add-cart">+ Add To Cart</a>
+                    <div class="rating">
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <h5>67.24</h5>
+                    <div class="product__color__select">
+                        <label for="pc-4"><input type="radio" id="pc-4"></label>
+                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
+                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card-wrapper">
+            <div class="product__item">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
                     <span class="label">Sale</span>
                     <ul class="product__hover">
                         <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
@@ -95,7 +131,7 @@
 
         <div class="product-card-wrapper">
             <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
                     <span class="label">Sale</span>
                     <ul class="product__hover">
                         <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
@@ -128,7 +164,7 @@
 
         <div class="product-card-wrapper">
             <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
                     <span class="label">Sale</span>
                     <ul class="product__hover">
                         <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
@@ -161,7 +197,7 @@
 
         <div class="product-card-wrapper">
             <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
                     <span class="label">Sale</span>
                     <ul class="product__hover">
                         <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
@@ -194,40 +230,7 @@
 
         <div class="product-card-wrapper">
             <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/red.png') }}">
+                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
                     <span class="label">Sale</span>
                     <ul class="product__hover">
                         <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>

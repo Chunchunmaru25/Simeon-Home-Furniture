@@ -51,6 +51,7 @@ Route::middleware([])->group(function () {
 Route::middleware([])->group(function () {
         Route::get('/404', [Error::class, 'Error_404'])->name('error.404');
         Route::get('/403', [Error::class, 'Error_403'])->name('error.403');
+        Route::get('/503', [Error::class, 'Error_503'])->name('error.503');
 })->name('error');
 
 
@@ -79,5 +80,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // route:: get('/darkmode', function () {
 //     return view('components/darkmode');
 // })->name('darkmode.darkmode');
+
+Route::fallback(function () {
+    return redirect()->route('error.404');
+});
 
 require __DIR__.'/auth.php';

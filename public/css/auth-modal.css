@@ -197,7 +197,7 @@
         overflow: hidden;
         width: 768px;
         max-width: 100%;
-        min-height: 480px;
+        min-height: 600px;
     }
 
     /* Form Panels */
@@ -264,7 +264,7 @@
     }
 
     #auth-container .auth-overlay {
-        background: linear-gradient(to right, #FF4B2B, #FF416C);
+        background: linear-gradient(to right, #d8cfcd, #afa7a9);
         color: #FFFFFF;
         position: relative;
         left: -100%;

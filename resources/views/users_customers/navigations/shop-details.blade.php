@@ -23,9 +23,9 @@
     @include('layouts.additional-sessions')
 
     <!-- Page Preloder -->
-    <div id="preloder">
+    {{-- <div id="preloder">
         <div class="loader"></div>
-    </div>
+    </div> --}}
 
     <!-- Page Scroll to Top -->
     <div id="backToTop">

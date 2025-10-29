@@ -22,12 +22,12 @@
                 <form method="POST" action="{{ route('register') }}">
                     @csrf
                     <h1>Create Account</h1>
-                    {{-- <div class="auth-social-container">
+                    <div class="auth-social-container">
                         <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
                         <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
                     </div>
-                    <span>or use your email for registration</span> --}}
+                    <span>or use your email for registration</span>
                     <input type="text" placeholder="Firstname" name="firstname" required />
                     <input type="text" placeholder="Lastname" name="lastname" required />
                     <input type="email" placeholder="Email" name="email" required />
@@ -43,12 +43,12 @@
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
                     <h1>Sign in</h1>
-                    {{-- <div class="auth-social-container">
+                    <div class="auth-social-container">
                         <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
                         <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
                     </div>
-                    <span>or use your account</span> --}}
+                    <span>or use your account</span>
                     <input type="email" placeholder="Email" name="email" required />
                     <input type="password" placeholder="Password" name="password" required />
                     <a class="CreateAccount">No Account? Register Here!</a>
@@ -116,12 +116,16 @@
 
     // Close modal
     closeModalBtn.onclick = () => {
+        container.classList.remove("right-panel-active");
         modal.style.display = "none";
     }
 
     // Close when clicking outside
     window.onclick = (e) => {
-        if (e.target === modal) modal.style.display = "none";
+        if (e.target === modal) {
+            container.classList.remove("right-panel-active");
+            modal.style.display = "none";
+        }
     }
 
     // Switch panels

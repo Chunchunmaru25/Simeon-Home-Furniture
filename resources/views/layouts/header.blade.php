@@ -6,8 +6,7 @@
         <div class="top-bar">
             <div class="content-topbar flex-sb-m h-full container">
                 <div class="left-top-bar">
-                    Free shipping for standard order over $100
-                    <a href="{{ route('error.404') }}">gaga</a>
+                    Enjoy Free Shipping on Orders Over ₱20,000
                 </div>
 
                 <div class="right-top-bar flex-w h-full">
@@ -16,7 +15,7 @@
                     </a>
 
                     @auth
-                        <a href="index.html" class="flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
+                        <a href="settings.html" class="flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
                             My Account
                         </a>
                     @else
@@ -111,20 +110,35 @@
                         <i class="zmdi zmdi-search"></i>
                     </div>
 
-                    <div class="icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti js-show-cart"
-                        data-notify="2">
-                        <i class="zmdi zmdi-shopping-cart"></i>
-                    </div>
+                    @auth
+                        <div class="icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti js-show-cart"
+                            data-notify="2">
+                            <i class="zmdi zmdi-shopping-cart"></i>
+                        </div>
+                    @else
+                        <div class="icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 js-show-cart">
+                            <i class="zmdi zmdi-shopping-cart"></i>
+                        </div>
+                    @endauth
 
-                    <a href="#"
-                        class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti"
-                        data-notify="0">
-                        <i class="zmdi zmdi-favorite-outline"></i>
-                    </a>
+                    @auth
+                        <a href="#"
+                            class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti"
+                            data-notify="0">
+                            <i class="zmdi zmdi-favorite-outline"></i>
+                        </a>
+                    @else
+                        <a href="#" class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11">
+                            <i class="zmdi zmdi-favorite-outline"></i>
+                        </a>
+                    @endauth
                 </div>
             </nav>
         </div>
     </div>
+
+
+
 
     <!-- Header Mobile -->
     <div class="wrap-header-mobile">
@@ -168,7 +182,8 @@
         <ul class="topbar-mobile">
             <li>
                 <div class="left-top-bar">
-                    Free shipping for standard order over $100
+                    Free shipping for standard order over 1 Million
+                    <a href="{{ route('error.404') }}">gaga</a>
                 </div>
             </li>
 
@@ -236,6 +251,8 @@
         </ul>
     </div>
 
+
+
     <!-- Modal Search -->
     <div class="modal-search-header flex-c-m trans-04 js-hide-modal-search">
         <div class="container-search-header">
@@ -277,6 +294,8 @@
         </div>
     </div>
 </header>
+
+
 
 <!-- Cart -->
 <div class="wrap-header-cart js-panel-cart">

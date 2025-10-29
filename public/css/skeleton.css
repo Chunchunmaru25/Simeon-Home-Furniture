@@ -1,115 +1,154 @@
-    /* Skeleton Loading Styles - Reusable for All Pages */
 
-    /* Base skeleton class with shimmer animation */
-    .skeleton {
-        background: #e2e2e2 !important;
-        /* Light gray background */
-        color: transparent !important;
-        /* Hide any text */
-        border-radius: 4px;
-        /* Rounded corners for smoothness */
-        position: relative;
-        overflow: hidden;
-        /* Contain the shimmer */
-        display: block;
-        /* Ensure block display */
-    }
+        /* Skeleton Loading Styles - Reusable for All Pages */
 
-    /* Shimmer effect overlay */
-    .skeleton::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -150%;
-        /* Start off-screen */
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-        /* Light shimmer */
-        animation: shimmer 1.5s infinite;
-        /* Continuous shimmer */
-    }
-
-    /* Shimmer animation keyframes */
-    @keyframes shimmer {
-        100% {
-            left: 150%;
-            /* Move across the element */
-        }
-    }
-
-    /* Predefined skeleton sizes for common elements */
-    .skeleton-small {
-        height: 14px;
-        /* E.g., small text or labels */
-        width: 40%;
-        margin-bottom: 8px;
-    }
-
-    .skeleton-medium {
-        height: 18px;
-        /* E.g., paragraphs or links */
-        width: 70%;
-        margin-bottom: 10px;
-    }
-
-    .skeleton-large {
-        height: 28px;
-        /* E.g., headings */
-        width: 80%;
-        margin-bottom: 14px;
-    }
-
-    .skeleton-button {
-        height: 40px;
-        /* E.g., buttons */
-        width: 140px;
-        border-radius: 20px;
-        margin-top: 12px;
-    }
-
-    .skeleton-icon {
-        height: 24px;
-        /* E.g., icons or avatars */
-        width: 24px;
-        border-radius: 50%;
-        display: inline-block;
-        margin-right: 8px;
-    }
-
-    .skeleton-image {
-        height: 200px;
-        /* Default image height - adjust as needed */
-        width: 100%;
-        /* Full width for responsiveness */
-        border-radius: 8px;
-        margin-bottom: 10px;
-    }
-
-    /* Fade-in animation for real content after loading */
-    .loaded .real-content {
-        animation: fadeIn 0.6s ease-in forwards;
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
+        /* Base skeleton class with shimmer animation */
+        .skeleton {
+            background: #e2e2e2 !important;
+            /* Light gray background */
+            color: transparent !important;
+            /* Hide any text */
+            border-radius: 4px;
+            /* Rounded corners for smoothness */
+            position: relative;
+            overflow: hidden;
+            /* Contain the shimmer */
+            display: block;
+            /* Ensure block display */
         }
 
-        to {
-            opacity: 1;
+        /* Shimmer effect overlay */
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -150%;
+            /* Start off-screen */
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(146, 146, 146, 0.4), transparent);
+            /* Light shimmer */
+            animation: shimmer 2s infinite;
+            /* Continuous shimmer */
         }
-    }
 
-    /* Optional: Responsive adjustments (e.g., for mobile) */
-    @media (max-width: 768px) {
+        /* Shimmer animation keyframes */
+        @keyframes shimmer {
+            100% {
+                left: 150%;
+                /* Move across the element */
+            }
+        }
+
+        /* Predefined skeleton sizes for common elements */
+        .skeleton-small {
+            height: 14px;
+            /* E.g., small text or labels */
+            width: 40%;
+            margin-bottom: 8px;
+            z-index: 2;
+        }
+
+        .skeleton-medium {
+            height: 18px;
+            /* E.g., paragraphs or links */
+            width: 70%;
+            margin-bottom: 10px;
+            z-index: 2;
+        }
+
         .skeleton-large {
-            width: 90%;
-            /* Wider on small screens */
+            height: 28px;
+            /* E.g., headings */
+            width: 80%;
+            margin-bottom: 14px;
+            z-index: 2;
         }
 
-        .skeleton-image {
-            height: 150px;
-            /* Shorter images on mobile */
+        .skeleton-button {
+            height: 40px;
+            /* E.g., buttons */
+            width: 140px;
+            border-radius: 20px;
+            z-index: 2;
+            margin-top: 12px;
         }
+
+        .skeleton-icon {
+            height: 24px;
+            /* E.g., icons or avatars */
+            width: 24px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            z-index: 2;
+        }
+
+        /* Specific skeleton for background image (covers full hero item area) */
+        .skeleton-bg {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            /* Ensure it's behind text content but visible */
+        }
+
+        /* Ensure hero__items has relative positioning for absolute skeleton-bg */
+        .hero__items {
+            position: relative;
+        }
+
+        /* Fade-in animation for real content after loading */
+        .loaded .real-content {
+            animation: fadeIn 0.6s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Optional: Responsive adjustments (e.g., for mobile) */
+        @media (max-width: 768px) {
+            .skeleton-large {
+                width: 90%;
+                /* Wider on small screens */
+            }
+        }
+/* New: Skeleton for banner images (matches img dimensions) */
+.skeleton-image {
+    height: 700px; /* Match img height */
+    width: 500px;  /* Match img width */
+    border-radius: 8px; /* Match img border-radius */
+    margin-bottom: 20px; /* Space between image and text (adjust as needed) */
+    z-index: 2;
+}
+/* New: Skeleton for banner text (approximates h2 + link) */
+.skeleton-text {
+    height: 60px; /* Approximate combined height of h2 and a */
+    width: 150px; /* Approximate width */
+    margin-bottom: 10px; /* Spacing */
+    z-index: 2;
+}
+/* Ensure real-content overlays skeletons properly */
+.real-content {
+    display: none;
+    position: relative;
+    z-index: 3; /* Above skeletons */
+}
+/* Optional: Responsive tweaks for skeletons (e.g., smaller on mobile) */
+@media (max-width: 768px) {
+    .skeleton-image {
+        height: 400px; /* Smaller height on mobile */
+        width: 100%;   /* Full width */
     }
+    .skeleton-text {
+        width: 80%; /* Wider on small screens */
+    }
+}

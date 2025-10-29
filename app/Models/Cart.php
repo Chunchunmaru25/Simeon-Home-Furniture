@@ -3,17 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Translation\FileLoader;
 
-class Attendance extends Model
+class Cart extends Model
 {
     protected $fillable = [
         'id',
-        'user_id',
-        'user_id_hash',
-        'date',
-        'time_in',
-        'time_out',
+        'owner_id',
+        'owner_id_hash',
         'created_at',
         'updated_at',
     ];
