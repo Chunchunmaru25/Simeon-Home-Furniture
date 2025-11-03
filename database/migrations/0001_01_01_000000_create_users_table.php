@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->text('user_id')->unique();
+            $table->string('user_id')->unique();
             $table->string('user_id_hash')->unique();
 
             $table->text('firstname');          
