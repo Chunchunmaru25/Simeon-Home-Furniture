@@ -10,6 +10,7 @@
     </a>
 </li>
 
+
 {{-- PRODUCTS --}}
 <li>
     {{-- BUTTON --}}
@@ -24,8 +25,8 @@
     </button>
     <ul id="DropdownMenu1" class="DropdownMenu {{ Request::routeIs('client.client.*') ? 'show' : '' }}">
         {{-- ALL PRODUCTS --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'a.allproducts' ? 'active' : '' }}">
+            <a href="{{ route('a.allproducts') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-cart4" viewBox="0 0 16 16">
                     <path
@@ -35,8 +36,8 @@
             </a>
         </li>
         {{-- ADD PRODUCTS --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'a.addproducts' ? 'active' : '' }}">
+            <a href="{{ route('a.addproducts') }}" class="menu-item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-cart-plus icon" viewBox="0 0 16 16">
                     <path d="M9 5.5a.5.5 0 0 0-1 0V7H6.5a.5.5 0 0 0 0 1H8v1.5a.5.5 0 0 0 1 0V8h1.5a.5.5 0 0 0 0-1H9z" />
@@ -47,8 +48,8 @@
             </a>
         </li>
         {{-- REVIEWS --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'a.productreviews' ? 'active' : '' }}">
+            <a href="{{ route('a.productreviews') }}" class="menu-item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-bag-heart icon" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -58,8 +59,8 @@
             </a>
         </li>
         {{-- GALLERY --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'a.productgallery' ? 'active' : '' }}">
+            <a href="{{ route('a.productgallery') }}" class="menu-item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-image-fill icon" viewBox="0 0 16 16">
                     <path
@@ -71,34 +72,6 @@
     </ul>
 </li>
 
-{{-- INVENTORY --}}
-<li>
-    {{-- BUTTON --}}
-    <button class="menu-item" onclick="toggleMenu(this)" id="DropdownBtn2">
-        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-            class="bi bi-boxes" viewBox="0 0 16 16">
-            <path
-                d="M4.81.063a.5.5 0 0 0-.32 0l-4 1.333A.5.5 0 0 0 0 1.875V6.5a.5.5 0 0 0 .32.47l4 1.5a.5.5 0 0 0 .36 0l4-1.5a.5.5 0 0 0 .32-.47V1.875a.5.5 0 0 0-.49-.479L4.81.063zM1 2.17l3 1V7L1 6V2.17zM5 7V3.17l3-1V6l-3 1z" />
-            <path
-                d="M11.81 5.063a.5.5 0 0 0-.32 0l-4 1.333A.5.5 0 0 0 7 6.875V11.5a.5.5 0 0 0 .32.47l4 1.5a.5.5 0 0 0 .36 0l4-1.5a.5.5 0 0 0 .32-.47V6.875a.5.5 0 0 0-.49-.479l-4-1.333zM8 7.17l3 1V12l-3-1V7.17zM12 12V8.17l3-1V11l-3 1z" />
-        </svg>
-        <span class="text">Inventory</span>
-        <i class="fa-solid fa-caret-down"></i>
-    </button>
-    <ul id="DropdownMenu2" class="DropdownMenu {{ Request::routeIs('client.client.*') ? 'show' : '' }}">
-        {{-- STOCK LEVELS --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
-                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-grid" viewBox="0 0 16 16">
-                    <path
-                        d="M2 0a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm0 1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm9-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2h-3zm0 1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H2zm0 1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-3zm0 1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z" />
-                </svg>
-                <span class="text">All Products</span>
-            </a>
-        </li>
-    </ul>
-</li>
 
 {{-- ORDERS --}}
 <li>
@@ -118,8 +91,8 @@
         {{-- ALL ORDERS --}}
         <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
             <a href="{{ route('admin.dashboard') }}" class="menu-item">
-                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                    fill="currentColor" class="bi bi-card-checklist" viewBox="0 0 16 16">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-card-checklist" viewBox="0 0 16 16">
                     <path
                         d="M14.5 3a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v10A1.5 1.5 0 0 0 1.5 15h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 14.5 2h-13z" />
                     <path
@@ -151,6 +124,7 @@
     </ul>
 </li>
 
+
 {{-- CUSTOMERS --}}
 <li>
     <button class="menu-item" onclick="toggleMenu(this)" id="DropdownBtn3">
@@ -175,6 +149,22 @@
         </li>
     </ul>
 </li>
+
+
+{{-- INVENTORY --}}
+<li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
+    <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-boxes" viewBox="0 0 16 16">
+            <path
+                d="M4.81.063a.5.5 0 0 0-.32 0l-4 1.333A.5.5 0 0 0 0 1.875V6.5a.5.5 0 0 0 .32.47l4 1.5a.5.5 0 0 0 .36 0l4-1.5a.5.5 0 0 0 .32-.47V1.875a.5.5 0 0 0-.49-.479L4.81.063zM1 2.17l3 1V7L1 6V2.17zM5 7V3.17l3-1V6l-3 1z" />
+            <path
+                d="M11.81 5.063a.5.5 0 0 0-.32 0l-4 1.333A.5.5 0 0 0 7 6.875V11.5a.5.5 0 0 0 .32.47l4 1.5a.5.5 0 0 0 .36 0l4-1.5a.5.5 0 0 0 .32-.47V6.875a.5.5 0 0 0-.49-.479l-4-1.333zM8 7.17l3 1V12l-3-1V7.17zM12 12V8.17l3-1V11l-3 1z" />
+        </svg>
+        <span class="text">Inventory</span>
+    </a>
+</li>
+
 
 {{-- PROMOTIONS --}}
 <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">

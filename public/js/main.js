@@ -21,6 +21,7 @@ if (backToTop) {
     });
 }
 
+
 // // SKELETON LOADING FUNCTIONALITY
 // // Universal Skeleton Loading Script - Fixed for Full Universality
 // // Waits for the entire browser (all resources) to load before checking readiness
