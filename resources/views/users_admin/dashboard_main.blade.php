@@ -13,6 +13,9 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_right_alt" />
 
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     {{-- @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/bootstrap-wrapper.css']) --}}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +31,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/sidebar.css') }}">
     <link id="theme-style" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
     {{-- @include('components/loading-overlay') --}}
 
     @include('layouts.additional-sessions')
@@ -140,7 +144,6 @@
                 </small>
                 <div class="fit-container">
                     @yield('card-container')
-                    USERID: {{ $user->user_id }}
                 </div>
             </main>
 
@@ -150,6 +153,9 @@
         </div>
     </div>
     <script src="{{ asset('js\admin\dashboard.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </script>
 </body>
 
 </html>

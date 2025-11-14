@@ -110,12 +110,34 @@
                                     <input type="radio" id="sm">
                                 </label>
                             </div>
+                            {{-- <div class="product__details__option__color">
+                                <span>Color:</span>
+                                <div id="colorOptions"></div>
+                            </div>
+                            <script>
+                                const colors = ["c-1", "c-2", "c-3", "c-4", "c-9"];
+
+                                // this can come from database
+
+                                const container = document.getElementById("colorOptions");
+
+                                colors.forEach((color, index) => {
+                                    const id = `color-${index + 1}`;
+
+                                    container.innerHTML += `
+                                        <label class="${color}" for="${id}">
+                                            <input type="radio" name="color" id="${id}" value="${color}">
+                                        </label>
+                                    `;
+                                });
+                            </script> --}}
+
                             <div class="product__details__option__color">
                                 <span>Color:</span>
                                 <label class="c-1" for="sp-1">
                                     <input type="radio" id="sp-1">
                                 </label>
-                                <label class="c-2" for="sp-2">
+                                <label class="wood" for="sp-2">
                                     <input type="radio" id="sp-2">
                                 </label>
                                 <label class="c-3" for="sp-3">
@@ -128,6 +150,12 @@
                                     <input type="radio" id="sp-9">
                                 </label>
                             </div>
+                            <style>
+                                .product__details__option__color .wood {
+                                    background: url('{{ asset('images/assets/banner-bed.jpg') }}');
+                                    background-size: cover;
+                                }
+                            </style>
                         </div>
                         <div class="product__details__cart__option">
                             <div class="quantity">
