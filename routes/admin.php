@@ -26,6 +26,9 @@ Route::middleware(['ip.restrict'])->group(function () {
             Route::get('/addproducts', [DashboardController::class, 'addproducts'])->name('addproducts');
             Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
             Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
+
+            Route::post('/save-color', [DashboardController::class, 'storeColor'])->name('savecolor');
+
         });
     });
 });

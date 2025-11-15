@@ -1,0 +1,167 @@
+const openBtn = document.querySelector('.open-modal');
+const modal = document.getElementById('modal');
+const closeBtn = document.getElementById('closeModal');
+const addRowBtn = document.getElementById('addRowBtn');
+const tbody = document.getElementById('product-tbody');
+
+const addColorButtons = document.querySelectorAll('.Add-color');
+const AddMaterialClass = document.querySelector('.Add-material');
+
+const HexColorPicker = document.querySelector('.hex-color-picker'); // ADD COLOR HIDDEN - BUTTON TRIGGER
+const UploadImage = document.querySelector('.upload-image'); // ADD COLOR HIDDEN - BUTTON TRIGGER
+
+const ShowHexColorPicker = document.querySelector('.color-picker-show'); // ADD COLOR - COLOR PICKER SHOW HIDDEN
+const ShowUploadImage = document.querySelector('.upload-image-show'); // ADD COLOR - UPLOAD IMAGE SHOW HIDDEN
+
+const colorModal = document.getElementById('colorModal'); // ADD COLOR MODAL
+const closeColorModal = document.getElementById('closeColorModal'); //ADD COLOR MODAL CLOSE
+
+const dropdown = document.querySelector('.custom-dropdown');
+const selected = dropdown.querySelector('.selected');
+var selectedText = selected.querySelector('.selected-text');
+var swatchSelected = selected.querySelector('.swatch-selected');
+const deleteBtn = dropdown.querySelector('.delete-selected');
+const optionsContainer = dropdown.querySelector('.options');
+var finalColor = dropdown.querySelector('#final-color');
+
+var ColorAddPrice = document.getElementById('color-add-price');
+
+
+// -----------------------------MODALS------------------------------- //
+
+// -----------------------------FIRST MODAL------------------------------- //
+// Open modal
+openBtn.addEventListener('click', () => {
+    modal.style.display = 'block';
+});
+
+// Close modal
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// -----------------------------COLOR MODAL OPEN - PICK AND UPLOAD------------------------------- //
+//Open color modal
+addColorButtons.forEach(button => {
+    button.addEventListener('click', () => {
+
+        // Show modal
+        colorModal.style.display = 'block';
+
+        // Get product ID from the clicked row
+        const productId = button.getAttribute('data-id');
+
+        // Put product ID into the modal input
+        document.getElementById('product_id').value = productId;
+
+        // Update URL (REST API style)
+        const url = new URL(window.location);
+        url.searchParams.set('product_id', productId);
+        window.history.replaceState({}, '', url);
+    });
+});
+
+// -----------------------------COLOR MODAL CLOSE - PICK AND UPLOAD------------------------------- //
+closeColorModal.addEventListener('click', () => {
+    colorModal.style.display = 'none';
+    const url = new URL(window.location);
+    url.searchParams.delete('product_id');
+    window.history.replaceState({}, '', url);
+});
+
+
+// -----------------------------Add Color Content------------------------------- //
+// Toggle dropdown
+selected.addEventListener('click', () => {
+    optionsContainer.classList.toggle('hidden');
+});
+
+// Select an option
+dropdown.querySelectorAll('.option').forEach(option => {
+    option.addEventListener('click', () => {
+        const value = option.getAttribute('data-value');
+        const name = option.querySelector('.name').innerText;
+        const color = option.getAttribute('data-color');
+
+        // update selected display
+        selectedText.innerText = name;
+        swatchSelected.style.backgroundColor = color;
+
+        // save value for database
+        finalColor.value = value;
+
+        optionsContainer.classList.add('hidden');
+    });
+});
+
+// Delete selection / reset
+deleteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectedText.innerText = 'Select Color';
+    swatchSelected.style.backgroundColor = 'transparent';
+    finalColor.value = null; // value null when nothing selected
+});
+
+// Close dropdown if clicked outside
+document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+        optionsContainer.classList.add('hidden');
+    }
+});
+
+
+// Event listeners
+HexColorPicker.addEventListener('click', () => {
+    ShowUploadImage.style.display = 'none';
+    ShowHexColorPicker.style.display = 'block';
+    if (myDropzone) {
+        myDropzone.removeAllFiles(true);
+        myDropzone.files = [];
+    }
+});
+
+UploadImage.addEventListener('click', (e) => {
+    ShowHexColorPicker.style.display = 'none';
+    ShowUploadImage.style.display = 'block';
+    e.stopPropagation();
+    selectedText.innerText = 'Select Color';
+    swatchSelected.style.backgroundColor = 'transparent';
+    finalColor.value = null; // value null when nothing selected
+});
+
+// -----------------------------DROP ZONE JS------------------------------- //
+// Disable automatic discovery
+Dropzone.autoDiscover = false;
+
+// Initialize Dropzone
+var myDropzone = new Dropzone("#myDropzone", {
+    url: "/upload",
+    maxFiles: 1,
+    acceptedFiles: "image/*",
+    addRemoveLinks: true,
+    dictDefaultMessage: "Drag & drop an image here or click to upload",
+    dictRemoveFile: "Remove",
+    dictInvalidFileType: "Only image files are allowed!"
+});
+
+
+// Optional: handle success
+myDropzone.on("success", function (file, response) {
+    console.log("File uploaded successfully:", response);
+});
+
+// Optional: remove previous file if a new one is added
+myDropzone.on("addedfile", function (file) {
+    if (myDropzone.files.length > 1) {
+        myDropzone.removeFile(myDropzone.files[0]);
+    }
+});
+
+// -----------------------------SAVE CHANGES COLOR------------------------------- //
+const SaveBtn = document.querySelector('SaveColorBtn');
+
+SaveBtn.addEventListener('click', (e) => {
+    finalColor.value = null;
+    UploadAddPrice.value = null;
+})
+

@@ -1,8 +1,12 @@
 @extends('users_admin.dashboard_main')
 
+@section('title')
+    ADD PRODUCTS
+@endsection
+
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+    <a href="#">All prods</a>
 @endsection
 
 @section('header-search')

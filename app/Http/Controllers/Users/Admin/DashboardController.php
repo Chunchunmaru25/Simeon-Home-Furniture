@@ -45,4 +45,20 @@ class DashboardController extends Controller
         // Return a response or redirect as needed
         return redirect()->route('a.allproducts')->with('success', 'Form submitted successfully!');
     }
+    public function storeColor (Request $request){
+        $addcolor = t_addproduct::create([
+            'code' => $request->product_id,
+            'color_name'       => $request->color_name,
+            'color_hex'  => $request->final_color,
+            'color_image'  => $request->color_image,
+            'color_image_path'  => null,
+            'additional_price' => $request->add_price,
+            'materials'      => null,
+        ]);
+
+        if($addcolor){
+            return redirect()->route('a.allproducts')->with('success', 'Color Updated!')->with('openColorModal', true);
+        }
+
+    }
 }
