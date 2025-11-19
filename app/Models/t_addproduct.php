@@ -15,6 +15,7 @@ class t_addproduct extends Model
         'color_name',
         'color_hex',
         'color_image',
+        'color_image_name',
         'color_image_path',
         'materials',
         'additional_price',

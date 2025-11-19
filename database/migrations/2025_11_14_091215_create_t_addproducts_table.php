@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('color_hex')->nullable();
 
             $table->binary('color_image')->nullable();
+            $table->string('color_image_name')->nullable();
             $table->string('color_image_path')->nullable();
 
             $table->string('materials')->nullable();

@@ -246,7 +246,7 @@
 
 <!-- Trigger Button -->
 <button class="open-modal">Open Modal</button>
-
+{{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
 <!-- Modal -->
 <div id="modal" class="modal">
     <div class="modal-content">
@@ -344,63 +344,13 @@
                 <input type="hidden" name="color_name" id="colorName_hidden">
                 <input type="hidden" name="add_price" id="addPrice_hidden">
                 <input type="hidden" name="final_color" id="finalColor_hidden">
-                <input type="hidden" name="color_image" id="colorImage_hidden">
                 <button class="SaveColorBtn" type="submit">Save Color</button>
             </form>
         </div>
     </div>
 </div>
 
-<script>
-    document.querySelector("#colorModal form").addEventListener("submit", function(e) {
-        e.preventDefault();
-        collectColorModalData();
-    });
-
-    function collectColorModalData() {
-        let product_id = document.getElementById("product_id").value.trim();
-        let colorName = document.getElementById("colorName").value.trim();
-        let addPrice = document.getElementById("color-add-price").value.trim() || null;
-        let finalColor = document.getElementById("final-color").value.trim() || null;
-
-        let imageFile = null;
-        if (window.myDropzone && myDropzone.files.length > 0) {
-            imageFile = myDropzone.files[0].name;
-        }
-
-        // REQUIRED FIELDS
-        if (!product_id) {
-            alert("Product ID is required!");
-            return;
-        }
-        if (!colorName) {
-            alert("Color Name is required!");
-            return;
-        }
-        if (!imageFile && !finalColor) {
-            alert("Color is required! Either image or pick a color");
-            return;
-        }
-
-        const data = {
-            product_id,
-            colorName,
-            addPrice,
-            finalColor,
-            imageFile
-        };
-
-        // Populate hidden inputs
-        document.getElementById("product_id_hidden").value = data.product_id;
-        document.getElementById("colorName_hidden").value = data.colorName;
-        document.getElementById("addPrice_hidden").value = data.addPrice ?? "";
-        document.getElementById("finalColor_hidden").value = data.finalColor ?? "";
-        document.getElementById("colorImage_hidden").value = data.imageFile ?? "";
-
-        // Submit form to controller
-        document.getElementById("colorForm").submit();
-    }
-</script>
+<script></script>
 
 
 <script src="{{ asset('js/admin/products.js') }}"></script>

@@ -130,12 +130,13 @@ UploadImage.addEventListener('click', (e) => {
 });
 
 // -----------------------------DROP ZONE JS------------------------------- //
-// Disable automatic discovery
 Dropzone.autoDiscover = false;
+
+let uploadedFile = null; // variable to store the file
 
 // Initialize Dropzone
 var myDropzone = new Dropzone("#myDropzone", {
-    url: "/upload",
+    url: "/save-color",
     maxFiles: 1,
     acceptedFiles: "image/*",
     addRemoveLinks: true,
@@ -144,24 +145,54 @@ var myDropzone = new Dropzone("#myDropzone", {
     dictInvalidFileType: "Only image files are allowed!"
 });
 
-
-// Optional: handle success
-myDropzone.on("success", function (file, response) {
-    console.log("File uploaded successfully:", response);
-});
-
-// Optional: remove previous file if a new one is added
+// Save the file object when added
 myDropzone.on("addedfile", function (file) {
+    uploadedFile = file;
+
+    // Remove previous file if more than 1
     if (myDropzone.files.length > 1) {
         myDropzone.removeFile(myDropzone.files[0]);
     }
 });
 
-// -----------------------------SAVE CHANGES COLOR------------------------------- //
-const SaveBtn = document.querySelector('SaveColorBtn');
+// Reset variable if file removed
+myDropzone.on("removedfile", function (file) {
+    uploadedFile = null;
+});
 
-SaveBtn.addEventListener('click', (e) => {
-    finalColor.value = null;
-    UploadAddPrice.value = null;
-})
+document.getElementById("colorForm").addEventListener("submit", function (e) {
+    // Validate required fields
+    let product_id = document.getElementById("product_id").value.trim();
+    let colorName = document.getElementById("colorName").value.trim();
+    let addPrice = document.getElementById("color-add-price")?.value || null;
+    let finalColor = document.getElementById("final-color")?.value || null;
+
+    if (!product_id || !colorName || (!uploadedFile && !finalColor)) {
+        alert("Please fill required fields or upload an image.");
+        e.preventDefault();
+        return;
+    }
+
+    // Populate hidden inputs
+    document.getElementById("product_id_hidden").value = product_id;
+    document.getElementById("colorName_hidden").value = colorName;
+    document.getElementById("addPrice_hidden").value = addPrice;
+    document.getElementById("finalColor_hidden").value = finalColor;
+
+    // Append Dropzone file to the form as a file input
+    if (uploadedFile) {
+        let fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.name = "color_image";
+
+        // Trick: use DataTransfer to assign Dropzone file to input
+        let dataTransfer = new DataTransfer();
+        dataTransfer.items.add(uploadedFile);
+        fileInput.files = dataTransfer.files;
+
+        fileInput.style.display = "none";
+        this.appendChild(fileInput);
+    }
+});
+// -----------------------------SAVE CHANGES COLOR------------------------------- //
 
