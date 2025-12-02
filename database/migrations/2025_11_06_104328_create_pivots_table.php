@@ -17,14 +17,12 @@ return new class extends Migration
         Schema::create('pivots_rooms', function (Blueprint $table) {
             $table->id();
 
-            // link to main product (string key)
             $table->string('product_id');
             $table->foreign('product_id')
                 ->references('product_id')
                 ->on('products')
                 ->onDelete('cascade');
 
-            // link to category table
             $table->unsignedBigInteger('rooms_code');
             $table->foreign('rooms_code')
                 ->references('id')

@@ -18,17 +18,21 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2)->nullable();
 
-            $table->string('color_name')->nullable();
+            $table->unsignedBigInteger('colors_code')->nullable();
+            $table->foreign('colors_code')->references('id')->on('products_colors')->onDelete('cascade');
 
-            $table->string('color_hex')->nullable();
 
-            $table->binary('color_image')->nullable();
-            $table->string('color_image_name')->nullable();
-            $table->string('color_image_path')->nullable();
+            $table->unsignedBigInteger('materials_code')->nullable();
+            $table->foreign('materials_code')->references('id')->on('products_materials')->onDelete('cascade');
 
-            $table->string('materials')->nullable();
-            
-            $table->decimal('additional_price', 10, 2)->nullable();
+            $table->unsignedBigInteger('slugs_code')->nullable();
+            $table->foreign('slugs_code')->references('id')->on('products_slugs')->onDelete('cascade');
+
+            $table->unsignedBigInteger('types_code')->nullable();
+            $table->foreign('types_code')->references('id')->on('products_types')->onDelete('cascade');
+
+            $table->unsignedBigInteger('rooms_code')->nullable();
+            $table->foreign('rooms_code')->references('id')->on('products_rooms')->onDelete('cascade');
             
             $table->timestamps();
         });

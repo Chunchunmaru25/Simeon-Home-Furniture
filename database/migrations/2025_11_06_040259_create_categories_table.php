@@ -29,6 +29,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('hex_code')->nullable();
+            $table->binary('image')->nullable();
+            $table->string('image_name')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
