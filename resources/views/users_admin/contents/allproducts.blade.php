@@ -43,6 +43,7 @@
 {{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
 <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
 <a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
+<a href="{{ route('a.dropzone') }}">DROP ZONE</a>
 <a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
 <a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
 <a href="{{ route('a.addType') }}">ADD TYPE</a>
@@ -550,5 +551,7 @@
         </form>
     </div>
 </div>
+
+@include('layouts\dashboard\all-products\product-list')
 
 <script src="{{ asset('js/admin/products.js') }}"></script>

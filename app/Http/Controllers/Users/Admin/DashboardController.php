@@ -18,11 +18,6 @@ class DashboardController extends Controller
         return view('users_admin\navigations\allproducts');
     }
 
-    public function addproducts()
-    {
-        return view('users_admin\navigations\addproducts');
-    }
-
     public function productreviews()
     {
         return view('users_admin\navigations\productreviews');
@@ -39,6 +34,10 @@ class DashboardController extends Controller
     public function addColor()
     {
         return view('layouts\dashboard\add-color');
+    }
+
+    public function dropZone(){
+        return view ('layouts\reusable\dropzone');
     }
 
     public function hexPicker()
