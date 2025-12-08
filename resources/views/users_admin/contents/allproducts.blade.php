@@ -39,7 +39,7 @@
 <form id="AddNewColumn" action="{{ route('a.AddNewColumn') }}" method="POST" style="display:none;">
     @csrf
 </form>
-<button id="open-modal">Open Modal</button>
+<button id="open-modal">Add Product</button>
 {{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
 <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
 <a href="{{ route('a.hexpicker') }}">HEX PICKER</a>

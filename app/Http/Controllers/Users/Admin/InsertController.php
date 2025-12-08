@@ -15,6 +15,7 @@ use App\Models\Category\Pivot\Pivot_Material;
 use App\Models\Category\Pivot\Pivot_Type;
 use App\Models\Category\Pivot\Pivot_Slug;
 use App\Models\Category\Pivot\Pivot_Room;
+    use App\Models\Inventory;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
@@ -32,7 +33,11 @@ class InsertController extends Controller
     private function generateUniqueProductId()
     {
         do {
-            $id = Str::random(10);  
+            $letters1 = strtoupper(Str::random(3));
+            $numbers  = str_pad(rand(0, 999), 3, '0', STR_PAD_LEFT);
+            $letters2 = strtoupper(Str::random(3));
+
+            $id = "{$letters1}-{$numbers}-{$letters2}";
 
             $exists = Product::where('product_id', Crypt::encryptString($id))->exists();
 
@@ -40,6 +45,20 @@ class InsertController extends Controller
 
         return $id;
     }
+
+
+        private function generateSKU()
+    {
+        do {
+            $sku = strtoupper(Str::random(10));
+
+            $exists = Inventory::where('sku', Crypt::encryptString($sku))->exists();
+
+        } while ($exists);
+
+        return $sku;
+    }
+
 
 
         // PRODUCT TABLE INSERTION
@@ -68,6 +87,13 @@ class InsertController extends Controller
 
         if ($SaveNewProduct) {
             $success = true;
+            // inventory
+            $inventory = inventory::create([
+                'product_id' => $SaveNewProduct->product_id,
+                'sku' => crypt::encryptString($this->generateSKU())
+            ]);
+            if (!$inventory) $success = false;
+
             // colors
             $colors = t_addproduct::whereNotNull('colors_code')
                 ->pluck('colors_code')
@@ -133,10 +159,10 @@ class InsertController extends Controller
                  if (!$transferRoom) $success = false;
             }
 
-            if ($success) {
+            if ($success === true) {
                 t_addproduct::query()->delete();
                 return back()->with('success','New Product Saved');
-            } else {
+            } elseif ($success === false) {
                 t_addproduct::query()->delete();
                 return back()->with('error', 'Saving Pivots Errors');
             }

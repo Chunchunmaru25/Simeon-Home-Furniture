@@ -68,7 +68,7 @@ return new class extends Migration
                 ->on('products_materials')
                 ->onDelete('cascade');
 
-            $table->decimal('additional_price', 10, 2)->default(0);
+            $table->decimal('additional_price', 10, 2)->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
         });
@@ -88,7 +88,7 @@ return new class extends Migration
                 ->on('products_colors')
                 ->onDelete('cascade');
 
-            $table->decimal('additional_price', 10, 2)->default(0);
+            $table->decimal('additional_price', 10, 2)->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
         });

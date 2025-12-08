@@ -186,8 +186,8 @@
 
 
 {{-- INVENTORY --}}
-<li>
-    <button class="menu-item" onclick="toggleMenu(this)" id="DropdownBtn">
+<li class="{{ Route::currentRouteName() === 'admin.inventory' ? 'active' : '' }}">
+    <a href="{{ route('admin.inventory') }}" class="menu-item">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
             class="bi bi-boxes" viewBox="0 0 16 16">
             <path
@@ -196,30 +196,7 @@
                 d="M11.81 5.063a.5.5 0 0 0-.32 0l-4 1.333A.5.5 0 0 0 7 6.875V11.5a.5.5 0 0 0 .32.47l4 1.5a.5.5 0 0 0 .36 0l4-1.5a.5.5 0 0 0 .32-.47V6.875a.5.5 0 0 0-.49-.479l-4-1.333zM8 7.17l3 1V12l-3-1V7.17zM12 12V8.17l3-1V11l-3 1z" />
         </svg>
         <span class="text">Inventory</span>
-        <i class="fa-solid fa-caret-down"></i>
-    </button>
-    <ul id="DropdownMenu3" class="DropdownMenu {{ Request::routeIs('client.client.*') ? 'show' : '' }}">
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
-                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                    fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
-                    <path
-                        d="M13 7c1.105 0 2-.672 2-1.5S14.105 4 13 4s-2 .672-2 1.5S11.895 7 13 7zM5.5 6a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM13 8c-1.5 0-4 .9-4 2.5V13h8v-2.5C17 8.9 14.5 8 13 8zM5.5 7C3 7 0 8.5 0 11v2h11v-2c0-2.5-3-4-5.5-4z" />
-                </svg>
-                <span class="text">Items</span>
-            </a>
-        </li>
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
-                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                    fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
-                    <path
-                        d="M13 7c1.105 0 2-.672 2-1.5S14.105 4 13 4s-2 .672-2 1.5S11.895 7 13 7zM5.5 6a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM13 8c-1.5 0-4 .9-4 2.5V13h8v-2.5C17 8.9 14.5 8 13 8zM5.5 7C3 7 0 8.5 0 11v2h11v-2c0-2.5-3-4-5.5-4z" />
-                </svg>
-                <span class="text">Variants</span>
-            </a>
-        </li>
-    </ul>
+    </a>
 </li>
 
 

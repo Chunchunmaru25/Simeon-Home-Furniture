@@ -5,6 +5,7 @@ use App\Http\Controllers\Users\Admin\AdminController;
 use App\Http\Controllers\Users\Admin\DashboardController;
 use App\Http\Controllers\Users\Admin\InsertController;
 use App\Http\Controllers\Users\Admin\InsertImageController;
+use App\Http\Controllers\InventoryController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\IsActive;
@@ -19,6 +20,9 @@ Route::middleware(['ip.restrict'])->group(function () {
 
     Route::middleware(['auth', 'ip.restrict', IsAdmin::class , IsActive::class])->group(function () {
         Route::get('/a', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+
+        Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+        
 
         Route::prefix('a')->name('a.')->group(function () {
             // NAVIGATION ROUTES / SIDEBAR

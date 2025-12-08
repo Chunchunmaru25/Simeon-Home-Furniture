@@ -12,15 +12,12 @@
     $products = Product::all();
 @endphp
 <h1>Gallery</h1>
-
+<div class="gallery-divider"></div>
 <div class="gallery-section">
     @foreach ($products as $product)
         @php
             $decryptId = Crypt::decryptString($product->product_id);
         @endphp
-
-        <div class="gallery-title">Product Id: {{ $decryptId }}</div>
-        <div class="gallery-title"><input type="text" value="{{ $product->product_id }}"></div>
         <div class="gallery-title">Name: {{ $product->name }}</div>
         <div class="gallery-title">Description: {{ $product->description }}</div>
         <div class="gallery-outer">
