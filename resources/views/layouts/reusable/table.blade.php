@@ -6,7 +6,21 @@
                 <th>radio</th>
                 <th>asdsa</th>
                 <th>sdsaas</th>
-                <th>asdasdass</th>
+                <th>
+                    <div class="table-content">
+                        <div class="header-text">
+                            SKU
+                        </div>
+                        <div class="filter-arrow">
+                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="8,4 2,12 14,12" fill="gray" stroke="gray" stroke-width="1" />
+                            </svg>
+                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="8,11 2,4 14,4" fill="gray" stroke="gray" stroke-width="1" />
+                            </svg>
+                        </div>
+                    </div>
+                </th>
                 <th>quantity</th>
                 <th>action</th>
                 <th>switch</th>

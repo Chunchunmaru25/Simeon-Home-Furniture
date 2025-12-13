@@ -37,7 +37,21 @@
                         <path d="M6 6l12 12M18 6l-12 12" stroke="white" stroke-width="2" stroke-linecap="round" />
                     </svg>
                 </th>
-                <th>SKU</th>
+                <th>
+                    <div class="table-content">
+                        <div class="header-text">
+                            SKU
+                        </div>
+                        <div class="filter-arrow">
+                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="8,4 2,12 14,12" fill="none" stroke="gray" stroke-width="1" />
+                            </svg>
+                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="8,11 2,4 14,4" fill="gray" stroke="gray" stroke-width="1" />
+                            </svg>
+                        </div>
+                    </div>
+                </th>
                 <th>IMAGE</th>
                 <th>QUANTITY</th>
                 <th>PRICE</th>
@@ -64,6 +78,8 @@
 
                         $status = Inventory::where('product_id', $product_id)->value('status');
                         $statusUpper = ucwords($status);
+
+                        $price = Inventory::where('product_id', $product_id)->value('price');
                     @endphp
                     <tr>
                         <td data-label="radio"><input class="checklist" type="checkbox"></td>
@@ -79,8 +95,11 @@
                                 value="{{ Inventory::where('product_id', $product_id)->value('quantity') }}" readonly>
                         </td>
                         <td class="quantity" data-label="quantity">
-                            <input type="number"
-                                value="{{ Inventory::where('product_id', $product_id)->value('price') ?? 0 }}" readonly>
+                            @if ($price >= 0.00000001)
+                                <input type="number" value="{{ $price }}" readonly>
+                            @else
+                                <input type="number" value="0.00" readonly>
+                            @endif
                         </td>
                         <td>{{ $statusUpper }}</td>
 

@@ -20,10 +20,7 @@ Route::middleware(['ip.restrict'])->group(function () {
 
     Route::middleware(['auth', 'ip.restrict', IsAdmin::class , IsActive::class])->group(function () {
         Route::get('/a', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-
-        Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
         
-
         Route::prefix('a')->name('a.')->group(function () {
             // NAVIGATION ROUTES / SIDEBAR
             Route::get('/allproducts', [DashboardController::class, 'allproducts'])->name('allproducts');
@@ -32,21 +29,18 @@ Route::middleware(['ip.restrict'])->group(function () {
             
 
             //post actions
+            // ADD NEW CATEGORY
             Route::post('/SaveAddColor', [InsertController::class, 'SaveAddColor'])->name('saveaddcolor');
             Route::post('/SaveAddMaterial', [InsertController::class, 'SaveAddMaterial'])->name('saveaddmaterial');
             route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
             route::post('/SaveAddType', [InsertController::class, 'SaveAddType'])->name('saveaddtype');
             route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
 
-            Route::post('/SaveNewColor', [InsertController::class, 'ProductAddColors'])->name('product.addColors');
-            Route::post('/SaveNewMaterial', [InsertController::class, 'ProductAddMaterials'])->name('product.addMaterials');
-            route::post('/SaveNewSlug', [InsertController::class, 'ProductAddSlugs'])->name('product.addSlugs');
-            route::post('/SaveNewType', [InsertController::class, 'ProductAddTypes'])->name('product.addTypes');
-            route::post('/SaveNewRoom', [InsertController::class, 'ProductAddRooms'])->name('product.addRooms');
-
-            Route::post('/allproducts', [InsertController::class, 'AddNewColumn'])->name('AddNewColumn');
-
+            // ADD NEW PRODUCT
             route::post('/SaveNewProduct', [InsertController::class, 'SaveNewProduct'])->name('SaveNewProduct');
+
+            // testing
+            route::post('/storeColors', [InsertController::class,'storeColors'])->name('storeColors');
 
             // GALLERY PRODUCT
             route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage'); //DROPZONE IMAGE
@@ -61,6 +55,8 @@ Route::middleware(['ip.restrict'])->group(function () {
             Route::get('/add-slug', [DashboardController::class, 'addSlug'])->name('addSlug');
             Route::get('/add-type', [DashboardController::class, 'addType'])->name('addType');
             Route::get('/add-room', [DashboardController::class, 'addRoom'])->name('addRoom');
+            Route::get('/modal-test', [DashboardController::class, 'Modal'])->name('Modal');
+            Route::get('/product-list', [DashboardController::class, 'ProductList'])->name('ProductList');
             
             
             //removable - for modals
@@ -69,5 +65,12 @@ Route::middleware(['ip.restrict'])->group(function () {
             //insert routes
 
         });
+        // PREFEX FOR INVENTORY
+        Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+
+        Route::prefix('inventory')->name('inventory.')->group(function () {
+
+        });
+
     });
 });

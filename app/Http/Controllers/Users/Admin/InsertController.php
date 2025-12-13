@@ -60,248 +60,6 @@ class InsertController extends Controller
     }
 
 
-
-        // PRODUCT TABLE INSERTION
-    public function SaveNewProduct(Request $request){
-        $request->validate([
-            'product_name' => 'required|string|max:255',
-            'product_description' => 'nullable|string',
-        ]);
-        
-        $t_product = t_addproduct::all();
-        $grouped = $t_product->groupBy('code');
-        $colors = t_addproduct::whereNotNull('colors_code')
-            ->pluck('colors_code')
-            ->toArray();
-
-
-        $product_id = Crypt::decryptString($grouped->keys()->first());
-
-
-
-        $SaveNewProduct = Product::create([
-            'product_id'  => Crypt::encryptString($product_id),
-            'name'        => $request->product_name,
-            'description' => $request->product_description,
-        ]);
-
-        if ($SaveNewProduct) {
-            $success = true;
-            // inventory
-            $inventory = inventory::create([
-                'product_id' => $SaveNewProduct->product_id,
-                'sku' => crypt::encryptString($this->generateSKU())
-            ]);
-            if (!$inventory) $success = false;
-
-            // colors
-            $colors = t_addproduct::whereNotNull('colors_code')
-                ->pluck('colors_code')
-                ->toArray();
-
-            foreach ($colors as $color) {
-                $transferColor = Pivot_Color::create([
-                    'product_id'  => $SaveNewProduct->product_id,
-                    'colors_code' => $color
-                ]);
-                if (!$transferColor) $success = false;
-            }
-
-            // materials
-            $materials = t_addproduct::whereNotNull('materials_code')
-                ->pluck('materials_code')
-                ->toArray();
-
-            foreach($materials as $material){
-                $transferMaterial = Pivot_Material::create([
-                    'product_id' => $SaveNewProduct->product_id,
-                    'materials_code' => $material
-                ]);
-                 if (!$transferMaterial) $success = false;
-            }
-
-            // slugs
-            $slugs = t_addproduct::whereNotNull('slugs_code')
-                ->pluck('slugs_code')
-                ->toArray();
-
-            foreach($slugs as $slug){
-                $transferSlug = Pivot_Slug::create([
-                    'product_id' => $SaveNewProduct->product_id,
-                    'slugs_code' => $slug
-                ]);
-                if (!$transferSlug) $success = false;
-            }
-
-            // type
-            $types = t_addproduct::whereNotNull('types_code')
-            ->pluck('types_code')
-            ->toArray();
-
-            foreach ($types as $type){
-                $transferType = Pivot_Type::create([
-                    'product_id' => $SaveNewProduct->product_id,
-                    'types_code' => $type
-                ]);
-                 if (!$transferType) $success = false;
-            }
-
-            // rooms
-            $rooms = t_addproduct::whereNotNull('rooms_code')
-            ->pluck('rooms_code')
-            ->toArray();
-
-            foreach ($rooms as $room){
-                $transferRoom = Pivot_Room::create([
-                    'product_id' => $SaveNewProduct->product_id,
-                    'rooms_code' => $room
-                ]);
-                 if (!$transferRoom) $success = false;
-            }
-
-            if ($success === true) {
-                t_addproduct::query()->delete();
-                return back()->with('success','New Product Saved');
-            } elseif ($success === false) {
-                t_addproduct::query()->delete();
-                return back()->with('error', 'Saving Pivots Errors');
-            }
-        }else{
-            t_addproduct::query()->delete();
-            return back()->with('error', 'Creating New Product Errors');
-        }
-    }
-
-    // OPEN MODAL
-    public function AddNewColumn(){
-
-        if(t_addproduct::count() >= 1){
-            return redirect()->back()
-            ->with('openColorModal', true)
-            ->with('removeProductId', true);
-        }
-        elseif(t_addproduct::count() == 0){
-            $product_id = $this->generateUniqueProductId();
-            $createnewcolumn = t_addproduct::create([
-                'code' => Crypt::encryptString($product_id),
-            ]);
-                if($createnewcolumn){
-                return redirect()->back()
-                    ->with('openColorModal', true)
-                    ->with('removeProductId', true);
-            }
-        }
-
-    }
-
-    // T_PRODUCT COLOR
-    public function ProductAddColors(Request $request)
-    {
-        $request->validate([
-            'product_id' => 'required',
-            'selected_colors' => 'array'
-        ]);
-
-        $productId = $request->product_id;
-        $colors = $request->selected_colors ?? [];
-
-        foreach ($colors as $color) {
-            t_addproduct::create([
-                'code' => $productId,
-                'colors_code' => $color
-            ]);
-        }
-
-        return back()->with('success', 'Colors saved successfully!');
-    }
-
-
-    // T_PRODUCT MATERIAL
-    public function ProductAddMaterials(Request $request)
-    {
-        $request->validate([
-            'product_id' => 'required',
-            'selected_materials' => 'array'
-        ]);
-
-        $productId = $request->product_id;
-        $materials = $request->selected_materials ?? [];
-
-        foreach ($materials as $material) {
-            t_addproduct::create([
-                'code' => $productId,
-                'materials_code' => $material
-            ]);
-        }
-
-        return back()->with('success', 'Materials saved successfully!');
-    }
-
-    // T_PRODUCT SLUGS
-    public function ProductAddSlugs(Request $request)
-    {
-       $request->validate([
-            'product_id' => 'required',
-            'selected_slugs' => 'array'
-        ]);
-
-        $productId = $request->product_id;
-        $slugs = $request->selected_slugs ?? [];
-
-        foreach ($slugs as $slug) {
-            t_addproduct::create([
-                'code' => $productId,
-                'slugs_code' => $slug
-            ]);
-        }
-
-        return back()->with('success', 'Slug saved successfully!');
-    }
-
-    // T_PRODUCT TYPES
-    public function ProductAddTypes(Request $request)
-    {
-        $request->validate([
-            'product_id' => 'required',
-            'selected_types' => 'array'
-        ]);
-
-        $productId = $request->product_id;
-        $types = $request->selected_types ?? [];
-
-        foreach ($types as $type) {
-            t_addproduct::create([
-                'code' => $productId,
-                'types_code' => $type
-            ]);
-        }
-
-        return back()->with('success', 'Types saved successfully!');
-    }
-
-    // T_PRODUCT ROOMS
-    public function ProductAddRooms(Request $request)
-    {
-        $request->validate([
-            'product_id' => 'required',
-            'selected_rooms' => 'array'
-        ]);
-
-        $productId = $request->product_id;
-        $rooms = $request->selected_rooms ?? [];
-
-        foreach ($rooms as $room) {
-            t_addproduct::create([
-                'code' => $productId,
-                'rooms_code' => $room
-            ]);
-        }
-
-        return back()->with('success', 'Rooms saved successfully!');
-    }
-
-
-
     // SLUG>MATERIAL>TYPE>ROOM>COLOR ->>>>>> ADDING NEW CATEGORY ITEMS
       public function SaveAddColor(Request $request)
     {
@@ -414,4 +172,80 @@ class InsertController extends Controller
             ->with('success', 'Rooms saved successfully!');
     }
 
+        // ADD NEW PRODUCT ->>>>>> ADDING NEW CATEGORY ITEMS
+
+    public function SaveNewProduct(Request $request){
+        // $request->validate([
+        //     'images'              => 'required|array',
+        //     'images.*'            => 'image|mimes:jpg,jpeg,png,webp',
+        //     'product-id'          => 'required|string|max:255',
+        //     'product-description' => 'required|string',
+        //     'price'       => 'required|array',           // price must be an array
+        //     'price.*'     => 'required|numeric|min:0',   // each price element
+        //     'color-code'  => 'required|array',           // color-code must be an array
+        //     'color-code.*'=> 'required|string',
+        //     'color-name'  => 'required|array',           // color-name must be an array
+        //     'color-name.*'=> 'required|string',
+        // ]);
+
+        
+    }
+ public function storeColors(Request $request)
+    {
+        // Step 1: Validate the form data
+        $request->validate([
+            // COLORS
+            'color-code' => 'required|array|min:1',
+            'color-code.*' => 'required|integer|exists:products_colors,id', // Ensure color IDs exist
+            'price' => 'nullable|array',
+            'price.*' => 'nullable|numeric|min:0',
+
+            // MATERIAL
+            'material-code' => 'required|array|min:1',
+            'material-code.*' => 'required|integer|exists:products_materials,id', // Ensure color IDs exist
+            'Materialprice' => 'nullable|array',
+            'Materialprice.*' => 'nullable|numeric|min:0',
+        ], [
+            // COLORS
+            'color-code.required' => 'Please select at least one color.',
+            'color-code.*.exists' => 'One or more selected colors do not exist.',
+            'price.*.numeric' => 'Prices must be numbers.',
+            'price.*.min' => 'Prices cannot be negative.',
+
+            // MATERIAL
+            'material-code.required' => 'Please select at least one Material.',
+            'material-code.*.exists' => 'One or more selected materials do not exist.',
+            'Materialprice.*.numeric' => 'Prices must be numbers.',
+            'Materialprice.*.min' => 'Prices cannot be negative.',
+        ]);
+        // Step 2: Generate a unique product ID
+        $generatedProductId = $this->generateUniqueProductId();
+        $encryptedProductId = Crypt::encryptString($generatedProductId);
+
+        // Step 3: Save the product with the generated ID (only the ID for now)
+        $product = Product::create([
+            'product_id' => $encryptedProductId, // Encrypt and save
+            'name' => 'hehehe',
+            // Add other product fields here if needed (e.g., 'name' => $request->input('name'))
+        ]);
+        // Step 4: Get the validated data
+        $colorCodes = $request->input('color-code'); // Array of color IDs, e.g., [1, 2]
+        $prices = $request->input('price', []); // Prices keyed by ID, e.g., [1 => 30]
+        $success = true;
+        // Step 5: Save each color to 'pivots_colors'
+        foreach ($colorCodes as $colorId) {
+            $additionalPrice = $prices[$colorId] ?? null; // Get price for this color ID
+            $SavePivotColor = Pivot_Color::create([
+                'product_id' => $encryptedProductId, // Plain ID for the pivot
+                'colors_code' => $colorId, // The ID from the array
+                'additional_price' => $additionalPrice, // The price entered in HTML
+            ]);
+            if(!$SavePivotColor){
+                $success = false;
+            }
+        }
+        // Step 6: Redirect with success
+        return redirect()->back()->with('success', 'Product and colors saved successfully! Product ID: ' . $generatedProductId);
+    }
+    
 }

@@ -1,0 +1,118 @@
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 5px;
+    width: 80%;
+    height: 500px;
+    max-height: 100%;
+    max-width: 100%;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999999;
+    color: red;
+}
+
+.modal-content .form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inner-content {
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(100% - 60px); /* Prevent overflow by limiting height and allowing scroll */
+}
+.inner-content img{
+    width: 100%;
+    height: 100%;
+}
+
+.choice-btn {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.choice-btn button {
+    flex: 1;
+    max-width: 150px;
+    min-width: 80px;
+}
+
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #TryModal .modal-content{
+                max-width: 500px;
+        width: 90%;
+    }
+
+        /* change the modal div tag per content */
+    #colorModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+        /* change the modal div tag per content */
+    #materialModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+            /* change the modal div tag per content */
+    #InputDetailsModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+    #slugModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+    #typeModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+    #roomModal .modal-content {
+        max-width: 500px;
+        width: 90%;
+    }
+
+    #DropZoneModal .modal-content{
+        max-width: 500px;
+        width: 90%;
+    }
+    #ThumbnailModal .modal-content{
+                max-width: 500px;
+        width: 90%;
+    }
+    

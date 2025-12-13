@@ -1,19 +1,25 @@
+<link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 @php
     use App\Models\t_addproduct;
     use App\Models\Category\Section\Products_Color;
     use App\Models\Category\Section\Products_Material;
+    use App\Models\Category\Section\Products_Slug;
+    use App\Models\Category\Section\Products_Type;
+    use App\Models\Category\Section\Products_Room;
     use Illuminate\Support\Facades\Storage;
 
     // Fetch all products
     $products = t_addproduct::all();
     $colors = Products_Color::all();
     $materials = Products_Material::all();
+    $slugs = Products_Slug::all();
+    $types = Products_Type::all();
+    $rooms = Products_Room::all();
 @endphp
-
 @if (session('openColorModal'))
     <script>
         window.addEventListener("load", function() {
-            modal.style.display = 'block';
+            document.getElementById('AddProductModal').style.display = 'block';
         });
     </script>
 @endif
@@ -27,363 +33,676 @@
     </script>
 @endif
 
-<!-- Dropzone CSS -->
-<link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
-
-<!-- Dropzone JS -->
-<script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
-<style>
-    /* Modal overlay */
-    .modal {
-        display: none;
-        /* Hidden by default */
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        /* semi-transparent overlay */
-        overflow-x: auto;
-    }
-
-    /* Modal box */
-    .modal-content {
-        background-color: #fff;
-        margin: 10% auto;
-        /* Center vertically and horizontally */
-        padding: 20px;
-        border-radius: 5px;
-        width: 80%;
-        max-width: 100%;
-        position: relative;
-        overflow-x: auto;
-    }
-
-    /* Close button */
-    .close {
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        font-size: 24px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    /* .table-container {
-        max-height: 400px;
-        overflow-y: auto;
-    } */
-
-    table textarea {
-        width: 100%;
-        min-height: 40px;
-        resize: vertical;
-        /* allow user to expand the field */
-        white-space: normal;
-        /* allow text wrapping */
-        word-wrap: break-word;
-        /* break long words */
-        overflow-wrap: break-word;
-    }
-
-    /* COLOR MODAL */
-    /* COLOR MODAL styles */
-    #colorModal .modal-content {
-        max-width: 500px;
-        width: 90%;
-    }
-
-    .color-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    #saveColorBtn {
-        padding: 8px 15px;
-        background: #4CAF50;
-        border: none;
-        color: white;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-
-    #colorModal {
-        overflow-x: auto;
-    }
-
-    .modal-content-color-picker {
-        background-color: #fff;
-        margin: 10% auto;
-        /* Center vertically and horizontally */
-        padding: 20px;
-        border-radius: 5px;
-        width: 500px;
-        height: 700px;
-        position: relative;
-        overflow-x: auto;
-    }
-
-    #saveColorBtn:hover {
-        background: #449d48;
-    }
-</style>
-<style>
-    /* Container style */
-    .upload-image-show {
-        width: 100%;
-    }
-
-    /* Dropzone styling */
-    #myDropzone {
-        border: 2px dashed #4A90E2;
-        border-radius: 10px;
-        background: #f9f9f9;
-        padding: 20px;
-        text-align: center;
-        font-family: Arial, sans-serif;
-        cursor: pointer;
-        transition: border-color 0.3s, background-color 0.3s;
-    }
-
-    #myDropzone:hover {
-        border-color: #357ABD;
-        background-color: #f0f8ff;
-    }
-
-    /* Preview styling */
-    .dropzone .dz-preview {
-        margin: 10px auto;
-        max-width: 80%;
-    }
-
-    .dropzone .dz-image img {
-        max-width: 100%;
-        border-radius: 5px;
-    }
-
-    /* Remove link styling */
-    .dropzone .dz-remove {
-        color: #FF4D4F;
-        cursor: pointer;
-        text-decoration: underline;
-        font-size: 12px;
-    }
-
-    .dropzone .dz-remove:hover {
-        color: #d9363e;
-    }
-</style>
-<style>
-    .custom-dropdown {
-        position: relative;
-        width: 250px;
-        font-family: sans-serif;
-        cursor: pointer;
-    }
-
-    .custom-dropdown .selected {
-        display: flex;
-        align-items: center;
-        padding: 10px;
-        border: 1px solid #ccc;
-        background-color: #fff;
-        border-radius: 4px;
-    }
-
-    .custom-dropdown .selected .swatch-selected {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        border: 1px solid #ccc;
-        margin-right: 10px;
-        background-color: transparent;
-        /* default empty */
-    }
-
-    .custom-dropdown .delete-selected {
-        position: absolute;
-        right: 10px;
-        top: 10px;
-        cursor: pointer;
-        font-weight: bold;
-        color: #999;
-    }
-
-    .custom-dropdown .delete-selected:hover {
-        color: #f00;
-    }
-
-    .custom-dropdown .options {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        border: 1px solid #ccc;
-        border-top: none;
-        background-color: #fff;
-        max-height: 200px;
-        overflow-y: auto;
-        z-index: 100;
-    }
-
-    .custom-dropdown .option {
-        display: flex;
-        align-items: center;
-        padding: 8px 10px;
-        border-bottom: 1px solid #eee;
-    }
-
-    .custom-dropdown .option:hover {
-        background-color: #f0f0f0;
-    }
-
-    .custom-dropdown .option .swatch {
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        margin-right: 10px;
-        border: 1px solid #ccc;
-    }
-
-    .custom-dropdown .hidden {
-        display: none;
-    }
-</style>
-
 
 
 <!-- Trigger Button -->
-<button class="open-modal">Open Modal</button>
+<form id="AddNewColumn" action="{{ route('a.AddNewColumn') }}" method="POST">
+    @csrf
+    <button id="open-modal">Add Product</button>
+</form>
 {{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
-
+<a href="{{ route('a.addcolor') }}">ADD COLOR</a>
+<a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
+<a href="{{ route('a.dropzone') }}">DROP ZONE</a>
+<a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
+<a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
+<a href="{{ route('a.addType') }}">ADD TYPE</a>
+<a href="{{ route('a.addRoom') }}">ADD ROOM</a>
+<a href="{{ route('a.Modal') }}">MODAL</a>
 <!-- AddModal -->
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <span id="closeModal" class="close">&times;</span>
-        <h2>Products</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Code</th>
-                        <th>Color</th>
-                        <th>DELETE</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    @php
-                        $grouped = $products->groupBy('code');
-                    @endphp
-
-                    @foreach ($grouped as $code => $items)
+<div id="AddProductModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                ADD PRODUCT
+            </h1>
+            <button id="closeAddProductModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <section class="modal-container-body rtf">
+            <div class="table-container">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{{ $code }}</td>
-                            {{-- Colors list — display unique colors from all grouped products --}}
-                            <td>
-                                @foreach ($items as $item)
-                                    @if ($item->color_name)
-                                        <div class="flex items-center gap-2">
-                                            {{ $item->color_name }}:
+                            <th>Color</th>
+                            <th>Material</th>
+                            <th>Slug</th>
+                            <th>Type</th>
+                            <th>Room</th>
+                            <th>Action</th>
+                            <th>DELETE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
 
-                                            @php
-                                                $hasDbImage = !empty($item->color_image);
-                                                $hasStorageImage =
-                                                    !empty($item->color_image_path) &&
-                                                    Storage::disk('public')->exists($item->color_image_path);
-                                            @endphp
+                        @php
+                            $grouped = $products->groupBy('code');
+                            $hasColor = false;
+                            $hasMaterial = false;
+                        @endphp
 
-                                            @if ($hasDbImage)
-                                                <img src="data:image/jpeg;base64,{{ base64_encode($item->color_image) }}"
-                                                    style="width: 25px; height: 25px; border-radius: 4px;">
-                                            @elseif ($hasStorageImage)
-                                                <img src="{{ asset('storage/' . $item->color_image_path) }}"
-                                                    alt="COLOR" style="width:25px; height:25px; border-radius:4px;">
-                                            @elseif (!empty($item->color_hex))
-                                                @php
-                                                    $color = Products_Color::find($item->color_hex);
-                                                    if ($color) {
-                                                        $hexCode = $color->hex_code;
-                                                    }
-                                                @endphp
-                                                @if (!empty($hexCode))
-                                                    <div
-                                                        style="
+                        @foreach ($grouped as $code => $items)
+                            <tr>
+                                {{-- Colors list — display unique colors from all grouped products --}}
+                                <td>
+                                    @foreach ($items as $item)
+                                        @if ($item->colors_code)
+                                            @php $hasColor = true; @endphp
+                                        @endif
+                                    @endforeach
+
+                                    @if ($hasColor)
+                                        @foreach ($items as $item)
+                                            @if ($item->colors_code)
+                                                @if (!empty($item->colors_code))
+                                                    @php
+                                                        $products_color_id = Products_Color::find($item->colors_code);
+                                                        if ($products_color_id) {
+                                                            $image_name = $products_color_id->image_name;
+                                                            $hex_code = $products_color_id->hex_code;
+                                                            $image = $products_color_id->image;
+                                                            $image_name = $products_color_id->image_name;
+                                                            $name = $products_color_id->name;
+                                                        }
+                                                    @endphp
+
+                                                    @if (!empty($image))
+                                                        Name: {{ $name }}
+                                                        <img src="data:image/jpeg;base64,{{ base64_encode($image) }}"
+                                                            style="width: 25px; height: 25px; border-radius: 4px;">
+                                                    @elseif(empty($image))
+                                                        Name: {{ $name }}
+                                                        <div
+                                                            style="
                                                                 width: 25px;
                                                                 height: 25px;
                                                                 border-radius: 4px;
                                                                 border: 1px solid #ccc;
-                                                                background: {{ $hexCode }};
+                                                                background: {{ $hex_code }};
                                                             ">
-                                                    </div>
+                                                        </div>
+                                                    @else
+                                                        Name: {{ $name }}
+                                                        <div>
+                                                            No Image / Hex
+                                                        </div>
+                                                    @endif
                                                 @endif
                                             @endif
-
-
-                                        </div>
+                                        @endforeach
+                                    @else
+                                        <div>No Color Variants</div>
                                     @endif
-                                @endforeach
-                            </td>
+                                </td>
 
-                            <td>
-                                <button class="Add-color" data-id="{{ $code }}">Add Color</button>
-                                /
-                                <button class="Add-material" data-id="{{ $code }}">Add Material</button>
-                            </td>
-                        </tr>
-                    @endforeach
 
-                </tbody>
-            </table>
-        </div>
-        <form action="">
-            @csrf
-            <button type="submit" id="save_product" class="Save_product">Save Product</button>
-        </form>
-    </div>
+                                <td>
+                                    @foreach ($items as $item)
+                                        @if ($item->materials_code)
+                                            @php $hasMaterial = true; @endphp
+                                        @endif
+                                    @endforeach
+
+                                    @if ($hasMaterial)
+                                        @foreach ($items as $item)
+                                            @if ($item->materials_code)
+                                                @if (!empty($item->materials_code))
+                                                    @php
+                                                        $products_materials_id = Products_Material::find(
+                                                            $item->materials_code,
+                                                        );
+                                                        if ($products_materials_id) {
+                                                            $materials_name = $products_materials_id->name;
+                                                        }
+                                                    @endphp
+
+                                                    @if (!empty($materials_name))
+                                                        Material: {{ $materials_name }}
+                                                    @else
+                                                        <div>
+                                                            No Material Name
+                                                        </div>
+                                                    @endif
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        <div>No Material Variants</div>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    @php $hasSlug = false; @endphp
+
+                                    @foreach ($items as $item)
+                                        @if ($item->slugs_code)
+                                            @php $hasSlug = true; @endphp
+                                        @endif
+                                    @endforeach
+
+                                    @if ($hasSlug)
+                                        @foreach ($items as $item)
+                                            @if ($item->slugs_code)
+                                                @if (!empty($item->slugs_code))
+                                                    @php
+                                                        $products_slug_id = Products_Slug::find($item->slugs_code);
+                                                        $slug_name = $products_slug_id ? $products_slug_id->name : null;
+                                                    @endphp
+
+                                                    @if (!empty($slug_name))
+                                                        Slug: {{ $slug_name }}
+                                                    @else
+                                                        <div>No Slug Name</div>
+                                                    @endif
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        <div>No Slug Variants</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @php $hasType = false; @endphp
+
+                                    @foreach ($items as $item)
+                                        @if ($item->types_code)
+                                            @php $hasType = true; @endphp
+                                        @endif
+                                    @endforeach
+
+                                    @if ($hasType)
+                                        @foreach ($items as $item)
+                                            @if ($item->types_code)
+                                                @if (!empty($item->types_code))
+                                                    @php
+                                                        $products_type_id = Products_Type::find($item->types_code);
+                                                        $type_name = $products_type_id ? $products_type_id->name : null;
+                                                    @endphp
+
+                                                    @if (!empty($type_name))
+                                                        Type: {{ $type_name }}
+                                                    @else
+                                                        <div>No Type Name</div>
+                                                    @endif
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        <div>No Type Variants</div>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    @php $hasRoom = false; @endphp
+
+                                    @foreach ($items as $item)
+                                        @if ($item->rooms_code)
+                                            @php $hasRoom = true; @endphp
+                                        @endif
+                                    @endforeach
+
+                                    @if ($hasRoom)
+                                        @foreach ($items as $item)
+                                            @if ($item->rooms_code)
+                                                @if (!empty($item->rooms_code))
+                                                    @php
+                                                        $products_room_id = Products_Room::find($item->rooms_code);
+                                                        $room_name = $products_room_id ? $products_room_id->name : null;
+                                                    @endphp
+
+                                                    @if (!empty($room_name))
+                                                        Room: {{ $room_name }}
+                                                    @else
+                                                        <div>No Room Name</div>
+                                                    @endif
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    @else
+                                        <div>No Room Variants</div>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    <button class="AddColor ActionBtn" data-id="{{ $code }}">Add Color</button>
+                                    /
+                                    <button class="AddMaterial ActionBtn" data-id="{{ $code }}">Add
+                                        Material</button>
+                                    /
+                                    <button class="AddSlug ActionBtn" data-id="{{ $code }}">Add Slug</button>
+                                    /
+                                    <button class="AddType ActionBtn" data-id="{{ $code }}">Add Type</button>
+                                    /
+                                    <button class="AddRoom ActionBtn" data-id="{{ $code }}">Add Room</button>
+                                </td>
+
+                                <td><a href="">delete</a></td>
+                            </tr>
+                        @endforeach
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="modal-container-footer">
+            <button class="button is-ghost">Cancel</button>
+            <button class="button is-primary" type="button" name="InputDetails" id="InputProductDetails">Next</button>
+        </footer>
+    </article>
 </div>
 
+{{-- Input Product Details Modal --}}
+<div id="InputDetailsModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                DETAILS
+            </h1>
+            <button id="closeInputDetailsModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.SaveNewProduct') }}" method="post">
+            @csrf
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <input type="text" name="product_name" id="product_name" placeholder="Product Name" required>
+                <textarea name="product_description" id="product_description" placeholder="Product Description" required></textarea>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Save</button>
+            </footer>
+        </form>
+    </article>
+</div>
 
 
 <!-- COLOR MODAL -->
 <div id="colorModal" class="modal">
-    <div class="modal-content-color-picker">
-        <span id="closeColorModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="color-wrapper">
-            <label>Color Name</label>
-            <input type="text" id="colorName" name="color_name" placeholder="e.g. Red">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                ADD COLOR
+            </h1>
+            <button id="closeColorModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.product.addColors') }}" method="POST">
+            @csrf
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <div class="unsellectAll">
+                    <button id="selectAllColorsBtn" type="button">Select All</button>
+                    <button id="deselectAllColorsBtn" type="button">Deselect All</button>
+                </div>
 
-            <button class="hex-color-picker" id="hex-color-picker" type="button">COLOR PICKER</button>
-            <button class="upload-image" id="upload-image" type="button">UPLOAD IMAGE</button>
+                <input type="hidden" id="product_id_color" name="product_id">
 
-            {{-- COLOR PICKER --}}
-            <div class="color-picker-show" style="display: none">
-                <div>@include('layouts/hex-color-picker')</div>
-            </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Color Name</th>
+                                <th>Color Image</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($colors->count() == 0)
+                                <tr>
+                                    <td colspan="3">No Colors Available</td>
+                                </tr>
+                            @else
+                                @foreach ($colors as $color)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="selected_colors[]"
+                                                value="{{ $color->id }}" class="colorCheckbox">
+                                        </td>
 
-            {{-- DROPZONE JS --}}
-            <div class="upload-image-show" style="display: none;">
-                <div class="dropzone" id="myDropzone"></div>
-            </div>
+                                        <td>{{ $color->name }}</td>
 
-            {{-- SAVE COLOR FORM --}}
-            <form id="colorForm" action="{{ route('a.savecolor') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <input type="hidden" name="product_id" id="product_id_hidden">
-                <input type="hidden" name="color_name" id="colorName_hidden">
-                <input type="hidden" name="add_price" id="addPrice_hidden">
-                <input type="hidden" name="final_color" id="finalColor_hidden">
-                <button class="SaveColorBtn" type="submit">Save Color</button>
-            </form>
-        </div>
-    </div>
+                                        <td>
+                                            @if (!empty($color->image))
+                                                <img src="data:image/jpeg;base64,{{ base64_encode($color->image) }}"
+                                                    style="width: 25px; height: 25px; border-radius: 4px;">
+                                            @else
+                                                <div
+                                                    style="
+                                        width: 25px; height: 25px; border-radius: 4px;
+                                        border: 1px solid #ccc;
+                                        background: {{ $color->hex_code }};
+                                    ">
+                                                </div>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Submit</button>
+            </footer>
+        </form>
+    </article>
 </div>
 
+
+<!-- MATERIAL MODAL -->
+<div id="materialModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                MATERIAL
+            </h1>
+            <button id="closeMaterialModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.product.addMaterials') }}" method="POST">
+            @csrf
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <div class="unsellectAll">
+                    <button id="selectAllMaterialsBtn" type="button">Select All</button>
+                    <button id="deselectAllMaterialsBtn" type="button">Deselect All</button>
+                </div>
+
+                <input type="hidden" id="product_id_material" name="product_id">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Material Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($materials->count() == 0)
+                                <tr>
+                                    <td colspan="2">No Materials Available</td>
+                                </tr>
+                            @else
+                                @foreach ($materials as $material)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="selected_materials[]"
+                                                value="{{ $material->id }}" class="materialCheckbox">
+                                        </td>
+
+                                        <td>{{ $material->name }}</td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Submit</button>
+            </footer>
+        </form>
+    </article>
+</div>
+
+<!-- SLUGS MODAL -->
+<div id="slugModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                SLUGS
+            </h1>
+            <button id="closeslugModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.product.addSlugs') }}" method="POST">
+            @csrf
+
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <div class="unsellectAll">
+                    <button id="selectAllslugBtn" type="button">Select All</button>
+                    <button id="deselectAllslugBtn" type="button">Deselect All</button>
+                </div>
+                <input type="hidden" id="product_id_slug" name="product_id">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Slugs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($slugs->count() == 0)
+                                <tr>
+                                    <td colspan="2">No slugs Available</td>
+                                </tr>
+                            @else
+                                @foreach ($slugs as $slug)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="selected_slugs[]"
+                                                value="{{ $slug->id }}" class="slugCheckbox">
+                                        </td>
+
+                                        <td>{{ $slug->name }}</td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+                <button type="submit">Submit</button>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Accept</button>
+            </footer>
+        </form>
+    </article>
+</div>
+
+{{-- Types Modal --}}
+<div id="typeModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                ADD TYPES
+            </h1>
+            <button id="closetypeModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.product.addTypes') }}" method="POST">
+            @csrf
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <div class="unsellectAll">
+                    <button id="selectAlltypeBtn" type="button">Select All</button>
+                    <button id="deselectAlltypeBtn" type="button">Deselect All</button>
+                </div>
+
+                <input type="hidden" id="product_id_type" name="product_id">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($types->count() == 0)
+                                <tr>
+                                    <td colspan="2">No types Available</td>
+                                </tr>
+                            @else
+                                @foreach ($types as $type)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="selected_types[]"
+                                                value="{{ $type->id }}" class="typeCheckbox">
+                                        </td>
+
+                                        <td>{{ $type->name }}</td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+                <button type="submit">Submit</button>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Accept</button>
+            </footer>
+        </form>
+    </article>
+</div>
+
+{{-- Room Modal --}}
+<div id="roomModal" class="modal">
+    <article class="modal-container">
+        <header class="modal-container-header">
+            <h1 class="modal-container-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                    aria-hidden="true">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                </svg>
+                Terms and Services
+            </h1>
+            <button id="closeroomModal" class="icon-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z" />
+                    <path fill="currentColor"
+                        d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                </svg>
+            </button>
+        </header>
+        <form action="{{ route('a.product.addRooms') }}" method="POST">
+            @csrf
+            <section class="modal-container-body rtf">
+                {{-- CONTENT --}}
+                <div class="unsellectAll">
+                    <button id="selectAllroomBtn" type="button">Select All</button>
+                    <button id="deselectAllroomBtn" type="button">Deselect All</button>
+                </div>
+                <input type="hidden" id="product_id_room" name="product_id">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Room</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($rooms->count() == 0)
+                                <tr>
+                                    <td colspan="2">No rooms Available</td>
+                                </tr>
+                            @else
+                                @foreach ($rooms as $room)
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="selected_rooms[]"
+                                                value="{{ $room->id }}" class="roomCheckbox">
+                                        </td>
+
+                                        <td>{{ $room->name }}</td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+                <button type="submit">Submit</button>
+            </section>
+            <footer class="modal-container-footer">
+                <button class="button is-ghost">Decline</button>
+                <button class="button is-primary" type="submit">Accept</button>
+            </footer>
+        </form>
+    </article>
+</div>
+
+@include('layouts.dashboard.all-products.product-list')
 
 <script src="{{ asset('js/admin/products.js') }}"></script>

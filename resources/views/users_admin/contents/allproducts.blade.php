@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
+<link rel="stylesheet" href="{{ asset('css/products/allproduct.css') }}">
 @php
     use App\Models\t_addproduct;
     use App\Models\Category\Section\Products_Color;
@@ -7,6 +8,7 @@
     use App\Models\Category\Section\Products_Type;
     use App\Models\Category\Section\Products_Room;
     use Illuminate\Support\Facades\Storage;
+    use App\Models\Inventory;
 
     // Fetch all products
     $products = t_addproduct::all();
@@ -16,542 +18,80 @@
     $types = Products_Type::all();
     $rooms = Products_Room::all();
 @endphp
-@if (session('openColorModal'))
-    <script>
-        window.addEventListener("load", function() {
-            document.getElementById('AddProductModal').style.display = 'block';
-        });
-    </script>
-@endif
-@if (session('removeProductId'))
-    <script>
-        window.addEventListener("load", function() {
-            const url = new URL(window.location);
-            url.searchParams.delete('product_id');
-            window.history.replaceState({}, '', url);
-        });
-    </script>
-@endif
 
 
-
-<!-- Trigger Button -->
-<form id="AddNewColumn" action="{{ route('a.AddNewColumn') }}" method="POST" style="display:none;">
-    @csrf
-</form>
-<button id="open-modal">Add Product</button>
 {{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
-<a href="{{ route('a.addcolor') }}">ADD COLOR</a>
+{{-- <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
 <a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
-<a href="{{ route('a.dropzone') }}">DROP ZONE</a>
-<a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
+<a href="{{ route('a.dropzone') }}">DROP ZONE</a> --}}
+{{-- <a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
 <a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
 <a href="{{ route('a.addType') }}">ADD TYPE</a>
-<a href="{{ route('a.addRoom') }}">ADD ROOM</a>
+<a href="{{ route('a.addRoom') }}">ADD ROOM</a> --}}
+{{-- <a href="{{ route('a.ProductList') }}">PROD</a> --}}
+
+<!-- Trigger Button -->
+<button id="open-modal">Add Product</button>
 <!-- AddModal -->
-<div id="AddProductModal" class="modal">
-    <div class="modal-content">
-        <span id="closeAddProductModal" class="close">&times;</span>
-        <h2>Products</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Color</th>
-                        <th>Material</th>
-                        <th>Slug</th>
-                        <th>Type</th>
-                        <th>Room</th>
-                        <th>Action</th>
-                        <th>DELETE</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    @php
-                        $grouped = $products->groupBy('code');
-                        $hasColor = false;
-                        $hasMaterial = false;
-                    @endphp
-
-                    @foreach ($grouped as $code => $items)
-                        <tr>
-                            {{-- Colors list — display unique colors from all grouped products --}}
-                            <td>
-                                @foreach ($items as $item)
-                                    @if ($item->colors_code)
-                                        @php $hasColor = true; @endphp
-                                    @endif
-                                @endforeach
-
-                                @if ($hasColor)
-                                    @foreach ($items as $item)
-                                        @if ($item->colors_code)
-                                            @if (!empty($item->colors_code))
-                                                @php
-                                                    $products_color_id = Products_Color::find($item->colors_code);
-                                                    if ($products_color_id) {
-                                                        $image_name = $products_color_id->image_name;
-                                                        $hex_code = $products_color_id->hex_code;
-                                                        $image = $products_color_id->image;
-                                                        $image_name = $products_color_id->image_name;
-                                                        $name = $products_color_id->name;
-                                                    }
-                                                @endphp
-
-                                                @if (!empty($image))
-                                                    Name: {{ $name }}
-                                                    <img src="data:image/jpeg;base64,{{ base64_encode($image) }}"
-                                                        style="width: 25px; height: 25px; border-radius: 4px;">
-                                                @elseif(empty($image))
-                                                    Name: {{ $name }}
-                                                    <div
-                                                        style="
-                                                                width: 25px;
-                                                                height: 25px;
-                                                                border-radius: 4px;
-                                                                border: 1px solid #ccc;
-                                                                background: {{ $hex_code }};
-                                                            ">
-                                                    </div>
-                                                @else
-                                                    Name: {{ $name }}
-                                                    <div>
-                                                        No Image / Hex
-                                                    </div>
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                @else
-                                    <div>No Color Variants</div>
-                                @endif
-                            </td>
-
-
-                            <td>
-                                @foreach ($items as $item)
-                                    @if ($item->materials_code)
-                                        @php $hasMaterial = true; @endphp
-                                    @endif
-                                @endforeach
-
-                                @if ($hasMaterial)
-                                    @foreach ($items as $item)
-                                        @if ($item->materials_code)
-                                            @if (!empty($item->materials_code))
-                                                @php
-                                                    $products_materials_id = Products_Material::find(
-                                                        $item->materials_code,
-                                                    );
-                                                    if ($products_materials_id) {
-                                                        $materials_name = $products_materials_id->name;
-                                                    }
-                                                @endphp
-
-                                                @if (!empty($materials_name))
-                                                    Material: {{ $materials_name }}
-                                                @else
-                                                    <div>
-                                                        No Material Name
-                                                    </div>
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                @else
-                                    <div>No Material Variants</div>
-                                @endif
-                            </td>
-
-                            <td>
-                                @php $hasSlug = false; @endphp
-
-                                @foreach ($items as $item)
-                                    @if ($item->slugs_code)
-                                        @php $hasSlug = true; @endphp
-                                    @endif
-                                @endforeach
-
-                                @if ($hasSlug)
-                                    @foreach ($items as $item)
-                                        @if ($item->slugs_code)
-                                            @if (!empty($item->slugs_code))
-                                                @php
-                                                    $products_slug_id = Products_Slug::find($item->slugs_code);
-                                                    $slug_name = $products_slug_id ? $products_slug_id->name : null;
-                                                @endphp
-
-                                                @if (!empty($slug_name))
-                                                    Slug: {{ $slug_name }}
-                                                @else
-                                                    <div>No Slug Name</div>
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                @else
-                                    <div>No Slug Variants</div>
-                                @endif
-                            </td>
-                            <td>
-                                @php $hasType = false; @endphp
-
-                                @foreach ($items as $item)
-                                    @if ($item->types_code)
-                                        @php $hasType = true; @endphp
-                                    @endif
-                                @endforeach
-
-                                @if ($hasType)
-                                    @foreach ($items as $item)
-                                        @if ($item->types_code)
-                                            @if (!empty($item->types_code))
-                                                @php
-                                                    $products_type_id = Products_Type::find($item->types_code);
-                                                    $type_name = $products_type_id ? $products_type_id->name : null;
-                                                @endphp
-
-                                                @if (!empty($type_name))
-                                                    Type: {{ $type_name }}
-                                                @else
-                                                    <div>No Type Name</div>
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                @else
-                                    <div>No Type Variants</div>
-                                @endif
-                            </td>
-
-                            <td>
-                                @php $hasRoom = false; @endphp
-
-                                @foreach ($items as $item)
-                                    @if ($item->rooms_code)
-                                        @php $hasRoom = true; @endphp
-                                    @endif
-                                @endforeach
-
-                                @if ($hasRoom)
-                                    @foreach ($items as $item)
-                                        @if ($item->rooms_code)
-                                            @if (!empty($item->rooms_code))
-                                                @php
-                                                    $products_room_id = Products_Room::find($item->rooms_code);
-                                                    $room_name = $products_room_id ? $products_room_id->name : null;
-                                                @endphp
-
-                                                @if (!empty($room_name))
-                                                    Room: {{ $room_name }}
-                                                @else
-                                                    <div>No Room Name</div>
-                                                @endif
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                @else
-                                    <div>No Room Variants</div>
-                                @endif
-                            </td>
-
-                            <td>
-                                <button class="AddColor ActionBtn" data-id="{{ $code }}">Add Color</button>
-                                /
-                                <button class="AddMaterial ActionBtn" data-id="{{ $code }}">Add
-                                    Material</button>
-                                /
-                                <button class="AddSlug ActionBtn" data-id="{{ $code }}">Add Slug</button>
-                                /
-                                <button class="AddType ActionBtn" data-id="{{ $code }}">Add Type</button>
-                                /
-                                <button class="AddRoom ActionBtn" data-id="{{ $code }}">Add Room</button>
-                            </td>
-
-                            <td><a href="">delete</a></td>
-                        </tr>
-                    @endforeach
-
-                </tbody>
-            </table>
-        </div>
-        <button type="button" name="InputDetails" id="InputProductDetails">Next</button>
-    </div>
-</div>
-
-{{-- Input Product Details Modal --}}
-<div id="InputDetailsModal" class="modal">
-    <div class="modal-content">
-        <span id="closeInputDetailsModal" class="close">&times;</span>
-        <h2>Input Details</h2>
-        <form action="{{ route('a.SaveNewProduct') }}" method="post">
-            @csrf
-            <input type="text" name="product_name" id="product_name" placeholder="Product Name" required>
-            <textarea name="product_description" id="product_description" placeholder="Product Description" required></textarea>
-
-            <button type="submit">Save</button>
-        </form>
-    </div>
-</div>
-
-
-<!-- COLOR MODAL -->
-<div id="colorModal" class="modal">
-    <div class="modal-content">
-        <span id="closeColorModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="unsellectAll">
-            <button id="selectAllColorsBtn" type="button">Select All</button>
-            <button id="deselectAllColorsBtn" type="button">Deselect All</button>
-        </div>
-        <form action="{{ route('a.product.addColors') }}" method="POST">
-            @csrf
-
-            <input type="hidden" id="product_id_color" name="product_id">
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Select</th>
-                            <th>Color Name</th>
-                            <th>Color Image</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if ($colors->count() == 0)
-                            <tr>
-                                <td colspan="3">No Colors Available</td>
-                            </tr>
-                        @else
-                            @foreach ($colors as $color)
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="selected_colors[]" value="{{ $color->id }}"
-                                            class="colorCheckbox">
-                                    </td>
-
-                                    <td>{{ $color->name }}</td>
-
-                                    <td>
-                                        @if (!empty($color->image))
-                                            <img src="data:image/jpeg;base64,{{ base64_encode($color->image) }}"
-                                                style="width: 25px; height: 25px; border-radius: 4px;">
-                                        @else
-                                            <div
-                                                style="
-                                        width: 25px; height: 25px; border-radius: 4px;
-                                        border: 1px solid #ccc;
-                                        background: {{ $color->hex_code }};
-                                    ">
-                                            </div>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
+<form id="DropZoneForm" method="POST" action="{{ route('a.storeColors') }}" enctype="multipart/form-data">
+    @csrf
+    <div id="AddProductModal" class="modal">
+        <article class="modal-container">
+            <div class="modal-left">
+                <header class="modal-container-header-left">
+                    <h1 class="modal-container-title-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-images" viewBox="0 0 16 16">
+                            <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
+                            <path
+                                d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z" />
+                        </svg>
+                        PRODUCT IMAGE
+                    </h1>
+                </header>
+                <section class="modal-container-body-left">
+                    <h6 class="title">PRODUCT IMAGE</h6>
+                    @include('layouts.reusable.dropzone')
+                    <hr>
+                    <h1 class="modal-container-title-left">
+                        PRODUCT DETAILS
+                    </h1>
+                    <hr>
+                    {{-- PRODUCT DETAILS --}}
+                    @include('layouts.dashboard.all-products.productdetails')
+                </section>
             </div>
-
-            <button type="submit">Submit</button>
-        </form>
-
-    </div>
-</div>
-
-
-<!-- MATERIAL MODAL -->
-<div id="materialModal" class="modal">
-    <div class="modal-content">
-        <span id="closeMaterialModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="unsellectAll">
-            <button id="selectAllMaterialsBtn" type="button">Select All</button>
-            <button id="deselectAllMaterialsBtn" type="button">Deselect All</button>
-        </div>
-        <form action="{{ route('a.product.addMaterials') }}" method="POST">
-            @csrf
-
-            <input type="hidden" id="product_id_material" name="product_id">
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Select</th>
-                            <th>Material Name</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if ($materials->count() == 0)
-                            <tr>
-                                <td colspan="2">No Materials Available</td>
-                            </tr>
-                        @else
-                            @foreach ($materials as $material)
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="selected_materials[]" value="{{ $material->id }}"
-                                            class="materialCheckbox">
-                                    </td>
-
-                                    <td>{{ $material->name }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+                        </svg>
+                        MANAGE STOCK
+                    </h1>
+                    <div id="closeAddProductModal" class="icon-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                        </svg>
+                    </div>
+                </header>
+                <section class="modal-container-body rtf">
+                    {{-- CONTENT --}}
+                    @include('layouts.dashboard.all-products.managestocks')
+                </section>
+                <footer class="modal-container-footer">
+                    <button class="button is-ghost">Cancel</button>
+                    <button class="button is-primary" type="submit">Submit</button>
+                </footer>
             </div>
-
-            <button type="submit">Submit</button>
-        </form>
-
+        </article>
     </div>
-</div>
+</form>
 
-<!-- SLUGS MODAL -->
-<div id="slugModal" class="modal">
-    <div class="modal-content">
-        <span id="closeslugModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="unsellectAll">
-            <button id="selectAllslugBtn" type="button">Select All</button>
-            <button id="deselectAllslugBtn" type="button">Deselect All</button>
-        </div>
-        <form action="{{ route('a.product.addSlugs') }}" method="POST">
-            @csrf
-
-            <input type="hidden" id="product_id_slug" name="product_id">
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Select</th>
-                            <th>Slugs</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if ($slugs->count() == 0)
-                            <tr>
-                                <td colspan="2">No slugs Available</td>
-                            </tr>
-                        @else
-                            @foreach ($slugs as $slug)
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="selected_slugs[]" value="{{ $slug->id }}"
-                                            class="slugCheckbox">
-                                    </td>
-
-                                    <td>{{ $slug->name }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-            <button type="submit">Submit</button>
-        </form>
-    </div>
-</div>
-
-{{-- Types Modal --}}
-<div id="typeModal" class="modal">
-    <div class="modal-content">
-        <span id="closetypeModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="unsellectAll">
-            <button id="selectAlltypeBtn" type="button">Select All</button>
-            <button id="deselectAlltypeBtn" type="button">Deselect All</button>
-        </div>
-        <form action="{{ route('a.product.addTypes') }}" method="POST">
-            @csrf
-
-            <input type="hidden" id="product_id_type" name="product_id">
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Select</th>
-                            <th>Type</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if ($types->count() == 0)
-                            <tr>
-                                <td colspan="2">No types Available</td>
-                            </tr>
-                        @else
-                            @foreach ($types as $type)
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="selected_types[]" value="{{ $type->id }}"
-                                            class="typeCheckbox">
-                                    </td>
-
-                                    <td>{{ $type->name }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-            <button type="submit">Submit</button>
-        </form>
-    </div>
-</div>
-
-{{-- Room Modal --}}
-<div id="roomModal" class="modal">
-    <div class="modal-content">
-        <span id="closeroomModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-        <div class="unsellectAll">
-            <button id="selectAllroomBtn" type="button">Select All</button>
-            <button id="deselectAllroomBtn" type="button">Deselect All</button>
-        </div>
-        <form action="{{ route('a.product.addRooms') }}" method="POST">
-            @csrf
-
-            <input type="hidden" id="product_id_room" name="product_id">
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Select</th>
-                            <th>Room</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if ($rooms->count() == 0)
-                            <tr>
-                                <td colspan="2">No rooms Available</td>
-                            </tr>
-                        @else
-                            @foreach ($rooms as $room)
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="selected_rooms[]" value="{{ $room->id }}"
-                                            class="roomCheckbox">
-                                    </td>
-
-                                    <td>{{ $room->name }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
-            </div>
-            <button type="submit">Submit</button>
-        </form>
-    </div>
-</div>
-
-@include('layouts\dashboard\all-products\product-list')
+@include('layouts.dashboard.all-products.product-list')
 
 <script src="{{ asset('js/admin/products.js') }}"></script>

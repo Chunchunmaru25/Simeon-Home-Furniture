@@ -14,33 +14,86 @@ table {
     background-color: #fff;
     min-width: 800px; 
 }
-    table textarea {
-        width: 100%;
-        min-height: 40px;
-        resize: vertical;
-        white-space: normal;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-    }
-
-table th,
-table td {
-    padding: 12px;
-    text-align: center; 
-    vertical-align: middle; 
-    white-space: nowrap; 
-}
 
 table th {
-    background-color: #f4f4f4;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    background-color: #e0d4c3; 
+    color: #4a3f35; 
     font-weight: bold;
-    color: #333;
+    border-bottom: 2px solid #c4b59f;
+    border-right: 1px solid #c4b59f; 
+}
+
+table th:last-child {
+    border-right: none;
+}
+
+table td {
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee;
+    border-right: 1px solid #eee; 
+    color: #5a4b3c; 
+}
+
+table td:last-child {
+    border-right: none;
 }
 
 table tbody tr:hover {
-    background-color: #f9f9f9;
+    background-color: #f4ece1; 
+    transition: background-color 0.3s ease;
 }
 
+
+
+/* ONLY TO THOSE TH THAT HAS DIV INSIDE */
+table th > .table-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 30px;   
+}
+
+
+table th > .table-content .header-text {
+    text-align: middle;
+    flex: 1;
+}
+
+table th > .table-content .filter-arrow {
+    display: flex;
+    flex-direction: column;  
+    align-items: center;
+    gap: 2px;
+}
+
+table th > .table-content .filter-arrow svg {
+    display: block;
+    cursor: pointer;
+}
+
+@media (max-width: 770px){
+    table th > .table-content .filter-arrow svg {
+        width: 10px;
+        height: 10px;
+
+}
+    table th > .table-content .header-text {
+    display: block;
+    }
+}
+@media (max-width: 952px){
+        table th > .table-content .header-text {
+    display: block;
+    }
+}
 @media (max-width: 768px) {
     table {
         font-size: 14px;
@@ -161,6 +214,14 @@ table tbody tr:hover {
 .switch input:checked + .slider:before {
     transform: translateX(20px);
 }
+    table textarea {
+        width: 100%;
+        min-height: 40px;
+        resize: vertical;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
 
 .table-image {
     width: 40px; 

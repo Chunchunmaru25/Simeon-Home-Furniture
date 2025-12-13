@@ -63,4 +63,11 @@ class DashboardController extends Controller
         return view('layouts\dashboard\add-room');
     }
 
+    public function Modal (){
+        return view ('layouts.reusable.modal');
+    }
+
+    public function ProductList(){
+        return view('users_admin.contents.productgallery');
+    }
 }

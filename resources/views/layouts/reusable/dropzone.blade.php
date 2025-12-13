@@ -5,7 +5,13 @@
     </div>
     <div id="previewContainer" style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;"></div>
 </div>
+{{-- <form class="form" id="DropZoneForm" method="POST" action="{{ route('a.SaveProductImage') }}"
+    enctype="multipart/form-data">
+    @csrf
+    <input type="hidden" id="product_id" name="product_id">
+    @include('layouts.reusable.dropzone')
 
+</form> --}}
 <style>
     .dropzone {
         border: 2px dashed #ccc;

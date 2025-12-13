@@ -172,46 +172,88 @@
 </div>
 
 {{-- DROPZONE MODAL --}}
-<div id="DropZoneModal" class="modal">
-    <div class="modal-content">
-        <span id="closeDropZoneModal" class="close">&times;</span>
-        <h2>Add Image</h2>
-        <form class="form" id="DropZoneForm" method="POST" action="{{ route('a.SaveProductImage') }}"
-            enctype="multipart/form-data">
-            @csrf
-
-            <input type="hidden" id="product_id" name="product_id">
-            <div class="inner-content">
-                @include('layouts.reusable.dropzone')
+<form class="form" id="DropZoneForm" method="POST" action="{{ route('a.SaveProductImage') }}"
+    enctype="multipart/form-data">
+    @csrf
+    <div id="DropZoneModal" class="modal">
+        <article class="modal-container">
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            aria-hidden="true">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                        </svg>
+                        ADD IMAGE
+                    </h1>
+                    <div id="closeDropZoneModal" class="icon-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                        </svg>
+                    </div>
+                </header>
+                <section class="modal-container-body rtf">
+                    {{-- CONTENT --}}
+                    <input type="hidden" id="product_id" name="product_id">
+                    <div class="inner-content">
+                        @include('layouts.reusable.dropzone')
+                    </div>
+                </section>
+                <footer class="modal-container-footer">
+                    <button class="button is-ghost">Decline</button>
+                    <button class="button is-primary" type="submit">Accept</button>
+                </footer>
             </div>
-            <div class="choice-btn">
-                <button type="submit">Submit</button>
-                <button type="button">Cancel</button>
-            </div>
-        </form>
+        </article>
     </div>
-</div>
+</form>
 
 {{-- THUMBNAIL MODAL --}}
-<div id="ThumbnailModal" class="modal">
-    <div class="modal-content">
-        <span id="closeThumbnailModal" class="close">&times;</span>
-        <form class="form" method="POST" action="{{ route('a.SaveThumbnail') }}" enctype="multipart/form-data">
-            @csrf
-            <input type="hidden" id="product_id" name="product_id">
-            <div class="inner-content">
-                <div id="ThumbnailContent">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+<form class="form" method="POST" action="{{ route('a.SaveThumbnail') }}" enctype="multipart/form-data">
+    @csrf
+    <div id="ThumbnailModal" class="modal">
+        <article class="modal-container">
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            aria-hidden="true">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
+                        </svg>
+                        Set as Thumbnail
+                    </h1>
+                    <div id="closeThumbnailModal" class="icon-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                        </svg>
+                    </div>
+                </header>
+                <section class="modal-container-body rtf">
                     {{-- CONTENT --}}
-                </div>
+                    <input type="hidden" id="product_id" name="product_id">
+                    <div class="inner-content">
+                        <div id="ThumbnailContent">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            {{-- CONTENT JS --}}
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-container-footer">
+                    <button class="button is-ghost" onclick="closeModal()">Decline</button>
+                    <button class="button is-primary" type="submit">Accept</button>
+                </footer>
             </div>
-            <div class="choice-btn">
-                <button type="submit">Submit</button>
-                <button>Cancel</button>
-            </div>
-        </form>
+        </article>
     </div>
-</div>
+</form>
 
 
 <script src="{{ asset('js/admin/product/product-gallery.js') }}"></script>
