@@ -1,0 +1,374 @@
+/* PRODUCT DETAILS */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.product-details .product-name,
+.product-details .product-description {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.product-details .title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-details input[type="text"] {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.product-details input[type="text"]:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+.product-details textarea {
+    resize: vertical;
+    min-height: 80px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.product-details textarea:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+.product-details textarea {
+    overflow-y: auto;
+}
+/* END */
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 38px;
+    padding: 0 32px;
+    border-radius: 8px;
+    border: 1px solid #d1d1d1;
+    font-size: 14px;
+}
+
+.sign {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Position helpers */
+.prefix .sign { left: 10px; }
+.suffix .sign { right: 10px; }
+
+/* Padding helpers */
+.prefix input { padding-left: 28px; }
+.suffix input { padding-right: 28px; }
+
+
+
+/* --------------------------- */
+/* SKU container */
+.sku {
+    position: relative;
+    display: flex;
+    flex-direction: column; 
+    gap: 6px; 
+    margin-bottom: 16px;
+}
+
+.sku input[type="text"] {
+    width: 100%;
+    height: 38px;
+    padding: 0 36px 0 12px;
+    font-size: 14px;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.sku input[type="text"]:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+.sku .right-icon {
+    position: absolute;
+    top: 70%;
+    right: 10px;
+    transform: translateY(-50%); /* vertically center inside input */
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sku .right-icon .icon {
+    width: 16px;
+    height: 16px;
+    color: #888;
+    transition: 0.2s ease;
+}
+
+.sku .right-icon:hover .icon {
+    color: #000;
+}
+
+.sku .title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+/* END */
+
+
+/* COLOR DROPDOWN */
+.color-choices {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+
+padding: 8px 12px;
+border-radius: 8px;
+background: transparent;      
+pointer-events: none;        
+}
+
+.color-choices .color-name {
+font-size: 14px;
+font-weight: 500;
+color: #333;
+}
+
+.color-choices .color-code {
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.color-choices .color-code img {
+width: 25px;
+height: 25px;
+object-fit: cover;
+border-radius: 4px;
+border: 1px solid #ddd;
+}
+/* END */
+
+
+
+
+
+/* CATEGORIES */
+/* Base styles for the product categories container */
+
+
+/* Individual category section */
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Title for each category */
+.title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 10px
+}
+
+/* Tag input container: flex layout to position tags and button */
+.tag-input {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* Allow tags to wrap on smaller screens */
+    gap: 8px; /* Space between tags */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    position: relative; /* For absolute positioning of dropdown */
+    min-height: 40px; /* Ensure minimum height */
+}
+
+/* Individual tags */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    color: #333;
+    position: relative;
+}
+
+/* Tag value text */
+.tagInput-value {
+    flex: 1;
+}
+
+/* Remove button for tags */
+.remove {
+    cursor: pointer;
+    color: #999;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.remove:hover {
+    color: #f00; /* Red on hover for better UX */
+}
+
+/* Dropdown button: positioned on the right */
+.right-icon {
+    margin-left: auto; /* Push to the right */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.right-icon:hover {
+    background-color: #f0f0f0;
+}
+
+/* Icon inside the button */
+.icon {
+    transition: transform 0.2s; /* For potential rotation on toggle */
+}
+
+/* Dropdown menu: hidden by default, positioned below the button */
+.right-icon-dropdown {
+    display: none; /* Toggle with JS */
+    position: absolute;
+    top: 100%; /* Below the tag-input */
+    right: 0;
+    width: 200px; /* Fixed width; adjust as needed */
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    max-height: 200px; /* Limit height with scroll */
+    overflow-y: auto;
+}
+
+.right-icon-dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.right-icon-dropdown li {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.right-icon-dropdown li:hover {
+    background-color: #f5f5f5;
+}
+
+.right-icon-dropdown li:last-child {
+    border-bottom: none;
+}
+
+/* Conditional sections (e.g., prices container): hidden by default */
+.ifHasColor,
+.ifHasMaterial {
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .product-categories {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .tag-input {
+        padding: 8px;
+        gap: 6px;
+    }
+    
+    .tag {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    .right-icon-dropdown {
+        width: 100%; /* Full width on small screens */
+        right: auto;
+        left: 0;
+    }
+    
+    .title {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-categories {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .tag-input {
+        flex-direction: column; /* Stack tags vertically if needed */
+        align-items: flex-start;
+    }
+    
+    .right-icon {
+        align-self: flex-end; /* Keep button on right */
+    }
+    
+    .right-icon-dropdown {
+        width: 100%;
+    }
+}

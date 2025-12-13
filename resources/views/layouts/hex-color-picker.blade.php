@@ -295,15 +295,30 @@
     function updateUI() {
         const [r, g, b] = hsvToRgb(state.h, state.s, state.v);
         const hex = rgbToHex(r, g, b);
+
         swatch.style.background = `rgba(${r},${g},${b},${state.a})`;
         hexInput.value = hex;
+
+        const finalColorInput = document.querySelector('#final_color');
+
+        // ⛔ Don't update hex if image mode is active
+        if (finalColorInput) {
+            finalColorInput.value = hex;
+        } else if (document.isImageMode !== true) {
+            finalColorInput.value = hex;
+        }
+
+        // Also update hidden hex field if exists
+
         sVal.textContent = Math.round(state.s * 100) + '%';
         vVal.textContent = Math.round(state.v * 100) + '%';
         satSlider.value = Math.round(state.s * 100);
         valSlider.value = Math.round(state.v * 100);
 
-        updateSlidersBackground(); // <-- add this
+        updateSlidersBackground();
     }
+
+
 
 
     function pickColorFromCanvas(clientX, clientY) {

@@ -1,337 +1,97 @@
+<link rel="stylesheet" href="{{ asset('css/modal.css') }}">
+<link rel="stylesheet" href="{{ asset('css/products/allproduct.css') }}">
 @php
     use App\Models\t_addproduct;
+    use App\Models\Category\Section\Products_Color;
+    use App\Models\Category\Section\Products_Material;
+    use App\Models\Category\Section\Products_Slug;
+    use App\Models\Category\Section\Products_Type;
+    use App\Models\Category\Section\Products_Room;
+    use Illuminate\Support\Facades\Storage;
+    use App\Models\Inventory;
 
     // Fetch all products
     $products = t_addproduct::all();
+    $colors = Products_Color::all();
+    $materials = Products_Material::all();
+    $slugs = Products_Slug::all();
+    $types = Products_Type::all();
+    $rooms = Products_Room::all();
 @endphp
-<style>
-    /* Modal overlay */
-    .modal {
-        display: none;
-        /* Hidden by default */
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        /* semi-transparent overlay */
-        overflow-x: auto;
-    }
 
-    /* Modal box */
-    .modal-content {
-        background-color: #fff;
-        margin: 10% auto;
-        /* Center vertically and horizontally */
-        padding: 20px;
-        border-radius: 5px;
-        width: 80%;
-        max-width: 100%;
-        position: relative;
-        overflow-x: auto;
-    }
 
-    /* Close button */
-    .close {
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        font-size: 24px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .table-container {
-        max-height: 400px;
-        overflow-y: auto;
-    }
-
-    table textarea {
-        width: 100%;
-        min-height: 40px;
-        resize: vertical;
-        /* allow user to expand the field */
-        white-space: normal;
-        /* allow text wrapping */
-        word-wrap: break-word;
-        /* break long words */
-        overflow-wrap: break-word;
-    }
-
-    /* COLOR MODAL */
-    /* COLOR MODAL styles */
-    #colorModal .modal-content {
-        max-width: 500px;
-        width: 90%;
-    }
-
-    .color-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    #saveColorBtn {
-        padding: 8px 15px;
-        background: #4CAF50;
-        border: none;
-        color: white;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-
-    #colorModal {
-        overflow-x: auto;
-    }
-
-    .modal-content-color-picker {
-        background-color: #fff;
-        margin: 10% auto;
-        /* Center vertically and horizontally */
-        padding: 20px;
-        border-radius: 5px;
-        width: 500px;
-        height: 700px;
-        position: relative;
-        overflow-x: auto;
-    }
-
-    #saveColorBtn:hover {
-        background: #449d48;
-    }
-</style>
-
+{{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
+{{-- <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
+<a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
+<a href="{{ route('a.dropzone') }}">DROP ZONE</a> --}}
+{{-- <a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
+<a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
+<a href="{{ route('a.addType') }}">ADD TYPE</a>
+<a href="{{ route('a.addRoom') }}">ADD ROOM</a> --}}
+{{-- <a href="{{ route('a.ProductList') }}">PROD</a> --}}
 
 <!-- Trigger Button -->
-<button class="open-modal">Open Modal</button>
-
-<!-- Modal -->
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <span id="closeModal" class="close">&times;</span>
-        <h2>Products</h2>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Id</th>
-                        <th>Code</th>
-                        <th>Name</th>
-                        <th>Description</th>
-                        <th>Based Price</th>
-                        <th>Color</th>
-                        <th>Material</th>
-                        <th>DELETE</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($products as $product)
-                        <tr>
-                            <td>{{ $product->id }}</td>
-                            <td>{{ $product->code }}</td>
-                            <td>
-                                <textarea class="name" placeholder="name"></textarea>
-                            </td>
-                            <td>
-                                <textarea class="description" placeholder="description"></textarea>
-                            </td>
-                            <td><input type="number" placeholder="0.00"></td>
-                            <td><button class="Add-color" id="add-color">Add Color</button></td>
-                            <td><button class="Add-material" id="add-material">Add Material</button></td>
-                            <td>{{ $product->materials }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-
-
-        <form action="{{ route('a.allproducts') }}" method="POST">
-            @csrf
-            <button name="submit" id="addRowBtn" class="Add-Row">Add Row</button>
-        </form>
-    </div>
-</div>
-
-<!-- COLOR MODAL -->
-<div id="colorModal" class="modal">
-    <div class="modal-content-color-picker">
-        <span id="closeColorModal" class="close">&times;</span>
-        <h2>Add Color</h2>
-
-        <div class="color-wrapper">
-            <label>Color Name</label>
-            <input type="text" id="colorName" placeholder="e.g. Red">
-
-            <button class="hex-color-picker" id="hex-color-picker">HEX COLOR PICKER</button>
-            <button class="upload-image" id="upload-image">UPLOAD IMAGE</button>
-
-            <div class="color-picker-show" style="display: none">
-                @include('layouts.hex-color-picker')
+<button id="open-modal">Add Product</button>
+<!-- AddModal -->
+<form id="DropZoneForm" method="POST" action="{{ route('a.storeColors') }}" enctype="multipart/form-data">
+    @csrf
+    <div id="AddProductModal" class="modal">
+        <article class="modal-container">
+            <div class="modal-left">
+                <header class="modal-container-header-left">
+                    <h1 class="modal-container-title-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-images" viewBox="0 0 16 16">
+                            <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
+                            <path
+                                d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z" />
+                        </svg>
+                        PRODUCT IMAGE
+                    </h1>
+                </header>
+                <section class="modal-container-body-left">
+                    <h6 class="title">PRODUCT IMAGE</h6>
+                    @include('layouts.reusable.dropzone')
+                    <hr>
+                    <h1 class="modal-container-title-left">
+                        PRODUCT DETAILS
+                    </h1>
+                    <hr>
+                    {{-- PRODUCT DETAILS --}}
+                    @include('layouts.dashboard.all-products.productdetails')
+                </section>
             </div>
-
-            <!-- Dropzone CSS -->
-            <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
-
-            <div class="upload-image-show" style="display: none;">
-                <form action="/upload" class="dropzone" id="myDropzone"></form>
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+                        </svg>
+                        MANAGE STOCK
+                    </h1>
+                    <div id="closeAddProductModal" class="icon-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                        </svg>
+                    </div>
+                </header>
+                <section class="modal-container-body rtf">
+                    {{-- CONTENT --}}
+                    @include('layouts.dashboard.all-products.managestocks')
+                </section>
+                <footer class="modal-container-footer">
+                    <button class="button is-ghost">Cancel</button>
+                    <button class="button is-primary" type="submit">Submit</button>
+                </footer>
             </div>
-
-            <!-- Dropzone CSS -->
-            <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
-
-            <!-- Dropzone JS -->
-            <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
-
-            <script>
-                // Disable automatic discovery
-                Dropzone.autoDiscover = false;
-
-                // Initialize Dropzone
-                const myDropzone = new Dropzone("#myDropzone", {
-                    url: "/upload",
-                    maxFiles: 1, // Only 1 file allowed
-                    acceptedFiles: "image/*", // Only images
-                    addRemoveLinks: true, // Show remove link
-                    dictDefaultMessage: "Drag & drop an image here or click to upload",
-                    dictRemoveFile: "Remove",
-                    dictInvalidFileType: "Only image files are allowed!"
-                });
-
-                // Optional: handle success
-                myDropzone.on("success", function(file, response) {
-                    console.log("File uploaded successfully:", response);
-                });
-
-                // Optional: remove previous file if a new one is added
-                myDropzone.on("addedfile", function(file) {
-                    if (myDropzone.files.length > 1) {
-                        myDropzone.removeFile(myDropzone.files[0]);
-                    }
-                });
-            </script>
-            <style>
-                /* Container style */
-                .upload-image-show {
-                    width: 300px;
-                    margin: 20px auto;
-                }
-
-                /* Dropzone styling */
-                #myDropzone {
-                    border: 2px dashed #4A90E2;
-                    border-radius: 10px;
-                    background: #f9f9f9;
-                    padding: 20px;
-                    text-align: center;
-                    font-family: Arial, sans-serif;
-                    cursor: pointer;
-                    transition: border-color 0.3s, background-color 0.3s;
-                }
-
-                #myDropzone:hover {
-                    border-color: #357ABD;
-                    background-color: #f0f8ff;
-                }
-
-                /* Preview styling */
-                .dropzone .dz-preview {
-                    margin: 10px auto;
-                    max-width: 80%;
-                }
-
-                .dropzone .dz-image img {
-                    max-width: 100%;
-                    border-radius: 5px;
-                }
-
-                /* Remove link styling */
-                .dropzone .dz-remove {
-                    color: #FF4D4F;
-                    cursor: pointer;
-                    text-decoration: underline;
-                    font-size: 12px;
-                }
-
-                .dropzone .dz-remove:hover {
-                    color: #d9363e;
-                }
-            </style>
-
-            <!-- Dropzone JS -->
-            <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
-
-            <button id="saveColorBtn">Save Color</button>
-        </div>
+        </article>
     </div>
-</div>
+</form>
 
+@include('layouts.dashboard.all-products.product-list')
 
-<script>
-    const openBtn = document.querySelector('.open-modal');
-    const modal = document.getElementById('modal');
-    const closeBtn = document.getElementById('closeModal');
-    const addRowBtn = document.getElementById('addRowBtn');
-    const tbody = document.getElementById('product-tbody');
-
-    const AddColor = document.getElementById('add-color');
-    const AddMaterial = document.getElementById('add-material');
-
-    const AddColorClass = document.querySelector('.Add-color');
-    const AddMaterialClass = document.querySelector('.Add-material');
-
-    const HexColorPicker = document.querySelector('.hex-color-picker');
-    const UploadImage = document.querySelector('.upload-image');
-
-    const ShowHexColorPicker = document.querySelector('.color-picker-show');
-    const ShowUploadImage = document.querySelector('.upload-image-show');
-
-
-    // Define the HTML content for each option
-
-    // Event listeners
-    HexColorPicker.addEventListener('click', () => {
-        ShowUploadImage.style.display = 'none';
-        ShowHexColorPicker.style.display = 'block';
-    });
-
-    UploadImage.addEventListener('click', () => {
-        ShowHexColorPicker.style.display = 'none';
-        ShowUploadImage.style.display = 'block';
-    });
-
-    // Open modal
-    openBtn.addEventListener('click', () => {
-        modal.style.display = 'block';
-    });
-
-    // Close modal
-    closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-    });
-
-    //Open color modal
-    AddColor.addEventListener('click', () => {
-        // Code to open color modal
-        AddColorClass.classList.add('active');
-    });
-
-    const colorModal = document.getElementById('colorModal');
-    const closeColorModal = document.getElementById('closeColorModal');
-
-    // Open color modal for ANY Add Color button
-    document.querySelectorAll('.Add-color').forEach(button => {
-        button.addEventListener('click', function() {
-            colorModal.style.display = 'block';
-        });
-    });
-
-    // Close color modal
-    closeColorModal.addEventListener('click', () => {
-        colorModal.style.display = 'none';
-    });
-</script>
+<script src="{{ asset('js/admin/products.js') }}"></script>

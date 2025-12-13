@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers\Users\Admin;
 use App\Models\t_addproduct;
+use App\Models\Category\Section\Products_Color;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\QueryException;
 
 class DashboardController extends Controller
 {
     public function allproducts()
     {
         return view('users_admin\navigations\allproducts');
-    }
-
-    public function addproducts()
-    {
-        return view('users_admin\navigations\addproducts');
     }
 
     public function productreviews()
@@ -28,21 +28,46 @@ class DashboardController extends Controller
         return view('users_admin\navigations\productgallery');
     }
 
-    public function Getallproducts(Request $request)
+    // CONTENT
+
+    // LAYOUTS REMOVE LATER
+    public function addColor()
     {
-        // Handle the POST request logic here
-        // For example, you can retrieve form data using $request->input('field_name');
+        return view('layouts\dashboard\add-color');
+    }
 
-        //just to create one row
-        $id = null;
-        $code = Uuid::uuid_create();
-        t_addproduct::create([
-            'id' => $id,
-            'code' => $code
-        ]);
+    public function dropZone(){
+        return view ('layouts\reusable\dropzone');
+    }
 
+    public function hexPicker()
+    {
+        return view('layouts\hex-color-picker');
+    }
 
-        // Return a response or redirect as needed
-        return redirect()->route('a.allproducts')->with('success', 'Form submitted successfully!');
+    public function addMaterial()
+    {
+        return view('layouts\dashboard\add-material');
+    }
+
+    public function addSlug()
+    {
+        return view('layouts\dashboard\add-slug');
+    }
+    public function addType()
+    {
+        return view('layouts\dashboard\add-type');
+    }
+    public function addRoom()
+    {
+        return view('layouts\dashboard\add-room');
+    }
+
+    public function Modal (){
+        return view ('layouts.reusable.modal');
+    }
+
+    public function ProductList(){
+        return view('users_admin.contents.productgallery');
     }
 }

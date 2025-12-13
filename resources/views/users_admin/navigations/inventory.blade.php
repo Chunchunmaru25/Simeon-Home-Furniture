@@ -22,6 +22,5 @@
 
 @section('card-container')
     {{-- EDITABLE --}}
-    @include('users_admin/contents/addproducts')
+    @include('users_admin.contents.inventory')
 @endsection
-<script src="{{ asset('js/main.js') }}"></script>

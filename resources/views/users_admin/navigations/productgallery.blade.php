@@ -22,4 +22,5 @@
 
 @section('card-container')
     {{-- EDITABLE --}}
+    @include('users_admin\contents\productgallery')
 @endsection

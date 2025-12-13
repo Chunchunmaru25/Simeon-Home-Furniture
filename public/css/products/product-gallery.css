@@ -1,0 +1,189 @@
+
+    .gallery-section {
+        margin: 40px 0;
+        padding: 20px 0;
+    }
+
+    .gallery-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .gallery-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(0, 0, 0, 0.10);
+        margin: 20px 0 30px;
+    }
+
+    .gallery-outer {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .g-nav {
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        user-select: none;
+        flex: 0 0 auto;
+    }
+
+    .g-nav:active {
+        transform: scale(.98);
+    }
+
+    .g-prev {
+        margin-left: 4px;
+    }
+
+    .g-next {
+        margin-right: 4px;
+    }
+
+    .gallery-list {
+        display: flex;
+        gap: 16px;
+        padding: 12px;
+        margin: 0;
+        list-style: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+
+        flex: 1 1 auto;
+        align-items: center;
+        background: transparent;
+    }
+
+    .gallery-list::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .gallery-list::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: 10px;
+    }
+
+    .gallery-list::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.12);
+        border-radius: 10px;
+    }
+
+    .gallery-item {
+        position: relative;
+        min-width: 200px;
+        height: 140px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex: 0 0 auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        background: #f6f6f6;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .item-action {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 8px;
+        justify-content: center;
+        align-content: center;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        padding: 10px;
+        transition: opacity .18s ease;
+        border-radius: 10px;
+    }
+
+    .gallery-item.show-actions .item-action {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .item-action button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: #fff;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: transform 0.2s ease, fill 0.2s ease;
+    }
+
+    .item-action button.danger:hover {
+        transform: scale(1.1);
+        background-color: red;
+    }
+
+    .item-action button.warning:hover {
+        transform: scale(1.1);
+        background-color: green;
+    }
+
+    .item-action button.success:hover {
+        transform: scale(1.1);
+        background-color: yellow;
+    }
+
+    .item-action svg {
+        display: block;
+        margin: 0 auto;
+        width: 32px;
+        height: 32px;
+        fill: white;
+        cursor: pointer;
+        transition: transform 0.2s ease, fill 0.2s ease;
+    }
+
+    .item-action svg#danger:hover {
+        transform: scale(1.2);
+        fill: red;
+    }
+
+    .item-action svg#success:hover {
+        transform: scale(1.2);
+        fill: green;
+    }
+
+    .item-action svg#warning:hover {
+        transform: scale(1.2);
+        fill: orange;
+    }
+
+
+    @media (max-width: 700px) {
+        .gallery-item {
+            min-width: 150px;
+            height: 120px;
+        }
+
+        .item-action {
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 6px;
+            padding: 6px;
+        }
+    }

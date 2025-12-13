@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('product_id')->primary(); 
             $table->string('name');
             $table->text('description')->nullable();
+            $table->boolean('display')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

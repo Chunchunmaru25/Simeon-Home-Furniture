@@ -13,15 +13,26 @@ return new class extends Migration
     {
         Schema::create('t_addproducts', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique()->nullable();
+            $table->string('code')->nullable();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2)->nullable();
-            $table->string('colors')->nullable();
-            $table->binary('color_image')->nullable();
-            $table->string('color_image_path')->nullable();
-            $table->string('materials')->nullable();
-            $table->decimal('additional_price', 10, 2)->nullable();
+
+            $table->unsignedBigInteger('colors_code')->nullable();
+            $table->foreign('colors_code')->references('id')->on('products_colors')->onDelete('cascade');
+
+
+            $table->unsignedBigInteger('materials_code')->nullable();
+            $table->foreign('materials_code')->references('id')->on('products_materials')->onDelete('cascade');
+
+            $table->unsignedBigInteger('slugs_code')->nullable();
+            $table->foreign('slugs_code')->references('id')->on('products_slugs')->onDelete('cascade');
+
+            $table->unsignedBigInteger('types_code')->nullable();
+            $table->foreign('types_code')->references('id')->on('products_types')->onDelete('cascade');
+
+            $table->unsignedBigInteger('rooms_code')->nullable();
+            $table->foreign('rooms_code')->references('id')->on('products_rooms')->onDelete('cascade');
             
             $table->timestamps();
         });
