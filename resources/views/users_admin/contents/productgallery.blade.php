@@ -20,6 +20,7 @@
         @endphp
         <div class="gallery-title">Name: {{ $product->name }}</div>
         <div class="gallery-title">Description: {{ $product->description }}</div>
+        <div class="gallery-title">Id: {{ $decryptId }}</div>
         <div class="gallery-outer">
             <button class="g-nav g-prev" aria-label="Scroll left">‹</button>
 

@@ -39,9 +39,6 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ADD NEW PRODUCT
             route::post('/SaveNewProduct', [InsertController::class, 'SaveNewProduct'])->name('SaveNewProduct');
 
-            // testing
-            route::post('/storeColors', [InsertController::class,'storeColors'])->name('storeColors');
-
             // GALLERY PRODUCT
             route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage'); //DROPZONE IMAGE
             route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail'); //SAVE THUMBNAIL
@@ -57,6 +54,8 @@ Route::middleware(['ip.restrict'])->group(function () {
             Route::get('/add-room', [DashboardController::class, 'addRoom'])->name('addRoom');
             Route::get('/modal-test', [DashboardController::class, 'Modal'])->name('Modal');
             Route::get('/product-list', [DashboardController::class, 'ProductList'])->name('ProductList');
+            Route::get('/try-page', [DashboardController::class, 'TryPage'])->name('TryPage');
+            Route::post('/openai/send', [DashboardController::class, 'sendPrompt'])->name('sendPrompt');
             
             
             //removable - for modals

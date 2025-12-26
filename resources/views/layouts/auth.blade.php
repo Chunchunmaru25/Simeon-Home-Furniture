@@ -28,8 +28,10 @@
                         <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                     <span>or use your email for registration</span>
-                    <input type="text" placeholder="Firstname" name="firstname" required />
-                    <input type="text" placeholder="Lastname" name="lastname" required />
+                    <input type="text" placeholder="Firstname" name="firstname" required
+                        style="text-transform: capitalize" />
+                    <input type="text" placeholder="Lastname" name="lastname" required
+                        style="text-transform: capitalize" />
                     <input type="email" placeholder="Email" name="email" required />
                     <input type="password" placeholder="Password" name="password" required />
                     <input type="password" placeholder="ConfirmPassword" name="password_confirmation" required />

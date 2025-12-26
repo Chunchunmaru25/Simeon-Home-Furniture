@@ -4,6 +4,7 @@
 <!-- Dropzone JS -->
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
+<link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
 <style>
     .upload-image-show {
         width: 100%;
@@ -90,21 +91,11 @@
     const hexCode_hidden = document.getElementById('hexCode_hidden');
 
     hex_color_picker.addEventListener('click', () => {
-        color_picker_show.style.display = 'block';
-        upload_image_show.style.display = 'none';
-
-        if (myDropzone) {
-            myDropzone.removeAllFiles(true);
-            uploadedFile = null;
-        }
+        color_picker_show.style.display = color_picker_show.style.display === 'none' ? 'block' : 'none';
     });
-    upload_image_btn.addEventListener('click', () => {
-        upload_image_show.style.display = 'block';
-        color_picker_show.style.display = 'none';
 
-        isImageMode = true;
-        hex_color.value = "";
-        document.getElementById('hexCode_hidden').value = "";
+    upload_image_btn.addEventListener('click', () => {
+        upload_image_show.style.display = upload_image_show.style.display === 'none' ? 'block' : 'none';
     });
 </script>
 
@@ -137,7 +128,6 @@
     });
 
     document.getElementById("AddColorForm").addEventListener("submit", function(e) {
-
         let colorName = document.getElementById("colorName").value.trim();
         let finalColorValue = document.getElementById("final_color")?.value || "";
 

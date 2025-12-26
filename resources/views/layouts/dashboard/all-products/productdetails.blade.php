@@ -1,18 +1,30 @@
+@if (session('alert'))
+    <script>
+        alert(`{{ session('alert') }}`);
+    </script>
+@endif
+
+@if (session('OpenAddProductModal'))
+    <script>
+        document.getElementById('AddProductModal').style.display = 'block';
+    </script>
+@endif
+
 <div class="product-details">
     <div class="product-name">
-        <h6 class="title">Product Name</h6>
-        <input type="text" name="product-name">
+        <h6 class="title">Product Name <span class="required-inputs" style="color: red">*</span></h6>
+        <input type="text" name="product_name" required>
     </div>
     <div class="product-description">
-        <h6 class="title">Product Description</h6>
-        <textarea name="product-description" id=""></textarea>
+        <h6 class="title">Product Description <span class="required-inputs" style="color: red">*</span></h6>
+        <textarea name="product_description" required></textarea>
     </div>
 </div>
 
 <div class="product-categories">
 
     <div class="categories">
-        <h6 class="title">Product Color</h6>
+        <h6 class="title">Product Color <span class="required-inputs" style="color: red">*</span></h6>
         <div class="tag-input" id="color-tag-input">
             <span id="colorDropdownBtn" class="right-icon" style="cursor:pointer;">
                 <svg class="icon" width="16" height="16" viewBox="0 0 16 16"
@@ -71,7 +83,7 @@
 
 
     <div class="categories">
-        <h6 class="title">Product Material</h6>
+        <h6 class="title">Product Material <span class="required-inputs" style="color: red">*</span></h6>
         <div class="tag-input" id="material-tag-input">
             <span id="materialDropdownBtn" class="right-icon" style="cursor:pointer;">
                 <svg class="icon" width="16" height="16" viewBox="0 0 16 16"
@@ -99,7 +111,7 @@
 
 
     <div class="categories">
-        <h6 class="title">Product Slug</h6>
+        <h6 class="title">Product Slug <span class="required-inputs" style="color: red">*</span></h6>
         <div class="tag-input" id="slug-tag-input">
             <span id="slugDropdownBtn" class="right-icon" style="cursor:pointer;">
                 <svg class="icon" width="16" height="16" viewBox="0 0 16 16"
@@ -120,7 +132,7 @@
     </div>
 
     <div class="categories">
-        <h6 class="title">Product Type</h6>
+        <h6 class="title">Product Type <span class="required-inputs" style="color: red">*</span></h6>
         <div class="tag-input" id="type-tag-input">
             <span id="typeDropdownBtn" class="right-icon" style="cursor:pointer;">
                 <svg class="icon" width="16" height="16" viewBox="0 0 16 16"
@@ -141,7 +153,7 @@
     </div>
 
     <div class="categories">
-        <h6 class="title">Product Room</h6>
+        <h6 class="title">Product Room <span class="required-inputs" style="color: red">*</span></h6>
         <div class="tag-input" id="room-tag-input">
             <span id="roomDropdownBtn" class="right-icon" style="cursor:pointer;">
                 <svg class="icon" width="16" height="16" viewBox="0 0 16 16"

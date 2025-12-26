@@ -21,19 +21,20 @@
 
 
 {{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
-{{-- <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
-<a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
+{{-- <a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
 <a href="{{ route('a.dropzone') }}">DROP ZONE</a> --}}
-{{-- <a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
+<a href="{{ route('a.addcolor') }}">ADD COLOR</a>
+<a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
 <a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
 <a href="{{ route('a.addType') }}">ADD TYPE</a>
-<a href="{{ route('a.addRoom') }}">ADD ROOM</a> --}}
+<a href="{{ route('a.addRoom') }}">ADD ROOM</a>
 {{-- <a href="{{ route('a.ProductList') }}">PROD</a> --}}
+{{-- <a href="{{ route('a.TryPage') }}">TRY PAGE</a> --}}
 
 <!-- Trigger Button -->
 <button id="open-modal">Add Product</button>
 <!-- AddModal -->
-<form id="DropZoneForm" method="POST" action="{{ route('a.storeColors') }}" enctype="multipart/form-data">
+<form id="DropZoneForm" method="POST" action="{{ route('a.SaveNewProduct') }}" enctype="multipart/form-data">
     @csrf
     <div id="AddProductModal" class="modal">
         <article class="modal-container">
@@ -50,7 +51,7 @@
                     </h1>
                 </header>
                 <section class="modal-container-body-left">
-                    <h6 class="title">PRODUCT IMAGE</h6>
+                    <h6 class="title">PRODUCT IMAGE <span class="required-inputs" style="color: red">*</span></h6>
                     @include('layouts.reusable.dropzone')
                     <hr>
                     <h1 class="modal-container-title-left">

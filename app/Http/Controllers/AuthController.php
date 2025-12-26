@@ -26,7 +26,7 @@ class AuthController extends Controller
     }
 
     public function DiffUser(){
-         Auth::logout();
+        Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();
 

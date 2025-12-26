@@ -6,17 +6,25 @@ use App\Http\Controllers\Users\Client\ClientController;
 use App\Http\Middleware\IsActive;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\UserEventController;
+use App\Http\Controllers\Users\Admin\DashboardController;
+use App\Http\Controllers\Users\Admin\InsertController;
+use App\Http\Controllers\Users\Admin\InsertImageController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\RestrictByIP;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Shop\ShopController;
+use App\Http\Controllers\Error\Error;
+use Symfony\Component\HttpKernel\Controller\ErrorController;
 
+// SHOP ROUTES
+Route::middleware([])->group(function () {
+    Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 
-// Route::middleware(['auth'])->group(function () {
-//     Route::get('/client/profile', [ClientController::class, 'profile'])->name('client.profile.index');
-
-//      Route::prefix('profile')->name('profile.')->group(function () {
-//         Route::get('/profile-edit', [ProfileController::class, 'ProfileEdit'])->name('profile.edit');
-//         Route::post('/profile/image-update', [ProfileController::class, 'updateProfileImage'])->name('profile.image.update');
-//     });
-    
-//     // Route::post('/profile/image/upload', [ProfileController::class, 'uploadImage'])->name('profile.image.upload');
-
-// })->name('profile.profile');
-
+     Route::prefix('shop')->name('shop.')->group(function () {
+        Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
+        Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
+        Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
+    });
+})->name('shop.shop');

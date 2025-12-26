@@ -24,6 +24,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Validator;
+use Intervention\Image\Facades\Image;
 
 use function Symfony\Component\Translation\t;
 
@@ -77,8 +79,7 @@ class InsertController extends Controller
         if ($image) {
             if ($image->getSize() > 64 * 1024) {
                 return back()
-                    ->with('error', 'Image is too large. Max 64kb.')
-                    ->with('openColorModal', true);
+                    ->with('error', 'Image is too large. Max 64kb.');
             }
             $imageName = (string) Str::uuid() . '.' . $image->getClientOriginalExtension();
             $imageData = file_get_contents($image);
@@ -173,38 +174,35 @@ class InsertController extends Controller
     }
 
         // ADD NEW PRODUCT ->>>>>> ADDING NEW CATEGORY ITEMS
-
     public function SaveNewProduct(Request $request){
-        // $request->validate([
-        //     'images'              => 'required|array',
-        //     'images.*'            => 'image|mimes:jpg,jpeg,png,webp',
-        //     'product-id'          => 'required|string|max:255',
-        //     'product-description' => 'required|string',
-        //     'price'       => 'required|array',           // price must be an array
-        //     'price.*'     => 'required|numeric|min:0',   // each price element
-        //     'color-code'  => 'required|array',           // color-code must be an array
-        //     'color-code.*'=> 'required|string',
-        //     'color-name'  => 'required|array',           // color-name must be an array
-        //     'color-name.*'=> 'required|string',
-        // ]);
+            $validator = Validator::make($request->all(), [    
+            // IMAGES
+            'images'   => 'required|array|min:1|max:5',
+            'images.*' => 'required|image|mimes:jpeg,png,jpg,webp',
 
-        
-    }
- public function storeColors(Request $request)
-    {
-        // Step 1: Validate the form data
-        $request->validate([
             // COLORS
             'color-code' => 'required|array|min:1',
-            'color-code.*' => 'required|integer|exists:products_colors,id', // Ensure color IDs exist
+            'color-code.*' => 'required|integer|exists:products_colors,id',
             'price' => 'nullable|array',
             'price.*' => 'nullable|numeric|min:0',
 
             // MATERIAL
             'material-code' => 'required|array|min:1',
-            'material-code.*' => 'required|integer|exists:products_materials,id', // Ensure color IDs exist
+            'material-code.*' => 'required|integer|exists:products_materials,id',
             'Materialprice' => 'nullable|array',
             'Materialprice.*' => 'nullable|numeric|min:0',
+
+            // SLUGS
+            'slug-code' => 'required|array|min:1',
+            'slug-code.*' => 'required|integer|exists:products_slugs,id',
+
+            // TYPE
+            'type-code' => 'required|array|min:1',
+            'type-code.*' => 'required|integer|exists:products_types,id',
+
+            // ROOM
+            'room-code' => 'required|array|min:1',
+            'room-code.*' => 'required|integer|exists:products_rooms,id',
         ], [
             // COLORS
             'color-code.required' => 'Please select at least one color.',
@@ -217,35 +215,111 @@ class InsertController extends Controller
             'material-code.*.exists' => 'One or more selected materials do not exist.',
             'Materialprice.*.numeric' => 'Prices must be numbers.',
             'Materialprice.*.min' => 'Prices cannot be negative.',
-        ]);
-        // Step 2: Generate a unique product ID
-        $generatedProductId = $this->generateUniqueProductId();
-        $encryptedProductId = Crypt::encryptString($generatedProductId);
 
-        // Step 3: Save the product with the generated ID (only the ID for now)
-        $product = Product::create([
-            'product_id' => $encryptedProductId, // Encrypt and save
-            'name' => 'hehehe',
-            // Add other product fields here if needed (e.g., 'name' => $request->input('name'))
+            // SLUGS
+            'slug-code.required' => 'Please select at least one Slug.',
+            'slug-code.*.exists' => 'One or more selected slugs do not exist.',
+
+            // TYPE
+            'type-code.required' => 'Please select at least one Type.',
+            'type-code.*.exists' => 'One or more selected types do not exist.',
+
+            // ROOM
+            'room-code.required' => 'Please select at least one Room.',
+            'room-code.*.exists' => 'One or more selected room do not exist.',
         ]);
-        // Step 4: Get the validated data
-        $colorCodes = $request->input('color-code'); // Array of color IDs, e.g., [1, 2]
-        $prices = $request->input('price', []); // Prices keyed by ID, e.g., [1 => 30]
-        $success = true;
-        // Step 5: Save each color to 'pivots_colors'
-        foreach ($colorCodes as $colorId) {
-            $additionalPrice = $prices[$colorId] ?? null; // Get price for this color ID
-            $SavePivotColor = Pivot_Color::create([
-                'product_id' => $encryptedProductId, // Plain ID for the pivot
-                'colors_code' => $colorId, // The ID from the array
-                'additional_price' => $additionalPrice, // The price entered in HTML
-            ]);
-            if(!$SavePivotColor){
-                $success = false;
-            }
+        if ($validator->fails()) {
+            $errors =  $validator->errors()->first();
+            return back()->with('alert', $errors)->with('OpenAddProductModal', true);
         }
-        // Step 6: Redirect with success
-        return redirect()->back()->with('success', 'Product and colors saved successfully! Product ID: ' . $generatedProductId);
+
+        $generatedProductId = $request->GeneratedSKU;
+        $encryptedProductId = Crypt::encryptString($generatedProductId);
+        $success = true;
+
+        $product = Product::create([
+            'product_id' => $encryptedProductId, 
+            'name' => $request->product_name,
+            'description' => $request->product_description,
+        ]);
+        if($product){
+            $colorCodes = $request->input('color-code');
+            $prices = $request->input('price', []);
+            foreach ($colorCodes as $colorId) {
+                $additionalPrice = $prices[$colorId] ?? null; 
+                $SavePivotColor = Pivot_Color::create([
+                    'product_id' => $encryptedProductId, 
+                    'colors_code' => $colorId,
+                    'additional_price' => $additionalPrice,
+                ]);
+                if(!$SavePivotColor){
+                    $success = false;}
+            }
+            $MaterialCodes = $request->input('material-code');
+            $Materialprices = $request->input('Materialprice', []);
+            foreach ($MaterialCodes as $MaterialCode) {
+                $MaterialPrice = $Materialprices[$MaterialCode] ?? null; 
+                $SavePivotMaterial = Pivot_Material::create([
+                    'product_id' => $encryptedProductId, 
+                    'materials_code' => $MaterialCode,
+                    'additional_price' => $MaterialPrice,
+                ]);
+                if(!$SavePivotMaterial){
+                    $success = false;}
+            }
+            $SlugsCodes = $request->input('slug-code');
+            foreach ($SlugsCodes as $SlugsCode) {
+                $SavePivotSlug = Pivot_Slug::create([
+                    'product_id' => $encryptedProductId, 
+                    'slugs_code' => $SlugsCode,
+                ]);
+                if(!$SavePivotSlug){
+                    $success = false;}
+            }
+            $TypeCodes = $request->input('type-code');
+            foreach ($TypeCodes as $TypeCode) {
+                $SavePivotType = Pivot_Type::create([
+                    'product_id'  => $encryptedProductId,
+                    'types_code'  => $TypeCode,
+                ]);
+
+                if (!$SavePivotType) {
+                    $success = false;
+                }
+            }
+            $RoomCodes = $request->input('room-code');
+            foreach ($RoomCodes as $RoomCode) {
+                $SavePivotRoom = Pivot_Room::create([
+                    'product_id' => $encryptedProductId,
+                    'rooms_code' => $RoomCode,
+                ]);
+
+                if (!$SavePivotRoom) {
+                    $success = false;
+                }
+            }
+        }else{
+             return redirect()->back()->with('error', 'Saving Product Error');
+        }
+
+        
+        if($success == true){
+            try {
+                foreach ($request->file('images') as $image) {
+                    $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)
+                                . '_' . time() . '_' . uniqid()
+                                . '.' . $image->getClientOriginalExtension();
+
+                    $image->storeAs('product_list/' . $generatedProductId, $filename, 'public');
+                }
+
+            return redirect()->back()->with('success', 'Product saved successfully!');
+
+            } catch (\Exception $e) {
+                return back()->with('error', 'Product saved, image error ' . $e->getMessage());
+            }
+        }else{
+            return redirect()->back()->with('error', 'Invalid input!');
+        }
     }
-    
 }

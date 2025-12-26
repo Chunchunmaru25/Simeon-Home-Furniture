@@ -1,4 +1,4 @@
-// OPEN MODAL
+// ==================================================OPEN MODAL======================================================= //
 const openModal = document.getElementById('open-modal');
 const closeAddProductModal = document.getElementById('closeAddProductModal');
 const AddProductModal = document.getElementById('AddProductModal');
@@ -11,8 +11,10 @@ closeAddProductModal.addEventListener('click', () => {
     AddProductModal.style.display = 'none';
 
 });
+// ==================================================OPEN MODAL======================================================= //
 
-// GENERATE SKU
+
+// ==================================================GENERATE SKU======================================================= //
 function generateSKU() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let sku = '';
@@ -30,8 +32,10 @@ skuInput.value = generateSKU();
 generateBtn.addEventListener('click', () => {
     skuInput.value = generateSKU();
 });
+// ==================================================GENERATE SKU======================================================= //
 
-// PRICE DISCOUNT CALCULATOR
+
+// ==================================================CALCULATE DISCOUNT======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
 
     const priceInput = document.getElementById('priceInput');
@@ -54,7 +58,6 @@ document.addEventListener('DOMContentLoaded', function () {
         totalInput.value = total.toFixed(2);
     }
 
-    // Live recomputation
     priceInput.addEventListener('input', function () {
         allowNumbers(this);
         compute();
@@ -66,8 +69,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+// ==================================================CALCULATE DISCOUNT======================================================= //
 
-// ADD PRODUCT MODAL COLOR
+// ==================================================COLOR======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
     const tagInput = document.getElementById('color-tag-input');
     const dropdownBtn = document.getElementById('colorDropdownBtn');
@@ -75,7 +79,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const ifHasColor = document.getElementById('color-ifHasColor');
     const pricesContainer = document.getElementById('color-prices-container');
 
-    // Function to update prices based on tags
     function updatePrices() {
         const tags = tagInput.querySelectorAll('.tag');
         if (tags.length > 0) {
@@ -97,15 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Initialize prices on load
     updatePrices();
 
-    // Toggle dropdown on button click
     dropdownBtn.addEventListener('click', function () {
         dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
     });
 
-    // Add tag from dropdown selection
     dropdown.addEventListener('click', function (e) {
         if (e.target.closest('li')) {
             const li = e.target.closest('li');
@@ -141,7 +141,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Remove tag on click
     tagInput.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();
@@ -149,16 +148,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Close dropdown if clicked outside
     document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.style.display = 'none';
         }
     });
 });
+// ==================================================COLOR======================================================= //
 
-
-// ADD PRODUCT MODAL MATERIAL
+// ==================================================MATERIAL======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
     const tagInput = document.getElementById('material-tag-input');
     const dropdownBtn = document.getElementById('materialDropdownBtn');
@@ -166,7 +164,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const ifHasMaterial = document.getElementById('ifHasMaterial');
     const pricesContainer = document.getElementById('Material-prices-container');
 
-    // Function to update prices based on tags
     function updatePrices() {
         const tags = tagInput.querySelectorAll('.tag');
         if (tags.length > 0) {
@@ -188,15 +185,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Initialize prices on load
     updatePrices();
 
-    // Toggle dropdown on button click
     dropdownBtn.addEventListener('click', function () {
         dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
     });
 
-    // Add tag from dropdown selection
     dropdown.addEventListener('click', function (e) {
         if (e.target.tagName === 'LI') {
             const newMaterialId = e.target.getAttribute('data-material');
@@ -220,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="remove">&times;</span>
                 `;
                 tagInput.insertBefore(newTag, dropdownBtn);
-                dropdown.style.display = 'none'; // Hide dropdown after adding
+                dropdown.style.display = 'none';
                 updatePrices();
             } else {
                 alert('Material already added.');
@@ -228,7 +222,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Remove tag on click
     tagInput.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();
@@ -236,26 +229,24 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Close dropdown if clicked outside
     document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.style.display = 'none';
         }
     });
 });
+// ==================================================MATERIAL======================================================= //
 
-// ADD PRODUCT MODAL SLUG
+// ==================================================SLUG======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
     const tagInput = document.getElementById('slug-tag-input');
     const dropdownBtn = document.getElementById('slugDropdownBtn');
     const dropdown = document.getElementById('slug-dropdown');
 
-    // Toggle dropdown on button click
     dropdownBtn.addEventListener('click', function () {
         dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
     });
 
-    // Add tag from dropdown selection
     dropdown.addEventListener('click', function (e) {
         if (e.target.tagName === 'LI') {
             const newSlugId = e.target.getAttribute('data-slug');
@@ -279,41 +270,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="remove">&times;</span>
                 `;
                 tagInput.insertBefore(newTag, dropdownBtn);
-                dropdown.style.display = 'none'; // Hide dropdown after adding
+                dropdown.style.display = 'none';
             } else {
                 alert('Slug already added.');
             }
         }
     });
 
-    // Remove tag on click
     tagInput.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();
         }
     });
 
-    // Close dropdown if clicked outside
     document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.style.display = 'none';
         }
     });
 });
+// ==================================================SLUG======================================================= //
 
-
-// ADD PRODUCT MODAL TYPE
+// ==================================================TYPE======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
     const tagInput = document.getElementById('type-tag-input');
     const dropdownBtn = document.getElementById('typeDropdownBtn');
     const dropdown = document.getElementById('type-dropdown');
 
-    // Toggle dropdown on button click
     dropdownBtn.addEventListener('click', function () {
         dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
     });
 
-    // Add tag from dropdown selection
     dropdown.addEventListener('click', function (e) {
         if (e.target.tagName === 'LI') {
             const newTypeId = e.target.getAttribute('data-type');
@@ -337,41 +324,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="remove">&times;</span>
                 `;
                 tagInput.insertBefore(newTag, dropdownBtn);
-                dropdown.style.display = 'none'; // Hide dropdown after adding
+                dropdown.style.display = 'none';
             } else {
                 alert('Type already added.');
             }
         }
     });
 
-    // Remove tag on click
     tagInput.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();
         }
     });
 
-    // Close dropdown if clicked outside
     document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.style.display = 'none';
         }
     });
 });
+// ==================================================TYPE======================================================= //
 
-
-// ADD PRODUCT MODAL ROOM
+// ==================================================ROOM======================================================= //
 document.addEventListener('DOMContentLoaded', function () {
     const tagInput = document.getElementById('room-tag-input');
     const dropdownBtn = document.getElementById('roomDropdownBtn');
     const dropdown = document.getElementById('room-dropdown');
 
-    // Toggle dropdown on button click
     dropdownBtn.addEventListener('click', function () {
         dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
     });
 
-    // Add tag from dropdown selection
     dropdown.addEventListener('click', function (e) {
         if (e.target.tagName === 'LI') {
             const newRoomId = e.target.getAttribute('data-room');
@@ -395,24 +378,45 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="remove">&times;</span>
                 `;
                 tagInput.insertBefore(newTag, dropdownBtn);
-                dropdown.style.display = 'none'; // Hide dropdown after adding
+                dropdown.style.display = 'none';
             } else {
                 alert('Room already added.');
             }
         }
     });
 
-    // Remove tag on click
     tagInput.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();
         }
     });
 
-    // Close dropdown if clicked outside
     document.addEventListener('click', function (e) {
         if (!dropdownBtn.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.style.display = 'none';
         }
     });
 });
+// ==================================================ROOM======================================================= //
+
+// ==================================================TEXT FORMAT======================================================= //
+function formatText(value) {
+    value = value.replace(/([.!?])(?=[^\s])/g, '$1 ');
+
+    value = value.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, match =>
+        match.toUpperCase()
+    );
+
+    return value;
+}
+
+document.querySelectorAll(
+    'input[name="product_name"], textarea[name="product_description"]'
+).forEach(field => {
+    field.addEventListener('input', function () {
+        const pos = this.selectionStart;
+        this.value = formatText(this.value);
+        this.setSelectionRange(pos, pos);
+    });
+});
+// ==================================================TEXT FORMAT======================================================= //

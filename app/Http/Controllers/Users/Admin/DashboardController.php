@@ -10,6 +10,9 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\QueryException;
+use OpenAI\Laravel\Facades\OpenAI;
+use Illuminate\Support\Facades\Cache;
+use OpenAI\Exceptions\ErrorException; 
 
 class DashboardController extends Controller
 {
@@ -69,5 +72,34 @@ class DashboardController extends Controller
 
     public function ProductList(){
         return view('users_admin.contents.productgallery');
+    }
+
+    public function TryPage() {
+        return view('trypage');
+    }
+
+        public function sendPrompt(Request $request)
+    {
+        $request->validate([
+            'prompt' => 'required|string|max:1000',
+        ]);
+
+        try {
+            // Call OpenAI via the Laravel OpenAI facade
+            $response = OpenAI::chat()->create([
+                'model' => 'gpt-4.1-mini',
+                'messages' => [
+                    ['role' => 'user', 'content' => $request->prompt]
+                ],
+            ]);
+
+            $reply = $response->choices[0]->message->content;
+
+        } catch (ErrorException $e) {
+            // Handle rate limit or other API errors
+            $reply = "⚠️ OpenAI API rate limit exceeded. Please wait a few minutes and try again.";
+        }
+
+        return response()->json(['reply' => $reply]);
     }
 }

@@ -6,13 +6,20 @@ use App\Http\Controllers\Users\Client\ClientController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserEventController;
 use App\Http\Controllers\Shop\ShopController;
 use App\Http\Controllers\Error\Error;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// LOCAL STORAGE USER EVENTS MIGRATION ROUTE
+Route::middleware('auth')->post('/user-events', [UserEventController::class, 'store']);
+Route::post('/ifUserlogged', [UserEventController::class, 'loggedInUsers'])->middleware('auth');
+
+
+Route::get('/testing', function () {
+    return view('trypage');
+})->name('testing.page');
+
 
 Route::get('/', [AuthController::class, 'welcome'])->name('welcome.index');
 
@@ -21,30 +28,12 @@ Route::get('/dashboard', function () {
     $user = Auth::user();
 
     if ($user->role === 'Client') {
-        return redirect()->route('welcome.index');
+        return redirect()->route('welcome.index')->with('just_logged_in', true);
     }
     else{
         return redirect()->route('diffuser.logout');
     }
 })->middleware(['auth'])->name('dashboard.dashboard');
-
-
-// JUMP HANDLER ROUTE
-Route::get('/jump-handler', function () {
-    return view('components.returnback-js');
-})->name('jump.handler');
-
-
-// SHOP ROUTES
-Route::middleware([])->group(function () {
-    Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
-
-     Route::prefix('shop')->name('shop.')->group(function () {
-        Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
-        Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
-        Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
-    });
-})->name('shop.shop');
 
 
 // ERROR ROUTES
@@ -61,7 +50,11 @@ Route::middleware([])->group(function () {
         route::get('/d-logout', [AuthController::class, 'DiffUser'])->name('diffuser.logout');
 })->name('logout');
 
-// PROFILE ROUTES
+
+Route::fallback(function () {
+    return redirect()->route('error.404');
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
 
@@ -71,18 +64,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 })->name('profile.profile');
 
-
-// Route::middleware('auth')->group(function () {
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-// });
-// route:: get('/darkmode', function () {
-//     return view('components/darkmode');
-// })->name('darkmode.darkmode');
-
-Route::fallback(function () {
-    return redirect()->route('error.404');
-});
+// JUMP HANDLER ROUTE
+Route::get('/jump-handler', function () {
+    return view('components.returnback-js');
+})->name('jump.handler');
 
 require __DIR__.'/auth.php';

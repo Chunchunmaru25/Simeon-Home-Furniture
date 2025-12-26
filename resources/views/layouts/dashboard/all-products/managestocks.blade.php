@@ -28,7 +28,7 @@
 
 <div class="sku">
     <h6 class="title">STOCK KEEPING UNIT</h6>
-    <input type="text" id="skuInput" value="" readonly>
+    <input type="text" id="skuInput" name="GeneratedSKU" value="" readonly required>
     <span class="right-icon" id="generateSKUBtn" style="cursor:pointer;">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
             viewBox="0 0 16 16">
