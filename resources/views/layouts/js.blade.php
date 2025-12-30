@@ -93,3 +93,4 @@
         }
     </script>
     <script src="{{ asset('js\admin\cookie.js') }}"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>

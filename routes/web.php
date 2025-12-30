@@ -17,9 +17,12 @@ Route::post('/ifUserlogged', [UserEventController::class, 'loggedInUsers'])->mid
 
 
 Route::get('/testing', function () {
-    return view('trypage');
+    return view('testingpage');
 })->name('testing.page');
 
+Route::get('/try', function () {
+    return view('trypage');
+})->name('try.page');
 
 Route::get('/', [AuthController::class, 'welcome'])->name('welcome.index');
 

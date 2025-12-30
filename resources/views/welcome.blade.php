@@ -19,12 +19,6 @@
 </head>
 
 <body>
-    <div class="first">
-        <a href="/productA" class="track-behavior"
-            data-product="eyJpdiI6IlNGWlFQR3pDNmFGSDZlQjRLL0ZlUFE9PSIsInZhbHVlIjoidHl6QTgwd09KamxkUzdqNis1SEJxZz09IiwibWFjIjoiODk5Njg5YWJhMjFmMWNhYjllOTZiN2Y0YWVmOTJjMjkwNzBiM2ViZjk3MWRkNWY4OTY4ZDFjMDBmYjM5NjE0ZSIsInRhZyI6IiJ9"
-            data-action="add-to-favorite" data-weight="1">Product
-            A</a>
-    </div>
     @include('layouts.additional-sessions')
 
     <!-- Page Preloder -->
