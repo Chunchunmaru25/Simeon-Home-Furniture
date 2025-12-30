@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ModelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Users\Admin\AdminController;
 use App\Http\Controllers\Users\Client\ClientController;
@@ -22,9 +23,16 @@ use Symfony\Component\HttpKernel\Controller\ErrorController;
 Route::middleware([])->group(function () {
     Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 
-     Route::prefix('shop')->name('shop.')->group(function () {
+    Route::prefix('shop')->name('shop.')->group(function () {
         Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
         Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
         Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
     });
 })->name('shop.shop');
+
+// MODEL ROUTES
+Route::middleware([])->group(function () {
+    Route::prefix('model')->name('model.')->group(function () {
+        Route::get('/view', [ModelController::class, 'view'])->name('view');
+    });
+})->name('model.model');
