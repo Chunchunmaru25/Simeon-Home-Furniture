@@ -1,260 +1,308 @@
-        .model-view-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            box-sizing: border-box;
-        }
+/* container */
+model-viewer {
+    background-color: #eee;
+    overflow-x: hidden;
+}
 
-        .model-box {
-            width: 100%;
-            max-width: 800px;
-            height: 70vh;
-            border: 2px solid #ccc;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 16px;
-            position: relative;
-            /* For absolute positioning of AR button */
-        }
+.model-view-container {
+    position: relative;
+    width: 100%;
+    height: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
 
-        #dimension-demo {
-            width: 100%;
-            height: 100%;
-        }
+.model-box {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+}
 
-        #controls {
-            position: static;
-            max-width: 400px;
-            width: 100%;
-            transform: unset;
-            pointer-events: auto;
-            z-index: 100;
-            font-size: 0.8em;
-            padding: 0.3rem;
-        }
+#dimension-demo {
+    width: 100%;
+    height: 100%;
+}
 
-        .dot {
-            display: none;
-        }
+.dimensionLineContainer {
+    pointer-events: none;
+    display: block;
+}
 
-        .glass {
-            background: rgba(255, 255, 255, 0.37);
-            backdrop-filter: blur(8px) contrast(0.89) saturate(1.27);
-            -webkit-backdrop-filter: blur(8px) contrast(0.89) saturate(1.27);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 0.3rem;
-            border-radius: 0.5rem;
-        }
+.dimensionLine {
+    stroke: #16a5e6;
+    stroke-width: 1;
+    stroke-dasharray: 1;
+}
 
-        .dim {
-            border-radius: 4px;
-            border: none;
-            box-sizing: border-box;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-            color: rgba(0, 0, 0, 0.8);
-            display: block;
-            font-family: Futura, Helvetica Neue, sans-serif;
-            font-size: 0.8em;
-            font-weight: 700;
-            max-width: 128px;
-            overflow-wrap: break-word;
-            padding: 0.3em 0.5em;
-            position: absolute;
-            width: max-content;
-            height: max-content;
-            transform: translate3d(-50%, -50%, 0);
-            pointer-events: none;
-            --min-hotspot-opacity: 0;
-        }
+:not(:defined)>* {
+    display: none;
+}
 
-        @media only screen and (max-width: 800px) {
-            .container {
-                height: auto;
-                min-height: 100vh;
-                padding: 8px;
-            }
+.dot {
+    display: none;
+}
+    .hide {
+        display: none !important;
+        /* Or visibility: hidden; if you prefer */
+    }
 
-            .model-box {
-                height: 50vh;
-                margin-bottom: 8px;
-            }
+@media only screen and (max-width: 800px) {
+    .model-view-container {
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+    }
 
-            .dim {
-                font-size: 2.4vw;
-            }
+    .model-box {
+        height: 50vh;
+        margin-bottom: 8px;
+    }
 
-            #controls {
-                font-size: 1em;
-            }
+    .dim {
+        font-size: 2.4vw;
+    }
 
-            /* Adjust AR button for smaller screens */
-            button[slot="ar-button"] {
-                top: 8px;
-                right: 8px;
-                font-size: 0.8em;
-                padding: 0.5em;
-            }
-        }
+    button[slot="ar-button"] {
+        bottom: 140px;
+        font-size: 0.8em;
+        padding: 0.5em;
+    }
+}
+/* Controls container */
+#controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
 
-        .dimensionLineContainer {
-            pointer-events: none;
-            display: block;
-        }
+    font-size: 0.85em;
+    padding: 0.5rem;
+    box-sizing: border-box;
+}
 
-        .dimensionLine {
-            stroke: #16a5e6;
-            stroke-width: 1;
-            stroke-dasharray: 1;
-        }
+/* Control row */
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+}
 
-        .hide {
-            display: none;
-        }
+/* Label takes remaining space */
+.label {
+    flex: 1;
+    white-space: nowrap;
+}
 
-        /* This keeps child nodes hidden while the element loads */
-        :not(:defined)>* {
-            display: none;
-        }
+/* Inputs spacing */
+input[type="checkbox"],
+input[type="range"],
+input.number {
+    margin-left: 0.4rem;
+}
 
-        .number {
-            width: 40px;
-        }
+/* Full-width row (button) */
+.full-width {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+.question-mark {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-left: 6px;
+}
 
-        /* AR Button Styling - using the Google style from the second example */
-        #ar-button {
-            background-repeat: no-repeat;
-            background-size: 20px 20px;
-            background-position: 12px 50%;
-            background-color: #fff;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            white-space: nowrap;
-            bottom: 132px;
-            padding: 0px 16px 0px 40px;
-            font-family: Roboto Regular, Helvetica Neue, sans-serif;
-            font-size: 14px;
-            color: #4285f4;
-            height: 36px;
-            line-height: 36px;
-            border-radius: 18px;
-            border: 1px solid #DADCE0;
-        }
+.info {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 101;
 
-        #ar-button:active {
-            background-color: #E8EAED;
-        }
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    padding: 0.4em 0.6em;
 
-        #ar-button:focus {
-            outline: none;
-        }
+    font-size: 0.75em;
+    font-weight: 600;
+    max-width: 180px;
+    white-space: normal;
+}
 
-        #ar-button:focus-visible {
-            outline: 1px solid #4285f4;
-        }
+.hidden {
+    display: none;
+}
+@media (max-width: 800px) {
+    #controls {
+        grid-template-columns: 1fr; /* ✅ ONLY change */
+        font-size: 1em;
+    }
+}
+@media (max-width: 600px) {
+    #controls {
+        font-size: 0.95em;
+    }
+}
 
-        @keyframes circle {
-            from {
-                transform: translateX(-50%) rotate(0deg) translateX(50px) rotate(0deg);
-            }
 
-            to {
-                transform: translateX(-50%) rotate(360deg) translateX(50px) rotate(-360deg);
-            }
-        }
-
-        @keyframes elongate {
-            from {
-                transform: translateX(100px);
-            }
-
-            to {
-                transform: translateX(-100px);
-            }
-        }
-
-        model-viewer>#ar-prompt {
-            position: absolute;
-            left: 50%;
-            bottom: 175px;
-            animation: elongate 2s infinite ease-in-out alternate;
-            display: none;
-        }
-
-        model-viewer[ar-status="session-started"]>#ar-prompt {
-            display: block;
-        }
-
-        model-viewer>#ar-prompt>img {
-            animation: circle 4s linear infinite;
-        }
-
-        model-viewer>#ar-failure {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            bottom: 175px;
-            display: none;
-        }
-
-        model-viewer[ar-tracking="not-tracking"]>#ar-failure {
-            display: block;
-        }
-
-        .my-slider {
+/* AR Button */
+#ar-button {
     position: absolute;
     left: 50%;
-    bottom: 16px;
+    bottom: 24px;
     transform: translateX(-50%);
-    width: auto;
-    text-align: center;
-    overflow: hidden;
-    z-index: 10;
-}
+    z-index: 20;
 
-.my-slides {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-}
-
-.my-slide {
-    scroll-snap-align: start;
-    flex-shrink: 0;
-    width: 100px;
-    height: 100px;
-    background-size: contain;
     background-repeat: no-repeat;
-    background-position: center;
+    background-size: 20px 20px;
+    background-position: 12px 50%;
     background-color: #fff;
-    margin-right: 10px;
-    border-radius: 10px;
-    border: none;
-    display: flex;
+
+    padding: 0 16px 0 40px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 18px;
+    border: 1px solid #DADCE0;
+
+    font-family: Roboto, Helvetica Neue, sans-serif;
+    font-size: 14px;
+    color: #4285f4;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
-.my-slide.selected {
-    border: 2px solid #4285f4;
+#ar-button:active {
+    background-color: #E8EAED;
 }
 
-.my-slide:focus {
+#ar-button:focus {
     outline: none;
 }
 
-.my-slide:focus-visible {
+#ar-button:focus-visible {
     outline: 1px solid #4285f4;
 }
 
+/* MODEL VIEWER */
+@media (max-width: 600px) {
+    #ar-button {
+        top: 12px;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
 
-        model-viewer {
-            background-color: #eee;
-            overflow-x: hidden;
-        }
+@keyframes circle {
+    from {
+        transform: translateX(-50%) rotate(0deg) translateX(50px) rotate(0deg);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(360deg) translateX(50px) rotate(-360deg);
+    }
+}
+
+@keyframes elongate {
+    from {
+        transform: translateX(100px);
+    }
+
+    to {
+        transform: translateX(-100px);
+    }
+}
+
+/* SLIDER */
+.my-slider {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.my-slides {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, 100px);
+    gap: 10px;
+    max-height: calc(6 * 100px + 5 * 10px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.my-slide {
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.my-slide.selected {
+    border-color: #4285f4;
+}
+
+@media (max-width: 1023px) {
+    .my-slides {
+        grid-template-rows: repeat(4, 90px);
+        max-height: calc(4 * 90px + 3 * 10px);
+    }
+
+    .my-slide {
+        width: 90px;
+        height: 90px;
+    }
+}
+@media only screen and (max-width: 800px) {
+    .my-slider {
+        right: 8px;
+        bottom: 8px;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 120px;
+    }
+}
+@media (max-width: 600px) {
+    .my-slider {
+        left: 50%;
+        top: auto;
+        bottom: 12px;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+    }
+
+    .my-slides {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        padding-bottom: 6px;
+    }
+
+    .my-slide {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+    }
+}

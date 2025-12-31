@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth-modal.css') }}">
     <link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/btn.css') }}">
 
 
     {{-- AOS --}}
