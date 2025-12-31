@@ -7,7 +7,7 @@ model-viewer {
 .model-view-container {
     position: relative;
     width: 100%;
-    height: 1000px;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -38,9 +38,10 @@ model-viewer {
 }
 
 .dimensionLine {
-    stroke: #16a5e6;
+    stroke: #0a06f7;
     stroke-width: 1;
-    stroke-dasharray: 1;
+    stroke-dasharray: 10;
+    opacity: 0.8;
 }
 
 :not(:defined)>* {
@@ -269,16 +270,6 @@ input.number {
     .my-slide {
         width: 90px;
         height: 90px;
-    }
-}
-@media only screen and (max-width: 800px) {
-    .my-slider {
-        right: 8px;
-        bottom: 8px;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 120px;
     }
 }
 @media (max-width: 600px) {

@@ -119,7 +119,7 @@
 
         {{-- TOGGLE SLIDER --}}
         <div class="control-item">
-            <span class="label">Show Slider</span>
+            <span class="label">Show Buttons</span>
             <input type="checkbox" id="toggle-slider" checked="true">
             <img class="question-mark forHideSlider" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
                 alt="question mark">

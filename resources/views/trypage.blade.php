@@ -1,24 +1,62 @@
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <link rel="stylesheet" href="{{ asset('css/ARModel.css') }}">
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text breadcrumb-margin">
+                    <h4>Shopping Cart</h4>
+                    <div class="breadcrumb__links">
+                        <a href="./index.html">Home</a>
+                        <a href="./shop.html">Shop</a>
+                        <span>Shopping Cart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
 <div class="model-view-container">
     <div class="model-box">
-        <model-viewer id="dimension-demo" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"
+        <model-viewer id="dimension-demo" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"
             camera-orbit="-30deg auto auto" max-camera-orbit="auto 100deg auto" shadow-intensity="1" shadow-softness="1"
             camera-controls touch-action="pan-y" interpolation-decay="200" interaction-prompt="none"
-            src="{{ asset('images/3d/chair.glb') }}" poster="{{ asset('images/3d/thumbs/chair.jpg') }}"
-            ar-placement="floor" alt="A 3D model">
-            <button slot="ar-button" id="ar-button"
-                style="background-image: url('{{ asset('images/svg/view.svg') }}');">
+            src="{{ asset('images/3d/chair.glb') }}" ar-placement="floor" alt="A 3D model">
+            <button slot="ar-button" id="ar-button" style="background-image: url('{{ asset('images/gif/eye.gif') }}');">
                 View in your space
             </button>
 
-            <div id="ar-prompt">
-                <img src="{{ asset('images/assets/banner-bed.jpg') }}">
-            </div>
+            <script>
+                //MODELS
+                const models = {
+                    chair: {
+                        src: "{{ asset('images/3d/chair.glb') }}",
+                        poster: "{{ asset('images/3d/thumbs/chair.jpg') }}"
+                    },
+                    office_chair: {
+                        src: "{{ asset('images/3d/office_chair.glb') }}",
+                        poster: "{{ asset('images/3d/thumbs/office_chair.jpg') }}"
+                    },
+                    FuturisticBuildings: {
+                        src: "{{ asset('images/3d/FuturisticBuildings.glb') }}",
+                        poster: "{{ asset('images/3d/thumbs/futuristic_buildings.jpg') }}"
+                    }
+                };
 
-            <button id="ar-failure">
-                AR is not tracking!
-            </button>
+                window.switchSrc = (element, name) => {
+                    modelViewer.src = models[name].src;
+                    modelViewer.poster = models[name].poster;
+
+                    const slides = document.querySelectorAll(".my-slide");
+                    slides.forEach((el) => el.classList.remove("selected"));
+                    element.classList.add("selected");
+                };
+                document.querySelector(".my-slider").addEventListener('beforexrselect', (ev) => {
+                    ev.preventDefault();
+                });
+            </script>
 
             <div class="my-slider" id="my-slider">
                 <div class="my-slides">
@@ -57,40 +95,115 @@
         </model-viewer>
     </div>
     <div id="controls" class="dim glass">
-        <br>
-        <label for="show-dimensions">Show Dimensions:</label>
-        <input id="show-dimensions" type="checkbox" checked="true"><br>
-        <label for='camera-orbit-toggle'>Camera Orbit:</label>
-        <input id="camera-orbit-toggle" type="checkbox"><br>
-        <label for="toggle-slider">Hide Slider</label>
-        <input type="checkbox" id="toggle-slider"><br>
-        <label for="neutral-lighting">Neutral Lighting:</label>
-        <input type="checkbox" id="neutral-lighting" checked>
+        {{-- SHOW DIMENSIONS --}}
+        <div class="control-item">
+            <span class="label">Show Dimensions:</span>
+            <input id="show-dimensions" type="checkbox" checked="true">
+            <img class="question-mark forDimension" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Show or hide the dimensions of the model.
+            </div>
+        </div>
 
+        {{-- CAMERA ORBIT --}}
+        <div class="control-item">
+            <span class="label">Camera Orbit:</span>
+            <input id="camera-orbit-toggle" type="checkbox" checked="true">
+            <img class="question-mark forCameraOrbit" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Enable or disable automatic camera orbiting around the model.
+            </div>
+        </div>
 
-        <div id="shadow-controls">
-            <label for="shadow-intensity">Shadow Intensity: <span id="intensity-value">1</span></label>
+        {{-- TOGGLE SLIDER --}}
+        <div class="control-item">
+            <span class="label">Show Slider</span>
+            <input type="checkbox" id="toggle-slider" checked="true">
+            <img class="question-mark forHideSlider" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Toggle the visibility of the model selection slider and AR button.
+            </div>
+        </div>
+
+        {{-- NEUTRAL LIGHTING --}}
+        <div class="control-item">
+            <span class="label">Neutral Lighting:</span>
+            <input type="checkbox" id="neutral-lighting" checked>
+            <img class="question-mark forNeutralLighting" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Enable neutral lighting without environment reflections.
+            </div>
+        </div>
+
+        {{-- SHADOW CONTROLS --}}
+        <div class="control-item">
+            <span class="label">Shadow Intensity: <!--<span id="intensity-value">1</span>--></span>
+            <input id="shadow-intensity-input" value="1" size="3" class="number">
             <input type="range" id="shadow-intensity" min="0" max="10" step="0.1"
                 value="1">
-            <br>
-            <label for="shadow-softness">Shadow Softness: <span id="softness-value">1</span></label>
+            <img class="question-mark forShadowIntensity" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Adjust the intensity of the shadows cast by the model.
+            </div>
+        </div>
+
+        <div class="control-item">
+            <span class="label">Shadow Softness: <!--<span id="softness-value">1</span>--></span>
+            <input id="shadow-softness-input" value="1" size="3" class="number">
             <input type="range" id="shadow-softness" min="0" max="10" step="0.1"
                 value="1">
+            <img class="question-mark forShadowSoftness" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Adjust the softness of the shadows cast by the model.
+            </div>
         </div>
 
-        <div>Width (cm): <input id="width" value="100" size="3" class="number"> <input type="range"
-                id="width-slider" min="10" max="500" step="1" value="100">
+        {{-- DIMENSION CONTROLS --}}
+        <div class="control-item">
+            <span class="label">Width (cm):</span>
+            <input id="width" value="100" size="3" class="number">
+            <input type="range" id="width-slider" min="10" max="500" step="1" value="100">
+            <img class="question-mark forWidth" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Set the width of the model in centimeters.
+            </div>
         </div>
-        <div>Height (cm): <input id="height" value="100" size="3" class="number"> <input type="range"
-                id="height-slider" min="10" max="500" step="1" value="100">
+
+        <div class="control-item">
+            <span class="label">Height (cm):</span>
+            <input id="height" value="100" size="3" class="number">
+            <input type="range" id="height-slider" min="10" max="500" step="1" value="100">
+            <img class="question-mark forHeight" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Set the height of the model in centimeters.
+            </div>
         </div>
-        <div>Length (cm): <input id="length" value="100" size="3" class="number"> <input type="range"
-                id="length-slider" min="10" max="500" step="1" value="100">
+
+        <div class="control-item">
+            <span class="label">Length (cm):</span>
+            <input id="length" value="100" size="3" class="number">
+            <input type="range" id="length-slider" min="10" max="500" step="1" value="100">
+            <img class="question-mark forLength" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+                alt="question mark">
+            <div class="info hidden">
+                Set the length of the model in centimeters.
+            </div>
         </div>
-        <button id="frame">Update Framing</button>
+
+        <div class="control-item full-width" style="justify-content: space-around;">
+            <button id="frame" class="frame btn-primary">Update Framing</button>
+            <button id="reset" class="frame btn-warning">Reset Framing</button>
+        </div>
     </div>
 </div>
-
 <script type="module">
     const modelViewer = document.querySelector('#dimension-demo');
     const checkbox = document.querySelector('#show-dimensions');
@@ -101,8 +214,24 @@
     const heightSlider = document.querySelector('#height-slider');
     const lengthSlider = document.querySelector('#length-slider');
     const frame = document.querySelector('#frame');
+    const reset = document.querySelector('#reset');
 
-    const dimElements = [...modelViewer.querySelectorAll('button'), modelViewer.querySelector('#dimLines')];
+    // Shadow controls
+    const shadowIntensityInput = document.querySelector('#shadow-intensity-input');
+    const shadowIntensityRange = document.querySelector('#shadow-intensity');
+    const shadowSoftnessInput = document.querySelector('#shadow-softness-input');
+    const shadowSoftnessRange = document.querySelector('#shadow-softness');
+
+    // Other controls
+    const cameraOrbitCheckbox = document.querySelector('#camera-orbit-toggle');
+    const toggleSliderCheckbox = document.querySelector('#toggle-slider');
+    const neutralLightingCheckbox = document.querySelector('#neutral-lighting');
+
+    const dimElements = [
+        ...modelViewer.querySelectorAll(
+            'button[slot^="hotspot-"]'),
+        modelViewer.querySelector('#dimLines')
+    ];
 
     function setVisibility(visible) {
         dimElements.forEach((element) => {
@@ -154,6 +283,7 @@
 
     let baseSize = null;
     let baseCenter = null;
+    let initialWidth, initialHeight, initialLength;
 
     const updateScale = () => {
         const width = parseFloat(widthInput.value);
@@ -251,6 +381,33 @@
         modelViewer.updateFraming();
     });
 
+    // Shadow intensity controls
+    shadowIntensityInput.addEventListener('input', () => {
+        shadowIntensityRange.value = shadowIntensityInput.value;
+        modelViewer.shadowIntensity = parseFloat(shadowIntensityInput.value);
+        document.querySelector('#intensity-value').textContent = shadowIntensityInput.value;
+    });
+
+    shadowIntensityRange.addEventListener('input', () => {
+        shadowIntensityInput.value = shadowIntensityRange.value;
+        modelViewer.shadowIntensity = parseFloat(shadowIntensityRange.value);
+        document.querySelector('#intensity-value').textContent = shadowIntensityRange.value;
+    });
+
+    // Shadow softness controls
+    shadowSoftnessInput.addEventListener('input', () => {
+        shadowSoftnessRange.value = shadowSoftnessInput.value;
+        modelViewer.shadowSoftness = parseFloat(shadowSoftnessInput.value);
+        document.querySelector('#softness-value').textContent = shadowSoftnessInput.value;
+    });
+
+    shadowSoftnessRange.addEventListener('input', () => {
+        shadowSoftnessInput.value = shadowSoftnessRange.value;
+        modelViewer.shadowSoftness = parseFloat(shadowSoftnessRange.value);
+        document.querySelector('#softness-value').textContent = shadowSoftnessRange.value;
+    });
+
+    // Dimension controls
     widthInput.addEventListener('input', () => {
         widthSlider.value = widthInput.value;
         updateScale();
@@ -277,12 +434,45 @@
         updateScale();
     });
 
+    // Reset button functionality
+    reset.addEventListener('click', () => {
+        // Reset dimensions to initial values
+        widthInput.value = initialWidth;
+        heightInput.value = initialHeight;
+        lengthInput.value = initialLength;
+        widthSlider.value = initialWidth;
+        heightSlider.value = initialHeight;
+        lengthSlider.value = initialLength;
+        updateScale();
+
+        // Reset shadow controls
+        shadowIntensityInput.value = '1';
+        shadowIntensityRange.value = '1';
+        modelViewer.shadowIntensity = 1;
+        document.querySelector('#intensity-value').textContent = '1';
+
+        shadowSoftnessInput.value = '1';
+        shadowSoftnessRange.value = '1';
+        modelViewer.shadowSoftness = 1;
+        document.querySelector('#softness-value').textContent = '1';
+
+        // Reset checkboxes to default (checked)
+        checkbox.checked = true;
+        setVisibility(true);
+        cameraOrbitCheckbox.checked = true;
+        toggleSliderCheckbox.checked = true;
+        neutralLightingCheckbox.checked = true;
+
+        // Update framing
+        modelViewer.updateFraming();
+    });
+
     modelViewer.addEventListener('load', () => {
         baseCenter = modelViewer.getBoundingBoxCenter();
         baseSize = modelViewer.getDimensions();
-        const initialWidth = (baseSize.x * 100).toFixed(0);
-        const initialHeight = (baseSize.y * 100).toFixed(0);
-        const initialLength = (baseSize.z * 100).toFixed(0);
+        initialWidth = (baseSize.x * 100).toFixed(0);
+        initialHeight = (baseSize.y * 100).toFixed(0);
+        initialLength = (baseSize.z * 100).toFixed(0);
         widthInput.value = initialWidth;
         heightInput.value = initialHeight;
         lengthInput.value = initialLength;
@@ -294,35 +484,6 @@
     });
 </script>
 <script>
-    //MODELS
-    const models = {
-        chair: {
-            src: "{{ asset('images/3d/chair.glb') }}",
-            poster: "{{ asset('images/3d/thumbs/chair.jpg') }}"
-        },
-        office_chair: {
-            src: "{{ asset('images/3d/office_chair.glb') }}",
-            poster: "{{ asset('images/3d/thumbs/office_chair.jpg') }}"
-        },
-        FuturisticBuildings: {
-            src: "{{ asset('images/3d/FuturisticBuildings.glb') }}",
-            poster: "{{ asset('images/3d/thumbs/futuristic_buildings.jpg') }}"
-        }
-    };
-
-    window.switchSrc = (element, name) => {
-        modelViewer.src = models[name].src;
-        modelViewer.poster = models[name].poster;
-
-        const slides = document.querySelectorAll(".my-slide");
-        slides.forEach((el) => el.classList.remove("selected"));
-        element.classList.add("selected");
-    };
-    document.querySelector(".my-slider").addEventListener('beforexrselect', (ev) => {
-        ev.preventDefault();
-    });
-
-
     // MODEL VIEWER ORBIT CYCLE
     (() => {
         const modelViewer = document.querySelector('#dimension-demo');
@@ -330,16 +491,22 @@
         if (!modelViewer || !toggle) return;
 
         let orbitInterval = null;
-        let orbitIndex = 0; // track current orbit step
+        let orbitIndex = 0;
 
         const orbitCycle = [
+            '0deg 90deg 4m',
+            '90deg 90deg 4m',
+            '-90deg 90deg 4m',
+            '0deg 0deg 4m',
+            '0deg 75deg 4m',
+            '180deg 90deg 3m',
             '45deg 55deg 4m',
             '-60deg 110deg 2m',
             modelViewer.getAttribute('camera-orbit')
         ];
 
         function startOrbitCycle() {
-            if (orbitInterval) return; // already running
+            if (orbitInterval) return;
 
             orbitInterval = setInterval(() => {
                 orbitIndex = (orbitIndex + 1) % orbitCycle.length;
@@ -354,7 +521,6 @@
             }
         }
 
-        // Checkbox listener
         toggle.addEventListener('change', () => {
             if (toggle.checked) {
                 startOrbitCycle();
@@ -363,7 +529,6 @@
             }
         });
 
-        // Optional: start automatically if checkbox is pre-checked
         if (toggle.checked) {
             startOrbitCycle();
         }
@@ -394,11 +559,11 @@
 
     toggleSlider.addEventListener('change', () => {
         if (toggleSlider.checked) {
-            mySlider.style.display = 'none'; // hide slider
-            arBtn.style.display = 'none'; // hide AR button
+            mySlider.style.display = 'block';
+            arBtn.style.display = 'block';
         } else {
-            mySlider.style.display = 'block'; // show slider
-            arBtn.style.display = 'block'; // show AR button
+            mySlider.style.display = 'none';
+            arBtn.style.display = 'none';
         }
     });
 
@@ -430,8 +595,25 @@
         const checkbox = document.getElementById('neutral-lighting');
 
         checkbox.addEventListener('change', () => {
-            // If checked → neutral (no environment), else → default/legacy environment
             modelViewer.environmentImage = checkbox.checked ? '' : 'legacy';
         });
     })();
+
+
+    // INFO TOOLTIPS
+    document.addEventListener('DOMContentLoaded', () => {
+        const questionMarks = document.querySelectorAll('.question-mark');
+
+        questionMarks.forEach(mark => {
+            const info = mark.nextElementSibling;
+
+            mark.addEventListener('mouseenter', () => {
+                info.classList.remove('hidden');
+            });
+
+            mark.addEventListener('mouseleave', () => {
+                info.classList.add('hidden');
+            });
+        });
+    });
 </script>
