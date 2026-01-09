@@ -1,5 +1,10 @@
 @extends('users_admin.dashboard_main')
 
+@section('title')
+    {{-- EDITABLE --}}
+    DASHBOARD
+@endsection
+
 @section('breadcrumb')
     {{-- EDITABLE --}}
     <a href="#">Dashboard</a>
@@ -22,4 +27,5 @@
 
 @section('card-container')
     {{-- EDITABLE --}}
+    @include('users_admin/contents/dashboard')
 @endsection

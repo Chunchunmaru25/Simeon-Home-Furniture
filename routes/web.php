@@ -54,9 +54,9 @@ Route::middleware([])->group(function () {
 })->name('logout');
 
 
-Route::fallback(function () {
-    return redirect()->route('error.404');
-});
+// Route::fallback(function () {
+//     return redirect()->route('error.404');
+// });
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');

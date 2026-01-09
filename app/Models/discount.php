@@ -6,5 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class discount extends Model
 {
-    //
+     protected $fillable = [
+        'id',
+        'product_id',
+        'discount_value',
+        'created_at',
+        'updated_at',
+    ];
 }

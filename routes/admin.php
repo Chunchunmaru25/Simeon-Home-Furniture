@@ -17,59 +17,58 @@ Route::middleware(['ip.restrict'])->group(function () {
     Route::post('/control-panel', [AdminController::class, 'auth'])->name('admin.auth');
     Route::post('/control-panel-verify', [AdminController::class, 'verifyCode'])->name('admin.verify');
     
-
+    // ============================================== MUST ADMIN ===================================================== //
     Route::middleware(['auth', 'ip.restrict', IsAdmin::class , IsActive::class])->group(function () {
-        Route::get('/a', [AdminController::class, 'dashboard'])->name('admin.dashboard');
         
-        Route::prefix('a')->name('a.')->group(function () {
-            // NAVIGATION ROUTES / SIDEBAR
-            Route::get('/allproducts', [DashboardController::class, 'allproducts'])->name('allproducts');
-            Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
-            Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
-            
-
-            //post actions
-            // ADD NEW CATEGORY
-            Route::post('/SaveAddColor', [InsertController::class, 'SaveAddColor'])->name('saveaddcolor');
-            Route::post('/SaveAddMaterial', [InsertController::class, 'SaveAddMaterial'])->name('saveaddmaterial');
-            route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
-            route::post('/SaveAddType', [InsertController::class, 'SaveAddType'])->name('saveaddtype');
-            route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
-
-            // ADD NEW PRODUCT
-            route::post('/SaveNewProduct', [InsertController::class, 'SaveNewProduct'])->name('SaveNewProduct');
-
-            // GALLERY PRODUCT
-            route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage'); //DROPZONE IMAGE
-            route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail'); //SAVE THUMBNAIL
+            // ============================================== SOLO SIDEBAR ===================================================== //
+            Route::get('/main/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+            Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+            // ============================================== SOLO SIDEBAR ===================================================== //
 
 
-            //removable routes
-            Route::get('/add-color', [DashboardController::class, 'addColor'])->name('addcolor');
-            Route::get('/hex-picker', [DashboardController::class, 'hexPicker'])->name('hexpicker');   
-            Route::get('/dropzone', [DashboardController::class, 'dropZone'])->name('dropzone');   
-            Route::get('/add-material', [DashboardController::class, 'addMaterial'])->name('addmaterial');
-            Route::get('/add-slug', [DashboardController::class, 'addSlug'])->name('addSlug');
-            Route::get('/add-type', [DashboardController::class, 'addType'])->name('addType');
-            Route::get('/add-room', [DashboardController::class, 'addRoom'])->name('addRoom');
-            Route::get('/modal-test', [DashboardController::class, 'Modal'])->name('Modal');
-            Route::get('/product-list', [DashboardController::class, 'ProductList'])->name('ProductList');
-            Route::get('/try-page', [DashboardController::class, 'TryPage'])->name('TryPage');
-            Route::post('/openai/send', [DashboardController::class, 'sendPrompt'])->name('sendPrompt');
-            
-            
-            //removable - for modals
+            // ============================================== PREFIX SIDEBAR ===================================================== //
+            Route::prefix('products')->name('products.')->group(function () {
+                Route::get('/allproducts', [DashboardController::class, 'allproducts'])->name('allproducts');
+                Route::get('/category', [DashboardController::class, 'category'])->name('category');
+                Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
+                Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
+            });
+            // ============================================== PREFIX SIDEBAR ===================================================== //
 
 
-            //insert routes
+            // ============================================== POST METHOD ===================================================== //
+            Route::prefix('a')->name('a.')->group(function () {
+                // ADD NEW CATEGORY
+                Route::post('/SaveAddColor', [InsertController::class, 'SaveAddColor'])->name('saveaddcolor');
+                Route::post('/SaveAddMaterial', [InsertController::class, 'SaveAddMaterial'])->name('saveaddmaterial');
+                route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
+                route::post('/SaveAddType', [InsertController::class, 'SaveAddType'])->name('saveaddtype');
+                route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
 
-        });
-        // PREFEX FOR INVENTORY
-        Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+                // ADD NEW PRODUCT
+                route::post('/SaveNewProduct', [InsertController::class, 'SaveNewProduct'])->name('SaveNewProduct');
 
-        Route::prefix('inventory')->name('inventory.')->group(function () {
-
-        });
-
+                // GALLERY PRODUCT
+                route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage');
+                route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail');
+            });
+            // ============================================== POST METHOD ===================================================== //
     });
+    // ============================================== MUST ADMIN ===================================================== //
+
+
+
+
+                    //removable routes
+                Route::get('/add-color', [DashboardController::class, 'addColor'])->name('addcolor');
+                Route::get('/hex-picker', [DashboardController::class, 'hexPicker'])->name('hexpicker');   
+                Route::get('/dropzone', [DashboardController::class, 'dropZone'])->name('dropzone');   
+                Route::get('/add-material', [DashboardController::class, 'addMaterial'])->name('addmaterial');
+                Route::get('/add-slug', [DashboardController::class, 'addSlug'])->name('addSlug');
+                Route::get('/add-type', [DashboardController::class, 'addType'])->name('addType');
+                Route::get('/add-room', [DashboardController::class, 'addRoom'])->name('addRoom');
+                Route::get('/modal-test', [DashboardController::class, 'Modal'])->name('Modal');
+                Route::get('/product-list', [DashboardController::class, 'ProductList'])->name('ProductList');
+                Route::get('/try-page', [DashboardController::class, 'TryPage'])->name('TryPage');
+                Route::post('/openai/send', [DashboardController::class, 'sendPrompt'])->name('sendPrompt');
 });

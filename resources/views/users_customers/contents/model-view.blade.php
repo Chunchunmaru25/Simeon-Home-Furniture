@@ -42,6 +42,10 @@
                     FuturisticBuildings: {
                         src: "{{ asset('images/3d/FuturisticBuildings.glb') }}",
                         poster: "{{ asset('images/3d/thumbs/futuristic_buildings.jpg') }}"
+                    },
+                    Monoblock_chair: {
+                        src: "{{ asset('images/3d/monoblock_chair.glb') }}",
+                        poster: "{{ asset('images/assets/why-choose-us.png') }}"
                     }
                 };
 
@@ -66,7 +70,7 @@
                     <button class="my-slide" onclick="switchSrc(this, 'office_chair')"
                         style="background-image: url('{{ asset('images/assets/banner-bed.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
                     </button>
-                    <button class="my-slide" onclick="switchSrc(this, 'FuturisticBuildings')"
+                    <button class="my-slide" onclick="switchSrc(this, 'Monoblock_chair')"
                         style="background-image: url('{{ asset('images/assets/interior-bed.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
                     </button>
                 </div>

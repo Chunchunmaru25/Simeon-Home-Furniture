@@ -64,9 +64,7 @@ class AdminController extends Controller
             return redirect()->route('admin.dashboard')->with('success', 'Verification successful! Welcome.');
         }
 
-          return redirect()
-                    ->route('admin.login') 
-                    ->with('error', 'Invalid Verification Code.');
+            return redirect()->route('admin.login') ->with('error', 'Invalid Verification Code.');
     }
 
 

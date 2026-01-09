@@ -1,4 +1,7 @@
-    #backToTop {
+    #backToTop{
+        display: none;
+    }
+    /* #backToTop {
         position: fixed;
         bottom: 20px;
         right: 20px;
@@ -22,7 +25,7 @@
     #backToTop.show {
         opacity: 1;
         visibility: visible;
-    }
+    } */
     .products-container {
         display: flex;
         flex-wrap: wrap;

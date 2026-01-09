@@ -91,11 +91,13 @@
     const hexCode_hidden = document.getElementById('hexCode_hidden');
 
     hex_color_picker.addEventListener('click', () => {
-        color_picker_show.style.display = color_picker_show.style.display === 'none' ? 'block' : 'none';
+        color_picker_show.style.display = 'block';
+        upload_image_show.style.display = 'none';
     });
 
     upload_image_btn.addEventListener('click', () => {
-        upload_image_show.style.display = upload_image_show.style.display === 'none' ? 'block' : 'none';
+        upload_image_show.style.display = 'block';
+        color_picker_show.style.display = 'none';
     });
 </script>
 

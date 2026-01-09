@@ -15,7 +15,8 @@ use App\Models\Category\Pivot\Pivot_Material;
 use App\Models\Category\Pivot\Pivot_Type;
 use App\Models\Category\Pivot\Pivot_Slug;
 use App\Models\Category\Pivot\Pivot_Room;
-    use App\Models\Inventory;
+use App\Models\Inventory;
+use App\Models\discount;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
@@ -203,6 +204,14 @@ class InsertController extends Controller
             // ROOM
             'room-code' => 'required|array|min:1',
             'room-code.*' => 'required|integer|exists:products_rooms,id',
+
+            // PRODUCT PRICE
+            'priceInput' => 'required|numeric|min:0',
+            'discountInput' => 'nullable|numeric|min:0',
+            'totalInput' => 'required|numeric|min:0',
+
+            // SKU
+            'GeneratedSKU' => 'required|string|max:255',
         ], [
             // COLORS
             'color-code.required' => 'Please select at least one color.',
@@ -227,14 +236,42 @@ class InsertController extends Controller
             // ROOM
             'room-code.required' => 'Please select at least one Room.',
             'room-code.*.exists' => 'One or more selected room do not exist.',
+
+            // PRODUCT PRICE
+            'priceInput.required' => 'Price is required.',
+            'priceInput.numeric' => 'Price must be a number.',
+            'priceInput.min' => 'Price cannot be negative.',
+            'discountInput.numeric' => 'Discount must be a number.',
+            'discountInput.min' => 'Discount cannot be negative.',
+            'totalInput.required' => 'Total is required.',
+            'totalInput.numeric' => 'Total must be a number.',
+            'totalInput.min' => 'Total cannot be negative.',
+
+            // SKU
+            'GeneratedSKU.required' => 'Generated SKU is required.',
+            'GeneratedSKU.string' => 'Generated SKU must be a string.',
+            'GeneratedSKU.max' => 'Generated SKU may not be greater than 255 characters.',
         ]);
         if ($validator->fails()) {
             $errors =  $validator->errors()->first();
             return back()->with('alert', $errors)->with('OpenAddProductModal', true);
         }
 
-        $generatedProductId = $request->GeneratedSKU;
+        $generatedProductId = $this->GenerateUniqueProductId();
         $encryptedProductId = Crypt::encryptString($generatedProductId);
+
+        $RecoSKU = $request->GeneratedSKU;
+
+        $existSKU = Inventory::where('sku', $RecoSKU)->exists();
+
+        if ($existSKU) {
+             $GeneratedSKU = $this->generateSKU();
+             $encryptedSKU = Crypt::encryptString($GeneratedSKU);
+        }else{
+            $GeneratedSKU = $RecoSKU;
+            $encryptedSKU = Crypt::encryptString($GeneratedSKU);
+        }
+
         $success = true;
 
         $product = Product::create([
@@ -242,7 +279,28 @@ class InsertController extends Controller
             'name' => $request->product_name,
             'description' => $request->product_description,
         ]);
-        if($product){
+        $inventory = Inventory::create([
+            'product_id' => $encryptedProductId,
+            'sku' => $encryptedSKU,
+            'price' => $request->priceInput,
+            'status' => 'in_stock',
+        ]);
+
+        $discountInput = $request->input('discountInput');
+
+        if ($discountInput !== null && $discountInput !== '' && $discountInput > 0) {
+            $SaveDiscount = Discount::create([
+                'product_id' => $encryptedProductId,
+                'discount_value' => $discountInput,
+            ]);
+        }else {
+            $SaveDiscount = Discount::create([
+                'product_id' => $encryptedProductId,
+                'discount_value' => null,
+            ]);
+        }
+
+        if($product && $inventory && $SaveDiscount){ 
             $colorCodes = $request->input('color-code');
             $prices = $request->input('price', []);
             foreach ($colorCodes as $colorId) {

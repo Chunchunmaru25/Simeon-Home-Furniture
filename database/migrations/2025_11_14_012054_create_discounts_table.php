@@ -18,7 +18,7 @@ return new class extends Migration
                 ->references('product_id')
                 ->on('products')
                 ->onDelete('cascade');
-            $table->decimal('discount_price', 10, 2)->nullable();
+            $table->decimal('discount_value', 10, 2)->nullable();
             
             $table->timestamps();
         });

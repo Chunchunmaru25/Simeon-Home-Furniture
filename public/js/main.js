@@ -1,27 +1,27 @@
 // BACK TO TOP BUTTON FUNCTIONALITY
-const backToTop = document.getElementById('backToTop');
+// const backToTop = document.getElementById('backToTop');
 
-if (backToTop) {
-    const SHOW_AFTER = 100;
-    const updateVisibility = () => {
-        if (window.pageYOffset > SHOW_AFTER) {
-            backToTop.classList.add('show');
-        } else {
-            backToTop.classList.remove('show');
-        }
-    };
+// if (backToTop) {
+//     const SHOW_AFTER = 100;
+//     const updateVisibility = () => {
+//         if (window.pageYOffset > SHOW_AFTER) {
+//             backToTop.classList.add('show');
+//         } else {
+//             backToTop.classList.remove('show');
+//         }
+//     };
 
-    window.addEventListener('scroll', updateVisibility, { passive: true });
+//     window.addEventListener('scroll', updateVisibility, { passive: true });
 
-    document.addEventListener('DOMContentLoaded', updateVisibility);
-    updateVisibility();
+//     document.addEventListener('DOMContentLoaded', updateVisibility);
+//     updateVisibility();
 
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-}
+//     backToTop.addEventListener('click', () => {
+//         window.scrollTo({ top: 0, behavior: 'smooth' });
+//     });
+// }
 
-
+// SKELETON
 window.addEventListener('load', () => {  // Use addEventListener for better practice
     // Target all skeleton containers on any page
     document.querySelectorAll('.skeleton-container').forEach(container => {

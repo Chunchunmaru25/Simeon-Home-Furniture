@@ -1,17 +1,17 @@
 <div class="price-grid">
 
     <div class="input-group prefix">
-        <h6 class="title">PRICE</h6>
+        <h6 class="title">PRICE <span class="required-inputs" style="color: red">*</span></h6>
         <div class="input-wrapper">
             <span class="sign">₱</span>
-            <input type="text" id="priceInput" class="number-only" placeholder="0">
+            <input type="text" id="priceInput" class="number-only" placeholder="0" name="priceInput" required>
         </div>
     </div>
 
     <div class="input-group suffix">
         <h6 class="title">DISCOUNT</h6>
         <div class="input-wrapper">
-            <input type="text" id="discountInput" class="number-only" placeholder="optional">
+            <input type="text" id="discountInput" class="number-only" placeholder="optional" name="discountInput">
             <span class="sign">%</span>
         </div>
     </div>
@@ -20,7 +20,7 @@
         <h6 class="title">TOTAL</h6>
         <div class="input-wrapper">
             <span class="sign">₱</span>
-            <input type="text" id="totalInput" class="number-only" placeholder="0" readonly>
+            <input type="text" id="totalInput" class="number-only" placeholder="0" name="totalInput" readonly>
         </div>
     </div>
 

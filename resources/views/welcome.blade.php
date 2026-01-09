@@ -3,6 +3,7 @@
 
 <head>
     <title>@include('layouts.client_info.bussname') - @include('layouts.client_info.hashtag')</title>
+    <link rel="icon" href="{{ asset('images/main/logo.png') }}" type="image/png">
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
