@@ -49,8 +49,6 @@
     }
 </style>
 <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Add New Color</h2>
     <div class="wrapper">
         <label>Color Name</label>
         <input type="text" id="colorName" name="color_name" placeholder="e.g. Red">
@@ -61,7 +59,7 @@
         {{-- COLOR PICKER --}}
         <div class="color-picker-show" style="display:none;">
             <div>@include('layouts/hex-color-picker')</div>
-            <input type="text" id="final_color" name="final_color" value="#ff0000">
+            <input type="hidden" id="final_color" name="final_color" value="#ff0000">
         </div>
 
         {{-- DROPZONE JS --}}
@@ -70,12 +68,12 @@
         </div>
 
         {{-- SAVE COLOR FORM --}}
-        <form id="AddColorForm" action="{{ route('a.saveaddcolor') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <input type="hidden" name="color_name" id="colorName_hidden">
-            <input type="hidden" name="hex_code" id="hexCode_hidden">
-            <button class="SaveColorBtn" type="submit">Save Color</button>
-        </form>
+        {{-- <form id="AddColorForm" action="{{ route('a.saveaddcolor') }}" method="POST" enctype="multipart/form-data">
+            @csrf --}}
+        <input type="hidden" name="color_name" id="colorName_hidden">
+        <input type="hidden" name="hex_code" id="hexCode_hidden">
+        {{-- <button class="SaveColorBtn" type="submit">Save Color</button> --}}
+        {{-- </form> --}}
     </div>
 </div>
 

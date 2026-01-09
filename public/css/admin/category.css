@@ -1,0 +1,108 @@
+
+    .product-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+    }
+
+    /* Box */
+    .meta-box {
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        max-height: 420px;
+    }
+
+    .meta-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .meta-header h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* List */
+    .meta-list {
+        padding: 0.5rem;
+        overflow-y: auto;
+    }
+
+    /* Item */
+    .meta-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.45rem 0.6rem;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .meta-item:hover {
+        background: #f3f4f6;
+    }
+
+    /* Left side */
+    .meta-left {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Color dot */
+    .color-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+    }
+
+    /* Image */
+    .meta-left img {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+    /* Buttons */
+    .add-btn,
+    .trash-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    /* Add */
+    .add-btn {
+        background: #111;
+        color: #fff;
+    }
+
+    .add-btn:hover {
+        background: #4f46e5;
+    }
+
+    /* Trash */
+    .trash-btn {
+        background: transparent;
+        color: #6b7280;
+    }
+
+    .trash-btn:hover {
+        color: #dc2626;
+        background: rgba(220, 38, 38, 0.1);
+    }

@@ -12,63 +12,60 @@
     $products_rooms = Products_Room::all();
 @endphp
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
-<form id="addColorForm" method="POST" action="" enctype="multipart/form-data">
-    @csrf
-    <div id="addColorModal" class="modal">
-        <article class="modal-container">
-            <div class="modal-right">
-                <header class="modal-container-header">
-                    <h1 class="modal-container-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
-                        </svg>
-                        MANAGE STOCK
-                    </h1>
-                    <div id="closeAddProductModal" class="icon-button">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                            <path fill="none" d="M0 0h24v24H0z" />
-                            <path fill="currentColor"
-                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
-                        </svg>
-                    </div>
-                </header>
-                <section class="modal-container-body rtf">
-                    {{-- CONTENT --}}
-                    @include('layouts.dashboard.add-color')
-                </section>
-                <footer class="modal-container-footer">
-                    <button class="button is-ghost">Cancel</button>
-                    <button class="button is-primary" type="submit">Submit</button>
-                </footer>
-            </div>
-        </article>
-    </div>
-</form>
-<div class="product-meta-grid">
+<link rel="stylesheet" href="{{ asset('css/admin/category.css') }}">
 
+<div class="product-meta-grid">
     <!-- COLORS -->
     <div class="meta-box">
         <div class="meta-header">
             <h3>Colors</h3>
             <button class="add-btn" id="addColor" data-type="color">+</button>
         </div>
-        <script>
-            document.getElementById('addColor').addEventListener('click', () => {
-                document.getElementById('addColorModal').style.display = 'block';
-            })
-        </script>
 
         <div class="meta-list">
             @foreach ($product_colors as $color)
                 <div class="meta-item">
                     <div class="meta-left">
-                        @if ($color->hex_code)
-                            <span class="color-dot" style="background: {{ $color->hex_code }}"></span>
-                        @elseif($color->image)
-                            <img src="{{ asset('storage/' . $color->image) }}">
+                        @if (!empty($color->image))
+                            <img src="data:image/jpeg;base64,{{ base64_encode($color->image) }}"
+                                style="
+                                        width: 25px;
+                                        height: 25px;
+                                        border-radius: 4px;
+                                        border: 1px solid #ccc;
+                                        background-image: url('{{ asset('images/default/noimage.png') }}');
+                                        background-size: cover;
+                                        background-position: center;
+                                        background-repeat: no-repeat;
+                                                                        ">
+                        @elseif(!empty($color->hex_code))
+                            <div
+                                style="
+                                        width: 25px;
+                                        height: 25px;
+                                        border-radius: 4px;
+                                        border: 1px solid #ccc;
+                                        background: {{ $color->hex_code }};
+                                        background-size: cover;
+                                        background-position: center;
+                                        background-repeat: no-repeat;
+                                                                        ">
+                            </div>
+                        @elseif(empty($color->image) && empty($color->hex_code))
+                            <div
+                                style="
+                                        width: 25px;
+                                        height: 25px;
+                                        border-radius: 4px;
+                                        border: 1px solid #ccc;
+                                        background-image: url('{{ asset('images/default/noimage.avif') }}');
+                                        background-size: cover;
+                                        background-position: center;
+                                        background-repeat: no-repeat;
+                                    ">
+                            </div>
                         @endif
+
                         <span>{{ $color->name }}</span>
                     </div>
 
@@ -177,117 +174,52 @@
             @endforeach
         </div>
     </div>
-
 </div>
-<style>
-    .product-meta-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1rem;
-    }
 
-    /* Box */
-    .meta-box {
-        background: #fff;
-        border-radius: 10px;
-        border: 1px solid #e5e7eb;
-        display: flex;
-        flex-direction: column;
-        max-height: 420px;
-    }
+{{-- COLORS MODAL --}}
+<form id="AddColorForm" action="{{ route('a.saveaddcolor') }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    <div id="addColorModal" class="modal">
+        <article class="modal-container">
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+                        </svg>
+                        MANAGE STOCK
+                    </h1>
+                    <div id="closeAddColorModal" class="icon-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z" />
+                            <path fill="currentColor"
+                                d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+                        </svg>
+                    </div>
+                </header>
+                <section class="modal-container-body rtf">
+                    {{-- CONTENT --}}
+                    @include('layouts.dashboard.add-color')
+                </section>
+                <footer class="modal-container-footer">
+                    <button class="button is-primary" type="submit">Submit</button>
+                </footer>
+            </div>
+        </article>
+    </div>
+</form>
+<script>
+    // COLOR MODAL
+    document.getElementById('addColor').addEventListener('click', () => {
+        document.getElementById('addColorModal').style.display = 'block';
+    })
+    document.getElementById('closeAddColorModal').addEventListener('click', () => {
+        document.getElementById('addColorModal').style.display = 'none';
+    })
+</script>
 
-    .meta-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid #eee;
-    }
-
-    .meta-header h3 {
-        font-size: 0.95rem;
-        font-weight: 600;
-        margin: 0;
-    }
-
-    /* List */
-    .meta-list {
-        padding: 0.5rem;
-        overflow-y: auto;
-    }
-
-    /* Item */
-    .meta-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.45rem 0.6rem;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-
-    .meta-item:hover {
-        background: #f3f4f6;
-    }
-
-    /* Left side */
-    .meta-left {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    /* Color dot */
-    .color-dot {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        border: 1px solid #ddd;
-    }
-
-    /* Image */
-    .meta-left img {
-        width: 16px;
-        height: 16px;
-        border-radius: 4px;
-        object-fit: cover;
-    }
-
-    /* Buttons */
-    .add-btn,
-    .trash-btn {
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-        border: none;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-    }
-
-    /* Add */
-    .add-btn {
-        background: #111;
-        color: #fff;
-    }
-
-    .add-btn:hover {
-        background: #4f46e5;
-    }
-
-    /* Trash */
-    .trash-btn {
-        background: transparent;
-        color: #6b7280;
-    }
-
-    .trash-btn:hover {
-        color: #dc2626;
-        background: rgba(220, 38, 38, 0.1);
-    }
-</style>
 <script>
     document.querySelectorAll('.add-btn').forEach(btn => {
         btn.addEventListener('click', e => {
