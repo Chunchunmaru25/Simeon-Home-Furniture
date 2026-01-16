@@ -6,6 +6,8 @@ use App\Http\Controllers\Users\Admin\DashboardController;
 use App\Http\Controllers\Users\Admin\InsertController;
 use App\Http\Controllers\Users\Admin\InsertImageController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\Category\Section;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\IsActive;
@@ -23,6 +25,7 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ============================================== SOLO SIDEBAR ===================================================== //
             Route::get('/main/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
             Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+            Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('admin.productdetails');
             // ============================================== SOLO SIDEBAR ===================================================== //
 
 
@@ -32,6 +35,9 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/category', [DashboardController::class, 'category'])->name('category');
                 Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
                 Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
+
+                Route::get('/productcolor', [DashboardController::class, 'productcolor'])->name('productcolor');
+
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
 
@@ -46,12 +52,19 @@ Route::middleware(['ip.restrict'])->group(function () {
                 route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
 
                 // ADD NEW PRODUCT
-                route::post('/SaveNewProduct', [InsertController::class, 'SaveNewProduct'])->name('SaveNewProduct');
+                route::post('/SaveNewProduct', [ProductController::class, 'SaveNewProduct'])->name('SaveNewProduct');
 
                 // GALLERY PRODUCT
                 route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage');
                 route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail');
             });
+
+            Route::prefix('category')->name('category.')->group(function () {
+                Route::delete('/category/{type}/{id}', [Section::class, 'destroy'])->name('category.destroy');
+
+            });
+
+            
             // ============================================== POST METHOD ===================================================== //
     });
     // ============================================== MUST ADMIN ===================================================== //

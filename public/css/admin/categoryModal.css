@@ -1,0 +1,128 @@
+/* ===========================
+   LIST CONTAINERS - NEW STYLE
+=========================== */
+.material-list,
+.room-list,
+.slug-list,
+.type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    background: #f7f9fc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ===========================
+   ROW WRAPPER - NEW STYLE
+=========================== */
+.material-row,
+.room-row,
+.slug-row,
+.type-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect for row */
+.material-row:hover,
+.room-row:hover,
+.slug-row:hover,
+.type-row:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================
+   INPUT FIELD - NEW STYLE
+=========================== */
+.material-input,
+.room-input,
+.slug-input,
+.type-input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f0f4f8;
+    transition: all 0.25s ease;
+    font-weight: 500;
+}
+
+/* Input focus */
+.material-input:focus,
+.room-input:focus,
+.slug-input:focus,
+.type-input:focus {
+    outline: none;
+    border-color: #10b981; /* green focus */
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* ===========================
+   ADD ROW BUTTON - NEW STYLE
+=========================== */
+.add-row-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #10b981; /* green gradient alternative */
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for button */
+.add-row-btn:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+/* Active press effect */
+.add-row-btn:active {
+    transform: translateY(0px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 480px) {
+    .material-row,
+    .room-row,
+    .slug-row,
+    .type-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .add-row-btn {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .material-input,
+    .room-input,
+    .slug-input,
+    .type-input {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}

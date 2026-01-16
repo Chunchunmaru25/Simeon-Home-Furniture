@@ -35,6 +35,14 @@ class DashboardController extends Controller
         return view('users_admin\navigations\productgallery');
     }
 
+    public function productdetails(){
+         return view('users_admin\navigations\productdetails');
+    }
+
+    public function productcolor(){
+         return view('users_admin\navigations\productColor');
+    }
+
     // CONTENT
 
     // LAYOUTS REMOVE LATER
@@ -72,10 +80,6 @@ class DashboardController extends Controller
 
     public function Modal (){
         return view ('layouts.reusable.modal');
-    }
-
-    public function ProductList(){
-        return view('users_admin.contents.productgallery');
     }
 
     public function TryPage() {

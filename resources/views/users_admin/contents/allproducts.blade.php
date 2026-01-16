@@ -47,30 +47,7 @@
                             <path
                                 d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z" />
                         </svg>
-                        PRODUCT IMAGE
-                    </h1>
-                </header>
-                <section class="modal-container-body-left">
-                    <h6 class="title">PRODUCT IMAGE <span class="required-inputs" style="color: red">*</span></h6>
-                    @include('layouts.reusable.dropzone')
-                    <hr>
-                    <h1 class="modal-container-title-left">
                         PRODUCT DETAILS
-                    </h1>
-                    <hr>
-                    {{-- PRODUCT DETAILS --}}
-                    @include('layouts.dashboard.all-products.productdetails')
-                </section>
-            </div>
-            <div class="modal-right">
-                <header class="modal-container-header">
-                    <h1 class="modal-container-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
-                        </svg>
-                        MANAGE STOCK
                     </h1>
                     <div id="closeAddProductModal" class="icon-button">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
@@ -80,9 +57,42 @@
                         </svg>
                     </div>
                 </header>
+                <section class="modal-container-body-left rtf">
+                    <h6 class="title">PRODUCT IMAGE <span class="required-inputs" style="color: red">*</span></h6>
+                    @include('layouts.reusable.dropzone')
+                    {{-- <hr>
+                    <h1 class="modal-container-title-left">
+                        PRODUCT DETAILS
+                    </h1> --}}
+                    <hr>
+                    {{-- PRODUCT DETAILS --}}
+                    @include('layouts.dashboard.all-products.productdetails')
+                    <h1 class="modal-container-title-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-box-seam-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+                        </svg>
+                        MANAGE STOCK
+                    </h1>
+                    <hr>
+                    @include('layouts.dashboard.all-products.managestocks')
+                </section>
+            </div>
+            <div class="modal-right">
+                <header class="modal-container-header">
+                    <h1 class="modal-container-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-grid-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3A1.5 1.5 0 0 1 15 10.5v3A1.5 1.5 0 0 1 13.5 15h-3A1.5 1.5 0 0 1 9 13.5v-3z" />
+                        </svg>
+                        CATEGORIES
+                    </h1>
+                </header>
                 <section class="modal-container-body rtf">
                     {{-- CONTENT --}}
-                    @include('layouts.dashboard.all-products.managestocks')
+                    @include('layouts.dashboard.all-products.categories')
                 </section>
                 <footer class="modal-container-footer">
                     <button class="button is-ghost">Cancel</button>

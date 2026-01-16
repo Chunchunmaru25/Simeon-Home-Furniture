@@ -1,62 +1,59 @@
 <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Add Room</h2>
-
-    <form id="AddRoomForm" action="{{ route('a.saveaddroom') }}" method="POST">
+    <form id="AddTypeForm" action="{{ route('a.saveaddtype') }}" method="POST">
         @csrf
 
-        <table id="roomTable">
-            <thead>
-                <tr>
-                    <th>Room</th>
-                </tr>
-            </thead>
-            <tbody id="roomBody">
-            </tbody>
-        </table>
+        <div id="typeList" class="type-list">
+            <div class="type-row">
+                <input type="text" name="type_name[]" class="type-input" placeholder="e.g. office-chair" required>
+            </div>
+        </div>
 
-        <button type="button" class="add-row-btn" id="addRoomRowBtn">Add Row</button>
-        <button type="submit" class="SaveRoomBtn">Save Room</button>
+        <button type="button" class="add-row-btn" id="addTypeRowBtn">
+            Add Row
+        </button>
     </form>
 </div>
 
 <script>
-    const maxRoomRows = 5;
-    const roomBody = document.getElementById("roomBody");
-    const addRoomRowBtn = document.getElementById("addRoomRowBtn");
+    const maxTypeRows = 5;
+    const typeList = document.getElementById("typeList");
+    const addTypeRowBtn = document.getElementById("addTypeRowBtn");
 
-    addRoomRowBtn.addEventListener("click", () => {
-        const rowCount = roomBody.querySelectorAll("tr").length;
+    addTypeRowBtn.addEventListener("click", () => {
+        const rowCount = typeList.querySelectorAll(".type-row").length;
 
-        if (rowCount >= maxRoomRows) {
-            alert("You can only add up to 5 rooms.");
+        if (rowCount >= maxTypeRows) {
+            alert("You can only add up to 5 types.");
             return;
         }
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>
-                <input type="text" name="room_name[]" class="room-input" placeholder="e.g. master-bedroom">
-            </td>
-        `;
-        roomBody.appendChild(tr);
+        const row = document.createElement("div");
+        row.className = "type-row";
 
-        applyRoomFormatting();
+        row.innerHTML = `
+            <input
+                type="text"
+                name="type_name[]"
+                class="type-input"
+                placeholder="e.g. office-chair"
+            >
+        `;
+
+        typeList.appendChild(row);
+        applyTypeFormatting();
     });
 
-    function applyRoomFormatting() {
-        document.querySelectorAll(".room-input").forEach(input => {
+    function applyTypeFormatting() {
+        document.querySelectorAll(".type-input").forEach(input => {
             input.addEventListener("input", function() {
                 let value = this.value.toLowerCase();
-
                 value = value.replace(/[^a-z0-9\s-]/g, "");
                 value = value.replace(/\s+/g, "-");
                 value = value.replace(/-+/g, "-");
-
                 this.value = value;
             });
         });
     }
 
-    applyRoomFormatting();
+    applyTypeFormatting();
 </script>

@@ -21,7 +21,7 @@
     </div>
 </div>
 
-<div class="product-categories">
+{{-- <div class="product-categories">
 
     <div class="categories">
         <h6 class="title">Product Color <span class="required-inputs" style="color: red">*</span></h6>
@@ -173,4 +173,4 @@
         </div>
     </div>
 
-</div>
+</div> --}}

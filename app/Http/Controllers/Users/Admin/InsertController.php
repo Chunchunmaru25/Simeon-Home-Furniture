@@ -27,8 +27,10 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Validator;
 use Intervention\Image\Facades\Image;
-
+use Illuminate\Validation\ValidationException;
 use function Symfony\Component\Translation\t;
+use Illuminate\Support\Facades\File;
+
 
 class InsertController extends Controller
 {
@@ -64,10 +66,11 @@ class InsertController extends Controller
 
 
     // SLUG>MATERIAL>TYPE>ROOM>COLOR ->>>>>> ADDING NEW CATEGORY ITEMS
+    // ==========================ADD COLOR=========================== //
       public function SaveAddColor(Request $request)
     {
         $request->validate([
-            'color_name' => 'required|string|max:255',
+            'color_name' => 'required|string|max:255|unique:products_colors,name',
             'hex_code' => 'nullable|regex:/^#?[0-9A-Fa-f]{6}$/',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:1024',
         ]);
@@ -86,298 +89,202 @@ class InsertController extends Controller
             $imageData = file_get_contents($image);
         }
 
-        Products_Color::create([
+        $CreateColor = Products_Color::create([
             'name' => $request->color_name,
             'hex_code' => $request->hex_code,
             'image' => $imageData,  
             'image_name' => $imageName,
         ]);
 
-        return redirect()->back()
+        if($CreateColor){
+            return redirect()->back()
             ->with('success', 'Color saved!')
-            ->with('openColorModal', true)
-            ->with('removeProductId', true);
+            ->with('openColorModal', true);
+        }
+        else{
+             return redirect()->back()
+            ->with('error', 'No valid Color was provided.')
+            ->with('openColorModal', true);
+        }
     }
 
-
-        public function SaveAddMaterial(Request $request)
+    // ==========================ADD MATERIAL=========================== //
+    public function SaveAddMaterial(Request $request)
     {
-        $request->validate([
-            'material_name' => 'required|string|max:255',
-        ]);
+        $materials = array_values(array_unique(array_filter(
+            array_map(fn($v) => strtolower(trim($v)), $request->input('material_name', []))
+        )));
 
-        $materialName = $request->material_name;
+        if (count($materials) === 0) {
+            return redirect()->back()
+                ->with('error', 'Please add at least one material.');
+        }
 
-        Products_Material::create([
-            'name' => $materialName,
-        ]);
+        $existing = Products_Material::whereIn('name', $materials)
+            ->pluck('name')
+            ->toArray();
+
+        $toInsert = array_diff($materials, $existing);
+
+        foreach ($toInsert as $material) {
+            try {
+                Products_Material::create([
+                    'name' => $material,
+                ]);
+            } catch (QueryException $e) {
+                $existing[] = $material;
+            }
+        }
+
+        if (!empty($existing) && !empty($toInsert)) {
+            return redirect()->back()->with([
+                'warning' => 'Some materials were skipped because they already exist.',
+                'saved_materials' => implode(', ', $toInsert),
+                'skipped_materials' => implode(', ', array_unique($existing)),
+            ]);
+        }
+
+        if (!empty($existing) && empty($toInsert)) {
+            return redirect()->back()
+                ->with('error', 'All submitted materials already exist: ' . implode(', ', $existing));
+        }
 
         return redirect()->back()
-            ->with('success', 'Material saved successfully!');
+            ->with('success', 'Material saved successfully: ' . implode(', ', $toInsert));
     }
 
+    // ==========================ADD SLUG=========================== //
     public function SaveAddSlug(Request $request)
     {
-        $request->validate([
-            'slug_name' => 'required|array',
-            'slug_name.*' => 'required|string|max:255|unique:products_slugs,name',
+        $slugs = array_values(array_unique(array_filter(
+            array_map(fn($v) => strtolower(trim($v)), $request->input('slug_name', []))
+        )));
 
-        ]);
-
-        $slugs = $request->slug_name ?? [];
-
-        foreach ($slugs as $slug) {
-            $createSlug = Products_Slug::create([
-                'name' => $slug,
-            ]);
+        if (count($slugs) === 0) {
+            return redirect()->back()
+                ->with('error', 'Please add at least one slug.');
         }
 
-        return redirect()->back()
-            ->with('success', 'Slugs saved successfully!');
-    }
+        $existing = Products_Slug::whereIn('name', $slugs)
+            ->pluck('name')
+            ->toArray();
 
-    public function SaveAddType(Request $request)
-    {
-        $request->validate([
-            'type_name' => 'required|array',
-            'type_name.*' => 'required|string|max:255|unique:products_types,name',
-        ]);
+        $toInsert = array_diff($slugs, $existing);
 
-        $types = $request->type_name ?? [];
-
-        foreach ($types as $type) {
-            $createType = Products_Type::create([
-                'name' => $type,
-            ]);
-        }
-
-        return redirect()->back()
-            ->with('success', 'Types saved successfully!');
-    }
-
-    public function SaveAddRoom(Request $request)
-    {
-        $request->validate([
-            'room_name' => 'required|array',
-            'room_name.*' => 'required|string|max:255|unique:products_rooms,name',
-        ]);
-
-        $rooms = $request->room_name ?? [];
-
-        foreach ($rooms as $room) {
-            $createRoom = Products_Room::create([
-                'name' => $room,
-            ]);
-        }
-
-        return redirect()->back()
-            ->with('success', 'Rooms saved successfully!');
-    }
-
-        // ADD NEW PRODUCT ->>>>>> ADDING NEW CATEGORY ITEMS
-    public function SaveNewProduct(Request $request){
-            $validator = Validator::make($request->all(), [    
-            // IMAGES
-            'images'   => 'required|array|min:1|max:5',
-            'images.*' => 'required|image|mimes:jpeg,png,jpg,webp',
-
-            // COLORS
-            'color-code' => 'required|array|min:1',
-            'color-code.*' => 'required|integer|exists:products_colors,id',
-            'price' => 'nullable|array',
-            'price.*' => 'nullable|numeric|min:0',
-
-            // MATERIAL
-            'material-code' => 'required|array|min:1',
-            'material-code.*' => 'required|integer|exists:products_materials,id',
-            'Materialprice' => 'nullable|array',
-            'Materialprice.*' => 'nullable|numeric|min:0',
-
-            // SLUGS
-            'slug-code' => 'required|array|min:1',
-            'slug-code.*' => 'required|integer|exists:products_slugs,id',
-
-            // TYPE
-            'type-code' => 'required|array|min:1',
-            'type-code.*' => 'required|integer|exists:products_types,id',
-
-            // ROOM
-            'room-code' => 'required|array|min:1',
-            'room-code.*' => 'required|integer|exists:products_rooms,id',
-
-            // PRODUCT PRICE
-            'priceInput' => 'required|numeric|min:0',
-            'discountInput' => 'nullable|numeric|min:0',
-            'totalInput' => 'required|numeric|min:0',
-
-            // SKU
-            'GeneratedSKU' => 'required|string|max:255',
-        ], [
-            // COLORS
-            'color-code.required' => 'Please select at least one color.',
-            'color-code.*.exists' => 'One or more selected colors do not exist.',
-            'price.*.numeric' => 'Prices must be numbers.',
-            'price.*.min' => 'Prices cannot be negative.',
-
-            // MATERIAL
-            'material-code.required' => 'Please select at least one Material.',
-            'material-code.*.exists' => 'One or more selected materials do not exist.',
-            'Materialprice.*.numeric' => 'Prices must be numbers.',
-            'Materialprice.*.min' => 'Prices cannot be negative.',
-
-            // SLUGS
-            'slug-code.required' => 'Please select at least one Slug.',
-            'slug-code.*.exists' => 'One or more selected slugs do not exist.',
-
-            // TYPE
-            'type-code.required' => 'Please select at least one Type.',
-            'type-code.*.exists' => 'One or more selected types do not exist.',
-
-            // ROOM
-            'room-code.required' => 'Please select at least one Room.',
-            'room-code.*.exists' => 'One or more selected room do not exist.',
-
-            // PRODUCT PRICE
-            'priceInput.required' => 'Price is required.',
-            'priceInput.numeric' => 'Price must be a number.',
-            'priceInput.min' => 'Price cannot be negative.',
-            'discountInput.numeric' => 'Discount must be a number.',
-            'discountInput.min' => 'Discount cannot be negative.',
-            'totalInput.required' => 'Total is required.',
-            'totalInput.numeric' => 'Total must be a number.',
-            'totalInput.min' => 'Total cannot be negative.',
-
-            // SKU
-            'GeneratedSKU.required' => 'Generated SKU is required.',
-            'GeneratedSKU.string' => 'Generated SKU must be a string.',
-            'GeneratedSKU.max' => 'Generated SKU may not be greater than 255 characters.',
-        ]);
-        if ($validator->fails()) {
-            $errors =  $validator->errors()->first();
-            return back()->with('alert', $errors)->with('OpenAddProductModal', true);
-        }
-
-        $generatedProductId = $this->GenerateUniqueProductId();
-        $encryptedProductId = Crypt::encryptString($generatedProductId);
-
-        $RecoSKU = $request->GeneratedSKU;
-
-        $existSKU = Inventory::where('sku', $RecoSKU)->exists();
-
-        if ($existSKU) {
-             $GeneratedSKU = $this->generateSKU();
-             $encryptedSKU = Crypt::encryptString($GeneratedSKU);
-        }else{
-            $GeneratedSKU = $RecoSKU;
-            $encryptedSKU = Crypt::encryptString($GeneratedSKU);
-        }
-
-        $success = true;
-
-        $product = Product::create([
-            'product_id' => $encryptedProductId, 
-            'name' => $request->product_name,
-            'description' => $request->product_description,
-        ]);
-        $inventory = Inventory::create([
-            'product_id' => $encryptedProductId,
-            'sku' => $encryptedSKU,
-            'price' => $request->priceInput,
-            'status' => 'in_stock',
-        ]);
-
-        $discountInput = $request->input('discountInput');
-
-        if ($discountInput !== null && $discountInput !== '' && $discountInput > 0) {
-            $SaveDiscount = Discount::create([
-                'product_id' => $encryptedProductId,
-                'discount_value' => $discountInput,
-            ]);
-        }else {
-            $SaveDiscount = Discount::create([
-                'product_id' => $encryptedProductId,
-                'discount_value' => null,
-            ]);
-        }
-
-        if($product && $inventory && $SaveDiscount){ 
-            $colorCodes = $request->input('color-code');
-            $prices = $request->input('price', []);
-            foreach ($colorCodes as $colorId) {
-                $additionalPrice = $prices[$colorId] ?? null; 
-                $SavePivotColor = Pivot_Color::create([
-                    'product_id' => $encryptedProductId, 
-                    'colors_code' => $colorId,
-                    'additional_price' => $additionalPrice,
-                ]);
-                if(!$SavePivotColor){
-                    $success = false;}
-            }
-            $MaterialCodes = $request->input('material-code');
-            $Materialprices = $request->input('Materialprice', []);
-            foreach ($MaterialCodes as $MaterialCode) {
-                $MaterialPrice = $Materialprices[$MaterialCode] ?? null; 
-                $SavePivotMaterial = Pivot_Material::create([
-                    'product_id' => $encryptedProductId, 
-                    'materials_code' => $MaterialCode,
-                    'additional_price' => $MaterialPrice,
-                ]);
-                if(!$SavePivotMaterial){
-                    $success = false;}
-            }
-            $SlugsCodes = $request->input('slug-code');
-            foreach ($SlugsCodes as $SlugsCode) {
-                $SavePivotSlug = Pivot_Slug::create([
-                    'product_id' => $encryptedProductId, 
-                    'slugs_code' => $SlugsCode,
-                ]);
-                if(!$SavePivotSlug){
-                    $success = false;}
-            }
-            $TypeCodes = $request->input('type-code');
-            foreach ($TypeCodes as $TypeCode) {
-                $SavePivotType = Pivot_Type::create([
-                    'product_id'  => $encryptedProductId,
-                    'types_code'  => $TypeCode,
-                ]);
-
-                if (!$SavePivotType) {
-                    $success = false;
-                }
-            }
-            $RoomCodes = $request->input('room-code');
-            foreach ($RoomCodes as $RoomCode) {
-                $SavePivotRoom = Pivot_Room::create([
-                    'product_id' => $encryptedProductId,
-                    'rooms_code' => $RoomCode,
-                ]);
-
-                if (!$SavePivotRoom) {
-                    $success = false;
-                }
-            }
-        }else{
-             return redirect()->back()->with('error', 'Saving Product Error');
-        }
-
-        
-        if($success == true){
+        foreach ($toInsert as $slug) {
             try {
-                foreach ($request->file('images') as $image) {
-                    $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)
-                                . '_' . time() . '_' . uniqid()
-                                . '.' . $image->getClientOriginalExtension();
-
-                    $image->storeAs('product_list/' . $generatedProductId, $filename, 'public');
-                }
-
-            return redirect()->back()->with('success', 'Product saved successfully!');
-
-            } catch (\Exception $e) {
-                return back()->with('error', 'Product saved, image error ' . $e->getMessage());
+                Products_Slug::create([
+                    'name' => $slug,
+                ]);
+            } catch (QueryException $e) {
+                $existing[] = $slug;
             }
-        }else{
-            return redirect()->back()->with('error', 'Invalid input!');
         }
+
+        if (!empty($existing) && !empty($toInsert)) {
+            return redirect()->back()->with([
+                'warning' => 'Some slugs were skipped because they already exist.',
+                'saved_slugs' => implode(', ', $toInsert),
+                'skipped_slugs' => implode(', ', array_unique($existing)),
+            ]);
+        }
+
+        if (!empty($existing) && empty($toInsert)) {
+            return redirect()->back()
+                ->with('error', 'All submitted slugs already exist: ' . implode(', ', $existing));
+        }
+
+        return redirect()->back()
+            ->with('success', 'Slug saved successfully: ' . implode(', ', $toInsert));
+    }
+
+    // ==========================ADD TYPE=========================== //
+        public function SaveAddType(Request $request)
+    {
+        $types = array_values(array_unique(array_filter(
+            array_map(fn($v) => strtolower(trim($v)), $request->input('type_name', []))
+        )));
+
+        if (count($types) === 0) {
+            return redirect()->back()
+                ->with('error', 'Please add at least one type.');
+        }
+
+        $existing = Products_Type::whereIn('name', $types)
+            ->pluck('name')
+            ->toArray();
+
+        $toInsert = array_diff($types, $existing);
+
+        foreach ($toInsert as $type) {
+            try {
+                Products_Type::create([
+                    'name' => $type,
+                ]);
+            } catch (QueryException $e) {
+                $existing[] = $type;
+            }
+        }
+
+        if (!empty($existing) && !empty($toInsert)) {
+            return redirect()->back()->with([
+                'warning' => 'Some types were skipped because they already exist.',
+                'saved_types' => implode(', ', $toInsert),
+                'skipped_types' => implode(', ', array_unique($existing)),
+            ]);
+        }
+
+        if (!empty($existing) && empty($toInsert)) {
+            return redirect()->back()
+                ->with('error', 'All submitted types already exist: ' . implode(', ', $existing));
+        }
+
+        return redirect()->back()
+            ->with('success', 'Type saved successfully: ' . implode(', ', $toInsert));
+    }
+
+        // ==========================ADD ROOM=========================== //
+        public function SaveAddRoom(Request $request)
+    {
+        $rooms = array_values(array_unique(array_filter(
+            array_map(fn($v) => strtolower(trim($v)), $request->input('room_name', []))
+        )));
+
+        if (count($rooms) === 0) {
+            return redirect()->back()
+                ->with('error', 'Please add at least one room.');
+        }
+
+        $existing = Products_Room::whereIn('name', $rooms)
+            ->pluck('name')
+            ->toArray();
+
+        $toInsert = array_diff($rooms, $existing);
+
+        foreach ($toInsert as $room) {
+            try {
+                Products_Room::create([
+                    'name' => $room,
+                ]);
+            } catch (QueryException $e) {
+                $existing[] = $room;
+            }
+        }
+
+        if (!empty($existing) && !empty($toInsert)) {
+            return redirect()->back()->with([
+                'warning' => 'Some rooms were skipped because they already exist.',
+                'saved_rooms' => implode(', ', $toInsert),
+                'skipped_rooms' => implode(', ', array_unique($existing)),
+            ]);
+        }
+
+        if (!empty($existing) && empty($toInsert)) {
+            return redirect()->back()
+                ->with('error', 'All submitted rooms already exist: ' . implode(', ', $existing));
+        }
+
+        return redirect()->back()
+            ->with('success', 'Room saved successfully: ' . implode(', ', $toInsert));
     }
 }

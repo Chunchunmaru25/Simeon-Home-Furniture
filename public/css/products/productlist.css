@@ -1,0 +1,441 @@
+/* Grid container */
+.products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: column;
+    margin: 0 auto;
+}
+
+/* Individual product card */
+.product-card {
+    background-color: #FFFFFF;
+    border: 1px solid #F0F0F0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    width: 280px; /* Fixed width for desktop */
+    min-height: 450px; /* Ensures consistent height */
+    display: flex;
+    flex-direction: column;
+    position: relative; /* For absolute positioning of tooltip/menu */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+/* Tooltip container */
+.tool-tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 30;
+}
+
+/* Icon */
+.tool-tip .warning-icon {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+/* Tooltip box */
+.tool-tip .tooltiptext {
+    position: absolute;
+    top: calc(100% + 8px); /* ⬇ below icon */
+    left: 0;
+
+    min-width: 220px;
+    background: #222;
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+
+/* Paragraph spacing */
+.tool-tip .tooltiptext p {
+    margin: 0 0 6px;
+}
+.tool-tip .tooltiptext p:last-child {
+    margin-bottom: 0;
+}
+
+/* Links */
+.tool-tip .tooltiptext a {
+    color: #4da3ff;
+    text-decoration: underline;
+}
+
+/* Visible state */
+.tool-tip.show .tooltiptext {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* Arrow */
+.tool-tip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: -6px;           /* arrow ABOVE tooltip */
+    left: 14px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #222 transparent;
+}
+
+
+
+/* Popup Menu */
+.popup-menu {
+    position: absolute;
+    top: 35px; /* Adjusted to appear below dots */
+    right: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: none; /* Hidden by default */
+    z-index: 10;
+    min-width: 120px; /* Ensures menu doesn't shrink too much */
+}
+.popup-menu.show {
+    display: block; /* Show when 'show' class is added */
+}
+.popup-menu .menu-button {
+    display: block;
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+}
+.popup-menu .menu-button:hover {
+    background: #f0f0f0;
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card .image-wrapper {
+    width: 100%;
+    height: 220px;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* 🔑 anchor for badge */
+    overflow: hidden;   /* optional */
+}
+
+
+.product-card .menu-dots {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.product-card .product-image {
+    transition: transform 0.9s ease, box-shadow 0.3s ease;
+}
+.product-card .product-image:hover {
+    transform: scale(1.2);
+}
+
+
+.discount-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background-color: #ff3b30;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Product Info */
+.product-info {
+    padding: 15px;
+    flex-grow: 1; /* Takes remaining space */
+}
+.product-info h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #000;
+}
+.product-info p {
+    font-size: 12px;
+    color: #6C757D;
+    margin-bottom: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+.price-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+}
+.discount {
+    font-size: 12px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* Color Variants Section */
+.color-section {
+    padding: 10px 15px;
+    border-top: 1px solid #F0F0F0;
+    background-color: #F9F9F9; /* Subtle background for separation */
+}
+.color-section h4 {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+/* Outer wrapper allows popups to escape */
+.color-list-wrapper {
+    position: relative;
+    overflow: visible;
+}
+
+/* Inner list scrolls horizontally */
+.color-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;       /* ✅ REQUIRED */
+    overflow-y: hidden;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #CCC #F9F9F9;
+}
+
+/* Prevent flex children from shrinking */
+.color-list > * {
+    flex-shrink: 0;
+}
+
+.color-list::-webkit-scrollbar {
+    height: 4px;
+}
+.color-list::-webkit-scrollbar-thumb {
+    background: #CCC;
+    border-radius: 2px;
+}
+
+/* Color Images */
+.color-list .color-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+    position: relative;
+    flex-shrink: 0; /* Prevents shrinking */
+}
+.color-img:hover {
+    transform: scale(1.05);
+}
+
+.color-img:hover::after {
+    content: '×';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    font-size: 12px;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Add Color Button */
+.add-color-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #A8DADC;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #FFF;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+.add-color-btn:hover {
+    background-color: #81B5B8;
+}
+
+/* Animation for delete (fade out) */
+@keyframes fadeOut {
+    to { opacity: 0; transform: scale(0.9); }
+}
+.fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}
+/* Responsive Design for Tablets and Phones */
+@media (max-width: 768px) { /* Tablets */
+    .products-grid {
+        gap: 10px;
+        padding: 15px;
+    }
+    .product-card {
+        width: calc(50% - 10px); /* 2 cards per row */
+        min-height: 400px;
+    }
+    .product-card .image-wrapper {
+        height: 180px; /* Smaller image area */
+    }
+    .tool-tip .warning-icon {
+        width: 30px;
+        height: 30px;
+    }
+    .tool-tip .tooltiptext {
+        min-width: 180px;
+        font-size: 0.75rem;
+        padding: 8px 10px;
+    }
+    .popup-menu {
+        min-width: 100px;
+        top: 30px;
+    }
+    .popup-menu .menu-button {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    .product-info {
+        padding: 12px;
+    }
+    .product-info h3 {
+        font-size: 14px;
+    }
+    .product-info p {
+        font-size: 11px;
+    }
+    .price {
+        font-size: 13px;
+    }
+    .discount {
+        font-size: 11px;
+    }
+    .color-section {
+        padding: 8px 12px;
+    }
+    .color-section h4 {
+        font-size: 11px;
+    }
+    .color-list .color-img,
+    .add-color-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) { /* Phones */
+    .products-grid {
+        gap: 8px;
+        padding: 10px;
+    }
+    .product-card {
+        width: 100%; /* 1 card per row */
+        min-height: 350px;
+    }
+    .product-card .image-wrapper {
+        height: 150px; /* Even smaller image area */
+    }
+    .product-card .product-image:hover {
+        transform: none; /* Disable hover scale on touch devices */
+    }
+    .tool-tip .warning-icon {
+        width: 25px;
+        height: 25px;
+    }
+    .tool-tip .tooltiptext {
+        min-width: 150px;
+        font-size: 0.7rem;
+        padding: 6px 8px;
+        left: -10px; /* Shift left to avoid edge overflow */
+    }
+    .tool-tip .tooltiptext::after {
+        left: 20px; /* Adjust arrow position */
+    }
+    .popup-menu {
+        min-width: 90px;
+        top: 25px;
+        right: 8px;
+    }
+    .popup-menu .menu-button {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+    .product-info {
+        padding: 10px;
+    }
+    .product-info h3 {
+        font-size: 13px;
+    }
+    .product-info p {
+        font-size: 10px;
+    }
+    .price {
+        font-size: 12px;
+    }
+    .discount {
+        font-size: 10px;
+    }
+    .color-section {
+        padding: 6px 10px;
+    }
+    .color-section h4 {
+        font-size: 10px;
+    }
+    .color-list {
+        gap: 6px;
+    }
+    .color-list .color-img,
+    .add-color-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .add-color-btn {
+        font-size: 16px;
+    }
+}

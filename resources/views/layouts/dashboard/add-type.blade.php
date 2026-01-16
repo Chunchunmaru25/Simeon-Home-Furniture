@@ -1,62 +1,80 @@
 <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Add Type</h2>
-
     <form id="AddTypeForm" action="{{ route('a.saveaddtype') }}" method="POST">
         @csrf
 
-        <table id="typeTable">
-            <thead>
-                <tr>
-                    <th>Type</th>
-                </tr>
-            </thead>
-            <tbody id="typeBody">
-            </tbody>
-        </table>
+        <!-- Container for rows -->
+        <div class="type-list-container" id="type-list-container">
+            <div class="type-row">
+                <input type="text" name="type_name[]" class="type-input" placeholder="e.g. office-chair" required>
+            </div>
+        </div>
 
-        <button type="button" class="add-row-btn" id="addTypeRowBtn">Add Row</button>
-        <button type="submit" class="SaveTypeBtn">Save Type</button>
+        <!-- Add Row Button -->
+        <button type="button" class="add-row-btn" id="add-type-btn">
+            Add Row
+        </button>
     </form>
 </div>
-
 <script>
-    const maxTypeRows = 5;
-    const typeBody = document.getElementById("typeBody");
-    const addTypeRowBtn = document.getElementById("addTypeRowBtn");
+    document.addEventListener("DOMContentLoaded", () => {
 
-    addTypeRowBtn.addEventListener("click", () => {
-        const rowCount = typeBody.querySelectorAll("tr").length;
+        const maxRows = 5;
 
-        if (rowCount >= maxTypeRows) {
-            alert("You can only add up to 5 types.");
-            return;
+        // Get container and button
+        const typeListContainer = document.getElementById("type-list-container");
+        const addTypeBtn = document.getElementById("add-type-btn");
+
+        // Add Row Button Click
+        addTypeBtn.addEventListener("click", () => {
+
+            const currentRows = typeListContainer.querySelectorAll(".type-row").length;
+
+            if (currentRows >= maxRows) {
+                alert("You can only add up to 5 types.");
+                return;
+            }
+
+            // Create new row
+            const newRow = document.createElement("div");
+            newRow.className = "type-row";
+
+            newRow.innerHTML = `
+            <input
+                type="text"
+                name="type_name[]"
+                class="type-input"
+                placeholder="e.g. office-chair"
+            >
+        `;
+
+            // Append row
+            typeListContainer.appendChild(newRow);
+
+            // Apply formatting to all inputs
+            applyTypeFormatting();
+        });
+
+        // Function to format type inputs like slugs
+        function applyTypeFormatting() {
+            typeListContainer.querySelectorAll(".type-input").forEach(input => {
+                // Remove previous listener to prevent stacking
+                if (input._listener) input.removeEventListener("input", input._listener);
+
+                const listener = () => {
+                    let value = input.value.toLowerCase();
+                    value = value.replace(/[^a-z0-9\s-]/g, "");
+                    value = value.replace(/\s+/g, "-");
+                    value = value.replace(/-+/g, "-");
+                    input.value = value;
+                };
+
+                input.addEventListener("input", listener);
+                input._listener = listener;
+            });
         }
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>
-                <input type="text" name="type_name[]" class="type-input" placeholder="e.g. office-chair">
-            </td>
-        `;
-        typeBody.appendChild(tr);
-
+        // Initialize first row
         applyTypeFormatting();
+
     });
-
-    function applyTypeFormatting() {
-        document.querySelectorAll(".type-input").forEach(input => {
-            input.addEventListener("input", function() {
-                let value = this.value.toLowerCase();
-
-                value = value.replace(/[^a-z0-9\s-]/g, "");
-                value = value.replace(/\s+/g, "-");
-                value = value.replace(/-+/g, "-");
-
-                this.value = value;
-            });
-        });
-    }
-
-    applyTypeFormatting();
 </script>
