@@ -72,6 +72,8 @@ class ProductController extends Controller
             // COLORS
             'color-code' => 'required|array|min:1',
             'color-code.*' => 'required|integer|exists:products_colors,id',
+            'color-name' => 'required|array',
+            'color-name.*' => 'required|string|exists:products_colors,name',
             'price' => 'nullable|array',
             'price.*' => 'nullable|numeric|min:0',
 
@@ -145,11 +147,13 @@ class ProductController extends Controller
             return back()->with('alert', $errors)->with('OpenAddProductModal', true);
         }
 
+        // VARIABLES
+        $disk = Storage::disk('public');
+
         $generatedProductId = $this->GenerateUniqueProductId();
         $encryptedProductId = Crypt::encryptString($generatedProductId);
 
         $RecoSKU = $request->GeneratedSKU;
-
         $existSKU = Inventory::where('sku', $RecoSKU)->exists();
 
         if ($existSKU) {
@@ -162,20 +166,43 @@ class ProductController extends Controller
 
         $success = true;
 
+        // CREATE A FOLDER
+        $folderColorPath = 'product_list/' . $generatedProductId . '/Color';
+        $folderModelPath = 'product_list/' . $generatedProductId . '/Model';
+
+        if (!$disk->exists($folderColorPath)) {
+            $disk->makeDirectory($folderColorPath);
+        }
+
+        if (!$disk->exists($folderModelPath)) {
+            $disk->makeDirectory($folderModelPath);
+        }
+        $colorNames = $request->input('color-name');
+
+        foreach($colorNames as $colorName){
+            $disk->makeDirectory($folderColorPath . '/' . $colorName);
+        }
+        // CREATE A FOLDER
+
+        // PRODUCT TABLE
         $product = Product::create([
             'product_id' => $encryptedProductId, 
             'name' => $request->product_name,
             'description' => $request->product_description,
         ]);
+        // PRODUCT TABLE
+
+        // INVENTORY TABLE
         $inventory = Inventory::create([
             'product_id' => $encryptedProductId,
             'sku' => $encryptedSKU,
             'price' => $request->priceInput,
             'status' => 'in_stock',
         ]);
+        // INVENTORY TABLE
 
+        // DISCOUNT TABLE
         $discountInput = $request->input('discountInput');
-
         if ($discountInput !== null && $discountInput !== '' && $discountInput > 0) {
             $SaveDiscount = Discount::create([
                 'product_id' => $encryptedProductId,
@@ -187,7 +214,9 @@ class ProductController extends Controller
                 'discount_value' => null,
             ]);
         }
+        // DISCOUNT TABLE
 
+        // PIVOT SAVING
         if($product && $inventory && $SaveDiscount){ 
             $colorCodes = $request->input('color-code');
             $prices = $request->input('price', []);
@@ -199,7 +228,8 @@ class ProductController extends Controller
                     'additional_price' => $additionalPrice,
                 ]);
                 if(!$SavePivotColor){
-                    $success = false;}
+                    $success = false;
+                }
             }
             $MaterialCodes = $request->input('material-code');
             $Materialprices = $request->input('Materialprice', []);
@@ -244,24 +274,10 @@ class ProductController extends Controller
                     $success = false;
                 }
             }
-            $folderColorPath = 'product_list/' . $generatedProductId . '/Color';
-            $folderModelPath = 'product_list/' . $generatedProductId . '/Model';
-
-            $disk = Storage::disk('public');
-
-            if (!$disk->exists($folderColorPath)) {
-                $disk->makeDirectory($folderColorPath);
-            }
-
-            if (!$disk->exists($folderModelPath)) {
-                $disk->makeDirectory($folderModelPath);
-            }
-
-
-
         }else{
              return redirect()->back()->with('error', 'Saving Product Error');
         }
+        // PIVOT SAVING
 
         
         if($success == true){

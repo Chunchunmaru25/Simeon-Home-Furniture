@@ -25,7 +25,6 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ============================================== SOLO SIDEBAR ===================================================== //
             Route::get('/main/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
             Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
-            Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('admin.productdetails');
             // ============================================== SOLO SIDEBAR ===================================================== //
 
 
@@ -35,8 +34,9 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/category', [DashboardController::class, 'category'])->name('category');
                 Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
                 Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
-
+                Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('admin.productdetails');
                 Route::get('/productcolor', [DashboardController::class, 'productcolor'])->name('productcolor');
+                Route::get('/productcolorAddImage', [DashboardController::class, 'productcolorAddImage'])->name('productcolorAddImage');
 
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //

@@ -43,6 +43,10 @@ class DashboardController extends Controller
          return view('users_admin\navigations\productColor');
     }
 
+    public function productcolorAddImage(){
+         return view('users_admin\navigations\productColorAddImage');
+    }
+
     // CONTENT
 
     // LAYOUTS REMOVE LATER

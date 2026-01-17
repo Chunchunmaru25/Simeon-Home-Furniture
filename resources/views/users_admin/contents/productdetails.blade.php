@@ -3,8 +3,7 @@
     <div class="gallery-thumbs">
         <img src="{{ asset('images/assets/deals-table.jpg') }}" class="thumb active">
         <img src="{{ asset('images/assets/interior-table.jpg') }}" class="thumb">
-        <img src="{{ asset('images/assets/banner-bed.jpg') }}" class="thumb">
-        <img src="{{ asset('images/assets/product-table.jpg') }}" class="thumb">
+
     </div>
 
     <div class="gallery-preview">

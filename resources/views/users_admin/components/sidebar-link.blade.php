@@ -187,7 +187,7 @@
 
 {{-- INVENTORY --}}
 <li class="{{ Route::currentRouteName() === 'admin.inventory' ? 'active' : '' }}">
-    <a href="" class="menu-item">
+    <a href="{{ route('admin.inventory') }}" class="menu-item">
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
             class="bi bi-boxes" viewBox="0 0 16 16">
             <path

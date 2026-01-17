@@ -38,7 +38,7 @@
                     : null;
 
             /* ---------- INVENTORY ---------- */
-            $inventoryStatus = Inventory::where('product_id', $product_id)->value('status'); // returns string or null
+            $inventoryStatus = Inventory::where('product_id', $product_id)->value('status');
             $inventoryStatus = $inventoryStatus ?? 'out_of_stock';
 
             /* ---------- THUMBNAILS ---------- */
@@ -59,22 +59,20 @@
 
             $validColors = [];
 
-            foreach ($colors as $color) {
-                $colorPath = "product_list/{$decryptId}/Color/{$color->name}";
+            $basePath = "product_list/{$decryptId}/Color";
 
-                if (!Storage::disk('public')->exists($colorPath)) {
-                    continue;
-                }
-
-                $files = collect(Storage::disk('public')->files($colorPath))
-                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
-                    ->values()
-                    ->all();
-
-                if (!empty($files)) {
-                    $validColors[$color->name] = $files;
-                }
+            if (!Storage::disk('public')->exists($basePath)) {
+                return;
             }
+
+            $colorFolders = Storage::disk('public')->directories($basePath);
+
+            foreach ($colorFolders as $folderPath) {
+                $colorName = basename($folderPath);
+
+                $validColors[$colorName] = $folderPath;
+            }
+
             $hasAllColorImages = count($validColors) === $colors->count();
         @endphp
 
@@ -180,12 +178,9 @@
                             ]) }}"
                                 id="folderBtn" class="share__btn ">
                                 <div class="folder-stack">
-                                    <span class="folder-label">Folder 1</span>
+                                    <span class="folder-label">{{ $colorName }}</span>
                                 </div>
                             </a>
-                            <img src="{{ asset('storage/' . $files[0]) }}" alt="{{ $colorName }} Variant"
-                                class="color-img" data-color="{{ $colorName }}"
-                                onclick="deleteColor(this, '{{ $product_id }}', '{{ $colorName }}')">
                         @endforeach
                         <button class="add-color-btn" onclick="addColor('{{ $product_id }}')">+</button>
                     </div>
@@ -195,6 +190,8 @@
     @endforeach
 </div>
 
-<!-- Include this JS at the end of your page or in a script tag -->
+{{-- <img src="{{ asset('storage/' . $files[0]) }}" alt="{{ $colorName }} Variant"
+                                class="color-img" data-color="{{ $colorName }}"
+                                onclick="deleteColor(this, '{{ $product_id }}', '{{ $colorName }}')"> --}}
 
 <script src="{{ asset('js/admin/product/productList.js') }}"></script>
