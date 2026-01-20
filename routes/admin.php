@@ -34,10 +34,11 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/category', [DashboardController::class, 'category'])->name('category');
                 Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
                 Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
-                Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('admin.productdetails');
+                Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('productdetails');
+                Route::get('/ColorProductDetails', [DashboardController::class, 'ColorProductDetails'])->name('ColorProductDetails');
                 Route::get('/productcolor', [DashboardController::class, 'productcolor'])->name('productcolor');
                 Route::get('/productcolorAddImage', [DashboardController::class, 'productcolorAddImage'])->name('productcolorAddImage');
-
+                // Route::get('/productgallery', [DashboardController::class, 'AddProductGallery'])->name('AddProductGallery');
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
 
@@ -57,6 +58,9 @@ Route::middleware(['ip.restrict'])->group(function () {
                 // GALLERY PRODUCT
                 route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage');
                 route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail');
+
+                // ADD NEW IMAGE FOR COLOR PRODUCTS
+                 Route::post('/SaveproductcolorAddImage/{Request_productId}/{ColorName}',[InsertImageController::class, 'SaveproductcolorAddImage'])->name('SaveproductcolorAddImage');
             });
 
             Route::prefix('category')->name('category.')->group(function () {

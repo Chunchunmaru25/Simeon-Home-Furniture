@@ -1,18 +1,98 @@
 <link rel="stylesheet" href="{{ asset('css/admin/product/productdetails.css') }}">
-<div class="gallery">
-    <div class="gallery-thumbs">
-        <img src="{{ asset('images/assets/deals-table.jpg') }}" class="thumb active">
-        <img src="{{ asset('images/assets/interior-table.jpg') }}" class="thumb">
+<link rel="stylesheet" href="{{ asset('css/products/productColor.css') }}">
+<link rel="stylesheet" href="{{ asset('css/products/productColor/Gallery.css') }}">
+@php
+    use App\Models\Product;
+    use App\Models\Inventory;
+    use App\Models\discount;
+    use App\Models\Category\Section\Products_Color;
+    use App\Models\Category\Section\Products_Material;
+    use App\Models\Category\Section\Products_Slug;
+    use App\Models\Category\Section\Products_Type;
+    use App\Models\Category\Section\Products_Room;
 
-    </div>
+    use App\Models\Category\Pivot\Pivot_Color;
+    use App\Models\Category\Pivot\Pivot_Material;
+    use App\Models\Category\Pivot\Pivot_Type;
+    use App\Models\Category\Pivot\Pivot_Slug;
+    use App\Models\Category\Pivot\Pivot_Room;
+    use Illuminate\Support\Facades\Storage;
+    use Illuminate\Support\Facades\Crypt;
 
-    <div class="gallery-preview">
-        <img id="previewImage" src="{{ asset('images/assets/deals-table.jpg') }}">
-        <div class="OpenImage">
-            <img src="{{ asset('images/svg/zoom-in-1-svgrepo-com.svg') }}">
+    $Request_productId = request('product_id');
+
+    $product_id = $Request_productId;
+    try {
+        $decryptId = Crypt::decryptString($Request_productId);
+    } catch (\Exception $e) {
+        dd('Invalid product ID', $Request_productId);
+    }
+    $product_colors = Products_Color::whereIn(
+        'id',
+        Pivot_Color::where('product_id', $Request_productId)->pluck('colors_code'),
+    )->get(['id', 'hex_code', 'image', 'name']);
+
+    $ImagesPath = 'product_list/' . $decryptId;
+    $existFolder = Storage::disk('public')->exists($ImagesPath);
+    if (!$existFolder) {
+        dd('Folder does not exist', $folder);
+    }
+
+    $Images = collect(Storage::disk('public')->files($ImagesPath))
+        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+        ->all();
+    $firstImage = collect(Storage::disk('public')->files($ImagesPath))
+        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+        ->first();
+@endphp
+<div class="main-wrapper">
+    <div class="productColor-container">
+        <div class="productColor-header">
+            {{-- HEADER --}}
         </div>
+
+
+        @if ($existFolder)
+            @if (!empty($Images))
+                <div class="productColor-body">
+                    <div class="gallery">
+                        <div class="gallery-thumbs">
+                            <a href="{{ route('products.productgallery') }}?product_id={{ $product_id }}&openModal=1"
+                                target="_blank">
+                                <img src="{{ asset('images/default/add-image.png') }}" alt="Product Image"
+                                    style="object-fit:contain; opacity: 1;">
+                            </a>
+                            @foreach ($Images as $image)
+                                <img src="{{ asset('storage/' . $image) }}" alt="Product Image"
+                                    class="thumb {{ $image === $firstImage ? 'active' : '' }}">
+                            @endforeach
+                        </div>
+                        <div class="gallery-preview">
+                            <img id="previewImage" src="{{ asset('storage/' . $firstImage) }}" alt="Product Image">
+                            <div class="OpenImage">
+                                <img src="{{ asset('images/svg/zoom-in-1-svgrepo-com.svg') }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @elseif(empty($Images))
+                <div class="productColor-body">
+                    <div class="gallery">
+                        <div class="gallery-preview">
+                            <img class="previewImage" id="previewImage"
+                                src="{{ asset('images/default/noimage.avif') }}" alt="Product Image">
+                            <a href="" target="_blank" class="previewImgAdd">
+                                <img src="{{ asset('images/svg/upload-folder-svgrepo-com.svg') }}" alt="">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        @endif
+
     </div>
 </div>
+
 <section class="shop-details">
     <h1>Sofa</h1>
 
@@ -40,13 +120,33 @@
 
         <div class="color-options">
             <span>Color:</span>
-            <button
-                style=" background: url('{{ asset('images/assets/banner-bed.jpg') }}');
-                    background-size: cover;"></button>
-            <button style="background:#999"></button>
-            <button style="background:#d4a373"></button>
-            <button style="background:#e63946"></button>
-            <button style="background:#fff"></button>
+            @foreach ($product_colors as $color)
+                @php
+                    $ImageValue = $color->image;
+                    $HexValue = $color->hex_code;
+                    $colorName = $color->name;
+                @endphp
+
+                @if (!empty($ImageValue))
+                    <a href="{{ route('products.ColorProductDetails', ['product_id' => $Request_productId, 'colorName' => $colorName]) }}"
+                        target="_blank"
+                        style="background-image: url('data:image/jpeg;base64,{{ base64_encode($ImageValue) }}'); background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                @elseif (!empty($HexValue))
+                    <a href="{{ route('products.ColorProductDetails', ['product_id' => $Request_productId, 'colorName' => $colorName]) }}"
+                        target="_blank"
+                        style=" background: {{ $HexValue }}; background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                @else
+                    <a href="{{ route('products.ColorProductDetails', ['product_id' => $Request_productId, 'colorName' => $colorName]) }}"
+                        target="_blank"
+                        style=" background: url('{{ asset('images/default/noimage.avif') }}'); background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                @endif
+            @endforeach
+
+            {{-- <a href="{{ route('products.ColorProductDetails', ['product_id' => $Request_productId]) }}" target="_blank"
+                style=" background: url('{{ asset('images/default/noimage.avif') }}'); background-size: cover;"></a>
+            <a href="" target="_blank" style="background: #999"></a>
+            <a href="" target="_blank" style="background: #d4a373"></a>
+            <a href="" target="_blank" style="background: #e80000"></a> --}}
         </div>
     </div>
 
@@ -93,13 +193,17 @@
     <div class="tab-content" id="additional">
         <p>Additional product information goes here.</p>
     </div>
+
 </div>
 
 <div id="imageModal" class="image-modal">
     <span class="image-modal-close">&times;</span>
     <img id="modalImage" alt="">
 </div>
+<script src="{{ asset('js/admin/product/productColor-gallery.js') }}"></script>
+
 <script src="{{ asset('js/admin/product/productdetails.js') }}"></script>
+
 <script>
     const tabs = document.querySelectorAll('.tab');
     const contents = document.querySelectorAll('.tab-content');

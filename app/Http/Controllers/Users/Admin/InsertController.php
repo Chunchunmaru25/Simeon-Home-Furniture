@@ -90,7 +90,7 @@ class InsertController extends Controller
         }
 
         $CreateColor = Products_Color::create([
-            'name' => $request->color_name,
+            'name' => strtolower($request->color_name),
             'hex_code' => $request->hex_code,
             'image' => $imageData,  
             'image_name' => $imageName,
@@ -129,7 +129,7 @@ class InsertController extends Controller
         foreach ($toInsert as $material) {
             try {
                 Products_Material::create([
-                    'name' => $material,
+                    'name' => strtolower($material),
                 ]);
             } catch (QueryException $e) {
                 $existing[] = $material;
@@ -174,7 +174,7 @@ class InsertController extends Controller
         foreach ($toInsert as $slug) {
             try {
                 Products_Slug::create([
-                    'name' => $slug,
+                    'name' => strtolower($slug),
                 ]);
             } catch (QueryException $e) {
                 $existing[] = $slug;
@@ -219,7 +219,7 @@ class InsertController extends Controller
         foreach ($toInsert as $type) {
             try {
                 Products_Type::create([
-                    'name' => $type,
+                    'name' => strtolower($type),
                 ]);
             } catch (QueryException $e) {
                 $existing[] = $type;
@@ -264,7 +264,7 @@ class InsertController extends Controller
         foreach ($toInsert as $room) {
             try {
                 Products_Room::create([
-                    'name' => $room,
+                    'name' => strtolower($room),
                 ]);
             } catch (QueryException $e) {
                 $existing[] = $room;

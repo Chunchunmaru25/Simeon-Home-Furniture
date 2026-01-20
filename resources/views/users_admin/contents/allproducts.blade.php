@@ -66,7 +66,7 @@
                     </h1> --}}
                     <hr>
                     {{-- PRODUCT DETAILS --}}
-                    @include('layouts.dashboard.all-products.productdetails')
+                    @include('users_admin\components\all-products\productdetails')
                     <h1 class="modal-container-title-left">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                             class="bi bi-box-seam-fill" viewBox="0 0 16 16">
@@ -76,7 +76,7 @@
                         MANAGE STOCK
                     </h1>
                     <hr>
-                    @include('layouts.dashboard.all-products.managestocks')
+                    @include('users_admin\components\all-products\managestocks')
                 </section>
             </div>
             <div class="modal-right">
@@ -92,7 +92,7 @@
                 </header>
                 <section class="modal-container-body rtf">
                     {{-- CONTENT --}}
-                    @include('layouts.dashboard.all-products.categories')
+                    @include('users_admin\components\all-products\categories')
                 </section>
                 <footer class="modal-container-footer">
                     <button class="button is-ghost">Cancel</button>
@@ -103,6 +103,6 @@
     </div>
 </form>
 
-@include('layouts.dashboard.all-products.product-list')
+@include('users_admin\components\all-products\product-list')
 
 <script src="{{ asset('js/admin/products.js') }}"></script>

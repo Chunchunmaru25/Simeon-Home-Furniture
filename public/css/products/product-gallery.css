@@ -173,7 +173,17 @@
         transform: scale(1.2);
         fill: orange;
     }
-
+    .product-thumbnail {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 3px solid #00c853;
+        box-shadow: 0 0 12px rgba(0, 200, 83, 0.6);
+        padding: 2px;
+        background: #fff;
+        transition: all 0.2s ease;
+    }
 
     @media (max-width: 700px) {
         .gallery-item {

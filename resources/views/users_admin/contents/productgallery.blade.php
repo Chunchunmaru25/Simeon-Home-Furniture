@@ -69,19 +69,6 @@
 
                             <img src="{{ asset('storage/' . $thumbnail) }}" alt="Product Image"
                                 class="product-thumbnail">
-                            <style>
-                                .product-thumbnail {
-                                    width: 120px;
-                                    height: 120px;
-                                    object-fit: cover;
-                                    border-radius: 10px;
-                                    border: 3px solid #00c853;
-                                    box-shadow: 0 0 12px rgba(0, 200, 83, 0.6);
-                                    padding: 2px;
-                                    background: #fff;
-                                    transition: all 0.2s ease;
-                                }
-                            </style>
                         </li>
                     @endforeach
                     @foreach ($images as $image)
@@ -187,7 +174,7 @@
                             <path fill="currentColor"
                                 d="M14 9V4H5v16h6.056c.328.417.724.785 1.18 1.085l1.39.915H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8v1h-7zm-2 2h9v5.949c0 .99-.501 1.916-1.336 2.465L16.5 21.498l-3.164-2.084A2.953 2.953 0 0 1 12 16.95V11zm2 5.949c0 .316.162.614.436.795l2.064 1.36 2.064-1.36a.954.954 0 0 0 .436-.795V13h-5v3.949z" />
                         </svg>
-                        ADD IMAGE
+                        ADD IMAGEs
                     </h1>
                     <div id="closeDropZoneModal" class="icon-button">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
@@ -205,7 +192,6 @@
                     </div>
                 </section>
                 <footer class="modal-container-footer">
-                    <button class="button is-ghost">Decline</button>
                     <button class="button is-primary" type="submit">Accept</button>
                 </footer>
             </div>
@@ -248,7 +234,6 @@
                     </div>
                 </section>
                 <footer class="modal-container-footer">
-                    <button class="button is-ghost" onclick="closeModal()">Decline</button>
                     <button class="button is-primary" type="submit">Accept</button>
                 </footer>
             </div>
@@ -256,5 +241,21 @@
     </div>
 </form>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('DropZoneModal');
+        const productInput = document.getElementById('product_id');
+
+        const params = new URLSearchParams(window.location.search);
+        const shouldOpen = params.get('openModal');
+        const encryptedProductID = params.get('product_id');
+
+        if (shouldOpen === '1' && encryptedProductID) {
+            modal.style.display = 'block';
+            productInput.value = encryptedProductID;
+            console.log("Encrypted product ID:", productInput.value);
+        }
+    });
+</script>
 
 <script src="{{ asset('js/admin/product/product-gallery.js') }}"></script>

@@ -5,7 +5,9 @@
 
     $Request_productId = request('product_id');
     $ColorName = request('colorName');
-
+    if (empty($ColorName)) {
+        dd('colorName request is missing or empty');
+    }
     try {
         $decryptId = Crypt::decryptString($Request_productId);
     } catch (\Exception $e) {
@@ -13,17 +15,14 @@
     }
 
     $folder = 'product_list/' . $decryptId . '/Color/' . $ColorName;
-
     $existFolder = Storage::disk('public')->exists($folder);
-
     if (!$existFolder) {
         dd('Folder does not exist', $folder);
     }
-    // $files = Storage::disk('public')->files($folder);
+
     $files = collect(Storage::disk('public')->files($folder))
         ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
         ->all();
-
     $firstImage = collect(Storage::disk('public')->files($folder))
         ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
         ->first();
@@ -31,7 +30,7 @@
 @endphp
 <div class="main-wrapper">
     <div class="product-list-wrapper">
-        @include('layouts\dashboard\all-products\product-list')
+        @include('users_admin/components/all-products/product-list')
     </div>
 
     <div class="productColor-container">
@@ -48,8 +47,8 @@
                 <div class="productColor-body">
                     <div class="gallery">
                         <div class="gallery-thumbs">
-                            <a
-                                href="{{ route('products.productcolorAddImage', ['product_id' => $Request_productId, 'colorName' => $ColorName]) }}">
+                            <a href="{{ route('products.productcolorAddImage', ['product_id' => $Request_productId, 'colorName' => $ColorName]) }}"
+                                target="_blank">
                                 <img src="{{ asset('images/default/add-image.png') }}" alt="Product Image"
                                     style="object-fit:contain; opacity: 1;">
                             </a>
@@ -73,7 +72,7 @@
                             <img class="previewImage" id="previewImage"
                                 src="{{ asset('images/default/noimage.avif') }}" alt="Product Image">
                             <a href="{{ route('products.productcolorAddImage', ['product_id' => $Request_productId, 'colorName' => $ColorName]) }}"
-                                class="previewImgAdd">
+                                target="_blank" class="previewImgAdd">
                                 <img src="{{ asset('images/svg/upload-folder-svgrepo-com.svg') }}" alt="">
                             </a>
                         </div>

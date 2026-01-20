@@ -51,11 +51,13 @@ model-viewer {
 .dot {
     display: none;
 }
-    .hide {
-        display: none !important;
-        /* Or visibility: hidden; if you prefer */
-    }
-
+.hide {
+    display: none !important;
+    /* Or visibility: hidden; if you prefer */
+}
+.hidden {
+    display: none !important;
+}
 @media only screen and (max-width: 800px) {
     .model-view-container {
         height: auto;
@@ -141,12 +143,9 @@ input.number {
     white-space: normal;
 }
 
-.hidden {
-    display: none;
-}
 @media (max-width: 800px) {
     #controls {
-        grid-template-columns: 1fr; /* ✅ ONLY change */
+        grid-template-columns: 1fr;
         font-size: 1em;
     }
 }
@@ -296,4 +295,100 @@ input.number {
         height: 80px;
         flex-shrink: 0;
     }
+}
+
+/* INPUT UP AND DOWN BUTTONS */
+.number-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.number {
+    padding-right: 22px;
+}
+
+.number-buttons {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    flex-direction: column;
+}
+
+.number-wrapper:focus-within .number-buttons {
+    display: flex;
+}
+
+.number-buttons button {
+    all: unset;
+    cursor: pointer;
+    font-size: 10px;
+    line-height: 7px;
+    padding: 2px;
+    text-align: center;
+    color: #333;
+}
+
+.number-buttons button:hover {
+    color: #000;
+}
+
+input {
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: transparent;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+
+/* Blend with existing .badge style from ARModel.css */
+.environment-upload-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+
+    user-select: none;
+    margin-left: 8px;
+    line-height: 1;
+}
+
+.environment-upload-badge:hover {
+    background: #1e4fd8;
+}
+
+/* SVG icon styling */
+.environment-upload-badge svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+/* Make SVG inherit text color */
+.environment-upload-badge svg path {
+    stroke: currentColor;
+}
+            .reset-btn {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 2px;
+    color: #555;
+}
+
+.reset-btn:hover {
+    color: #000;
 }

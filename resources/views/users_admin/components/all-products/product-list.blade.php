@@ -73,31 +73,47 @@
                 $validColors[$colorName] = $folderPath;
             }
 
-            $hasAllColorImages = count($validColors) === $colors->count();
-        @endphp
+            $colorsWithImages = [];
+            $colorsWithoutImages = [];
 
+            foreach ($colorFolders as $folderPath) {
+                $colorName = basename($folderPath);
+
+                $files = collect(Storage::disk('public')->files($folderPath))
+                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp|gif)$/i', $file))
+                    ->all();
+
+                if (!empty($files)) {
+                    $colorsWithImages[] = $colorName;
+                } else {
+                    $colorsWithoutImages[] = $colorName;
+                }
+            }
+            $colorsWOimages = count($colorsWithoutImages);
+        @endphp
         <div class="product-card">
             <!-- Main Product Image -->
             <div class="image-wrapper">
-                <!-- Tooltip (Warning Icon with Hover Details) -->
-                @if (!$hasThumbnail || !$hasAllColorImages || $inventoryStatus !== 'in_stock')
+                @if (!$hasThumbnail || $inventoryStatus !== 'in_stock' || $colorsWOimages > 0)
                     <div class="tool-tip">
                         <img src="{{ asset('images/svg/exclamation-circle-fill.svg') }}" alt="warning"
                             class="warning-icon">
                         <span class="tooltiptext">
-                            @if (!$hasThumbnail)
-                                <p>Thumbnail missing <a href="#">Upload</a></p>
-                            @endif
-                            @if (!$hasAllColorImages)
+                            @if ($colorsWOimages > 0)
                                 <p>
-                                    @foreach ($colors as $color)
-                                        @if (!isset($validColors[$color->name]))
-                                            {{ $color->name }}@if (!$loop->last)
-                                                ,
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                    has no images yet <a href="#">Upload</a>
+                                    @if (!empty($colorsWithoutImages))
+                                        @foreach ($colorsWithoutImages as $index => $colorName)
+                                            {{ $colorName }} has no images yet <a
+                                                href="{{ route('products.productcolorAddImage', ['product_id' => $product_id, 'colorName' => $colorName]) }}"
+                                                target="_blank">Upload</a>
+                                        @endforeach
+                                    @endif
+
+                                </p>
+                            @endif
+                            @if (!$hasThumbnail)
+                                <p>Thumbnail missing <a
+                                        href="{{ route('products.productgallery', ['product_id' => $product_id]) }}">Upload</a>
                                 </p>
                             @endif
                             @if ($inventoryStatus !== 'in_stock')
@@ -134,7 +150,8 @@
                 </div>
                 <!-- Popup Menu -->
                 <div class="popup-menu">
-                    <a href="" class="menu-button">asdasdsa</a>
+                    <a href="{{ route('products.productdetails', ['product_id' => $product_id]) }}" class="menu-button"
+                        style="text-decoration: none">View</a>
                     <button class="menu-button" data-card="{{ $product->id }}">Edit</button>
                     <button class="menu-button" data-card="{{ $product->id }}">Delete</button>
                     <button class="menu-button" data-card="{{ $product->id }}">Add to Cart</button>
@@ -144,7 +161,7 @@
                     <img src="{{ asset('storage/' . $thumbnails[0]) }}" alt="{{ $product->name }}"
                         class="product-image">
                 @else
-                    <img src="{{ asset('images/assets/banner-table.jpg') }}" alt="{{ $product->name }}"
+                    <img src="{{ asset('images/default/noimage.avif') }}" alt="{{ $product->name }}"
                         class="product-image">
                 @endif
                 @if ($discountedPrice)

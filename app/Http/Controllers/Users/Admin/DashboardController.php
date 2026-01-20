@@ -39,12 +39,20 @@ class DashboardController extends Controller
          return view('users_admin\navigations\productdetails');
     }
 
+    public function ColorProductDetails(){
+        return view('users_admin\navigations\ColorProductDetails');
+    }
+
     public function productcolor(){
          return view('users_admin\navigations\productColor');
     }
 
     public function productcolorAddImage(){
          return view('users_admin\navigations\productColorAddImage');
+    }
+
+    public function AddProductGallery(Request $request){
+        return view('users_admin.navigations.productgallery', compact('request'));
     }
 
     // CONTENT

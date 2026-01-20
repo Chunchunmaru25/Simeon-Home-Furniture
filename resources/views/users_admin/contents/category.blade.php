@@ -13,40 +13,7 @@
 @endphp
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/admin/category.css') }}">
-<style>
-    .delete-modal {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, .5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-    }
 
-    .delete-modal.hidden {
-        display: none;
-    }
-
-    .delete-box {
-        background: #fff;
-        padding: 20px;
-        border-radius: 10px;
-        width: 300px;
-        text-align: center;
-    }
-
-    .delete-actions {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 15px;
-    }
-
-    .delete-actions .danger {
-        background: #e53935;
-        color: white;
-    }
-</style>
 
 <div class="product-meta-grid">
     <!-- COLORS -->

@@ -174,7 +174,7 @@ thumbnailcloseBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('click', (e) => {
-    if (e.target === thumnailModal) {
+    if (e.target === thumbnailModal) {
         thumbnailModal.style.display = 'none';
         const url = new URL(window.location);
         url.searchParams.delete('product_id');

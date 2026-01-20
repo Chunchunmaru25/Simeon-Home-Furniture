@@ -355,7 +355,7 @@
 }
 
 /* DEFAULT (NOT ACTIVE) */
-.color-options button {
+.color-options a{
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -367,7 +367,7 @@
 }
 
 /* ACTIVE */
-.color-options button.active {
+.color-options a.active {
     border-color: #000;
     /* black border */
 }

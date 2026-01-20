@@ -36,7 +36,7 @@ class InsertImageController extends Controller
             $image->storeAs('product_list/' . $decryptProdID, $filename, 'public');
         }
 
-        return back()->with('success', 'Images uploaded successfully!');
+        return redirect()->route('products.productgallery')->with('success', 'Images uploaded successfully!');
 
     } catch (\Exception $e) {
         return back()->with('error', 'Upload failed: ' . $e->getMessage());
@@ -70,5 +70,36 @@ class InsertImageController extends Controller
 
         return back()->with('success', 'Thumbnail created!');
     }
+
+public function SaveproductcolorAddImage(Request $request, $Request_productId, $ColorName)
+{
+    $request->validate([
+        'InputFileImages' => 'required|array|min:1',
+        'InputFileImages.*' => 'image|mimes:jpeg,png,jpg,webp',
+    ]);
+
+    $DecryptedId = Crypt::decryptString($Request_productId);
+    $SafeColorName = Str::slug($ColorName);
+
+    $ColorPath = "product_list/{$DecryptedId}/Color/{$SafeColorName}";
+
+    Storage::disk('public')->makeDirectory($ColorPath);
+
+    if (!$request->hasFile('InputFileImages')) {
+        return redirect()->route('products.productcolor', ['product_id' => $Request_productId,'colorName' => $ColorName])->with('error', 'No Image Uploaded');
+    }
+
+
+    foreach ($request->file('InputFileImages') as $image) {
+        $image->storeAs(
+            $ColorPath,
+            uniqid() . '.' . $image->getClientOriginalExtension(),
+            'public'
+        );
+    }
+    return redirect()->route('products.productcolor', ['product_id' => $Request_productId,'colorName' => $ColorName])->with('success', 'Image Added');
+
+}
+
 
 }
