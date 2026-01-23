@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="{{ asset('css/table.css') }}">
 <div class="table-container">
     <table>
         <thead>

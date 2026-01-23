@@ -20,381 +20,9 @@
 <!-- Breadcrumb Section End -->
 <div class="model-view-container">
     <div class="model-box">
-        <model-viewer id="dimension-demo" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"
-            camera-orbit="-30deg auto auto" max-camera-orbit="auto 100deg auto" shadow-intensity="1" shadow-softness="1"
-            camera-controls touch-action="pan-y" interpolation-decay="200" interaction-prompt="none"
-            src="{{ asset('images/3d/Lshape-sofa.glb') }}" ar-placement="floor" alt="A 3D model">
-            <button slot="ar-button" id="ar-button" style="background-image: url('{{ asset('images/gif/eye.gif') }}');">
-                View in your space
-            </button>
-
-            <script>
-                //MODELS
-                const models = {
-                    chair: {
-                        src: "{{ asset('images/3d/Lshape-sofa.glb') }}",
-                        poster: "{{ asset('images/3d/thumbs/chair.jpg') }}"
-                    },
-                    office_chair: {
-                        src: "{{ asset('images/3d/rectangle-sofa.glb') }}",
-                        poster: "{{ asset('images/3d/thumbs/office_chair.jpg') }}"
-                    },
-                    FuturisticBuildings: {
-                        src: "{{ asset('images/3d/modern_table.glb') }}",
-                        poster: "{{ asset('images/3d/thumbs/futuristic_buildings.jpg') }}"
-                    },
-                    Monoblock_chair: {
-                        src: "{{ asset('images/3d/monoblock_chair.glb') }}",
-                        poster: "{{ asset('images/assets/why-choose-us.png') }}"
-                    }
-                };
-
-                window.switchSrc = (element, name) => {
-                    modelViewer.src = models[name].src;
-                    modelViewer.poster = models[name].poster;
-
-                    const slides = document.querySelectorAll(".my-slide");
-                    slides.forEach((el) => el.classList.remove("selected"));
-                    element.classList.add("selected");
-                };
-                document.querySelector(".my-slider").addEventListener('beforexrselect', (ev) => {
-                    ev.preventDefault();
-                });
-            </script>
-
-            <div class="my-slider" id="my-slider">
-                <div class="my-slides">
-                    <button class="my-slide selected" onclick="switchSrc(this, 'chair')"
-                        style="background-image: url('{{ asset('images/assets/deals-table.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-                    </button>
-                    <button class="my-slide" onclick="switchSrc(this, 'office_chair')"
-                        style="background-image: url('{{ asset('images/assets/banner-bed.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-                    </button>
-                    <button class="my-slide" onclick="switchSrc(this, 'Monoblock_chair')"
-                        style="background-image: url('{{ asset('images/assets/interior-bed.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-                    </button>
-                </div>
-            </div>
-
-
-            <button slot="hotspot-dot+X-Y+Z" class="dot" data-position="1 -1 1" data-normal="1 0 0"></button>
-            <button slot="hotspot-dim+X-Y" class="dim" data-position="1 -1 0" data-normal="1 0 0"></button>
-            <button slot="hotspot-dot+X-Y-Z" class="dot" data-position="1 -1 -1" data-normal="1 0 0"></button>
-            <button slot="hotspot-dim+X-Z" class="dim" data-position="1 0 -1" data-normal="1 0 0"></button>
-            <button slot="hotspot-dot+X+Y-Z" class="dot" data-position="1 1 -1" data-normal="0 1 0"></button>
-            <button slot="hotspot-dim+Y-Z" class="dim" data-position="0 -1 -1" data-normal="0 1 0"></button>
-            <button slot="hotspot-dot-X+Y-Z" class="dot" data-position="-1 1 -1" data-normal="0 1 0"></button>
-            <button slot="hotspot-dim-X-Z" class="dim" data-position="-1 0 -1" data-normal="-1 0 0"></button>
-            <button slot="hotspot-dot-X-Y-Z" class="dot" data-position="-1 -1 -1" data-normal="-1 0 0"></button>
-            <button slot="hotspot-dim-X-Y" class="dim" data-position="-1 -1 0" data-normal="-1 0 0"></button>
-            <button slot="hotspot-dot-X-Y+Z" class="dot" data-position="-1 -1 1" data-normal="-1 0 0"></button>
-            <svg id="dimLines" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
-                class="dimensionLineContainer">
-                <line class="dimensionLine"></line>
-                <line class="dimensionLine"></line>
-                <line class="dimensionLine"></line>
-                <line class="dimensionLine"></line>
-                <line class="dimensionLine"></line>
-            </svg>
-        </model-viewer>
+        @include('users_customers.components.model-viewer.model-viewer')
     </div>
-    <div id="controls" class="dim glass">
-        {{-- SHOW DIMENSIONS --}}
-        <div class="control-item">
-            <span class="label">Show Dimensions:</span>
-            <input id="show-dimensions" type="checkbox" checked="true">
-            <img class="question-mark forDimension" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Show or hide the dimensions of the model.
-            </div>
-        </div>
-
-        {{-- CAMERA ORBIT --}}
-        <div class="control-item">
-            <span class="label">Camera Orbit:</span>
-            <input id="camera-orbit-toggle" type="checkbox" checked="true">
-            <img class="question-mark forCameraOrbit" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Enable or disable automatic camera orbiting around the model.
-            </div>
-        </div>
-
-        {{-- TOGGLE SLIDER --}}
-        <div class="control-item">
-            <span class="label">Show Buttons</span>
-            <input type="checkbox" id="toggle-slider" checked="true">
-            <img class="question-mark forHideSlider" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Toggle the visibility of the model selection slider and AR button.
-            </div>
-        </div>
-
-        {{-- NEUTRAL LIGHTING --}}
-        <div class="control-item">
-            <span class="label">Neutral Lighting:</span>
-            <input type="checkbox" id="neutral-lighting" checked>
-            <img class="question-mark forNeutralLighting" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Enable neutral lighting without environment reflections.
-            </div>
-        </div>
-
-        {{-- SHADOW CONTROLS --}}
-        <div class="control-item">
-            <span class="label">Shadow Intensity: <!--<span id="intensity-value">1</span>--></span>
-            <div class="number-wrapper">
-                <input id="shadow-intensity-input" value="1" size="3" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="shadow-intensity" min="0" max="10" step="0.1"
-                value="1">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forShadowIntensity" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Adjust the intensity of the shadows cast by the model.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Shadow Softness: <!--<span id="softness-value">1</span>--></span>
-            <div class="number-wrapper">
-                <input id="shadow-softness-input" value="1" size="3" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="shadow-softness" min="0" max="10" step="0.1"
-                value="1">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forShadowSoftness" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Adjust the softness of the shadows cast by the model.
-            </div>
-        </div>
-
-        {{-- DIMENSION CONTROLS --}}
-        <div class="control-item">
-            <span class="label">Width (cm):</span>
-            <div class="number-wrapper">
-                <input id="width" value="100" size="3" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="width-slider" min="10" max="500" step="1" value="100">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forWidth" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the width of the model in centimeters.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Height (cm):</span>
-            <div class="number-wrapper">
-                <input id="height" value="100" size="3" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="height-slider" min="10" max="500" step="1" value="100">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forHeight" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the height of the model in centimeters.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Length (cm):</span>
-            <div class="number-wrapper">
-                <input id="length" value="100" size="3" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="length-slider" min="10" max="500" step="1" value="100">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forLength" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the length of the model in centimeters.
-            </div>
-        </div>
-
-        {{-- ENVIRONMENT CONTROLS --}}
-        <div class="control-item">
-            <span class="label">Environment Image:</span>
-            <select id="environment-select">
-                <option value="">None</option>
-                <option value="{{ asset('images/hdr/empty_play_room_2k.hdr') }}">Play Room</option>
-                <option value="{{ asset('images/hdr/small_empty_room_3_2k.hdr') }}">Small Room</option>
-                <option value="{{ asset('images/hdr/warm_reception_dinner_1k.hdr') }}">Warm Reception Dinner</option>
-            </select>
-            <label class="badge environment-upload-badge">
-                HDR <span><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                        <g id="SVGRepo_iconCarrier">
-                            <path d="M12 15L12 2M12 2L15 5.5M12 2L9 5.5" stroke="#1C274C" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path
-                                d="M8 22.0002H16C18.8284 22.0002 20.2426 22.0002 21.1213 21.1215C22 20.2429 22 18.8286 22 16.0002V15.0002C22 12.1718 22 10.7576 21.1213 9.8789C20.3529 9.11051 19.175 9.01406 17 9.00195M7 9.00195C4.82497 9.01406 3.64706 9.11051 2.87868 9.87889C2 10.7576 2 12.1718 2 15.0002L2 16.0002C2 18.8286 2 20.2429 2.87868 21.1215C3.17848 21.4213 3.54062 21.6188 4 21.749"
-                                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path>
-                        </g>
-                    </svg></span>
-                <input type="file" id="env-upload" accept=".hdr,.exr,image/*" hidden>
-            </label>
-            <img class="question-mark forLength" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Select or upload an environment image to light the model.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Exposure:</span>
-            <div class="number-wrapper">
-                <input id="exposure-input" value="2" size="3" step="0.1" class="number">
-                <div class="number-buttons">
-                    <button class="btn-up" type="button">▲</button>
-                    <button class="btn-down" type="button">▼</button>
-                </div>
-            </div>
-            <input type="range" id="exposure-range" min="0" max="5" step="0.1" value="2">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forLength" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the exposure of the model.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Use Environment as Skybox:</span>
-            <input type="checkbox" id="skybox-toggle">
-            <img class="question-mark forLength" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the environment as the skybox.
-            </div>
-        </div>
-
-        <div class="control-item hidden" id="ground-skybox-control">
-            <span class="label">Ground-projected Skybox:</span>
-            <input type="checkbox" id="ground-skybox-toggle">
-            <img class="question-mark forground-skybox" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the environment to Ground-projected Skybox.
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Factor</span>
-            <input type="color" id="baseColorFactor" value="#ffffff">
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forFactor" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the Color
-            </div>
-        </div>
-
-        <div class="control-item">
-            <span class="label">Texture:</span>
-            <div class="texture-slot" id="baseColorSlot"></div>
-            <div class="texture-picker">
-                <img style="width: 40px; height: 40px;" src="{{ asset('images/texture/leather-blue.jpg!w700wp') }}"
-                    data-texture="{{ asset('images/texture/leather-blue.jpg!w700wp') }}">
-                <img style="width: 40px; height: 40px;" src="{{ asset('images/texture/silk_ref.webp') }}"
-                    data-texture="{{ asset('images/texture/silk_ref.webp') }}">
-                <div class="empty-texture" data-texture="none"></div>
-            </div>
-            <button type="button" class="reset-btn" aria-label="Reset">
-                <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M4.85355 2.14645C5.04882 2.34171 5.04882 2.65829 4.85355 2.85355L3.70711 4H9C11.4853 4 13.5 6.01472 13.5 8.5C13.5 10.9853 11.4853 13 9 13H5C4.72386 13 4.5 12.7761 4.5 12.5C4.5 12.2239 4.72386 12 5 12H9C10.933 12 12.5 10.433 12.5 8.5C12.5 6.567 10.933 5 9 5H3.70711L4.85355 6.14645C5.04882 6.34171 5.04882 6.65829 4.85355 6.85355C4.65829 7.04882 4.34171 7.04882 4.14645 6.85355L2.14645 4.85355C1.95118 4.65829 1.95118 4.34171 2.14645 4.14645L4.14645 2.14645C4.34171 1.95118 4.65829 1.95118 4.85355 2.14645Z"
-                        fill="currentColor" />
-                </svg>
-            </button>
-            <img class="question-mark forTexture" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
-                alt="question mark">
-            <div class="info hidden">
-                Set the Texture
-            </div>
-        </div>
-
-        <div class="control-item full-width" style="justify-content: space-around;">
-            <button id="frame" class="frame btn-primary">Update</button>
-            <button id="reset" class="frame btn-warning">Reset</button>
-        </div>
-    </div>
+    @include('users_customers\components\model-viewer\controls')
 </div>
 
 <script type="module">
@@ -580,7 +208,7 @@
             position: `${baseCenter.x - scaledX2} ${baseCenter.y - scaledY2} ${baseCenter.z + scaledZ2}`
         });
 
-        renderSVG();
+        requestAnimationFrame(() => renderSVG());
     };
 
     // ===========================================
@@ -786,100 +414,6 @@
     });
 
     // ===========================================
-    // FACTOR AND TEXTURE CONTROLS
-    // ===========================================
-    let selectedBaseColor = '#ffffff'; // Default to white
-    let selectedTexture = 'none'; // Default to no texture
-    let originalBaseColors = [];
-    let originalTextures = [];
-
-    // Helper: Convert hex to RGBA
-    function hexToRgba(hex) {
-        const r = parseInt(hex.slice(1, 3), 16) / 255;
-        const g = parseInt(hex.slice(3, 5), 16) / 255;
-        const b = parseInt(hex.slice(5, 7), 16) / 255;
-        return [r, g, b, 1.0];
-    }
-
-    // Apply base color (live)
-    function applyBaseColor(colorHex) {
-        if (!modelViewer.model) return;
-        const rgba = hexToRgba(colorHex);
-        modelViewer.model.materials.forEach((material) => {
-            if (material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.baseColorFactor = rgba;
-            } else {
-                console.warn('Material lacks PBR properties for base color.');
-            }
-        });
-    }
-
-    // Apply texture (on click)
-    function applyTexture(textureUrl) {
-        if (!modelViewer.model) return;
-        modelViewer.model.materials.forEach((material) => {
-            if (material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.baseColorTexture = textureUrl === 'none' ? null : modelViewer
-                    .createTexture(textureUrl);
-            } else {
-                console.warn('Material lacks PBR properties for texture.');
-            }
-        });
-    }
-
-    // Reset base color
-    function resetBaseColor() {
-        if (!modelViewer.model) return;
-        modelViewer.model.materials.forEach((material, index) => {
-            if (originalBaseColors[index] && material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.baseColorFactor = originalBaseColors[index];
-            }
-        });
-        selectedBaseColor = '#ffffff';
-        baseColorFactorInput.value = selectedBaseColor;
-    }
-
-    // Reset texture
-    // Reset texture
-    function resetTexture() {
-        if (!modelViewer.model) return;
-        modelViewer.model.materials.forEach((material, index) => {
-            if (originalTextures[index] !== undefined && material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.baseColorTexture = originalTextures[index];
-            }
-        });
-        selectedTexture = 'none';
-        updateTextureSlot();
-    }
-
-    // Update texture slot preview
-    function updateTextureSlot() {
-        if (selectedTexture === 'none') {
-            textureSlot.style.backgroundImage = 'none';
-            textureSlot.textContent = 'None';
-        } else {
-            textureSlot.style.backgroundImage = `url(${selectedTexture})`;
-            textureSlot.textContent = '';
-        }
-    }
-
-    // Factor: Apply color immediately on input
-    baseColorFactorInput.addEventListener('input', (event) => {
-        selectedBaseColor = event.target.value;
-        applyBaseColor(selectedBaseColor);
-    });
-
-    // Texture: Apply texture immediately on click
-    texturePicker.addEventListener('click', (event) => {
-        const target = event.target;
-        if (target.tagName === 'IMG' || target.classList.contains('empty-texture')) {
-            selectedTexture = target.dataset.texture || 'none';
-            applyTexture(selectedTexture);
-            updateTextureSlot();
-        }
-    });
-
-    // ===========================================
     // INDIVIDUAL RESET BUTTONS FUNCTIONALITY
     // ===========================================
     document.addEventListener('click', (e) => {
@@ -971,5 +505,197 @@
         updateTextureSlot();
     });
 </script>
+<script type="module">
+    const modelViewer = document.querySelector('#dimension-demo');
+    const materialSelect = document.getElementById('materialSelect');
 
+    const baseColorInput = document.getElementById('baseColor');
+    const metallicInput = document.getElementById('metallic');
+    const roughnessInput = document.getElementById('roughness');
+    const baseColorTextureSlot = document.getElementById('baseColorTexture');
+    const textureSlot = document.getElementById('textureSlot');
+    const textureUpload = document.getElementById('textureUpload');
+
+    const metallicValueDisplay = document.getElementById('metallic-value');
+    const roughnessValueDisplay = document.getElementById('roughness-value');
+
+    const resetBtns = document.querySelectorAll('.reset-btn');
+    const resetAll = document.querySelector('#reset');
+
+    let materials = [];
+    let activeMaterial = null;
+    let originalValues = {}; // Store original values per material index
+
+    function rgbToHex(r, g, b) {
+        return '#' + [r, g, b]
+            .map(v => Math.round(v * 255).toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    async function setTextureForMaterial(url) {
+        if (!activeMaterial) return;
+        try {
+            const texture = await modelViewer.createTexture(url);
+            activeMaterial.pbrMetallicRoughness.baseColorTexture.setTexture(texture);
+            textureSlot.style.backgroundImage = `url(${url})`;
+            baseColorTextureSlot.style.backgroundImage = `url(${url})`;
+        } catch (error) {
+            console.error('Error loading texture:', error);
+        }
+    }
+
+    modelViewer.addEventListener('load', () => {
+        materials = modelViewer.model.materials;
+
+        // Populate selector and store originals
+        materials.forEach((mat, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = mat.name || `Material ${i}`;
+            materialSelect.appendChild(opt);
+
+            // Store original values
+            const pbr = mat.pbrMetallicRoughness;
+            originalValues[i] = {
+                baseColor: [...pbr.baseColorFactor],
+                metallic: pbr.metallicFactor,
+                roughness: pbr.roughnessFactor,
+                baseColorTexture: pbr.baseColorTexture?.texture || null
+            };
+        });
+
+        selectMaterial(0);
+    });
+
+    function selectMaterial(index) {
+        activeMaterial = materials[index];
+        const pbr = activeMaterial.pbrMetallicRoughness;
+
+        const color = pbr.baseColorFactor;
+        baseColorInput.value = rgbToHex(color[0], color[1], color[2]);
+
+        metallicInput.value = pbr.metallicFactor;
+        roughnessInput.value = pbr.roughnessFactor;
+
+        metallicValueDisplay.textContent = pbr.metallicFactor;
+        roughnessValueDisplay.textContent = pbr.roughnessFactor;
+
+        if (pbr.baseColorTexture?.texture?.source?.uri) {
+            textureSlot.style.backgroundImage = `url(${pbr.baseColorTexture.texture.source.uri})`;
+            baseColorTextureSlot.style.backgroundImage = `url(${pbr.baseColorTexture.texture.source.uri})`;
+        } else {
+            textureSlot.style.backgroundImage = '';
+            baseColorTextureSlot.style.backgroundImage = '';
+        }
+    }
+
+    materialSelect.addEventListener('change', e => {
+        selectMaterial(e.target.value);
+    });
+
+    baseColorInput.addEventListener('input', e => {
+        if (!activeMaterial) return;
+        const hex = e.target.value;
+        const r = parseInt(hex.substr(1, 2), 16) / 255;
+        const g = parseInt(hex.substr(3, 2), 16) / 255;
+        const b = parseInt(hex.substr(5, 2), 16) / 255;
+        activeMaterial.pbrMetallicRoughness.setBaseColorFactor([r, g, b, 1]);
+    });
+
+    metallicInput.addEventListener('input', e => {
+        if (!activeMaterial) return;
+        activeMaterial.pbrMetallicRoughness.setMetallicFactor(e.target.value);
+        metallicValueDisplay.textContent = e.target.value;
+    });
+
+    roughnessInput.addEventListener('input', e => {
+        if (!activeMaterial) return;
+        activeMaterial.pbrMetallicRoughness.setRoughnessFactor(e.target.value);
+        roughnessValueDisplay.textContent = e.target.value;
+    });
+
+    // Texture picker events
+    document.querySelectorAll('[data-texture]').forEach(el => {
+        el.addEventListener('click', async () => {
+            await setTextureForMaterial(el.dataset.texture);
+        });
+    });
+
+    // Upload texture
+    document.querySelector('.upload-texture').addEventListener('click', () => {
+        textureUpload.click();
+    });
+
+    textureUpload.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const url = URL.createObjectURL(file);
+            await setTextureForMaterial(url);
+        }
+    });
+
+    // Reset All handler
+    resetAll.addEventListener('click', () => {
+        // Reset all materials to their original values
+        materials.forEach((mat, i) => {
+            const orig = originalValues[i];
+            if (orig) {
+                mat.pbrMetallicRoughness.setBaseColorFactor(orig.baseColor);
+                mat.pbrMetallicRoughness.setMetallicFactor(orig.metallic);
+                mat.pbrMetallicRoughness.setRoughnessFactor(orig.roughness);
+                mat.pbrMetallicRoughness.baseColorTexture.setTexture(orig.baseColorTexture);
+            }
+        });
+
+        // Select the first material and update UI
+        materialSelect.value = 0;
+        selectMaterial(0);
+    });
+
+    // Reset handlers for individual buttons
+    resetBtns[0].addEventListener('click', () => { // Reset Material
+        materialSelect.value = 0;
+        selectMaterial(0);
+    });
+
+    resetBtns[1].addEventListener('click', () => { // Reset Base Color
+        if (!activeMaterial) return;
+        const index = materialSelect.value;
+        const orig = originalValues[index];
+        activeMaterial.pbrMetallicRoughness.setBaseColorFactor(orig.baseColor);
+        baseColorInput.value = rgbToHex(orig.baseColor[0], orig.baseColor[1], orig.baseColor[2]);
+    });
+
+    resetBtns[2].addEventListener('click', () => { // Reset Base Color Texture
+        if (!activeMaterial) return;
+        const index = materialSelect.value;
+        const orig = originalValues[index];
+        activeMaterial.pbrMetallicRoughness.baseColorTexture.setTexture(orig.baseColorTexture);
+        if (orig.baseColorTexture?.source?.uri) {
+            textureSlot.style.backgroundImage = `url(${orig.baseColorTexture.source.uri})`;
+            baseColorTextureSlot.style.backgroundImage = `url(${orig.baseColorTexture.source.uri})`;
+        } else {
+            textureSlot.style.backgroundImage = '';
+            baseColorTextureSlot.style.backgroundImage = '';
+        }
+    });
+
+    resetBtns[3].addEventListener('click', () => { // Reset Metallic
+        if (!activeMaterial) return;
+        const index = materialSelect.value;
+        const orig = originalValues[index];
+        activeMaterial.pbrMetallicRoughness.setMetallicFactor(orig.metallic);
+        metallicInput.value = orig.metallic;
+        metallicValueDisplay.textContent = orig.metallic;
+    });
+
+    resetBtns[4].addEventListener('click', () => { // Reset Roughness
+        if (!activeMaterial) return;
+        const index = materialSelect.value;
+        const orig = originalValues[index];
+        activeMaterial.pbrMetallicRoughness.setRoughnessFactor(orig.roughness);
+        roughnessInput.value = orig.roughness;
+        roughnessValueDisplay.textContent = orig.roughness;
+    });
+</script>
 <script src="{{ asset('js/ArModel.js') }}"></script>
