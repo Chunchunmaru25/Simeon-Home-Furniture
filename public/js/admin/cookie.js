@@ -1,13 +1,18 @@
-// ================= GET URL ID ================= //
+// ================= INITIAL SETUP =================
+const GUEST_USER_ID = window.APP?.guestUserId || null;
+console.log('Guest User ID:', GUEST_USER_ID);
+
+const VISIT_ID = crypto.randomUUID();
+
+// ================= GET URL ID =================
 function getProductIdFromUrl() {
     const params = new URLSearchParams(window.location.search);
     return params.get('product_id');
 }
 
 const PRODUCT_ID = getProductIdFromUrl();
-// ================= GET URL ID ================= //
 
-// ========== CATEGORY MAPPING ==========
+// ================= CATEGORY MAPPING =================
 const EVENT_CATEGORY = {
     filter: 'preference',
     'add-to-favorite': 'preference',
@@ -19,6 +24,7 @@ const EVENT_CATEGORY = {
     'recently-viewed-items': 'preference',
     'theme-choice': 'preference',
     clicked: 'analytics',
+    click: 'analytics',  // Added to match your HTML data-action="click"
     view: 'analytics',
     share: 'analytics',
     review: 'analytics',
@@ -42,6 +48,7 @@ const WEIGHT_CATEGORY = {
     'recently-viewed-items': '0.5',
     'theme-choice': '0.5',
     clicked: '0.5',
+    click: '0.5',  // Added to match
     view: '0.5',
     share: '1',
     review: '0.5',
@@ -51,13 +58,13 @@ const WEIGHT_CATEGORY = {
     login: 'essential',
     session: 'essential'
 };
-// ========== CATEGORY MAPPING ==========
-// ========== AUTHENTICATION CHECK ==========
+
+// ================= AUTHENTICATION CHECK =================
 function UserLogged() {
     return window.IS_AUTHENTICATED === true;
 }
-// ========== AUTHENTICATION CHECK ==========
-// ========== LOCALTIME ==========
+
+// ================= LOCALTIME =================
 function getLocalDatetime() {
     const date = new Date();
 
@@ -70,8 +77,8 @@ function getLocalDatetime() {
 
     return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
-// ========== LOCALTIME ==========
-// =====================================COOKIE MODAL======================================= //
+
+// ================= COOKIE MODAL =================
 const cookie_modal = document.getElementById('cookieModal');
 const cookie_overlay = document.getElementById('cookieOverlay');
 const cookieItems = document.querySelectorAll('.cookie-item');
@@ -102,7 +109,6 @@ function openModal(show = true) {
         }, 300);
     }
 }
-
 
 function toggleDetails(header) {
     const item = header.parentElement;
@@ -150,10 +156,9 @@ function toggleDetails(header) {
         }, 10);
     }
 }
-// =====================================COOKIE MODAL======================================= //
 
 
-// =====================================FUNCTION======================================= //
+// ================= COOKIE FUNCTIONS =================
 function acceptAll() {
     const settings = {
         essential: true,
@@ -163,7 +168,19 @@ function acceptAll() {
     };
 
     localStorage.setItem('cookie_settings', JSON.stringify(settings));
-    generateGuestUserId();
+
+    const guestId = generateGuestUserId(); // will generate cookie if not exists
+
+    // Send to server
+    fetch('/set-guest-id', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        },
+        body: JSON.stringify({ guest_user_id: guestId })
+    });
+
     sessionStorage.removeItem('cookie_declined');
     openModal(false);
 }
@@ -179,24 +196,29 @@ function saveSettings() {
         advertisement: false
     };
 
-    if (preference) {
-        localStorage.setItem('cookie_preference', 'true');
-    } else {
-        localStorage.removeItem('cookie_preference');
-    }
+    if (preference) localStorage.setItem('cookie_preference', 'true');
+    else localStorage.removeItem('cookie_preference');
 
-    if (analytics) {
-        localStorage.setItem('cookie_analytics', 'true');
-    } else {
-        localStorage.removeItem('cookie_analytics');
-    }
+    if (analytics) localStorage.setItem('cookie_analytics', 'true');
+    else localStorage.removeItem('cookie_analytics');
 
     localStorage.setItem('cookie_settings', JSON.stringify(settings));
 
     if (settings.essential) {
         sessionStorage.removeItem('cookie_declined');
-        generateGuestUserId();
+        const guestId = generateGuestUserId();
+
+        // Send guest ID to server
+        fetch('/set-guest-id', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({ guest_user_id: guestId })
+        });
     }
+
     openModal(false);
 }
 
@@ -212,7 +234,7 @@ if (!cookieSettings && !declinedSession) {
     openModal(true);
 }
 
-// ================= COOKIE HELPERS ================= //
+// ================= COOKIE HELPERS =================
 function setCookie(name, value, days = 365) {
     const expires = new Date(Date.now() + days * 864e5).toUTCString();
     document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`;
@@ -244,20 +266,18 @@ function generateGuestUserId() {
     return guestId;
 }
 
-
-
 function shouldShowCookieModal() {
     const cookieSettings = localStorage.getItem('cookie_settings');
     const declinedSession = sessionStorage.getItem('cookie_declined');
     const guestId = getCookie('guest_user_id');
     return !cookieSettings || declinedSession || !guestId;
 }
+
 if (shouldShowCookieModal()) {
     openModal(true);
 }
-// ================= COOKIE HELPERS ================= //
 
-// ========== CONSENT CHECK ==========
+// ================= CONSENT CHECK =================
 function isCategoryAllowed(action) {
     const defaultSettings = {
         essential: true,
@@ -270,9 +290,8 @@ function isCategoryAllowed(action) {
     if (!category) return false;
     return !!settings[category];
 }
-// ========== CONSENT CHECK ========== //
 
-// ========== LOCALSTORAGE HELPERS ==========
+// ================= LOCALSTORAGE HELPERS =================
 function getUserEvents() {
     const userId = getCookie('guest_user_id');
     if (!userId) return {
@@ -304,16 +323,15 @@ function getUserEvents() {
 function saveUserEvents(data) {
     localStorage.setItem('guest_user_events', JSON.stringify(data));
 }
-// ========== LOCALSTORAGE HELPERS ==========
 
-
-// ========== ADD EVENT ==========
+// ================= ADD EVENT =================
 function resolveWeight(action, passedWeight) {
     if (action === 'scroll-depth' || action === 'time-spent-on-page') {
         return passedWeight;
     }
+
     const categoryWeight = WEIGHT_CATEGORY[action];
-    if (categoryWeight !== undefined) {
+    if (categoryWeight !== undefined) {  // Fixed: was incomplete
         const numericWeight = Number(categoryWeight);
         return Number.isFinite(numericWeight) ? numericWeight : 0;
     }
@@ -321,44 +339,78 @@ function resolveWeight(action, passedWeight) {
     return passedWeight ?? 1;
 }
 
-
 async function addUserEvent(productId, action, weight = 1, timestamp = null) {
     if (!productId) return;
     if (!isCategoryAllowed(action)) return;
 
-    // const ts = timestamp || Math.floor(Date.now() / 1000);
     const ts = timestamp || getLocalDatetime();
-
     const finalWeight = resolveWeight(action, weight);
 
     const event = {
         product_id: productId,
         action,
         weight: finalWeight,
-        timestamp: ts
+        timestamp: ts,
+        visit_id: VISIT_ID  // Added for logged-in users (scroll-depth tracking)
     };
 
+    // =====================
+    // Logged-in user
+    // =====================
     if (UserLogged()) {
         try {
             const response = await fetch('/ifUserlogged', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    'X-CSRF-TOKEN': document
+                        .querySelector('meta[name="csrf-token"]')
+                        .getAttribute('content')
                 },
-                body: JSON.stringify({ events: [event] })
+                body: JSON.stringify({ events: [event] })  // Now includes visit_id
             });
+
             if (!response.ok) throw new Error('DB save failed');
-            return;
+            return; // stop here if saved successfully
         } catch (err) {
-            // alert('⚠️ Could not save event to database. Saving locally instead.');
-            console.error(err);
+            console.error('Failed to save logged-in event:', err);
+            // fall through to guest/local storage
         }
     }
 
-    const userId = getCookie('guest_user_id');
+    // =====================
+    // Guest user
+    // =====================
+    const userId = GUEST_USER_ID || getCookie('guest_user_id') || generateGuestUserId();
+
     if (!userId) return;
 
+    const guestEvent = {
+        guest_user_id: userId,
+        product_id: productId,
+        action,
+        weight: finalWeight,
+        visit_id: VISIT_ID  // Already had it
+    };
+
+    try {
+        const response = await fetch('/save-guest-event', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify(guestEvent)
+        });
+
+        if (!response.ok) throw new Error('Guest DB save failed');
+    } catch (err) {
+        console.error('Failed to save guest event to database:', err);
+    }
+
+    // =====================
+    // LocalStorage fallback
+    // =====================
     const userData = getUserEvents();
 
     const existingEvent = userData.events.find(
@@ -370,7 +422,7 @@ async function addUserEvent(productId, action, weight = 1, timestamp = null) {
 
     if (existingEvent) {
         if (action === 'scroll-depth') {
-            existingEvent.weight = Math.max(existingEvent.weight, finalWeight);
+            existingEvent.weight = Math.max(existingEvent.weight, finalWeight);  // Max for scroll-depth
         } else {
             existingEvent.weight += finalWeight;
         }
@@ -384,20 +436,20 @@ async function addUserEvent(productId, action, weight = 1, timestamp = null) {
 
     saveUserEvents(userData);
 }
-// ========== ADD EVENT ==========
-// ========== TRACK CLICKS ==========
+// ================= TRACK CLICKS =================
 document.querySelectorAll('.track-behavior').forEach(el => {
     el.addEventListener('click', function (e) {
         const productId = this.dataset.product;
-        const action = this.dataset.action || 'clicked';
+        const action = this.dataset.action || 'clicked';  // Default to 'clicked' if not set
         const weight = Number(this.dataset.weight);
         const timestamp = getLocalDatetime();
 
+        console.log('Track behavior clicked:', productId, action, weight);  // Debug log
         addUserEvent(productId, action, Number.isFinite(weight) ? weight : 1, timestamp);
     });
 });
-// ========== TRACK CLICKS ==========
-/* ================= TIME SPENT ================= */
+
+// ================= TIME SPENT =================
 let pageStartTime = Date.now();
 let lastRecordedWeight = 0;
 
@@ -439,7 +491,7 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-/* ================= SCROLL DEPTH ================= */
+// ================= SCROLL DEPTH =================
 let maxScrollDepth = 0;
 const SCROLL_PRECISION = 2;
 
@@ -480,5 +532,3 @@ window.addEventListener('scroll', () => {
     clearTimeout(scrollTimeout);
     scrollTimeout = setTimeout(trackScrollDepth, 150);
 });
-
-trackScrollDepth();

@@ -4,7 +4,7 @@
 
         <div id="typeList" class="type-list">
             <div class="type-row">
-                <input type="text" name="type_name[]" class="type-input" placeholder="e.g. office-chair" required>
+                <input type="text" name="room_name[]" class="room-input" placeholder="e.g. office-chair" required>
             </div>
         </div>
 
@@ -31,20 +31,16 @@
         row.className = "type-row";
 
         row.innerHTML = `
-            <input
-                type="text"
-                name="type_name[]"
-                class="type-input"
-                placeholder="e.g. office-chair"
-            >
-        `;
+    <input type="text" name="room_name[]" class="room-input" placeholder="e.g. office-chair">
+`;
+
 
         typeList.appendChild(row);
         applyTypeFormatting();
     });
 
     function applyTypeFormatting() {
-        document.querySelectorAll(".type-input").forEach(input => {
+        document.querySelectorAll(".room-input").forEach(input => {
             input.addEventListener("input", function() {
                 let value = this.value.toLowerCase();
                 value = value.replace(/[^a-z0-9\s-]/g, "");

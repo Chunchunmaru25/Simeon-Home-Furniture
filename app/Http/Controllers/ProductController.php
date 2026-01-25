@@ -197,7 +197,6 @@ class ProductController extends Controller
             'product_id' => $encryptedProductId,
             'sku' => $encryptedSKU,
             'price' => $request->priceInput,
-            'status' => 'in_stock',
         ]);
         // INVENTORY TABLE
 

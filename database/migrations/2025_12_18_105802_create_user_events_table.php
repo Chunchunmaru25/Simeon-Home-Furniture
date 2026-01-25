@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('user_events', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id');
+            $table->string('user_id')->nullable();
             $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->string('guest_user_id')->nullable();
+            $table->string('visit_id')->nullable();
 
             $table->string('product_id');
             $table->foreign('product_id')

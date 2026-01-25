@@ -20,7 +20,12 @@
 
 <body>
     @include('layouts.additional-sessions')
-
+    <script>
+        window.APP = {
+            guestUserId: "{{ request()->cookie('guest_user_id') ?? '' }}"
+        };
+    </script>
+    <script src="{{ asset('js/admin/cookie.js') }}"></script>
     <!-- Page Preloder -->
     {{-- <div id="preloder">
         <div class="loader"></div>

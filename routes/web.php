@@ -10,11 +10,23 @@ use App\Http\Controllers\UserEventController;
 use App\Http\Controllers\Shop\ShopController;
 use App\Http\Controllers\Error\Error;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
+use Illuminate\Http\Request;
+use App\Http\Middleware\EnsureGuestUserId;
+use Illuminate\Support\Facades\Artisan;
+// =============================================== LOCAL STORAGE USER EVENTS MIGRATION ROUTE ===================================================== //
+Route::middleware('auth')->post('/user-events', [UserEventController::class, 'store']); // behavior to logged in users
+Route::post('/ifUserlogged', [UserEventController::class, 'loggedInUsers'])->middleware('auth'); //imigrate user events if user is logged in
+Route::post('/save-guest-event', [UserEventController::class, 'storeGuest']);; // behavior to guest users
+Route::post('/set-guest-id', [UserEventController::class, 'setGuestId']);
+// =============================================== LOCAL STORAGE USER EVENTS MIGRATION ROUTE ===================================================== //
 
-// LOCAL STORAGE USER EVENTS MIGRATION ROUTE
-Route::middleware('auth')->post('/user-events', [UserEventController::class, 'store']);
-Route::post('/ifUserlogged', [UserEventController::class, 'loggedInUsers'])->middleware('auth');
-
+Route::get('clear-cache', function(){
+    Artisan::call('config:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('route:clear');
+    Artisan::call('view:clear');
+    dd('all cache clear......');
+});
 
 Route::get('/testing', function () {
     return view('testingpage');

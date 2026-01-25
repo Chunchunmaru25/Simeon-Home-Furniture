@@ -18,6 +18,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Shop\ShopController;
 use App\Http\Controllers\Error\Error;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
+use Illuminate\Http\Request;
+use App\Http\Middleware\EnsureGuestUserId;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {

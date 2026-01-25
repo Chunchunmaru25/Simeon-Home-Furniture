@@ -10,7 +10,9 @@ class UserEvent extends Model
    use HasFactory;
     protected $fillable = [
         'user_id',
+        'guest_user_id',
         'product_id',
+        'visit_id',
         'action',
         'category',
         'weight',

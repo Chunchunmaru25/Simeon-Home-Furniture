@@ -20,7 +20,16 @@
 
 <body>
     @include('layouts.additional-sessions')
-
+    {{-- <a href="html/slf" class="track-behavior"
+        data-product="eyJpdiI6IjE2Vk9DdmVMQW1VTWIxVFhTV204YWc9PSIsInZhbHVlIjoiTkE2Q3dGUGM5YjVaU0ViSHBIbUZnUT09IiwibWFjIjoiNDBhMDFlZWY5Y2QzOGFjY2QwNjE5YTI5YTJkOTAxZGJiNjUwZWMyODE1Yjg1YzM4OWM2N2UyZGUxOWU3YTNjNiIsInRhZyI6IiJ9"
+        data-action="clicked">
+        Share Product
+    </a> --}}
+    <script>
+        window.APP = {
+            guestUserId: "{{ request()->cookie('guest_user_id') ?? '' }}"
+        };
+    </script>
     <!-- Page Preloder -->
     {{-- <div id="preloder">
         <div class="loader"></div>

@@ -24,8 +24,11 @@
 <div class="products-grid">
     @foreach ($products as $product)
         @php
+
             $decryptId = Crypt::decryptString($product->product_id);
             $product_id = $product->product_id;
+
+            /* ---------- PRICING & DISCOUNT ---------- */
 
             $discount = discount::where('product_id', $product_id)->first();
             $inventory = inventory::where('product_id', $product_id)->first();
@@ -38,8 +41,16 @@
                     : null;
 
             /* ---------- INVENTORY ---------- */
+            $SKU = Inventory::where('product_id', $product_id)->value('sku');
+            $decryptSKU = $SKU ? Crypt::decryptString($SKU) : 'N/A';
             $inventoryStatus = Inventory::where('product_id', $product_id)->value('status');
             $inventoryStatus = $inventoryStatus ?? 'out_of_stock';
+
+            $InventoryQuantity = Inventory::where('product_id', $product_id)->value('quantity');
+            $InventoryQuantity = $InventoryQuantity ?? 0;
+
+            $InventoryPrice = Inventory::where('product_id', $product_id)->value('price');
+            $InventoryPrice = $InventoryPrice ?? 0;
 
             /* ---------- THUMBNAILS ---------- */
             $thumbnailPath = "product_list/{$decryptId}/thumbnail";
@@ -90,38 +101,68 @@
                 }
             }
             $colorsWOimages = count($colorsWithoutImages);
+
+            /* ---------- ISSUES ---------- */
+            $issues = [];
+
+            if ($InventoryPrice <= 0) {
+                $issues[] = [
+                    'text' => 'Price not set',
+                    'link' => route('admin.inventory', ['sku' => $decryptSKU]),
+                    'linkText' => 'Set Price',
+                ];
+            }
+
+            if ($InventoryQuantity <= 0) {
+                $issues[] = [
+                    'text' => 'No quantity set',
+                    'link' => route('admin.inventory', ['sku' => $decryptSKU]),
+                    'linkText' => 'Set Quantity',
+                ];
+            }
+
+            if ($colorsWOimages > 0 && !empty($colorsWithoutImages)) {
+                foreach ($colorsWithoutImages as $colorName) {
+                    $issues[] = [
+                        'text' => "$colorName has no images yet",
+                        'link' => route('products.productcolorAddImage', [
+                            'product_id' => $product_id,
+                            'colorName' => $colorName,
+                        ]),
+                        'linkText' => 'Upload',
+                    ];
+                }
+            }
+
+            if (!$hasThumbnail) {
+                $issues[] = [
+                    'text' => 'Thumbnail missing',
+                    'link' => route('products.productgallery', ['product_id' => $product_id]),
+                    'linkText' => 'Upload',
+                ];
+            }
+
+            if ($inventoryStatus !== 'in_stock') {
+                $issues[] = [
+                    'text' => 'No stock',
+                    'link' => '#',
+                    'linkText' => 'Manage',
+                ];
+            }
         @endphp
         <div class="product-card">
             <!-- Main Product Image -->
             <div class="image-wrapper">
-                @if (!$hasThumbnail || $inventoryStatus !== 'in_stock' || $colorsWOimages > 0)
-                    <div class="tool-tip">
-                        <img src="{{ asset('images/svg/exclamation-circle-fill.svg') }}" alt="warning"
-                            class="warning-icon">
-                        <span class="tooltiptext">
-                            @if ($colorsWOimages > 0)
-                                <p>
-                                    @if (!empty($colorsWithoutImages))
-                                        @foreach ($colorsWithoutImages as $index => $colorName)
-                                            {{ $colorName }} has no images yet <a
-                                                href="{{ route('products.productcolorAddImage', ['product_id' => $product_id, 'colorName' => $colorName]) }}"
-                                                target="_blank">Upload</a>
-                                        @endforeach
-                                    @endif
 
-                                </p>
-                            @endif
-                            @if (!$hasThumbnail)
-                                <p>Thumbnail missing <a
-                                        href="{{ route('products.productgallery', ['product_id' => $product_id]) }}">Upload</a>
-                                </p>
-                            @endif
-                            @if ($inventoryStatus !== 'in_stock')
-                                <p>No stock <a href="#">Manage</a></p>
-                            @endif
-                        </span>
-                    </div>
-                @endif
+                <div class="tool-tip">
+                    <img src="{{ asset('images/svg/exclamation-circle-fill.svg') }}" alt="warning" class="warning-icon">
+                    <span class="tooltiptext">
+                        @foreach ($issues as $issue)
+                            <p>{{ $issue['text'] }} <a href="{{ $issue['link'] }}"
+                                    target="_blank">{{ $issue['linkText'] }}</a></p>
+                        @endforeach
+                    </span>
+                </div>
 
                 <!-- Menu Dots -->
                 <div class="menu-dots">

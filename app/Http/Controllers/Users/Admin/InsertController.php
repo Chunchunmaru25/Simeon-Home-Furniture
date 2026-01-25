@@ -22,6 +22,7 @@ use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
