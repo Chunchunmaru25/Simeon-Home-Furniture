@@ -25,20 +25,43 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ============================================== SOLO SIDEBAR ===================================================== //
             Route::get('/main/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
             Route::get('/inventory', [InventoryController::class, 'inventory'])->name('admin.inventory');
+            Route::get('/promotion', [DashboardController::class, 'promotion'])->name('admin.promotion');
             // ============================================== SOLO SIDEBAR ===================================================== //
 
 
             // ============================================== PREFIX SIDEBAR ===================================================== //
             Route::prefix('products')->name('products.')->group(function () {
+                // all products
                 Route::get('/allproducts', [DashboardController::class, 'allproducts'])->name('allproducts');
+                // Category
                 Route::get('/category', [DashboardController::class, 'category'])->name('category');
-                Route::get('/productreviews', [DashboardController::class, 'productreviews'])->name('productreviews');
+                // Collection
+                Route::get('/collection', [DashboardController::class, 'collection'])->name('collection');
+                // Archive
+                Route::get('/archive', [DashboardController::class, 'archive'])->name('archive');
+                // AR Model
+                Route::get('/ArModel', [DashboardController::class, 'ArModel'])->name('ArModel');
+                // reviews
+                Route::get('/reviews', [DashboardController::class, 'reviews'])->name('reviews');
+                // gallery
                 Route::get('/productgallery', [DashboardController::class, 'productgallery'])->name('productgallery');
+
+                // additional routes
                 Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('productdetails');
                 Route::get('/ColorProductDetails', [DashboardController::class, 'ColorProductDetails'])->name('ColorProductDetails');
                 Route::get('/productcolor', [DashboardController::class, 'productcolor'])->name('productcolor');
                 Route::get('/productcolorAddImage', [DashboardController::class, 'productcolorAddImage'])->name('productcolorAddImage');
                 // Route::get('/productgallery', [DashboardController::class, 'AddProductGallery'])->name('AddProductGallery');
+            });
+
+            Route::prefix('orders')->name('orders.')->group(function () {
+                Route::get('/allorders', [DashboardController::class, 'allorders'])->name('allorders');
+                Route::get('/ReturnAndRefunds', [DashboardController::class, 'ReturnAndRefunds'])->name('ReturnAndRefunds');
+                Route::get('/OrderTracking', [DashboardController::class, 'OrderTracking'])->name('OrderTracking');
+            });
+
+            Route::prefix('customers')->name('customers.')->group(function () {
+                Route::get('/list', [DashboardController::class, 'customerList'])->name('list');
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
 

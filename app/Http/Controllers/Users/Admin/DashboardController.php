@@ -25,11 +25,6 @@ class DashboardController extends Controller
         return view('users_admin\navigations\category');
     }
 
-    public function productreviews()
-    {
-        return view('users_admin\navigations\productreviews');
-    }
-
     public function productgallery()
     {
         return view('users_admin\navigations\productgallery');
@@ -53,6 +48,47 @@ class DashboardController extends Controller
 
     public function AddProductGallery(Request $request){
         return view('users_admin.navigations.productgallery', compact('request'));
+    }
+
+    public function collection(){
+        return view('users_admin.navigations.collection');
+    }
+
+    public function archive(){
+        return view('users_admin.navigations.archive');
+    }
+    public function ArModel(){
+        return view('users_admin.navigations.ArModel');
+    }
+    public function reviews(){
+        return view('users_admin.navigations.reviews');
+    }
+    // ORDERS
+    public function allorders()
+    {
+        return view('users_admin.navigations.Orders.allorders');
+    }
+
+    public function ReturnAndRefunds()
+    {
+        return view('users_admin.navigations.Orders.returnandrefunds');
+    }
+
+    public function OrderTracking()
+    {
+        return view('users_admin.navigations.Orders.ordertracking');
+    }
+
+    // CUSTOMERS
+    public function customerList()
+    {
+        return view('users_admin.navigations.Customers.list');
+    }
+
+    // PROMOTION
+    public function promotion()
+    {
+        return view('users_admin.navigations.promotion');
     }
 
     // CONTENT

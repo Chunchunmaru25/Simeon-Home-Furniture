@@ -11,6 +11,7 @@ use App\Http\Controllers\UserEventController;
 use App\Http\Controllers\Users\Admin\DashboardController;
 use App\Http\Controllers\Users\Admin\InsertController;
 use App\Http\Controllers\Users\Admin\InsertImageController;
+use App\Http\Controllers\MyAccount\Account;
 use App\Http\Controllers\InventoryController;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\RestrictByIP;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Error\Error;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
 use Illuminate\Http\Request;
 use App\Http\Middleware\EnsureGuestUserId;
+use App\Http\Middleware\IsClient;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -38,3 +40,12 @@ Route::middleware([])->group(function () {
         Route::get('/view', [ModelController::class, 'view'])->name('view');
     });
 })->name('model.model');
+
+// MY ACCOUNT
+Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function () {
+    Route::get('/MyAccount', [Account::class, 'MyAccount'])->name('MyAccount.index');
+
+    Route::prefix('MyAccount')->name('MyAccount.')->group(function () {
+
+    });
+})->name('my-account.my-account');

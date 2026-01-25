@@ -15,7 +15,7 @@
                     </a>
 
                     @auth
-                        <a href="settings.html" class="flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
+                        <a href="{{ route('MyAccount.index') }}" class="flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
                             My Account
                         </a>
                     @else
@@ -48,8 +48,8 @@
                 <!-- Logo desktop -->
                 <a href="" class="logo">
                     {{-- <img src="{{ asset('images/main/logo.png') }}" alt=""> --}}
-                    <h1>SIMEON</h1>
-                    <span>HOME FURNITURE</span>
+                    <h1>{{ env('APP_NAME') }}</h1>
+                    <span>{{ env('APP_BUS') }} {{ env('APP_DEP') }}</span>
                 </a>
 
                 <!-- Menu desktop -->
@@ -145,8 +145,8 @@
         <!-- Logo moblie -->
         <a href="" class="logo-mobile">
             {{-- <img src="{{ asset('images/main/logo.png') }}" alt=""> --}}
-            <h1>SIMEON</h1>
-            <span>HOME FURNITURE</span>
+            <h1>{{ env('APP_NAME') }}</h1>
+            <span>{{ env('APP_BUS') }} {{ env('APP_DEP') }}</span>
         </a>
 
 
@@ -193,9 +193,16 @@
                         Help & FAQs
                     </a>
 
-                    <a href="#" class="flex-c-m p-lr-10 trans-04">
-                        My Account
-                    </a>
+                    @auth
+                        <a href="{{ route('MyAccount.index') }}" class="flex-c-m trans-04 p-lr-25"
+                            style="cursor: pointer;">
+                            My Account
+                        </a>
+                    @else
+                        <a class="js-my-account flex-c-m trans-04 p-lr-25" style="cursor: pointer;">
+                            My Account
+                        </a>
+                    @endauth
 
                     <a href="#" class="flex-c-m p-lr-10 trans-04">
                         EN
@@ -204,6 +211,13 @@
                     <a href="#" class="flex-c-m p-lr-10 trans-04">
                         USD
                     </a>
+
+                    @auth
+                        <a href="{{ route('logout') }}" class="flex-c-m trans-04 p-lr-25">
+                            Logout
+                        </a>
+                    @endauth
+
                 </div>
             </li>
         </ul>

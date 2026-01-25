@@ -47,8 +47,8 @@
             </a>
         </li>
         {{-- COLLECTION --}}
-        <li class="{{ Route::currentRouteName() === 'a.addproducts' ? 'active' : '' }}">
-            <a href="" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'products.collection' ? 'active' : '' }}">
+            <a href="{{ route('products.collection') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-collection-fill" viewBox="0 0 16 16">
                     <path
@@ -58,8 +58,8 @@
             </a>
         </li>
         {{-- ARCHIVE --}}
-        <li class="{{ Route::currentRouteName() === 'a.addproducts' ? 'active' : '' }}">
-            <a href="" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'products.archive' ? 'active' : '' }}">
+            <a href="{{ route('products.archive') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-archive" viewBox="0 0 16 16">
                     <path
@@ -69,8 +69,8 @@
             </a>
         </li>
         {{-- AR MODEL --}}
-        <li class="{{ Route::currentRouteName() === 'a.addproducts' ? 'active' : '' }}">
-            <a href="" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'products.ArModel' ? 'active' : '' }}">
+            <a href="{{ route('products.ArModel') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-badge-ar" viewBox="0 0 16 16">
                     <path
@@ -82,8 +82,8 @@
             </a>
         </li>
         {{-- REVIEWS --}}
-        <li class="{{ Route::currentRouteName() === 'a.productreviews' ? 'active' : '' }}">
-            <a href="" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'products.reviews' ? 'active' : '' }}">
+            <a href="{{ route('products.reviews') }}" class="menu-item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-bag-heart icon" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -123,8 +123,8 @@
     </button>
     <ul id="DropdownMenu3" class="DropdownMenu {{ Request::routeIs('client.client.*') ? 'show' : '' }}">
         {{-- ALL ORDERS --}}
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'orders.allorders' ? 'active' : '' }}">
+            <a href="{{ route('orders.allorders') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     fill="currentColor" class="bi bi-card-checklist" viewBox="0 0 16 16">
                     <path
@@ -135,8 +135,8 @@
                 <span class="text">All Orders</span>
             </a>
         </li>
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'orders.ReturnAndRefunds' ? 'active' : '' }}">
+            <a href="{{ route('orders.ReturnAndRefunds') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     fill="currentColor" class="bi bi-arrow-return-left" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -145,8 +145,8 @@
                 <span class="text">Returns and Refunds</span>
             </a>
         </li>
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'orders.OrderTracking' ? 'active' : '' }}">
+            <a href="{{ route('orders.OrderTracking') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
                     <path
@@ -171,8 +171,8 @@
         <i class="fa-solid fa-caret-down"></i>
     </button>
     <ul id="DropdownMenu3" class="DropdownMenu {{ Request::routeIs('client.client.*') ? 'show' : '' }}">
-        <li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-            <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <li class="{{ Route::currentRouteName() === 'customers.list' ? 'active' : '' }}">
+            <a href="{{ route('customers.list') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
                     <path
@@ -201,8 +201,8 @@
 
 
 {{-- PROMOTIONS --}}
-<li class="{{ Route::currentRouteName() === 'admin.dashboard' ? 'active' : '' }}">
-    <a href="{{ route('admin.dashboard') }}" class="menu-item">
+<li class="{{ Route::currentRouteName() === 'admin.promotion' ? 'active' : '' }}">
+    <a href="{{ route('admin.promotion') }}" class="menu-item">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
             class="bi bi-tag icon" viewBox="0 0 16 16">
             <path d="M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0" />

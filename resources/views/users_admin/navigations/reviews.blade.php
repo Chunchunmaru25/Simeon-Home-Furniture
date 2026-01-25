@@ -1,5 +1,10 @@
 @extends('users_admin.dashboard_main')
 
+@section('title')
+    {{-- EDITABLE --}}
+    CATEGORY
+@endsection
+
 @section('breadcrumb')
     {{-- EDITABLE --}}
     <a href="#">Dashboard</a>
@@ -22,4 +27,6 @@
 
 @section('card-container')
     {{-- EDITABLE --}}
+    @include('users_admin/contents/reviews')
 @endsection
+<script src="{{ asset('js/main.js') }}"></script>
