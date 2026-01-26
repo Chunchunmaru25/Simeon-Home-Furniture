@@ -1,3 +1,7 @@
+@php
+    $MAX_RECOMMENDATIONS = 100;
+    $collected = [];
+@endphp
 <!-- Breadcrumb Section Begin -->
 <section class="breadcrumb-option">
     <div class="container breadcrumb-margin">
@@ -60,207 +64,61 @@
     @include('users_customers.components.shop-filter')
 
     <div class="products-container">
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('3D/images/AR-table.png') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="{{ asset('malefashion/img/icon/heart.png') }}"
-                                    alt=""><span>Details</span></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a>
-                        </li>
-                        <li><a href="{{ url('/ar-view') }}"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>View</span></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- STEP 1: Ranked products --}}
+        @foreach ($finalRanking as $rank => $productIds)
+            @foreach ($productIds as $pid)
+                @if (count($collected) >= $MAX_RECOMMENDATIONS)
+                    @break
 
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    2
+                @endif
 
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
+                @php
+                    $collected[] = $pid;
+                @endphp
 
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <div class="product-card-wrapper">
+                    <div class="product__item">
+                        <div class="product__item__pic set-bg" data-setbg="{{ asset('3D/images/AR-table.png') }}">
+                            <span class="label">Sale</span>
+                        </div>
 
-        <div class="product-card-wrapper">
-            <div class="product__item">
-                <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                    <span class="label">Sale</span>
-                    <ul class="product__hover">
-                        <li><a href="#"><img src="malefashion/img/icon/heart.png" alt=""></a>
-                        </li>
-                        <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                    alt=""><span>Compare</span></a></li>
-                        <li><a href="#"><img src="malefashion/img/icon/search.png" alt=""></a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="product__item__text">
-                    <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, aliquam.</h6>
-                    <a href="#" class="add-cart">+ Add To Cart</a>
-                    <div class="rating">
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                    <h5>67.24</h5>
-                    <div class="product__color__select">
-                        <label for="pc-4"><input type="radio" id="pc-4"></label>
-                        <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                        <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
+                        <div class="product__item__text">
+                            <h6>Product ID: {{ $pid }}</h6>
+                            <a href="#" class="add-cart">+ Add To Cart</a>
+                            <h5>67.24</h5>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            @endforeach
+        @endforeach
+
+        {{-- STEP 2: Remaining products (BOTTOM ONLY) --}}
+        @if (!empty($remainingProducts))
+            @foreach ($remainingProducts as $product)
+                @if (count($collected) >= $MAX_RECOMMENDATIONS)
+                    @break
+                @endif
+
+                @php
+                    $pid = is_object($product) ? $product->product_id : $product;
+                    $collected[] = $pid;
+                @endphp
+
+                <div class="product-card-wrapper">
+                    <div class="product__item">
+                        <div class="product__item__text">
+                            <h6>Product ID: {{ $pid }}</h6>
+                            <span class="badge bg-secondary">Fallback</span>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @endif
+
     </div>
+
 
     {{-- <div class="pagination">
         <div class="product-pagination">

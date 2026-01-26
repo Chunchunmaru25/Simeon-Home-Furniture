@@ -18,7 +18,7 @@
 <script>
     document.addEventListener("DOMContentLoaded", () => {
 
-        const maxRows = 5;
+        const maxRows = 20;
 
         // Get container and button
         const typeListContainer = document.getElementById("type-list-container");
@@ -30,7 +30,7 @@
             const currentRows = typeListContainer.querySelectorAll(".type-row").length;
 
             if (currentRows >= maxRows) {
-                alert("You can only add up to 5 types.");
+                alert("You can only add up to 20 types.");
                 return;
             }
 

@@ -151,3 +151,37 @@
     </div>
 
 </div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        function setupDropdownSearch(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const ul = dropdown.querySelector("ul");
+
+            const searchInput = document.createElement("input");
+            searchInput.classList.add("dropdown-search");
+            searchInput.placeholder = "Search...";
+            dropdown.prepend(searchInput);
+
+            searchInput.addEventListener("input", () => {
+                const filter = searchInput.value.toLowerCase();
+                const lis = ul.querySelectorAll("li");
+                lis.forEach(li => {
+                    const text = li.textContent.toLowerCase();
+                    li.style.display = text.includes(filter) ? "" : "none";
+                });
+            });
+        }
+
+        setupDropdownSearch("color-dropdown");
+        setupDropdownSearch("material-dropdown");
+        setupDropdownSearch("slug-dropdown");
+        setupDropdownSearch("type-dropdown");
+        setupDropdownSearch("room-dropdown");
+
+        document.querySelectorAll(".right-icon-dropdown ul li").forEach(li => {
+            li.addEventListener("click", () => {
+                console.log("Selected:", li.textContent);
+            });
+        });
+    });
+</script>

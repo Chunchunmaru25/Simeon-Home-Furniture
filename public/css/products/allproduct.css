@@ -372,3 +372,21 @@ border: 1px solid #ddd;
         width: 100%;
     }
 }
+
+    .dropdown-search {
+        width: 90%;
+        padding: 5px;
+        margin: 5px auto;
+        display: block;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .right-icon-dropdown ul li {
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    .right-icon-dropdown ul li:hover {
+        background-color: #f0f0f0;
+    }

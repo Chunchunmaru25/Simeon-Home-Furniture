@@ -19,5 +19,6 @@ class UserEvent extends Model
         'migrated_from_guest',
         'created_at',
         'updated_at',
+        'expires_at',
     ];
 }

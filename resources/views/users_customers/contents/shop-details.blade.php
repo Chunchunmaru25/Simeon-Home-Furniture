@@ -1,3 +1,7 @@
+@php
+    $MAX_RECOMMENDATIONS = 100;
+    $collected = []; // holds all products in Step 11 order
+@endphp
 <!-- Shop Details Section Begin -->
 <section class="shop-details">
     <div class="product__details__pic">
@@ -201,7 +205,8 @@
                         <div class="tab-content">
                             <div class="tab-pane active" id="tabs-5" role="tabpanel">
                                 <div class="product__details__tab__content">
-                                    <p class="note">Nam tempus turpis at metus scelerisque placerat nulla deumantos
+                                    <p class="note">Nam tempus turpis at metus scelerisque placerat nulla
+                                        deumantos
                                         solicitud felis. Pellentesque diam dolor, elementum etos lobortis des mollis
                                         ut risus. Sedcus faucibus an sullamcorper mattis drostique des commodo
                                         pharetras loremos.</p>
@@ -238,8 +243,10 @@
                                     <div class="product__details__tab__content__item">
                                         <h5>Products Infomation</h5>
                                         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque tempora
-                                            excepturi, facilis vel deleniti molestias inventore hic accusamus in. Minus
-                                            dolor repellat eos earum delectus possimus deleniti dolorem quasi nostrum.
+                                            excepturi, facilis vel deleniti molestias inventore hic accusamus in.
+                                            Minus
+                                            dolor repellat eos earum delectus possimus deleniti dolorem quasi
+                                            nostrum.
                                         </p>
                                         <p>As is the case with any new technology product, the cost of a Pocket PC
                                             was substantial during it’s early release. For approximately $700.00,
@@ -262,7 +269,8 @@
                             </div>
                             <div class="tab-pane" id="tabs-7" role="tabpanel">
                                 <div class="product__details__tab__content">
-                                    <p class="note">Nam tempus turpis at metus scelerisque placerat nulla deumantos
+                                    <p class="note">Nam tempus turpis at metus scelerisque placerat nulla
+                                        deumantos
                                         solicitud felis. Pellentesque diam dolor, elementum etos lobortis des mollis
                                         ut risus. Sedcus faucibus an sullamcorper mattis drostique des commodo
                                         pharetras loremos.</p>

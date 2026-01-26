@@ -15,7 +15,7 @@
 </div>
 
 <script>
-    const maxTypeRows = 5;
+    const maxTypeRows = 20;
     const typeList = document.getElementById("typeList");
     const addTypeRowBtn = document.getElementById("addTypeRowBtn");
 
@@ -23,7 +23,7 @@
         const rowCount = typeList.querySelectorAll(".type-row").length;
 
         if (rowCount >= maxTypeRows) {
-            alert("You can only add up to 5 types.");
+            alert("You can only add up to 20 types.");
             return;
         }
 

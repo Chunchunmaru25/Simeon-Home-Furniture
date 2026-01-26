@@ -14,7 +14,7 @@
     </form>
 </div>
 <script>
-    const maxSlugRows = 5;
+    const maxSlugRows = 20;
     const slugList = document.getElementById("slugList");
     const addSlugRowBtn = document.getElementById("addSlugRowBtn");
 
@@ -22,7 +22,7 @@
         const rowCount = slugList.querySelectorAll(".slug-row").length;
 
         if (rowCount >= maxSlugRows) {
-            alert("You can only add up to 5 slugs.");
+            alert("You can only add up to 20 slugs.");
             return;
         }
 

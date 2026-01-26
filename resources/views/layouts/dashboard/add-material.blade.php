@@ -13,7 +13,7 @@
 
 
 <script>
-    const maxMaterialRows = 5;
+    const maxMaterialRows = 20;
     const materialList = document.getElementById("materialList");
     const addMaterialRowBtn = document.getElementById("addMaterialRowBtn");
 
@@ -21,7 +21,7 @@
         const rowCount = materialList.querySelectorAll(".material-row").length;
 
         if (rowCount >= maxMaterialRows) {
-            alert("You can only add up to 5 materials.");
+            alert("You can only add up to 20 materials.");
             return;
         }
 
