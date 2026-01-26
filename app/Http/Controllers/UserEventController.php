@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use function Laravel\Prompts\alert;
 
 class UserEventController extends Controller
@@ -200,18 +201,15 @@ public function loggedInUsers(Request $request)
 }
 
     public function setGuestId(Request $request)
-    {
-      $guestUserId = $request->input('guest_user_id');
-    
-    if ($guestUserId) {
-        // Optional: save to session for server-side usage
-        session(['guest_user_id' => $guestUserId]);
-        
-        // Also set a server-side cookie so Blade can read it
-        return response()->json(['success' => true])
-            ->cookie('guest_user_id', $guestUserId, 60*24*30, '/', null, false, false); // 30 days
-    }
-    
-    return response()->json(['success' => false]);
-    }
+{
+    $existingGuestId = $request->cookie('guest_user_id');
+
+    $newGuestId = Str::uuid()->toString();
+
+    session(['guest_user_id' => $newGuestId]);
+
+    return response()->json(['success' => true, 'guest_user_id' => $newGuestId])
+                     ->cookie('guest_user_id', $newGuestId, 60*24*30, '/', null, false, false);
+}
+
 }

@@ -1,4 +1,11 @@
 @php
+    use App\Models\Inventory;
+    use App\Models\discount;
+    use App\Models\Product;
+    use App\Models\User;
+    use App\Models\Client;
+    use App\Models\Cart;
+
     $MAX_RECOMMENDATIONS = 100;
     $collected = [];
 @endphp
@@ -62,39 +69,101 @@
     </style>
 
     @include('users_customers.components.shop-filter')
-
     <div class="products-container">
 
         {{-- STEP 1: Ranked products --}}
-        @foreach ($finalRanking as $rank => $productIds)
-            @foreach ($productIds as $pid)
-                @if (count($collected) >= $MAX_RECOMMENDATIONS)
-                    @break
+        @if (!empty($finalRanking))
+            @foreach ($finalRanking as $rank => $productIds)
+                @foreach ($productIds as $pid)
+                    @if (count($collected) >= $MAX_RECOMMENDATIONS)
+                        @break
 
-                    2
-                @endif
+                        2
+                    @endif
 
-                @php
-                    $collected[] = $pid;
-                @endphp
+                    @php
+                        $collected[] = $pid;
+                        $decryptedPid = Crypt::decryptString($pid);
 
-                <div class="product-card-wrapper">
-                    <div class="product__item">
-                        <div class="product__item__pic set-bg" data-setbg="{{ asset('3D/images/AR-table.png') }}">
-                            <span class="label">Sale</span>
-                        </div>
+                        $thumnailpath = 'product_list/' . $decryptedPid . '/' . 'thumbnail';
+                        $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
+                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                            ->values()
+                            ->first();
+                        $thumbnailUrl = $thumbnails ? Storage::url($thumbnails) : null;
 
-                        <div class="product__item__text">
-                            <h6>Product ID: {{ $pid }}</h6>
-                            <a href="#" class="add-cart">+ Add To Cart</a>
-                            <h5>67.24</h5>
+                        $user_id = Auth::user();
+
+                        $productDetails = Product::where('product_id', $pid)->first();
+                        $inventoryDetails = inventory::where('product_id', $pid)->first();
+                        $Discount = discount::where('product_id', $pid)->first();
+
+                        $hasdiscount = true;
+                        if ($Discount->discount_value <= 0 || $Discount->discount_value === null) {
+                            $hasdiscount = false;
+                            $totalPrice = $Discount->price;
+                        } else {
+                            $hasdiscount = true;
+                            $totalPrice =
+                                $Discount && !is_null($Discount->discount_value)
+                                    ? $inventoryDetails->price -
+                                        $inventoryDetails->price * ($Discount->discount_value / 100)
+                                    : null;
+                        }
+                    @endphp
+
+                    <div class="product-card-wrapper">
+                        <div class="product__item">
+                            <div class="product__item__pic set-bg"
+                                data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
+                                @if ($hasdiscount)
+                                    <span class="label">{{ $Discount->discount_value }}% Off</span>
+                                @endif
+                                <ul class="product__hover">
+                                    <li><a href="#"><img src="{{ asset('malefashion/img/icon/heart.png') }}"
+                                                alt=""><span>Details</span></a>
+                                    </li>
+                                    <li><a href="#"><img src="malefashion/img/icon/compare.png"
+                                                alt=""><span>Compare</span></a>
+                                    </li>
+                                    <li><a href="{{ url('/ar-view') }}"><img src="malefashion/img/icon/compare.png"
+                                                alt=""><span>View</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="product__item__text">
+                                <h6>{{ $productDetails->name }}</h6>
+                                <a href="#" class="add-cart">+ Add To Cart</a>
+                                <div class="rating">
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                @if ($hasdiscount)
+                                    <div style="display: flex; justify-content: column; gap: 20px;">
+                                        <h5>&#8369;{{ number_format($totalPrice ?? '0.00') }}</h5>
+                                        <h5
+                                            style="color:red; text-decoration: line-through; font-weight: lighter; font-size: smaller;">
+                                            &#8369;{{ number_format($inventoryDetails->price ?? '0.00') }}</h5>
+                                    </div>
+                                @else
+                                    <h5>&#8369;{{ number_format($inventoryDetails->price ?? '0.00') }}</h5>
+                                @endif
+                                <div class="product__color__select">
+                                    <label for="pc-4"><input type="radio" id="pc-4"></label>
+                                    <label class="active black" for="pc-5"><input type="radio"
+                                            id="pc-5"></label>
+                                    <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endforeach
             @endforeach
-        @endforeach
+        @endif
 
-        {{-- STEP 2: Remaining products (BOTTOM ONLY) --}}
         @if (!empty($remainingProducts))
             @foreach ($remainingProducts as $product)
                 @if (count($collected) >= $MAX_RECOMMENDATIONS)
@@ -104,13 +173,81 @@
                 @php
                     $pid = is_object($product) ? $product->product_id : $product;
                     $collected[] = $pid;
+
+                    $decryptedPid = Crypt::decryptString($pid);
+
+                    $thumnailpath = 'product_list/' . $decryptedPid . '/' . 'thumbnail';
+                    $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
+                        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                        ->values()
+                        ->first();
+                    $thumbnailUrl = $thumbnails ? Storage::url($thumbnails) : null;
+
+                    $user_id = Auth::user();
+
+                    $productDetails = Product::where('product_id', $pid)->first();
+                    $inventoryDetails = inventory::where('product_id', $pid)->first();
+                    $Discount = discount::where('product_id', $pid)->first();
+
+                    $hasdiscount = true;
+                    if ($Discount->discount_value <= 0 || $Discount->discount_value === null) {
+                        $hasdiscount = false;
+                        $totalPrice = $Discount->price;
+                    } else {
+                        $hasdiscount = true;
+                        $totalPrice =
+                            $Discount && !is_null($Discount->discount_value)
+                                ? $inventoryDetails->price -
+                                    $inventoryDetails->price * ($Discount->discount_value / 100)
+                                : null;
+                    }
+
                 @endphp
 
                 <div class="product-card-wrapper">
                     <div class="product__item">
+                        <div class="product__item__pic set-bg"
+                            data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
+                            @if ($hasdiscount)
+                                <span class="label">{{ $Discount->discount_value }}% Off</span>
+                            @endif
+                            <ul class="product__hover">
+                                <li><a href="#"><img src="{{ asset('malefashion/img/icon/heart.png') }}"
+                                            alt=""><span>Details</span></a>
+                                </li>
+                                <li><a href="#"><img src="malefashion/img/icon/compare.png"
+                                            alt=""><span>Compare</span></a>
+                                </li>
+                                <li><a href="{{ url('/ar-view') }}"><img src="malefashion/img/icon/compare.png"
+                                            alt=""><span>View</span></a>
+                                </li>
+                            </ul>
+                        </div>
                         <div class="product__item__text">
-                            <h6>Product ID: {{ $pid }}</h6>
-                            <span class="badge bg-secondary">Fallback</span>
+                            <h6>{{ $productDetails->name }}</h6>
+                            <a href="#" class="add-cart">+ Add To Cart</a>
+                            <div class="rating">
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                            </div>
+                            @if ($hasdiscount)
+                                <div style="display: flex; justify-content: column; gap: 20px;">
+                                    <h5>&#8369;{{ number_format($totalPrice ?? '0.00') }}</h5>
+                                    <h5
+                                        style="color:red; text-decoration: line-through; font-weight: lighter; font-size: smaller;">
+                                        &#8369;{{ number_format($inventoryDetails->price ?? '0.00') }}</h5>
+                                </div>
+                            @else
+                                <h5>&#8369;{{ number_format($inventoryDetails->price ?? '0.00') }}</h5>
+                            @endif
+                            <div class="product__color__select">
+                                <label for="pc-4"><input type="radio" id="pc-4"></label>
+                                <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
+                                <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
+                            </div>
                         </div>
                     </div>
                 </div>

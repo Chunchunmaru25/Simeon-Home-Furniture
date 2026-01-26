@@ -21,34 +21,18 @@
 
 <body>
     @include('layouts.additional-sessions')
-    {{-- <a href="html/slf" class="track-behavior"
-        data-product="eyJpdiI6IjE2Vk9DdmVMQW1VTWIxVFhTV204YWc9PSIsInZhbHVlIjoiTkE2Q3dGUGM5YjVaU0ViSHBIbUZnUT09IiwibWFjIjoiNDBhMDFlZWY5Y2QzOGFjY2QwNjE5YTI5YTJkOTAxZGJiNjUwZWMyODE1Yjg1YzM4OWM2N2UyZGUxOWU3YTNjNiIsInRhZyI6IiJ9"
-        data-action="clicked">
-        Share Product
-    </a> --}}
+
+    @include('layouts.header')
+
+    @include('users_customers.contents.index');
+
     <script>
         window.APP = {
             guestUserId: "{{ request()->cookie('guest_user_id') ?? '' }}"
         };
     </script>
-    {{-- <a href="" class="track-behavior"
-        data-product="eyJpdiI6ImRiUDJNYjBhaEJzZDR6MnhCVEtIa3c9PSIsInZhbHVlIjoiOWp4Sk5qa2w4WVVwVEdmbkV1alFsUT09IiwibWFjIjoiMDIwYjcxOTZlZmJkMDIwMzYxOGUxZjJhOWM4MzY4ZjI1ZTU5OTU4NWU0NmY5ZmUxOWE5MDRhZmViOWQ1MjZkNiIsInRhZyI6IiJ9"
-        data-action="click" data-weight="0.5">
-        Share Product
-    </a> --}}
-    <!-- Page Preloder -->
-    {{-- <div id="preloder">
-        <div class="loader"></div>
-    </div> --}}
 
-    <!-- Page Scroll to Top -->
-    <div id="backToTop">
-        ↑
-    </div>
-
-    @include('layouts.header')
-
-    @include('users_customers.contents.index');
+    <script src="{{ asset('js/admin/cookie.js') }}"></script>
 
     @include('layouts.footer')
 
@@ -59,3 +43,8 @@
 </body>
 
 </html>
+{{-- <a href="html/slf" class="track-behavior"
+        data-product="eyJpdiI6IjE2Vk9DdmVMQW1VTWIxVFhTV204YWc9PSIsInZhbHVlIjoiTkE2Q3dGUGM5YjVaU0ViSHBIbUZnUT09IiwibWFjIjoiNDBhMDFlZWY5Y2QzOGFjY2QwNjE5YTI5YTJkOTAxZGJiNjUwZWMyODE1Yjg1YzM4OWM2N2UyZGUxOWU3YTNjNiIsInRhZyI6IiJ9"
+        data-action="clicked">
+        Share Product
+    </a> --}}

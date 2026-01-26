@@ -19,7 +19,7 @@ class RestrictByIP
             // dd($request->ip());
 
         $allowedIps = [
-            '192.168.1.9', '127.0.0.1', '192.168.1.5'   // your LAN / office IP
+            '192.168.1.9', '127.0.0.1', '192.168.1.5', '192.168.1.7'   // your LAN / office IP
         ];
 
         if (!in_array($request->ip(), $allowedIps)) {

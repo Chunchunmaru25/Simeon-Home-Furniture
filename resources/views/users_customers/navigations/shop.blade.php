@@ -20,25 +20,18 @@
 
 <body>
     @include('layouts.additional-sessions')
+
+    @include('layouts.header')
+
+    @include('users_customers.contents.shop-contents');
+
     <script>
         window.APP = {
             guestUserId: "{{ request()->cookie('guest_user_id') ?? '' }}"
         };
     </script>
+
     <script src="{{ asset('js/admin/cookie.js') }}"></script>
-    <!-- Page Preloder -->
-    {{-- <div id="preloder">
-        <div class="loader"></div>
-    </div> --}}
-
-    <!-- Page Scroll to Top -->
-    <div id="backToTop">
-        ↑
-    </div>
-
-    @include('layouts.header')
-
-    @include('users_customers.contents.shop-contents');
 
     @include('layouts.footer')
 
@@ -48,3 +41,12 @@
 </body>
 
 </html>
+<!-- Page Preloder -->
+{{-- <div id="preloder">
+        <div class="loader"></div>
+    </div> --}}
+
+<!-- Page Scroll to Top -->
+{{-- <div id="backToTop">
+        ↑
+    </div> --}}
