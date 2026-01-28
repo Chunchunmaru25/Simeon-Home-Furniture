@@ -14,12 +14,17 @@ class RestrictByIP
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-     public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next)
     {
-            // dd($request->ip());
+        // dd($request->ip());
 
         $allowedIps = [
-            '192.168.1.9', '127.0.0.1', '192.168.1.5', '192.168.1.7'   // your LAN / office IP
+            '192.168.1.9',
+            '127.0.0.1',
+            '192.168.1.5',
+            '192.168.1.7',
+            '192.168.1.6',
+            '192.168.1.13'   // your LAN / office IP
         ];
 
         if (!in_array($request->ip(), $allowedIps)) {
