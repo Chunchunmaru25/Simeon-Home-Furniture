@@ -1,6 +1,6 @@
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <link rel="stylesheet" href="{{ asset('css/ARModel.css') }}">
-<!-- Breadcrumb Section Begin -->
+{{-- <!-- Breadcrumb Section Begin -->
 <section class="breadcrumb-option">
     <div class="container">
         <div class="row">
@@ -16,15 +16,55 @@
             </div>
         </div>
     </div>
-</section>
+</section> --}}
 <!-- Breadcrumb Section End -->
 <div class="model-view-container">
     <div class="model-box">
         @include('users_customers.components.model-viewer.model-viewer')
     </div>
-    @include('users_customers\components\model-viewer\controls')
-</div>
+    <div class="controlsToggle"
+        style="width: 40px; height: 40px; position: absolute; top: 15px; right: 15px; cursor: pointer;">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+                <path
+                    d="M9 12C9 12.5523 8.55228 13 8 13C7.44772 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11C8.55228 11 9 11.4477 9 12Z"
+                    fill="#1C274C"></path>
+                <path
+                    d="M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z"
+                    fill="#1C274C"></path>
+                <path
+                    d="M16 13C16.5523 13 17 12.5523 17 12C17 11.4477 16.5523 11 16 11C15.4477 11 15 11.4477 15 12C15 12.5523 15.4477 13 16 13Z"
+                    fill="#1C274C"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z"
+                    fill="#1C274C"></path>
+            </g>
+        </svg>
+    </div>
 
+    <div class="controlsViewer">
+        <div class="controlsHeader">
+            THIS IS HEADER
+            <div class="controlsHeaderClose">
+                <span>&#10007;</span>
+            </div>
+        </div>
+
+        <div class="controlsContent">
+            @include('users_customers\components\model-viewer\controls')
+        </div>
+
+        <div class="controlsFooter">
+            <div class="control-item full-width" style="justify-content: space-around;">
+                <button id="frame" class="frame btn-primary">Update</button>
+                <button id="reset" class="frame btn-warning">Reset</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ asset('js/ArModel.js') }}"></script>
 <script type="module">
     // ===========================================
     // ELEMENT SELECTIONS
@@ -698,4 +738,3 @@
         roughnessValueDisplay.textContent = orig.roughness;
     });
 </script>
-<script src="{{ asset('js/ArModel.js') }}"></script>

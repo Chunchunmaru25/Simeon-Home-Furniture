@@ -390,15 +390,33 @@
     font-size: 14px;
 }
 
-.cart-actions button {
+/* Shared button style (button + link) */
+.cart-actionsBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 14px 40px;
     background: #000;
     color: #fff;
     border: none;
     font-size: 13px;
     letter-spacing: 2px;
+    text-decoration: none; /* removes underline for <a> */
     cursor: pointer;
+    height: 45px;
+    transition: background 0.2s ease;
 }
+
+/* Hover */
+.cart-actionsBtn:hover {
+    background: #333;
+}
+
+/* Remove default button styles */
+button.cart-actionsBtn {
+    appearance: none;
+}
+
 
 /* EXTRA ACTIONS */
 .product-links {

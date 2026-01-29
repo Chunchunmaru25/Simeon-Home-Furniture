@@ -34,6 +34,10 @@ class DashboardController extends Controller
          return view('users_admin\navigations\productdetails');
     }
 
+    public function productdetailsedit(){
+        return view ('users_admin/navigations/Products/ProductsDetailsEdit');
+    }
+
     public function ColorProductDetails(){
         return view('users_admin\navigations\ColorProductDetails');
     }

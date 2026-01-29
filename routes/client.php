@@ -35,11 +35,11 @@ Route::middleware([])->group(function () {
 })->name('shop.shop');
 
 // MODEL ROUTES
-Route::middleware([])->group(function () {
-    Route::prefix('model')->name('model.')->group(function () {
-        Route::get('/view', [ModelController::class, 'view'])->name('view');
-    });
-})->name('model.model');
+// Route::middleware([])->group(function () {
+//     Route::prefix('model')->name('model.')->group(function () {
+//         Route::get('/view', [ModelController::class, 'view'])->name('view');
+//     });
+// })->name('model.model');
 
 // MY ACCOUNT
 Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function () {

@@ -1,9 +1,9 @@
 <link rel="stylesheet" href="{{ asset('css/cookie.css') }}">
 <!-- Overlay -->
-<div id="cookieOverlay" style="display: none"></div>
+<div id="cookieOverlay" style="display: none"></div> <!-- Removed style="display: none" -->
 
 <!-- Cookie Modal -->
-<div id="cookieModal" style="display: none">
+<div id="cookieModal"> <!-- Removed style="display: none" -->
     <div>
         <div class="icon-container">🪑</div>
         <div class="text-container">
@@ -46,7 +46,7 @@
                 <div class="right-controls">
                     <span class="arrow">▼</span>
                     <label class="switch">
-                        <input type="checkbox" id="prefCookies" />
+                        <input type="checkbox" id="prefCookies" checked />
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -67,7 +67,7 @@
                 <div class="right-controls">
                     <span class="arrow">▼</span>
                     <label class="switch">
-                        <input type="checkbox" id="analyticsCookies" />
+                        <input type="checkbox" id="analyticsCookies" checked />
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -106,11 +106,17 @@
     </div>
     <!-- Actions -->
     <div class="actions-container">
-        <button onclick="acceptAll()">Accept All</button>
+        {{-- <button onclick="acceptAll()">Accept All</button> --}}
         <button onclick="saveSettings()">Save Settings</button>
-        <button onclick="declineAll()">Decline All</button>
+        <a href="">Cookie Policy</a>
     </div>
 </div>
+<script>
+    function showCookieModal() {
+        document.getElementById('cookieOverlay').classList.add('show');
+        document.getElementById('cookieModal').classList.add('show');
+    }
+</script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // ================= COOKIE HELPERS =================
@@ -265,11 +271,6 @@
                 advertisement: false
             };
 
-            if (preference) localStorage.setItem('cookie_preference', 'true');
-            else localStorage.removeItem('cookie_preference');
-
-            if (analytics) localStorage.setItem('cookie_analytics', 'true');
-            else localStorage.removeItem('cookie_analytics');
 
             localStorage.setItem('cookie_settings', JSON.stringify(settings));
 

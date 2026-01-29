@@ -48,6 +48,7 @@ Route::middleware(['ip.restrict'])->group(function () {
 
                 // additional routes
                 Route::get('/productdetails', [DashboardController::class, 'productdetails'])->name('productdetails');
+                Route::get('/product-details-edit', [DashboardController::class, 'productdetailsedit'])->name('product-details-edit');
                 Route::get('/ColorProductDetails', [DashboardController::class, 'ColorProductDetails'])->name('ColorProductDetails');
                 Route::get('/productcolor', [DashboardController::class, 'productcolor'])->name('productcolor');
                 Route::get('/productcolorAddImage', [DashboardController::class, 'productcolorAddImage'])->name('productcolorAddImage');

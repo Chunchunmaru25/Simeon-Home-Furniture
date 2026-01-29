@@ -158,10 +158,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     skyboxToggle.addEventListener('change', () => {
         if (skyboxToggle.checked) {
-            groundSkyboxControl.classList.remove('hidden'); // show
+            groundSkyboxControl.classList.remove('hidden');
         } else {
-            groundSkyboxControl.classList.add('hidden'); // hide
-            groundSkyboxToggle.checked = false; // reset the inner checkbox
+            groundSkyboxControl.classList.add('hidden');
+            groundSkyboxToggle.checked = false;
         }
     });
 });
+
+// ========================= CONTROLS MODEL VIEW MODAL ======================== //
+document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.querySelector(".controlsToggle");
+    const controls = document.querySelector(".controlsViewer");
+    const closeBtn = document.querySelector(".controlsHeaderClose");
+
+    toggleBtn.addEventListener("click", () => {
+        controls.classList.toggle("active");
+    });
+
+    closeBtn.addEventListener("click", () => {
+        controls.classList.remove("active");
+    });
+});
+
+// ========================= SHOW BUTTON ======================== //
+document.addEventListener("DOMContentLoaded", () => {
+    const toggleCheckbox = document.getElementById("toggle-slider");
+    const arButton = document.getElementById("ar-button");
+
+    if (!toggleCheckbox || !arButton) return;
+
+    const updateARButtonVisibility = () => {
+        arButton.style.display = toggleCheckbox.checked ? "" : "none";
+    };
+
+    updateARButtonVisibility();
+
+    toggleCheckbox.addEventListener("change", updateARButtonVisibility);
+});
+

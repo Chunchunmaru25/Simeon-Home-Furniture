@@ -1,0 +1,255 @@
+
+    #controls {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    .control-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        box-sizing: border-box;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 8px;
+    }
+
+    .control-item.full-width {
+        justify-content: space-around;
+    }
+
+    .control-item>.label {
+        flex-shrink: 0;
+        align-self: flex-start;
+        order: -1;
+    }
+
+    .control-item>.reset-btn,
+    .control-item>.question-mark {
+        flex-shrink: 0;
+        align-self: flex-start;
+        order: 1;
+    }
+
+    .control-item> :not(.label):not(.reset-btn):not(.question-mark) {
+        flex: 1;
+        min-width: 0;
+        order: 0;
+    }
+
+    .number-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 1;
+    }
+
+    .number-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .texture-picker {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 1;
+    }
+
+    .badge {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+/* Label takes remaining space */
+.label {
+
+    white-space: nowrap;
+}
+
+/* Inputs spacing */
+input[type="checkbox"],
+input[type="range"],
+input.number {
+    margin-left: 0.4rem;
+}
+
+/* Full-width row (button) */
+.full-width {
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+
+.question-mark {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+.info {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 101;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    padding: 0.4em 0.6em;
+    font-size: 0.75em;
+    font-weight: 600;
+    max-width: 180px;
+    white-space: normal;
+}
+
+@media (max-width: 800px) {
+    #controls {
+        grid-template-columns: 1fr;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 600px) {
+    #controls {
+        font-size: 0.95em;
+    }
+}
+
+/* INPUT UP AND DOWN BUTTONS */
+.number-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.number {
+    padding-right: 22px;
+}
+
+.number-buttons {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    flex-direction: column;
+}
+
+.number-wrapper:focus-within .number-buttons {
+    display: flex;
+}
+
+.number-buttons button {
+    all: unset;
+    cursor: pointer;
+    font-size: 10px;
+    line-height: 7px;
+    padding: 2px;
+    text-align: center;
+    color: #333;
+}
+
+.number-buttons button:hover {
+    color: #000;
+}
+
+input {
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: transparent;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+/* Blend with existing .badge style from ARModel.css */
+.environment-upload-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    user-select: none;
+    margin-left: 8px;
+    line-height: 1;
+}
+
+.environment-upload-badge:hover {
+    background: #1e4fd8;
+}
+
+/* SVG icon styling */
+.environment-upload-badge svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+/* Make SVG inherit text color */
+.environment-upload-badge svg path {
+    stroke: currentColor;
+}
+
+.reset-btn {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 2px;
+    color: #555;
+}
+
+.reset-btn:hover {
+    color: #000;
+}
+
+/* Additional styles for texture picker and slots to prevent overflow */
+.texture-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.texture-picker img {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-width: 30px;
+    max-height: 30px;
+}
+
+.texture-slot {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+/* Ensure selects and other elements don't cause overflow */
+select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+input[type="range"] {
+    max-width: 100%;
+    box-sizing: border-box;
+}

@@ -1,5 +1,4 @@
-<link rel="stylesheet" href="{{ asset('css\ArModel\desktop-model-view.css') }}">
-
+<link rel="stylesheet" href="{{ asset('css\ArModel\mobile-model-view.css') }}">
 <div id="controls" class="dim glass">
     <div class="control-item">
         <span class="label">Selected Material:</span>
@@ -37,7 +36,6 @@
 
     <div class="control-item">
         <span class="label">Base Color Texture</span>
-        <div class="texture-slot" id="textureSlot"></div>
         <div class="texture-picker">
             <img style="width: 30px; height: 30px;" src="{{ asset('images/texture/leather.png') }}"
                 data-texture="{{ asset('images/texture/leather.png') }}" title="Leather">
@@ -70,9 +68,6 @@
             alt="question mark">
         <div class="info hidden">
             Select Base Color to customize.
-        </div>
-        <div class="row">
-            <div class="texture-slot" id="baseColorTexture"></div>
         </div>
     </div>
 
@@ -128,7 +123,7 @@
     {{-- CAMERA ORBIT --}}
     <div class="control-item">
         <span class="label">Camera Orbit:</span>
-        <input id="camera-orbit-toggle" type="checkbox" checked="true">
+        <input id="camera-orbit-toggle" type="checkbox">
         <img class="question-mark forCameraOrbit" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
             alt="question mark">
         <div class="info hidden">
@@ -360,8 +355,4 @@
         </div>
     </div>
 
-    <div class="control-item full-width" style="justify-content: space-around;">
-        <button id="frame" class="frame btn-primary">Update</button>
-        <button id="reset" class="frame btn-warning">Reset</button>
-    </div>
 </div>

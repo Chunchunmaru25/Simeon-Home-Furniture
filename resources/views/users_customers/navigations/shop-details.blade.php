@@ -1,3 +1,13 @@
+@php
+    $Request_productId = request('product_id');
+
+    $product_id = $Request_productId;
+    try {
+        $decryptId = Crypt::decryptString($Request_productId);
+    } catch (\Exception $e) {
+        dd('Invalid product ID', $Request_productId);
+    }
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 

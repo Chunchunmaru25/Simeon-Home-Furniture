@@ -23,7 +23,7 @@ return new class extends Migration
         $table->string('sku')->unique();
         $table->integer('quantity')->default(0);
         $table->decimal('price', 10, 2)->nullable();
-        $table->enum('status', ['in-stock', 'out-of-stock', 'low-stock', 'inactive', 'archived'])
+        $table->enum('status', ['in-stock', 'out-of-stock', 'low-stock', 'inactive', 'archived', 'pre-order'])
           ->default('in-stock');
 
         $table->timestamps();

@@ -18,21 +18,6 @@
     $types = Products_Type::all();
     $rooms = Products_Room::all();
 @endphp
-
-
-{{-- <img src="data:image/jpeg;base64,{{ base64_encode($product->color_image) }}" alt="Color Image"> --}}
-{{-- <a href="{{ route('a.hexpicker') }}">HEX PICKER</a>
-<a href="{{ route('a.dropzone') }}">DROP ZONE</a> --}}
-{{-- <a href="{{ route('a.addcolor') }}">ADD COLOR</a>
-<a href="{{ route('a.addmaterial') }}">ADD MATERIAL</a>
-<a href="{{ route('a.addSlug') }}">ADD SLUGS</a>
-<a href="{{ route('a.addType') }}">ADD TYPE</a>
-<a href="{{ route('a.addRoom') }}">ADD ROOM</a> --}}
-{{-- <a href="{{ route('a.ProductList') }}">PROD</a> --}}
-{{-- <a href="{{ route('a.TryPage') }}">TRY PAGE</a> --}}
-
-<!-- Trigger Button -->
-<button id="open-modal">Add Product</button>
 <!-- AddModal -->
 <form id="DropZoneForm" method="POST" action="{{ route('a.SaveNewProduct') }}" enctype="multipart/form-data">
     @csrf

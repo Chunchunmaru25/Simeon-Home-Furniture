@@ -19,31 +19,42 @@
                 <div class="col-lg-3 col-md-3">
                     <ul class="nav nav-tabs" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tabs-1" role="tab">
+                            <a class="nav-link active" href="#"
+                                data-img="{{ asset('images/assets/inst-bed.jpg') }}">
                                 <div class="product__thumb__pic set-bg"
-                                    data-setbg="{{ asset('images/assets/inst-bed.jpg') }}">
-                                </div>
+                                    data-setbg="{{ asset('images/assets/inst-bed.jpg') }}"></div>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tabs-2" role="tab">
+                            <a class="nav-link" href="#" data-img="{{ asset('images/assets/inst-table.jpg') }}">
                                 <div class="product__thumb__pic set-bg"
-                                    data-setbg="{{ asset('images/assets/inst-table.jpg') }}">
-                                </div>
+                                    data-setbg="{{ asset('images/assets/inst-table.jpg') }}"></div>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tabs-3" role="tab">
+                            <a class="nav-link" href="#"
+                                data-img="{{ asset('images/assets/product-table.jpg') }}">
                                 <div class="product__thumb__pic set-bg"
-                                    data-setbg="{{ asset('images/assets/product-table.jpg') }}">
-                                </div>
+                                    data-setbg="{{ asset('images/assets/product-table.jpg') }}"></div>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tabs-4" role="tab">
-                                <div class="product__thumb__pic set-bg"
-                                    data-setbg="{{ asset('images/assets/inst-sofa.jpg') }}">
-                                    <i class="fa fa-play"></i>
+                            <a class="nav-link View-Model" id="ViewModel" href="#">
+                                <div class="product__thumb__pic set-bg">
+                                    <svg width="64px" height="64px" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                                        </g>
+                                        <g id="SVGRepo_iconCarrier">
+                                            <path opacity="0.5"
+                                                d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z"
+                                                stroke="#808789" stroke-width="1.5"></path>
+                                            <path
+                                                d="M14 8V7.25C13.5858 7.25 13.25 7.58579 13.25 8H14ZM13.25 16C13.25 16.4142 13.5858 16.75 14 16.75C14.4142 16.75 14.75 16.4142 14.75 16H13.25ZM8.5 8L9.21586 7.77629C9.11801 7.46319 8.82804 7.25 8.5 7.25C8.17196 7.25 7.88199 7.46319 7.78414 7.77629L8.5 8ZM6.875 13.2L6.15914 12.9763L6.875 13.2ZM5.28414 15.7763C5.16059 16.1717 5.38094 16.5923 5.77629 16.7159C6.17165 16.8394 6.59231 16.6191 6.71586 16.2237L5.28414 15.7763ZM10.2841 16.2237C10.4077 16.6191 10.8283 16.8394 11.2237 16.7159C11.6191 16.5923 11.8394 16.1717 11.7159 15.7763L10.2841 16.2237ZM14 12H13.25V12.75H14V12ZM17.364 16.3975C17.5835 16.7488 18.0462 16.8555 18.3975 16.636C18.7488 16.4165 18.8555 15.9538 18.636 15.6025L17.364 16.3975ZM7.78414 7.77629L6.15914 12.9763L7.59086 13.4237L9.21586 8.22371L7.78414 7.77629ZM6.15914 12.9763L5.28414 15.7763L6.71586 16.2237L7.59086 13.4237L6.15914 12.9763ZM7.78414 8.22371L9.40914 13.4237L10.8409 12.9763L9.21586 7.77629L7.78414 8.22371ZM9.40914 13.4237L10.2841 16.2237L11.7159 15.7763L10.8409 12.9763L9.40914 13.4237ZM6.875 13.95H10.125V12.45H6.875V13.95ZM14 8.75H16V7.25H14V8.75ZM14.75 12V8H13.25V12H14.75ZM17.25 10C17.25 10.6904 16.6904 11.25 16 11.25V12.75C17.5188 12.75 18.75 11.5188 18.75 10H17.25ZM16 8.75C16.6904 8.75 17.25 9.30964 17.25 10H18.75C18.75 8.48122 17.5188 7.25 16 7.25V8.75ZM13.25 8V16H14.75V8H13.25ZM16 11.25H15.5V12.75H16V11.25ZM15.5 11.25H14V12.75H15.5V11.25ZM14.864 12.3975L17.364 16.3975L18.636 15.6025L16.136 11.6025L14.864 12.3975Z"
+                                                fill="#808789"></path>
+                                        </g>
+                                    </svg>
                                 </div>
                             </a>
                         </li>
@@ -51,35 +62,24 @@
                 </div>
 
                 <div class="col-lg-6 col-md-9">
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="tabs-1" role="tabpanel">
-                            <div class="product__details__pic__item">
-                                <img src="{{ asset('images/assets/inst-bed.jpg') }}" alt="">
-                            </div>
+                    <div class="product__details__pic__item" style="position: relative;">
+                        <img id="mainImage" src="{{ asset('images/assets/inst-bed.jpg') }}" alt="">
+                        <!-- Hidden model view, included server-side -->
+                        <div id="modelView" style="display: none;">
+                            @include('users_customers.contents.model-view')
                         </div>
-                        <div class="tab-pane" id="tabs-2" role="tabpanel">
-                            <div class="product__details__pic__item">
-                                <img src="{{ asset('images/assets/inst-table.jpg') }}" alt="">
-                            </div>
-                        </div>
-                        <div class="tab-pane" id="tabs-3" role="tabpanel">
-                            <div class="product__details__pic__item">
-                                <img src="{{ asset('images/assets/product-table.jpg') }}" alt="">
-                            </div>
-                        </div>
-                        <div class="tab-pane" id="tabs-4" role="tabpanel">
-                            <div class="product__details__pic__item">
-                                <img src="{{ asset('images/assets/inst-sofa.jpg') }}" alt="">
-                                <a href="https://www.youtube.com/watch?v=8PJ3_p7VqHw" class="video-popup">
-                                    <i class="fa fa-play"></i>
-                                </a>
-                            </div>
+                        <!-- Zoom SVG -->
+                        <div class="OpenImage"
+                            style="width: 30px; height: 30px; position: absolute; right: 10px; bottom: 10px; cursor: pointer; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="{{ asset('images/svg/zoom-in-1-svgrepo-com.svg') }}"
+                                style="width: 16px; height: 16px;">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="product__details__content">
         <div class="container">
             <div class="row d-flex justify-content-center">
@@ -205,36 +205,17 @@
                         <div class="tab-content">
                             <div class="tab-pane active" id="tabs-5" role="tabpanel">
                                 <div class="product__details__tab__content">
-                                    <p class="note">Nam tempus turpis at metus scelerisque placerat nulla
-                                        deumantos
-                                        solicitud felis. Pellentesque diam dolor, elementum etos lobortis des mollis
-                                        ut risus. Sedcus faucibus an sullamcorper mattis drostique des commodo
-                                        pharetras loremos.</p>
+                                    <p class="note">dud
+                                    </p>
                                     <div class="product__details__tab__content__item">
                                         <h5>Products Infomation</h5>
                                         <p>A Pocket PC is a handheld computer, which features many of the same
-                                            capabilities as a modern PC. These handy little devices allow
-                                            individuals to retrieve and store e-mail messages, create a contact
-                                            file, coordinate appointments, surf the internet, exchange text messages
-                                            and more. Every product that is labeled as a Pocket PC must be
-                                            accompanied with specific software to operate the unit and must feature
-                                            a touchscreen and touchpad.</p>
-                                        <p>As is the case with any new technology product, the cost of a Pocket PC
-                                            was substantial during it’s early release. For approximately $700.00,
-                                            consumers could purchase one of top-of-the-line Pocket PCs in 2003.
-                                            These days, customers are finding that prices have become much more
-                                            reasonable now that the newness is wearing off. For approximately
-                                            $350.00, a new Pocket PC can now be purchased.</p>
+                                            capabilit</p>
+                                        <p>As is the</p>
                                     </div>
                                     <div class="product__details__tab__content__item">
                                         <h5>Material used</h5>
-                                        <p>Polyester is deemed lower quality due to its none natural quality’s. Made
-                                            from synthetic materials, not natural like wool. Polyester suits become
-                                            creased easily and are known for not being breathable. Polyester suits
-                                            tend to have a shine to them compared to wool and cotton suits, this can
-                                            make the suit look cheap. The texture of velvet is luxurious and
-                                            breathable. Velvet is a great choice for dinner party jacket and can be
-                                            worn all year round.</p>
+                                        <p>Polyester is</p>
                                     </div>
                                 </div>
                             </div>
@@ -242,63 +223,28 @@
                                 <div class="product__details__tab__content">
                                     <div class="product__details__tab__content__item">
                                         <h5>Products Infomation</h5>
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque tempora
-                                            excepturi, facilis vel deleniti molestias inventore hic accusamus in.
-                                            Minus
-                                            dolor repellat eos earum delectus possimus deleniti dolorem quasi
-                                            nostrum.
+                                        <p>Lorem ipsum
                                         </p>
-                                        <p>As is the case with any new technology product, the cost of a Pocket PC
-                                            was substantial during it’s early release. For approximately $700.00,
-                                            consumers could purchase one of top-of-the-line Pocket PCs in 2003.
-                                            These days, customers are finding that prices have become much more
-                                            reasonable now that the newness is wearing off. For approximately
-                                            $350.00, a new Pocket PC can now be purchased.</p>
+                                        <p>As is the</p>
                                     </div>
                                     <div class="product__details__tab__content__item">
                                         <h5>Material used</h5>
-                                        <p>Polyester is deemed lower quality due to its none natural quality’s. Made
-                                            from synthetic materials, not natural like wool. Polyester suits become
-                                            creased easily and are known for not being breathable. Polyester suits
-                                            tend to have a shine to them compared to wool and cotton suits, this can
-                                            make the suit look cheap. The texture of velvet is luxurious and
-                                            breathable. Velvet is a great choice for dinner party jacket and can be
-                                            worn all year round.</p>
+                                        <p>Polyest</p>
                                     </div>
                                 </div>
                             </div>
                             <div class="tab-pane" id="tabs-7" role="tabpanel">
                                 <div class="product__details__tab__content">
                                     <p class="note">Nam tempus turpis at metus scelerisque placerat nulla
-                                        deumantos
-                                        solicitud felis. Pellentesque diam dolor, elementum etos lobortis des mollis
-                                        ut risus. Sedcus faucibus an sullamcorper mattis drostique des commodo
-                                        pharetras loremos.</p>
+                                    </p>
                                     <div class="product__details__tab__content__item">
                                         <h5>Products Infomation</h5>
-                                        <p>A Pocket PC is a handheld computer, which features many of the same
-                                            capabilities as a modern PC. These handy little devices allow
-                                            individuals to retrieve and store e-mail messages, create a contact
-                                            file, coordinate appointments, surf the internet, exchange text messages
-                                            and more. Every product that is labeled as a Pocket PC must be
-                                            accompanied with specific software to operate the unit and must feature
-                                            a touchscreen and touchpad.</p>
-                                        <p>As is the case with any new technology product, the cost of a Pocket PC
-                                            was substantial during it’s early release. For approximately $700.00,
-                                            consumers could purchase one of top-of-the-line Pocket PCs in 2003.
-                                            These days, customers are finding that prices have become much more
-                                            reasonable now that the newness is wearing off. For approximately
-                                            $350.00, a new Pocket PC can now be purchased.</p>
+                                        <p>A Pocket</p>
+                                        <p>As </p>
                                     </div>
                                     <div class="product__details__tab__content__item">
                                         <h5>Material used</h5>
-                                        <p>Polyester is deemed lower quality due to its none natural quality’s. Made
-                                            from synthetic materials, not natural like wool. Polyester suits become
-                                            creased easily and are known for not being breathable. Polyester suits
-                                            tend to have a shine to them compared to wool and cotton suits, this can
-                                            make the suit look cheap. The texture of velvet is luxurious and
-                                            breathable. Velvet is a great choice for dinner party jacket and can be
-                                            worn all year round.</p>
+                                        <p>Polyester</p>
                                     </div>
                                 </div>
                             </div>
@@ -310,6 +256,7 @@
     </div>
 </section>
 <!-- Shop Details Section End -->
+
 
 <!-- Related Section Begin -->
 <section class="related spad">
@@ -466,3 +413,4 @@
     </div>
 </section>
 <!-- Related Section End -->
+<script src="{{ asset('js/user/shop-details.js') }}"></script>

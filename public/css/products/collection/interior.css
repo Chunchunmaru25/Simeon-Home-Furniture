@@ -1,0 +1,213 @@
+
+    /* INTERIOR */
+    /* Layout */
+    .interior {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    /* Left image collage */
+    .interior__media {
+        position: relative;
+        min-height: 520px;
+    }
+
+    .img {
+        position: absolute;
+        border-radius: 18px;
+        object-fit: cover;
+        width: 100%;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Individual image positioning */
+    .img--top {
+        top: 0;
+        left: 0;
+        width: 60%;
+        height: 240px;
+    }
+
+    .img--middle {
+        top: 40px;
+        right: 0;
+        width: 38%;
+        height: 300px;
+    }
+
+    .img--bottom {
+        bottom: 0;
+        left: 12%;
+        width: 70%;
+        height: 280px;
+    }
+
+    /* Content */
+    .interior__content h2 {
+        font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
+    }
+
+    .interior__content .lead {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #666;
+        margin-bottom: 2rem;
+    }
+
+    /* Feature list */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem 2rem;
+        padding: 0;
+        margin: 0 0 2.5rem;
+        list-style: none;
+    }
+
+    .features li {
+        position: relative;
+        padding-left: 1.2rem;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .features li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #7a5c55;
+    }
+
+    /* Button */
+    .btn {
+        padding: 0.7rem 1.6rem;
+        border: none;
+        border-radius: 999px;
+        background: #6b4f4a;
+        color: #fff;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+        background: #5a413d;
+        transform: translateY(-1px);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .interior {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .interior__media {
+            min-height: 460px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Additional responsive adjustments */
+    @media (max-width: 768px) {
+        .interior {
+            padding: 3rem 1rem;
+            gap: 2.5rem;
+        }
+
+        .interior__media {
+            min-height: 400px;
+        }
+
+        .img--top {
+            width: 55%;
+            height: 200px;
+        }
+
+        .img--middle {
+            width: 40%;
+            height: 250px;
+        }
+
+        .img--bottom {
+            width: 65%;
+            height: 240px;
+        }
+
+        .interior__content h2 {
+            font-size: 2rem;
+        }
+
+        .interior__content .lead {
+            font-size: 0.9rem;
+        }
+
+        .features li {
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .interior {
+            padding: 2rem 0.5rem;
+            gap: 2rem;
+        }
+
+        .interior__media {
+            min-height: 350px;
+        }
+
+        .img--top {
+            width: 50%;
+            height: 180px;
+        }
+
+        .img--middle {
+            width: 45%;
+            height: 220px;
+        }
+
+        .img--bottom {
+            width: 60%;
+            height: 200px;
+        }
+
+        .interior__content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .interior__content .lead {
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            gap: 0.8rem 1.5rem;
+        }
+
+        .features li {
+            font-size: 0.8rem;
+            padding-left: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+        }
+    }

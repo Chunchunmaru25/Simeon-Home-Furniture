@@ -1,0 +1,228 @@
+    /* ===============================
+   HEADER LAYOUT
+================================ */
+    .header-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 16px;
+        background: #ffffff;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* ===============================
+   LEFT ADD BUTTON
+================================ */
+    .left__ button {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .left__ button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .left__ button:hover {
+        background: #f4f4f4;
+    }
+
+    /* ===============================
+   FILTER BAR
+================================ */
+    .right__ {
+        position: relative;
+    }
+
+    .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* ===============================
+   SEARCH
+================================ */
+    .filter-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 20px;
+        border: 1px solid #e5e5e5;
+        background: #fafafa;
+    }
+
+    .filter-search img {
+        width: 16px;
+        opacity: 0.6;
+    }
+
+    .filter-search input {
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        width: 180px;
+    }
+
+    /* ===============================
+   MAIN FILTER BUTTON
+================================ */
+    .main-filter-btn {
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 20px;
+        border: 1px solid #e5e5e5;
+        background: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.2s ease;
+    }
+
+    .main-filter-btn:hover {
+        background: #f5f5f5;
+    }
+
+    .main-filter-btn .arrow {
+        font-size: 12px;
+        opacity: 0.6;
+    }
+
+    /* ===============================
+   FILTER DROPDOWN PANEL
+================================ */
+    .filter-dropdown {
+        position: absolute;
+        top: 54px;
+        right: 0;
+        width: 420px;
+        padding: 16px;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e5e5e5;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        z-index: 200;
+
+        /* animation setup */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: all 0.25s ease;
+    }
+
+    .filter-dropdown.show {
+        max-height: 600px;
+        /* big enough to fit content */
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+    /* ===============================
+   FILTER SECTIONS
+================================ */
+    .filter-section {
+        margin-bottom: 16px;
+    }
+
+    .filter-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    /* ===============================
+   OPTIONS GRID
+================================ */
+    .filter-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* ===============================
+   OPTION BUTTONS
+================================ */
+    .filter-options button {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid #e5e5e5;
+        background: #fff;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.15s ease;
+    }
+
+    .filter-options button:hover {
+        background: #f5f5f5;
+    }
+
+    .filter-options button.active {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+    }
+
+    /* ===============================
+   ACTIONS
+================================ */
+    .filter-actions {
+        text-align: right;
+        padding-top: 12px;
+        border-top: 1px solid #eee;
+    }
+
+    .apply-filter-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        background: #111;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .reset-filter-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        background: #7e1717;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .reset-filter-btn .apply-filter-btn:hover {
+        background: #000;
+    }
+
+    /* ===============================
+   RESPONSIVE
+================================ */
+    @media (max-width: 768px) {
+        .filter-search input {
+            width: 120px;
+        }
+
+        .filter-dropdown {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+    }

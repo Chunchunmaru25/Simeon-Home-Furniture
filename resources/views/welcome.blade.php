@@ -33,7 +33,6 @@
     </script>
 
     <script src="{{ asset('js/admin/cookie.js') }}"></script>
-
     @include('layouts.footer')
 
     @include('layouts.additional-layouts')
@@ -44,7 +43,7 @@
 
 </html>
 {{-- <a href="html/slf" class="track-behavior"
-        data-product="eyJpdiI6IjE2Vk9DdmVMQW1VTWIxVFhTV204YWc9PSIsInZhbHVlIjoiTkE2Q3dGUGM5YjVaU0ViSHBIbUZnUT09IiwibWFjIjoiNDBhMDFlZWY5Y2QzOGFjY2QwNjE5YTI5YTJkOTAxZGJiNjUwZWMyODE1Yjg1YzM4OWM2N2UyZGUxOWU3YTNjNiIsInRhZyI6IiJ9"
+        data-product="eyJpdiI6IjZDUHRGMzQ1enlmNHRWUmxmZUJHR3c9PSIsInZhbHVlIjoiNUNZUmp6RGl3bmFsUE4vRjllcjRqQT09IiwibWFjIjoiNGZmMzQ1OGJkY2RiMWM1NWJmMWU1OTI5MTllYzk5ZTFlZTNmOGYwMWRlMDViMjMzMGNkMDEzNTJmNDQ4MzgwZiIsInRhZyI6IiJ9"
         data-action="clicked">
         Share Product
     </a> --}}

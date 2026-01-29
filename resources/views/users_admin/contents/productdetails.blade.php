@@ -57,11 +57,6 @@
                 <div class="productColor-body">
                     <div class="gallery">
                         <div class="gallery-thumbs">
-                            <a href="{{ route('products.productgallery') }}?product_id={{ $product_id }}&openModal=1"
-                                target="_blank">
-                                <img src="{{ asset('images/default/add-image.png') }}" alt="Product Image"
-                                    style="object-fit:contain; opacity: 1;">
-                            </a>
                             @foreach ($Images as $image)
                                 <img src="{{ asset('storage/' . $image) }}" alt="Product Image"
                                     class="thumb {{ $image === $firstImage ? 'active' : '' }}">
@@ -79,8 +74,8 @@
                 <div class="productColor-body">
                     <div class="gallery">
                         <div class="gallery-preview">
-                            <img class="previewImage" id="previewImage"
-                                src="{{ asset('images/default/noimage.avif') }}" alt="Product Image">
+                            <img class="previewImage" id="previewImage" src="{{ asset('images/default/noimage.avif') }}"
+                                alt="Product Image">
                             <a href="" target="_blank" class="previewImgAdd">
                                 <img src="{{ asset('images/svg/upload-folder-svgrepo-com.svg') }}" alt="">
                             </a>
@@ -110,13 +105,13 @@
     </p>
 
     <div class="product-options">
-        <div class="size-options">
+        {{-- <div class="size-options">
             <span>Size:</span>
             <button>XXL</button>
             <button class="active">XL</button>
             <button>L</button>
             <button>S</button>
-        </div>
+        </div> --}}
 
         <div class="color-options">
             <span>Color:</span>
@@ -141,25 +136,21 @@
                         style=" background: url('{{ asset('images/default/noimage.avif') }}'); background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
                 @endif
             @endforeach
-
-            {{-- <a href="{{ route('products.ColorProductDetails', ['product_id' => $Request_productId]) }}" target="_blank"
-                style=" background: url('{{ asset('images/default/noimage.avif') }}'); background-size: cover;"></a>
-            <a href="" target="_blank" style="background: #999"></a>
-            <a href="" target="_blank" style="background: #d4a373"></a>
-            <a href="" target="_blank" style="background: #e80000"></a> --}}
         </div>
     </div>
 
     <div class="cart-actions">
-        <input type="number" value="1">
-        <button>ADD TO CART</button>
+        <input type="number" value="1" disabled>
+        <a class="cart-actionsBtn"
+            href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}">Edit</a>
     </div>
 
     <div class="product-links">
-        <a href="#"><img src="{{ asset('images/svg/edit-svgrepo-com.svg') }}" alt=""
+        {{-- <a href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}"><img
+                src="{{ asset('images/svg/edit-svgrepo-com.svg') }}" alt=""
                 style="width: 20px; height: 20px; position: relative; bottom: 3px;">
             EDIT PRODUCT
-        </a>
+        </a> --}}
         {{-- <a href="#">♥ ADD TO WISHLIST</a>
         <a href="#">⇄ ADD TO COMPARE</a> --}}
     </div>

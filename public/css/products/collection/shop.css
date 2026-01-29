@@ -1,0 +1,119 @@
+    /* SHOP */
+    .shop-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 6rem;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(10, 80px);
+        gap: 1.5rem;
+    }
+
+    /* Base item */
+    .item {
+        position: relative;
+        overflow: visible;
+        /* allow label visibility */
+    }
+
+    .item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 18px;
+        display: block;
+    }
+
+    /* Labels */
+    .label {
+        position: absolute;
+        z-index: 2;
+        max-width: 220px;
+        background: rgba(255, 255, 255, 0.9);
+        /* visibility boost */
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+    }
+
+    /* Text scaling */
+    .label h3 {
+        margin: 0;
+        font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+        letter-spacing: 0.15em;
+    }
+
+    .label span {
+        display: inline-block;
+        margin-top: 0.4rem;
+        font-size: clamp(0.55rem, 0.7vw, 0.65rem);
+        letter-spacing: 0.2em;
+        border-bottom: 1px solid #000;
+        padding-bottom: 2px;
+    }
+
+    /* -------------------------
+   Individual positioning
+-------------------------- */
+
+    /* Top-right (SOFA) */
+    .item--sofa {
+        grid-column: 7 / 13;
+        grid-row: 1 / 6;
+    }
+
+    .item--sofa .label {
+        top: 1rem;
+        left: 1rem;
+    }
+
+    /* Bottom-left (TABLES) */
+    .item--tables {
+        grid-column: 1 / 6;
+        grid-row: 5 / 10;
+    }
+
+    .item--tables .label {
+        bottom: 1rem;
+        left: 1rem;
+    }
+
+    /* Bottom-right (CHAIRS) */
+    .item--chairs {
+        grid-column: 8 / 13;
+        grid-row: 6 / 10;
+    }
+
+    .item--chairs .label {
+        top: 1rem;
+        left: 1rem;
+    }
+
+    /* -------------------------
+   Responsive (Mobile)
+-------------------------- */
+    @media (max-width: 900px) {
+        .shop-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 3rem;
+        }
+
+        .item {
+            grid-column: auto !important;
+            grid-row: auto !important;
+        }
+
+        .item img {
+            height: 260px;
+        }
+
+        .label {
+            position: static;
+            margin-top: 0.75rem;
+            max-width: 100%;
+            background: none;
+            padding: 0;
+            backdrop-filter: none;
+        }
+    }
