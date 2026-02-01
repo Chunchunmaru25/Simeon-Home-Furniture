@@ -146,13 +146,13 @@
     </div>
 
     <div class="product-links">
-        {{-- <a href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}"><img
+        <a href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}"><img
                 src="{{ asset('images/svg/edit-svgrepo-com.svg') }}" alt=""
                 style="width: 20px; height: 20px; position: relative; bottom: 3px;">
             EDIT PRODUCT
-        </a> --}}
-        {{-- <a href="#">♥ ADD TO WISHLIST</a>
-        <a href="#">⇄ ADD TO COMPARE</a> --}}
+        </a>
+        <a href="#">♥ ADD TO WISHLIST</a>
+        <a href="#">⇄ ADD TO COMPARE</a>
     </div>
 
     <div class="safe-checkout">Guaranteed Safe Checkout</div>

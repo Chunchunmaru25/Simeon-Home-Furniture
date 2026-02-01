@@ -73,7 +73,13 @@
 
     <div class="control-item">
         <span class="label">Metallic:</span>
-        <label>Metallic: <span class="value-display" id="metallic-value"></span></label>
+        <div class="number-wrapper">
+            <input id="metallic-input" value="1" size="3" class="number">
+            <div class="number-buttons">
+                <button class="btn-up" type="button">▲</button>
+                <button class="btn-down" type="button">▼</button>
+            </div>
+        </div>
         <input type="range" id="metallic" min="0" max="1" step="0.01">
         <button type="button" class="reset-btn" aria-label="Reset">
             <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
@@ -92,7 +98,13 @@
 
     <div class="control-item">
         <span class="label">Roughness:</span>
-        <label>Roughness: <span class="value-display" id="roughness-value"></span></label>
+        <div class="number-wrapper">
+            <input id="roughness-input" value="1" size="3" class="number">
+            <div class="number-buttons">
+                <button class="btn-up" type="button">▲</button>
+                <button class="btn-down" type="button">▼</button>
+            </div>
+        </div>
         <input type="range" id="roughness" min="0" max="1" step="0.01">
         <button type="button" class="reset-btn" aria-label="Reset">
             <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
@@ -123,7 +135,7 @@
     {{-- CAMERA ORBIT --}}
     <div class="control-item">
         <span class="label">Camera Orbit:</span>
-        <input id="camera-orbit-toggle" type="checkbox">
+        <input id="camera-orbit-toggle" type="checkbox" checked="true">
         <img class="question-mark forCameraOrbit" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
             alt="question mark">
         <div class="info hidden">
@@ -208,13 +220,13 @@
     <div class="control-item">
         <span class="label">Width (cm):</span>
         <div class="number-wrapper">
-            <input id="width" value="100" size="3" class="number">
+            <input id="width" size="3" class="number">
             <div class="number-buttons">
                 <button class="btn-up" type="button">▲</button>
                 <button class="btn-down" type="button">▼</button>
             </div>
         </div>
-        <input type="range" id="width-slider" min="10" max="500" step="1" value="100">
+        <input type="range" id="width-slider" min="10" max="500" step="1">
         <button type="button" class="reset-btn" aria-label="Reset">
             <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -233,13 +245,13 @@
     <div class="control-item">
         <span class="label">Height (cm):</span>
         <div class="number-wrapper">
-            <input id="height" value="100" size="3" class="number">
+            <input id="height" size="3" class="number">
             <div class="number-buttons">
                 <button class="btn-up" type="button">▲</button>
                 <button class="btn-down" type="button">▼</button>
             </div>
         </div>
-        <input type="range" id="height-slider" min="10" max="500" step="1" value="100">
+        <input type="range" id="height-slider" min="10" max="500" step="1">
         <button type="button" class="reset-btn" aria-label="Reset">
             <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -258,13 +270,13 @@
     <div class="control-item">
         <span class="label">Length (cm):</span>
         <div class="number-wrapper">
-            <input id="length" value="100" size="3" class="number">
+            <input id="length" size="3" class="number">
             <div class="number-buttons">
                 <button class="btn-up" type="button">▲</button>
                 <button class="btn-down" type="button">▼</button>
             </div>
         </div>
-        <input type="range" id="length-slider" min="10" max="500" step="1" value="100">
+        <input type="range" id="length-slider" min="10" max="500" step="1">
         <button type="button" class="reset-btn" aria-label="Reset">
             <svg viewBox="0 0 15 15" width="14" height="14" fill="none"
                 xmlns="http://www.w3.org/2000/svg">

@@ -96,8 +96,7 @@ input.number {
 
 .info {
     position: absolute;
-    right: 10%;
-    top: 50%;
+    right: 15%;
     transform: translateY(-50%);
     z-index: 101;
     background: rgba(255, 255, 255, 0.95);

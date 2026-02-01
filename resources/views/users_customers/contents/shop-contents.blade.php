@@ -37,8 +37,40 @@
         $currentPage,
         ['path' => request()->url(), 'pageName' => 'page'],
     );
-@endphp
 
+@endphp
+<style>
+    .product__hover li a {
+        width: 50px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .product__hover li a img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        display: block;
+    }
+
+    .shop-header {
+        font-size: 18px;
+        font-weight: bold;
+        text-align: left;
+        color: #333;
+        margin: 20px
+    }
+
+    .filter-container {
+        margin: 20px;
+    }
+</style>
 <!-- Breadcrumb Section Begin -->
 <section class="breadcrumb-option">
     <div class="container breadcrumb-margin">
@@ -84,20 +116,6 @@
         </div>
     </div>
 
-    <style>
-        .shop-header {
-            font-size: 18px;
-            font-weight: bold;
-            text-align: left;
-            color: #333;
-            margin: 20px
-        }
-
-        .filter-container {
-            margin: 20px;
-        }
-    </style>
-
     @include('users_customers.components.shop-filter')
     <div class="products-container">
 
@@ -123,6 +141,13 @@
                 $inventoryDetails = Inventory::where('product_id', $pid)->first();
                 $Discount = Discount::where('product_id', $pid)->first();
 
+                $HasModel = true;
+                if ($productDetails->HasModel <= 0 || $productDetails->HasModel === null) {
+                    $HasModel = false;
+                } else {
+                    $HasModel = true;
+                }
+
                 $hasdiscount = true;
                 if ($Discount->discount_value <= 0 || $Discount->discount_value === null) {
                     $hasdiscount = false;
@@ -138,6 +163,18 @@
                 if (!$productDetails || $productDetails->display == 0) {
                     continue;
                 }
+
+                $Modelfolder = 'product_list/' . $decryptedPid . '/Model/';
+                $existModelFolder = Storage::disk('public')->exists($Modelfolder);
+                if (!$existModelFolder) {
+                    dd('Model Folder does not exist', $Modelfolder);
+                }
+                $ModelFile = collect(Storage::disk('public')->files($Modelfolder))
+                    ->filter(fn($file) => preg_match('/\.(glb)$/i', $file))
+                    ->first();
+
+                $ModelFileUrl = asset('storage/' . $ModelFile);
+
             @endphp
 
             <div class="product-card-wrapper">
@@ -148,15 +185,20 @@
                             <span class="label">{{ $Discount->discount_value }}% Off</span>
                         @endif
                         <ul class="product__hover">
-                            <li><a href="#"><img src="{{ asset('malefashion/img/icon/heart.png') }}"
-                                        alt=""><span>Details</span></a>
+                            <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                                        src="{{ asset('images/svg/view.svg') }}" alt=""><span>Details</span></a>
                             </li>
-                            <li><a href="#"><img src="malefashion/img/icon/compare.png"
-                                        alt=""><span>Compare</span></a>
-                            </li>
-                            <li><a href="{{ route('model.view', ['product_id' => $pid]) }}"><img
-                                        src="malefashion/img/icon/compare.png" alt=""><span>AR View</span></a>
-                            </li>
+                            @if ($HasModel)
+                                <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                                            src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}"
+                                            alt=""><span>AR</span></a>
+                                </li>
+                            @else
+                                <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                                            src="{{ asset('images/svg/no-Ar.svg') }}"
+                                            alt=""><span>AR</span></a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                     <div class="product__item__text">

@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/products/allproduct.css') }}">
 @php
-    use App\Models\t_addproduct;
     use App\Models\Category\Section\Products_Color;
     use App\Models\Category\Section\Products_Material;
     use App\Models\Category\Section\Products_Slug;
@@ -11,7 +10,6 @@
     use App\Models\Inventory;
 
     // Fetch all products
-    $products = t_addproduct::all();
     $colors = Products_Color::all();
     $materials = Products_Material::all();
     $slugs = Products_Slug::all();

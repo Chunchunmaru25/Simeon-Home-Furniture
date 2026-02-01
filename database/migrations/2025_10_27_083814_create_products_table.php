@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->boolean('display')->default(false);
+             $table->boolean('HasModel')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

@@ -556,8 +556,8 @@
     const textureSlot = document.getElementById('textureSlot');
     const textureUpload = document.getElementById('textureUpload');
 
-    const metallicValueDisplay = document.getElementById('metallic-value');
-    const roughnessValueDisplay = document.getElementById('roughness-value');
+    const metallicNumberInput = document.getElementById('metallic-input');
+    const roughnessNumberInput = document.getElementById('roughness-input');
 
     const resetBtns = document.querySelectorAll('.reset-btn');
     const resetAll = document.querySelector('#reset');
@@ -617,8 +617,8 @@
         metallicInput.value = pbr.metallicFactor;
         roughnessInput.value = pbr.roughnessFactor;
 
-        metallicValueDisplay.textContent = pbr.metallicFactor;
-        roughnessValueDisplay.textContent = pbr.roughnessFactor;
+        metallicNumberInput.value = pbr.metallicFactor;
+        roughnessNumberInput.value = pbr.roughnessFactor;
 
         if (pbr.baseColorTexture?.texture?.source?.uri) {
             textureSlot.style.backgroundImage = `url(${pbr.baseColorTexture.texture.source.uri})`;
@@ -645,13 +645,73 @@
     metallicInput.addEventListener('input', e => {
         if (!activeMaterial) return;
         activeMaterial.pbrMetallicRoughness.setMetallicFactor(e.target.value);
-        metallicValueDisplay.textContent = e.target.value;
+        metallicNumberInput.value = e.target.value;
     });
 
     roughnessInput.addEventListener('input', e => {
         if (!activeMaterial) return;
         activeMaterial.pbrMetallicRoughness.setRoughnessFactor(e.target.value);
-        roughnessValueDisplay.textContent = e.target.value;
+        roughnessNumberInput.value = e.target.value;
+    });
+
+    metallicNumberInput.addEventListener('input', e => {
+        if (!activeMaterial) return;
+        let val = parseFloat(e.target.value);
+        if (isNaN(val)) val = 0;
+        val = Math.max(0, Math.min(1, val));
+        e.target.value = val;
+        metallicInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setMetallicFactor(val);
+    });
+
+    roughnessNumberInput.addEventListener('input', e => {
+        if (!activeMaterial) return;
+        let val = parseFloat(e.target.value);
+        if (isNaN(val)) val = 0;
+        val = Math.max(0, Math.min(1, val));
+        e.target.value = val;
+        roughnessInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setRoughnessFactor(val);
+    });
+
+    // Button handlers for metallic
+    const metallicBtnUp = metallicNumberInput.nextElementSibling.querySelector('.btn-up');
+    const metallicBtnDown = metallicNumberInput.nextElementSibling.querySelector('.btn-down');
+
+    metallicBtnUp.addEventListener('click', () => {
+        let val = parseFloat(metallicNumberInput.value);
+        val = Math.min(1, val + 0.01);
+        metallicNumberInput.value = val.toFixed(2);
+        metallicInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setMetallicFactor(val);
+    });
+
+    metallicBtnDown.addEventListener('click', () => {
+        let val = parseFloat(metallicNumberInput.value);
+        val = Math.max(0, val - 0.01);
+        metallicNumberInput.value = val.toFixed(2);
+        metallicInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setMetallicFactor(val);
+    });
+
+    // Button handlers for roughness
+    const roughnessBtnUp = roughnessNumberInput.nextElementSibling.querySelector('.btn-up');
+    const roughnessBtnDown = roughnessNumberInput.nextElementSibling.querySelector('.btn-down');
+
+    roughnessBtnUp.addEventListener('click', () => {
+        let val = parseFloat(roughnessNumberInput.value);
+        val = Math.min(1, val + 0.01);
+        roughnessNumberInput.value = val.toFixed(2);
+        roughnessInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setRoughnessFactor(val);
+    });
+
+    roughnessBtnDown.addEventListener('click', () => {
+        let val = parseFloat(roughnessNumberInput.value);
+        val = Math.max(0, val - 0.01);
+        roughnessNumberInput.value = val.toFixed(2);
+        roughnessInput.value = val;
+        activeMaterial.pbrMetallicRoughness.setRoughnessFactor(val);
     });
 
     // Texture picker events
@@ -668,10 +728,26 @@
 
     textureUpload.addEventListener('change', async (e) => {
         const file = e.target.files[0];
-        if (file) {
-            const url = URL.createObjectURL(file);
-            await setTextureForMaterial(url);
+        if (!file) return;
+
+        const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Invalid file type. Please upload a PNG, JPG, or JPEG image.');
+            e.target.value = '';
+            return;
         }
+
+
+        const maxSize = 5 * 1024 * 1024;
+        if (file.size > maxSize) {
+            alert('File size too large. Please upload an image smaller than 5MB.');
+            e.target.value = '';
+            return;
+        }
+
+        // Proceed if valid
+        const url = URL.createObjectURL(file);
+        await setTextureForMaterial(url);
     });
 
     // Reset All handler
@@ -726,7 +802,7 @@
         const orig = originalValues[index];
         activeMaterial.pbrMetallicRoughness.setMetallicFactor(orig.metallic);
         metallicInput.value = orig.metallic;
-        metallicValueDisplay.textContent = orig.metallic;
+        metallicNumberInput.value = orig.metallic;
     });
 
     resetBtns[4].addEventListener('click', () => { // Reset Roughness
@@ -735,6 +811,6 @@
         const orig = originalValues[index];
         activeMaterial.pbrMetallicRoughness.setRoughnessFactor(orig.roughness);
         roughnessInput.value = orig.roughness;
-        roughnessValueDisplay.textContent = orig.roughness;
+        roughnessNumberInput.value = orig.roughness;
     });
 </script>

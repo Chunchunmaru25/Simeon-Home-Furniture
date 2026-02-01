@@ -7,10 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 class Cart extends Model
 {
     protected $fillable = [
-        'id',
-        'owner_id',
-        'owner_id_hash',
-        'created_at',
-        'updated_at',
+    'user_id',
+    'product_id', 
+    'material_index',
+    'base_color',
+    'texture_path',
+    'metallic',
+    'roughness',
+    'width',
+    'height',
+    'length',
+    'quantity',
     ];
+
 }

@@ -22,6 +22,7 @@ use Symfony\Component\HttpKernel\Controller\ErrorController;
 use Illuminate\Http\Request;
 use App\Http\Middleware\EnsureGuestUserId;
 use App\Http\Middleware\IsClient;
+use App\Http\Controllers\CartController;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -34,12 +35,11 @@ Route::middleware([])->group(function () {
     });
 })->name('shop.shop');
 
-// MODEL ROUTES
-// Route::middleware([])->group(function () {
-//     Route::prefix('model')->name('model.')->group(function () {
-//         Route::get('/view', [ModelController::class, 'view'])->name('view');
-//     });
-// })->name('model.model');
+Route::middleware([])->group(function () {
+     Route::prefix('cart')->name('cart.')->group(function () {
+            Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
+     });
+})->name('cart.cart');
 
 // MY ACCOUNT
 Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function () {

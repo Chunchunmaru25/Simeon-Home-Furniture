@@ -1,6 +1,6 @@
 // ================= INITIAL SETUP =================
 const GUEST_USER_ID = window.APP?.guestUserId || null;
-console.log('Guest User ID:', GUEST_USER_ID);
+// console.log('Guest User ID:', GUEST_USER_ID);
 
 const VISIT_ID = crypto.randomUUID();
 
@@ -24,7 +24,7 @@ const EVENT_CATEGORY = {
     'recently-viewed-items': 'preference',
     'theme-choice': 'preference',
     clicked: 'analytics',
-    click: 'analytics',  // Added to match your HTML data-action="click"
+    click: 'analytics',
     view: 'analytics',
     share: 'analytics',
     review: 'analytics',
@@ -164,7 +164,7 @@ function resolveWeight(action, passedWeight) {
     }
 
     const categoryWeight = WEIGHT_CATEGORY[action];
-    if (categoryWeight !== undefined) {  // Fixed: was incomplete
+    if (categoryWeight !== undefined) {
         const numericWeight = Number(categoryWeight);
         return Number.isFinite(numericWeight) ? numericWeight : 0;
     }
@@ -184,7 +184,7 @@ async function addUserEvent(productId, action, weight = 1, timestamp = null) {
         action,
         weight: finalWeight,
         timestamp: ts,
-        visit_id: VISIT_ID  // Added for logged-in users (scroll-depth tracking)
+        visit_id: VISIT_ID
     };
 
     // =====================
