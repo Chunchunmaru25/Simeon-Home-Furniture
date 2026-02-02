@@ -7,6 +7,7 @@ use App\Http\Controllers\Users\Admin\InsertController;
 use App\Http\Controllers\Users\Admin\InsertImageController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\Category\Section;
+use App\Http\Controllers\Jerome\J;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -62,7 +63,8 @@ Route::middleware(['ip.restrict'])->group(function () {
             });
 
             Route::prefix('customers')->name('customers.')->group(function () {
-                Route::get('/list', [DashboardController::class, 'customerList'])->name('list');
+                Route::get('/list', [J::class, 'customerList'])->name('list');
+                Route::get('/export', [J::class, 'export'])->name('export');
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
 
