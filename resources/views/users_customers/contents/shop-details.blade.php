@@ -265,18 +265,7 @@
                 </button>
             </div>
         @else
-            <div class="purchase-controls buttons">
-                <input type="number" value="1" name="purchase-quantity">
-                <button class="purchase-button-noAR cart-button" id="cartBtn1" type="submit">
-                    <span class="add-to-cart"><img style="width: 30px"
-                            src="{{ asset('images/svg/add-cart-ecommerce-svgrepo-white.svg') }}"
-                            alt=""></span>
-                    <span class="added">added
-                    </span>
-                    <i class="fa fa-circle-thin"></i>
-                    <i class="fa fa-check"></i>
-                </button>
-            </div>
+            @include('users_customers\components\product-details\addtocart')
         @endif
 
 
@@ -295,7 +284,7 @@
                         <canvas id="temp-canvas" style="display: none;"></canvas>
                         <div id="modal-hidden-inputs" style="display: none;"></div>
                     </div>
-                    <div class="moda-footer">
+                    <div class="modal-footer">
                         <button class="cart-button" id="cartBtn2" type="submit" modal="modalyarn">
                             <span class="add-to-cart"><img style="width: 30px"
                                     src="{{ asset('images/svg/add-cart-ecommerce-svgrepo-white.svg') }}"
@@ -312,7 +301,8 @@
 
         <div class="additional-actions">
             <a href="">♥ ADD TO WISHLIST</a>
-            <a href="">⇄ ADD TO COMPARE</a>
+            <a href=""><i class="fa fa-share-alt"></i>
+                Share</a>
         </div>
 
         <div class="security-notice">Guaranteed Safe Checkout</div>

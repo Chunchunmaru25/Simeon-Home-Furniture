@@ -9,6 +9,7 @@ class Cart extends Model
     protected $fillable = [
     'user_id',
     'product_id', 
+    'cart_number',
     'material_index',
     'base_color',
     'texture_path',
@@ -18,6 +19,7 @@ class Cart extends Model
     'height',
     'length',
     'quantity',
+    'additional_information',
     ];
 
 }

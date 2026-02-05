@@ -1,3 +1,49 @@
+<?php
+use Illuminate\Support\Facades\Auth;
+use App\Models\Cart;
+use App\Models\t_addproduct;
+use App\Models\Product;
+use App\Models\Category\Section\Products_Color;
+use App\Models\Category\Section\Products_Material;
+use App\Models\Category\Section\Products_Slug;
+use App\Models\Category\Section\Products_Type;
+use App\Models\Category\Section\Products_Room;
+use App\Models\Category\Pivot\Pivot_Color;
+use App\Models\Category\Pivot\Pivot_Material;
+use App\Models\Category\Pivot\Pivot_Type;
+use App\Models\Category\Pivot\Pivot_Slug;
+use App\Models\Category\Pivot\Pivot_Room;
+use App\Models\Inventory;
+use App\Models\discount;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Symfony\Polyfill\Uuid\Uuid;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Validator;
+use Intervention\Image\Facades\Image;
+use Illuminate\Validation\ValidationException;
+use function Symfony\Component\Translation\t;
+use Illuminate\Support\Facades\File;
+
+$user_id = null;
+
+$user = Auth::user();
+if ($user) {
+    $user_id = $user->getRawOriginal('user_id');
+}
+
+$carts = Cart::where('user_id', $user_id)->get();
+
+$groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
+    $first = $group->first();
+    return $first;
+});
+?>
+
 <!-- Breadcrumb Section Begin -->
 <section class="breadcrumb-option">
     <div class="container breadcrumb-margin">
@@ -33,14 +79,14 @@
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Fist Name<span>*</span></p>
-                                    <input type="text">
+                                    <input type="text" value="{{ $user->firstname }}">
                                 </div>
                             </div>
                             {{-- LASTNAME --}}
                             <div class="col-lg-6">
                                 <div class="checkout__input">
                                     <p>Last Name<span>*</span></p>
-                                    <input type="text">
+                                    <input type="text" value="{{ $user->lastname }}">
                                 </div>
                             </div>
                         </div>
@@ -108,15 +154,52 @@
                             <h4 class="order__title">Your order</h4>
                             <div class="checkout__order__products">Product <span>Total</span></div>
                             <ul class="checkout__total__products">
-                                <li>01. Wooden Bed Frame <span>&#x20B1; 7,500.00</span></li>
-                                <li>02. Modern Dining Table <span>&#x20B1; 5,200.00</span></li>
-                                <li>03. Fabric Sofa Set <span>&#x20B1; 8,900.00</span></li>
-                                <li>04. Office Chair <span>&#x20B1; 2,800.00</span></li>
-                                <li>05. Wardrobe Cabinet <span>&#x20B1; 6,300.00</span></li>
+                                @php
+                                    $subtotal = 0;
+                                    $totalAdditional = 0;
+                                    $totalBill = 0;
+                                @endphp
+                                @foreach ($groupedCarts as $cart)
+                                    @php
+                                        $product_id = $cart->product_id;
+                                        $product_details = Product::where('product_id', $product_id)->first();
+                                        $inventory_details = Inventory::where('product_id', $product_id)->first();
+                                        $ProductName = $product_details->name;
+                                        $cartQuantity = $cart->quantity;
+                                        $ProductPrice = $inventory_details->price;
+                                        $basePrice = $cartQuantity * $ProductPrice;
+                                        $subtotal += $basePrice;
+                                        $DefaultLength = $inventory_details->length;
+                                        $DefaultWidth = $inventory_details->width;
+                                        $DefaultHeight = $inventory_details->height;
+                                        $MinimumDimension = $DefaultHeight + $DefaultLength + $DefaultWidth;
+                                        $cart_details = Cart::where('cart_number', $cart->cart_number)->first();
+                                        $cartLength = $cart_details->length;
+                                        $cartWidth = $cart_details->width;
+                                        $cartHeight = $cart_details->height;
+                                        $OrderDimension = $cartLength + $cartWidth + $cartHeight;
+                                        $totalDimension = $OrderDimension - $MinimumDimension;
+                                        $InchToCm = $inventory_details->perInch * 2.54;
+                                        $perInch = $InchToCm ?? 0;
+                                        $additionalPrice = $inventory_details->additionalPrice;
+                                        $excess = $totalDimension;
+                                        $additional = 0;
+                                        if ($perInch > 0 && $excess > 0) {
+                                            $number = $excess / $perInch;
+                                            $additional = $number * $additionalPrice;
+                                        }
+                                        $totalAdditional += $additional;
+                                        $totalPrice = $basePrice + $additional;
+                                        $totalBill += $totalPrice;
+                                    @endphp
+                                    <li>{{ $ProductName }} (Qty: {{ $cartQuantity }}) <span>&#x20B1;
+                                            {{ number_format($totalPrice, 2) }}</span></li>
+                                @endforeach
                             </ul>
                             <ul class="checkout__total__all">
-                                <li>Subtotal <span>&#x20B1;750.99</span></li>
-                                <li>Total <span>&#x20B1;750.99</span></li>
+                                <li>Subtotal <span>&#x20B1; {{ number_format($subtotal, 2) }}</span></li>
+                                <li>Additional Costs <span>&#x20B1; {{ number_format($totalAdditional, 2) }}</span></li>
+                                <li>Total <span>&#x20B1; {{ number_format($totalBill, 2) }}</span></li>
                             </ul>
                             <div class="checkout__input__checkbox">
                                 <label for="acc-or">
@@ -141,7 +224,7 @@
                                     <span class="checkmark"></span>
                                 </label>
                             </div>
-                            <button type="submit" class="site-btn">PLACE ORDER</button>
+                            <button type="submit" class="site-btn" style="color: white">PLACE ORDER</button>
                         </div>
                     </div>
                 </div>

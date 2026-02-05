@@ -581,6 +581,7 @@ p {
 }
 
 /* ==========ORDER CONFIRMATION============== */
+/* ==========ORDER CONFIRMATION============== */
 .modal {
     display: none;
     position: fixed;
@@ -598,7 +599,6 @@ p {
     from {
         opacity: 0;
     }
-
     to {
         opacity: 1;
     }
@@ -607,16 +607,19 @@ p {
 .modal-container {
     background-color: #ffffff;
     margin: 5% auto;
-    padding: 25px 20px;
+    padding: 0;
     border-radius: 12px;
-    width: 80%;
-    max-width: 550px;
-    max-height: 80vh;
-    overflow-y: auto;
-    overflow-x: hidden;
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     transform: translateY(-30px);
     animation: slideIn 0.3s ease forwards;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 @keyframes slideIn {
@@ -624,17 +627,39 @@ p {
         transform: translateY(-30px);
         opacity: 0;
     }
-
     to {
         transform: translateY(0);
         opacity: 1;
     }
 }
 
+#purchase-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Header */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 20px 20px 20px; 
+    border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+}
+
+.content-header h2 {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
 .close,
 .purchase-modalclose {
     color: #999;
-    float: right;
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
@@ -647,6 +672,40 @@ p {
 .purchase-modalclose:focus {
     color: #ff4b5c;
     transform: rotate(90deg);
+}
+
+.modal-content {
+    flex: 1; 
+    overflow-y: scroll; 
+    overflow-x: hidden; 
+    padding: 20px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;
+    color: #555;
+}
+
+.modal-content input[type="number"],
+.modal-content input[type="text"],
+.modal-content input[type="color"],
+.modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal-content textarea {
+    resize: vertical;
+    min-height: 80px;
 }
 
 #modal-data h3 {
@@ -675,8 +734,20 @@ p {
     border-radius: 4px;
 }
 
+#temp-canvas,
+#modal-hidden-inputs {
+    display: none;
+}
+
+.modal-footer {
+    padding: 20px 20px 25px 20px;
+    border-top: 1px solid #e0e0e0;
+    text-align: center;
+    flex-shrink: 0;
+}
+
 button[modal="modalyarn"] {
-    margin-top: 20px;
+    margin-top: 0; 
     padding: 12px 25px;
     background: linear-gradient(90deg, #007bff, #00d4ff);
     color: #fff;
@@ -687,6 +758,8 @@ button[modal="modalyarn"] {
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    position: relative;
+    overflow: hidden;
 }
 
 button[modal="modalyarn"]:hover {
@@ -698,10 +771,45 @@ button[modal="modalyarn"]:hover {
 @media (max-width: 600px) {
     .modal-container {
         width: 90%;
-        padding: 20px;
+        height: 80vh; 
+        margin: 10% auto;
     }
 
-    button[modal="modalyarn"] {
+    .content-header {
+        padding: 20px 15px 15px 15px;
+    }
+
+    .content-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .modal-content {
+        padding: 15px;
+    }
+
+    .modal-footer {
+        padding: 15px 15px 20px 15px;
+    }
+
+    button[modal="modalyarn"],
+    .cart-button {
         width: 100%;
+    }
+
+    .modal-content input[type="number"],
+    .modal-content input[type="text"],
+    .modal-content input[type="color"],
+    .modal-content textarea {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-header h2 {
+        font-size: 1.2rem;
+    }
+
+    #modal-data h3 {
+        font-size: 1.2em;
     }
 }

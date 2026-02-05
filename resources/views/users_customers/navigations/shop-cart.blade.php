@@ -14,6 +14,7 @@
     <meta name="description"
         content="Shop premium furniture with modern designs for your living room, bedroom, and office. Explore sofas, tables, and chairs in 3D with augmented reality.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="{{ asset('css/client/shop-details.css') }}">
     @include('layouts.css')
 </head>
 

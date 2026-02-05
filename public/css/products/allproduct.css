@@ -84,6 +84,15 @@
     font-size: 14px;
 }
 
+.input-wrapper select {
+    width: 100%;
+    height: 38px;
+    padding: 0 32px;
+    border-radius: 8px;
+    border: 1px solid #d1d1d1;
+    font-size: 14px;
+}
+
 .sign {
     position: absolute;
     top: 50%;
@@ -157,6 +166,56 @@
 }
 /* END */
 
+/* ADDITIONAL PRICE DIMENSION */
+    .price-dimension {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    /* 70% / 30% layout */
+    .price-dimension .addPrice {
+        width: 70%;
+        position: relative;
+    }
+
+    .price-dimension .perMeasurement {
+        width: 30%;
+        position: relative;
+    }
+
+    /* Inputs */
+    .price-dimension input {
+        width: 100%;
+        height: 38px;
+        padding: 0 32px;
+        border-radius: 8px;
+        border: 1px solid #d1d1d1;
+        font-size: 14px;
+    }
+
+    /* Currency & unit */
+    .price-dimension .currency {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        pointer-events: none;
+    }
+
+    .price-dimension .unit {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        pointer-events: none;
+    }
+
+    /* Optional separator styling */
+    .price-dimension .separator {
+        padding-bottom: 8px;
+        font-weight: bold;
+    }
 
 /* COLOR DROPDOWN */
 .color-choices {

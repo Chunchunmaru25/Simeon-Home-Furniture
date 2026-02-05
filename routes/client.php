@@ -30,14 +30,22 @@ Route::middleware([])->group(function () {
 
     Route::prefix('shop')->name('shop.')->group(function () {
         Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
-        Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
-        Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
+
+            Route::middleware(['auth'])->group(function () {
+                Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
+            });
+        
+            Route::middleware(['verified', 'auth'])->group(function () {
+                Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
+            });
     });
 })->name('shop.shop');
 
 Route::middleware([])->group(function () {
      Route::prefix('cart')->name('cart.')->group(function () {
             Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
+            Route::post('/add-to-cart-default', [CartController::class, 'addToCartNoAR'])->name('addToCartNoAR');
+            Route::delete('/remove/{cart_number}', [CartController::class, 'removeCart'])->name('removeCart');
      });
 })->name('cart.cart');
 

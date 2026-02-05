@@ -10,6 +10,11 @@ class Inventory extends Model
     protected $fillable = [
         'id',
         'product_id',
+        'length',
+        'width',
+        'height',
+        'additionalPrice',
+        'perInch',
         'sku',
         'quantity',
         'price',

@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('carts', function (Blueprint $table) {
              $table->id();
 
-           $table->string('user_id')->nullable();
+            $table->string('user_id')->nullable();
             $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->string('product_id');
             $table->foreign('product_id')->references('product_id')->on('products')->onDelete('cascade');
+            $table->string('cart_number')->nullable();
             $table->integer('material_index')->nullable();
             $table->string('base_color')->nullable();
             $table->string('texture_path')->nullable();
@@ -27,7 +28,7 @@ return new class extends Migration
             $table->integer('height')->nullable();
             $table->integer('length')->nullable();
             $table->integer('quantity')->nullable();
-
+            $table->text('additional_information')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

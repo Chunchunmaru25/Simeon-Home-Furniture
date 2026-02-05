@@ -19,7 +19,11 @@ return new class extends Migration
         ->references('product_id')
         ->on('products')
         ->onDelete('cascade');
-
+        $table->integer('length');
+        $table->integer('width');
+        $table->integer('height');
+        $table->integer('additionalPrice');
+        $table->decimal('perInch', 10, 2)->nullable();
         $table->string('sku')->unique();
         $table->integer('quantity')->default(0);
         $table->decimal('price', 10, 2)->nullable();

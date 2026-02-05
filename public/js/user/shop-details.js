@@ -305,6 +305,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const purchaseForm = document.getElementById('purchase-form');
 
     purchaseBtn.addEventListener('click', () => {
+        if (!isLoggedIn) {
+            const authmodal = document.getElementById("authModal");
+            authmodal.style.display = "flex";
+            return;
+        }
         const qty = purchaseQty.value;
 
         let content = '<h3>Materials:</h3>';
@@ -327,7 +332,21 @@ document.addEventListener('DOMContentLoaded', function () {
         </p>`;
 
         content += '<h3>Purchase Details:</h3>';
-        content += `<p>Product ID: ${productId}<br>Quantity: ${qty}</p>`;
+        content += `<p>Quantity: ${qty}</p>`;
+
+        content += `
+            <div class="form-group">
+                <label for="addinfo">Additional Information</label>
+                <textarea
+                name="addinfo"
+                id="addinfo"
+                placeholder="Please Provide Additional Information"
+                rows="4"
+                ></textarea>
+            </div>
+            `;
+
+
 
         modalData.innerHTML = content;
         modal.style.display = 'block';
@@ -381,6 +400,10 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('length', document.getElementById('length').value);
         formData.append('productId', document.getElementById('hidden-productId').value);
         formData.append('quantity', document.querySelector('input[name="purchase-quantity"]').value);
+        const addInfoEl = document.getElementById('addinfo');
+        if (addInfoEl) {
+            formData.append('addinfo', addInfoEl.value);
+        }
 
         fetch(purchaseForm.action, {
             method: 'POST',
@@ -410,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('An error occurred. asdasdsadan.');
+                alert('An error occurred.', error);
             });
     });
 

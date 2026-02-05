@@ -102,6 +102,24 @@ class ProductController extends Controller
 
             // SKU
             'GeneratedSKU' => 'required|string|max:255',
+
+            // LENGTH
+            'lengthInput' => 'required|numeric|min:1',
+
+            // WIDTH
+            'widthInput' => 'required|numeric|min:1',
+
+            // HEIGHT
+            'heightInput' => 'required|numeric|min:1',
+
+            // ADDPRICE
+            'additionalPrice' => 'required|numeric|min:0',
+
+            // QUANTITY
+            'quantityInput' => 'required|numeric|min:0',
+
+            // STATUS
+            'statusInput' => 'required|string|max:255'
         ], [
             // COLORS
             'color-code.required' => 'Please select at least one color.',
@@ -141,6 +159,23 @@ class ProductController extends Controller
             'GeneratedSKU.required' => 'Generated SKU is required.',
             'GeneratedSKU.string' => 'Generated SKU must be a string.',
             'GeneratedSKU.max' => 'Generated SKU may not be greater than 255 characters.',
+
+            // LENGTH
+            'lengthInput.required' => 'Length is required.',
+            'lengthInput.numeric' => 'Length must be number.',
+            'lengthInput.min' => 'Length cannot be negative.',
+            // WIDTH
+            'widthInput.required' => 'Length is required.',
+            'widthInput.numeric' => 'Length must be number.',
+            'widthInput.min' => 'Length cannot be negative.',
+            // HEIGHT
+            'heightInput.required' => 'Length is required.',
+            'heightInput.numeric' => 'Length must be number.',
+            'heightInput.min' => 'Length cannot be negative.',
+            // ADDPRICE
+            'additionalPrice.required' => 'Price is required.',
+            'additionalPrice.numeric' => 'Price must be number.',
+            'additionalPrice.min' => 'Price cannot be negative.',
         ]);
         if ($validator->fails()) {
             $errors =  $validator->errors()->first();
@@ -195,8 +230,15 @@ class ProductController extends Controller
         // INVENTORY TABLE
         $inventory = Inventory::create([
             'product_id' => $encryptedProductId,
+            'length' => $request->lengthInput,
+            'width' => $request->widthInput,
+            'height' => $request->heightInput,
+            'additionalPrice' => $request->additionalPrice,
+            'perInch' => $request->perInch,
             'sku' => $encryptedSKU,
             'price' => $request->priceInput,
+            'quantity' => $request->quantityInput,
+            'status' => $request->statusInput,
         ]);
         // INVENTORY TABLE
 

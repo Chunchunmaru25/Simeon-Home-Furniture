@@ -1,4 +1,23 @@
 <div class="price-grid">
+    <div class="input-group prefix">
+        <h6 class="title">QUANTITY <span class="required-inputs" style="color: red">*</span></h6>
+        <div class="input-wrapper">
+            <input type="text" id="priceInput" class="number-only" placeholder="0" name="quantityInput" required>
+        </div>
+    </div>
+
+    <div class="input-group prefix">
+        <h6 class="title">STATUS <span class="required-inputs" style="color: red">*</span></h6>
+        <div class="input-wrapper">
+            <select name="statusInput" id="" required>
+                <option class="option" value="pre-order">pre order</option>
+                <option class="option" value="in-stock">in stock</option>
+                <option class="option" value="out-of-stock">out of stock</option>
+            </select>
+        </div>
+    </div>
+</div>
+<div class="price-grid">
 
     <div class="input-group prefix">
         <h6 class="title">PRICE <span class="required-inputs" style="color: red">*</span></h6>
@@ -38,3 +57,62 @@
         </svg>
     </span>
 </div>
+
+<div class="price-grid">
+
+    <div class="input-group suffix">
+        <h6 class="title">LENGTH</h6>
+        <div class="input-wrapper">
+            <input type="text" id="discountInput" class="number-only" name="lengthInput" required>
+            <span class="sign">cm</span>
+        </div>
+    </div>
+
+    <div class="input-group suffix">
+        <h6 class="title">WIDTH</h6>
+        <div class="input-wrapper">
+            <input type="text" id="discountInput" class="number-only" name="widthInput" required>
+            <span class="sign">cm</span>
+        </div>
+    </div>
+
+    <div class="input-group suffix">
+        <h6 class="title">HEIGHT</h6>
+        <div class="input-wrapper">
+            <input type="text" id="discountInput" class="number-only" name="heightInput" required>
+            <span class="sign">cm</span>
+        </div>
+    </div>
+</div>
+
+<div class="input price-dimension">
+    <div class="addPrice">
+        <h6 class="title">ADDITIONAL PRICE (DIMENSION)</h6>
+        <span class="currency">₱</span>
+        <input type="text" class="number-only" name="additionalPrice" required>
+    </div>
+
+    <div class="separator">/</div>
+
+    <div class="perMeasurement">
+        <input type="text" class="number-only" name="perInch" required>
+        <span class="unit">Inch</span>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const numberInputs = document.querySelectorAll(".number-only");
+
+        numberInputs.forEach(input => {
+            input.addEventListener("keypress", function(e) {
+                if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+            input.addEventListener("input", function() {
+                this.value = this.value.replace(/[^0-9]/g, "");
+            });
+        });
+    });
+</script>
