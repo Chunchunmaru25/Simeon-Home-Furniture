@@ -1,5 +1,15 @@
 <?php
+use App\Models\Cart;
 
+$user_id = null;
+
+$user = Auth::user();
+if ($user) {
+    $user_id = $user->getRawOriginal('user_id');
+}
+$carts = Cart::where('user_id', $user_id)->get();
+
+$cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('cart_number');
 ?>
 <!-- Icon Mobile -->
 <div class="wrap-icon-header flex-w flex-r-m m-r-15">
@@ -10,7 +20,7 @@
 
     {{-- CART MOBILE LOGO --}}
     <a href="#" class="icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 icon-header-noti js-show-cart"
-        data-notify="2">
+        data-notify="{{ $cartCount }}">
         <i class="zmdi zmdi-shopping-cart"></i>
     </a>
 

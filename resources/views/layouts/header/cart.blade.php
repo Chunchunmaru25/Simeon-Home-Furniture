@@ -1,33 +1,10 @@
 <?php
 use Illuminate\Support\Facades\Auth;
 use App\Models\Cart;
-use App\Models\t_addproduct;
 use App\Models\Product;
-use App\Models\Category\Section\Products_Color;
-use App\Models\Category\Section\Products_Material;
-use App\Models\Category\Section\Products_Slug;
-use App\Models\Category\Section\Products_Type;
-use App\Models\Category\Section\Products_Room;
-use App\Models\Category\Pivot\Pivot_Color;
-use App\Models\Category\Pivot\Pivot_Material;
-use App\Models\Category\Pivot\Pivot_Type;
-use App\Models\Category\Pivot\Pivot_Slug;
-use App\Models\Category\Pivot\Pivot_Room;
 use App\Models\Inventory;
-use App\Models\discount;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Symfony\Polyfill\Uuid\Uuid;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Validator;
-use Intervention\Image\Facades\Image;
-use Illuminate\Validation\ValidationException;
-use function Symfony\Component\Translation\t;
-use Illuminate\Support\Facades\File;
 
 $user_id = null;
 
@@ -58,6 +35,7 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
         </div>
 
         <div class="header-cart-content flex-w js-pscroll">
+
             <ul class="header-cart-wrapitem w-full">
 
                 @php
@@ -108,15 +86,13 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                 <img src="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}" alt="IMG">
                             </div>
                             <div class="header-cart-item-txt p-t-8">
-                                <a href="#" class="header-cart-item-name m-b-18 hov-cl1 trans-04">
+                                <a href="{{ route('shop.details', ['product_id' => $product_id]) }}"
+                                    class="header-cart-item-name m-b-18 hov-cl1 trans-04">
                                     {{ $ProductName }}
                                 </a>
                                 <span class="header-cart-item-info">
-                                    {{ $cartQuantity }} x {{ number_format($ProductPrice) }}
-                                    <span style="position: absolute; right: 20px;">
-                                        {{ number_format($totalPrice, 2) }}
-                                        <span></span>
-                                    </span>
+                                    {{ $cartQuantity }} x {{ number_format($ProductPrice) }} =
+                                    {{ number_format($totalPrice, 2) }}
                                 </span>
                             </div>
                         </li>
@@ -128,7 +104,6 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                         {{ $perInch > 0 && $totalDimension > 0 ? number_format($totalDimension / $perInch, 4) : '0' }}<br>
                         Additional: {{ number_format($additional, 2) }} | Total: {{ number_format($totalPrice, 2) }}
                     </div>
-                    <br>
                     <hr>
                 @endforeach
             </ul>
@@ -150,6 +125,8 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                     </a>
                 </div>
             </div>
+
+
         </div>
     </div>
 </div>

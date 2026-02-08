@@ -98,20 +98,4 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ============================================== POST METHOD ===================================================== //
     });
     // ============================================== MUST ADMIN ===================================================== //
-
-
-
-
-                    //removable routes
-                Route::get('/add-color', [DashboardController::class, 'addColor'])->name('addcolor');
-                Route::get('/hex-picker', [DashboardController::class, 'hexPicker'])->name('hexpicker');   
-                Route::get('/dropzone', [DashboardController::class, 'dropZone'])->name('dropzone');   
-                Route::get('/add-material', [DashboardController::class, 'addMaterial'])->name('addmaterial');
-                Route::get('/add-slug', [DashboardController::class, 'addSlug'])->name('addSlug');
-                Route::get('/add-type', [DashboardController::class, 'addType'])->name('addType');
-                Route::get('/add-room', [DashboardController::class, 'addRoom'])->name('addRoom');
-                Route::get('/modal-test', [DashboardController::class, 'Modal'])->name('Modal');
-                Route::get('/product-list', [DashboardController::class, 'ProductList'])->name('ProductList');
-                Route::get('/try-page', [DashboardController::class, 'TryPage'])->name('TryPage');
-                Route::post('/openai/send', [DashboardController::class, 'sendPrompt'])->name('sendPrompt');
 });

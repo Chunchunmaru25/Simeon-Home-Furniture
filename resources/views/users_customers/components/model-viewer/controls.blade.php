@@ -37,11 +37,7 @@
     <div class="control-item">
         <span class="label">Base Color Texture</span>
         <div class="texture-picker">
-            <img style="width: 30px; height: 30px;" src="{{ asset('images/texture/leather.png') }}"
-                data-texture="{{ asset('images/texture/leather.png') }}" title="Leather">
-            <img style="width: 30px; height: 30px;" src="{{ asset('images/texture/silk_ref.jpg') }}"
-                data-texture="{{ asset('images/texture/silk_ref.jpg') }}" title="Silk">
-            <label class="badge environment-upload-badge">
+            <label style="display: none" class="badge environment-upload-badge">
                 Upload <span><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                         <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>

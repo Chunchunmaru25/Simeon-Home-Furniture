@@ -189,7 +189,7 @@
                                         src="{{ asset('images/svg/view.svg') }}" alt=""><span>Details</span></a>
                             </li>
                             @if ($HasModel)
-                                <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                                <li><a href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}"><img
                                             src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}"
                                             alt=""><span>AR</span></a>
                                 </li>

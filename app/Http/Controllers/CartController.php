@@ -29,13 +29,12 @@ class CartController extends Controller
 
         return $cartNumber;
     }
-    public function addToCart(Request $request)
+public function addToCart(Request $request)
     {
         $user = Auth::user();
         $user_id = $user->getAttributes()['user_id'];
         $decryptId = Crypt::decryptString($user_id);
 
-        $uuid = Str::uuid()->toString();
         $request->validate([
             'materials' => 'nullable|array',
             'materials.*.index' => 'nullable|integer',
@@ -48,9 +47,10 @@ class CartController extends Controller
             'length' => 'nullable|numeric|min:1',
             'productId' => 'required|string',
             'quantity' => 'required|integer|min:1',
+            'addinfo' => 'nullable|string', // Added for additional info
         ]);
 
-        $materials = $request->input('materials');
+        $materials = $request->input('materials', []);
         $width = $request->input('width');
         $height = $request->input('height');
         $length = $request->input('length');
@@ -60,51 +60,45 @@ class CartController extends Controller
         $generatedCartNumber = $this->generateUniqueCartNumber();
         $additional_information = $request->input('addinfo');
 
-        Carts_Information::create([
-            'cart_number' => $generatedCartNumber,
-            'additional_information' => $additional_information,
-        ]);
+        try {
+            // Create cart information
+            $cartInfo = Carts_Information::create([
+                'cart_number' => $generatedCartNumber,
+                'additional_information' => $additional_information,
+            ]);
 
-        $cartInfoId = Carts_Information::where('cart_number', $generatedCartNumber)->first();
-
-        $disk = Storage::disk('public');
-
-        foreach ($materials as $index => $material) {
-            $texturePath = null;
-
-            if ($request->hasFile("materials.$index.texture")) {
-                $file = $request->file("materials.$index.texture");
-
-                $folder = "carts/{$decryptId}/{$decryptProductId}/{$uuid}/material_{$material['index']}";
-
-                if (!$disk->exists($folder)) {
-                    $disk->makeDirectory($folder);
-                }
-
-                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-
-
-                $texturePath = $file->storeAs($folder, $filename, 'public');
+            if (!$cartInfo) {
+                return response()->json(['success' => false, 'message' => 'Failed to create cart information.']);
             }
 
-            Cart::create([
-                'user_id' => $user_id,
-                'product_id' => $productId,
-                'cart_number' => $generatedCartNumber,
-                'material_index' => $material['index'],
-                'base_color' => $material['baseColor'],
-                'texture_path' => $texturePath, 
-                'metallic' => $material['metallic'],
-                'roughness' => $material['roughness'],
-                'width' => $width,
-                'height' => $height,
-                'length' => $length,
-                'quantity' => $quantity,
-                'additional_information' => $cartInfoId->id,
-            ]);
-        }
+            // Process each material
+            foreach ($materials as $index => $material) {
+                $cartCreated = Cart::create([
+                    'user_id' => $user_id, // Using encrypted user_id as in original
+                    'product_id' => $productId, // Using encrypted productId as in original
+                    'cart_number' => $generatedCartNumber,
+                    'material_index' => $material['index'] ?? null,
+                    'base_color' => $material['baseColor'] ?? null,
+                    'texture_path' => $material['textureTitle'], 
+                    'metallic' => $material['metallic'] ?? null,
+                    'roughness' => $material['roughness'] ?? null,
+                    'width' => $width,
+                    'height' => $height,
+                    'length' => $length,
+                    'quantity' => $quantity,
+                    'additional_information' => $cartInfo->id,
+                ]);
 
-        return response()->json(['success' => true, 'message' => 'Items added to cart successfully!']);
+                if (!$cartCreated) {
+                    return response()->json(['success' => false, 'message' => 'Failed to add material ' . ($index + 1) . ' to cart.']);
+                }
+            }
+
+            return response()->json(['success' => true, 'message' => 'Items added to cart successfully!']);
+        } catch (\Exception $e) {
+            Log::error('Add to cart error: ' . $e->getMessage());
+            return response()->json(['success' => false, 'message' => 'An error occurred while adding to cart.']);
+        }
     }
 
     public function addToCartNoAR(Request $request) {

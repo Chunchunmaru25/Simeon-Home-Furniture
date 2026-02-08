@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Order extends Model
+    {
+    protected $fillable = [
+        'firstname',
+        'lastname',
+        'fullPhone',
+        'email',
+        'region',
+        'city',
+        'municipality',
+        'barangay',
+        'postal',
+        'address',
+        'OrderNotes',
+        'paymentMethod',
+        'subtotal',
+        'additionalCost',
+        'totalBill',
+        'order_number',
+        'status',
+        'cart_number',
+    ];
+
+}

@@ -25,6 +25,10 @@ class ShopController extends Controller
         return view('users_customers.navigations.shop-details');
     }
 
+    public function shopdetailsAR (){
+        return view ('users_customers.navigations.shop-details.shop-detailsAR');
+    }
+
     public function shopcart(){
         return view('users_customers.navigations.shop-cart');
     }
@@ -32,21 +36,5 @@ class ShopController extends Controller
     public function checkout()
     {
         return view('users_customers.navigations.shop-checkout');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
     }
 }

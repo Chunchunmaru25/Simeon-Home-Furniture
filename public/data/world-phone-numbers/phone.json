@@ -1,0 +1,1442 @@
+[
+    {
+        "name": "Afghanistan",
+        "code": "AF",
+        "phone_code": "+93",
+        "max_length": 9
+    },
+    {
+        "name": "Albania",
+        "code": "AL",
+        "phone_code": "+355",
+        "max_length": 9
+    },
+    {
+        "name": "Algeria",
+        "code": "DZ",
+        "phone_code": "+213",
+        "max_length": 9
+    },
+    {
+        "name": "American Samoa",
+        "code": "AS",
+        "phone_code": "+1-684",
+        "max_length": 10
+    },
+    {
+        "name": "Andorra",
+        "code": "AD",
+        "phone_code": "+376",
+        "max_length": 6
+    },
+    {
+        "name": "Angola",
+        "code": "AO",
+        "phone_code": "+244",
+        "max_length": 9
+    },
+    {
+        "name": "Anguilla",
+        "code": "AI",
+        "phone_code": "+1-264",
+        "max_length": 10
+    },
+    {
+        "name": "Antarctica",
+        "code": "AQ",
+        "phone_code": "+672",
+        "max_length": 6
+    },
+    {
+        "name": "Antigua and Barbuda",
+        "code": "AG",
+        "phone_code": "+1-268",
+        "max_length": 10
+    },
+    {
+        "name": "Argentina",
+        "code": "AR",
+        "phone_code": "+54",
+        "max_length": 10
+    },
+    {
+        "name": "Armenia",
+        "code": "AM",
+        "phone_code": "+374",
+        "max_length": 8
+    },
+    {
+        "name": "Aruba",
+        "code": "AW",
+        "phone_code": "+297",
+        "max_length": 7
+    },
+    {
+        "name": "Australia",
+        "code": "AU",
+        "phone_code": "+61",
+        "max_length": 9
+    },
+    {
+        "name": "Austria",
+        "code": "AT",
+        "phone_code": "+43",
+        "max_length": 10
+    },
+    {
+        "name": "Azerbaijan",
+        "code": "AZ",
+        "phone_code": "+994",
+        "max_length": 9
+    },
+    {
+        "name": "Bahamas",
+        "code": "BS",
+        "phone_code": "+1-242",
+        "max_length": 10
+    },
+    {
+        "name": "Bahrain",
+        "code": "BH",
+        "phone_code": "+973",
+        "max_length": 8
+    },
+    {
+        "name": "Bangladesh",
+        "code": "BD",
+        "phone_code": "+880",
+        "max_length": 10
+    },
+    {
+        "name": "Barbados",
+        "code": "BB",
+        "phone_code": "+1-246",
+        "max_length": 10
+    },
+    {
+        "name": "Belarus",
+        "code": "BY",
+        "phone_code": "+375",
+        "max_length": 9
+    },
+    {
+        "name": "Belgium",
+        "code": "BE",
+        "phone_code": "+32",
+        "max_length": 9
+    },
+    {
+        "name": "Belize",
+        "code": "BZ",
+        "phone_code": "+501",
+        "max_length": 7
+    },
+    {
+        "name": "Benin",
+        "code": "BJ",
+        "phone_code": "+229",
+        "max_length": 8
+    },
+    {
+        "name": "Bermuda",
+        "code": "BM",
+        "phone_code": "+1-441",
+        "max_length": 10
+    },
+    {
+        "name": "Bhutan",
+        "code": "BT",
+        "phone_code": "+975",
+        "max_length": 8
+    },
+    {
+        "name": "Bolivia",
+        "code": "BO",
+        "phone_code": "+591",
+        "max_length": 8
+    },
+    {
+        "name": "Bosnia and Herzegovina",
+        "code": "BA",
+        "phone_code": "+387",
+        "max_length": 8
+    },
+    {
+        "name": "Botswana",
+        "code": "BW",
+        "phone_code": "+267",
+        "max_length": 8
+    },
+    {
+        "name": "Brazil",
+        "code": "BR",
+        "phone_code": "+55",
+        "max_length": 11
+    },
+    {
+        "name": "British Indian Ocean Territory",
+        "code": "IO",
+        "phone_code": "+246",
+        "max_length": 7
+    },
+    {
+        "name": "British Virgin Islands",
+        "code": "VG",
+        "phone_code": "+1-284",
+        "max_length": 10
+    },
+    {
+        "name": "Brunei",
+        "code": "BN",
+        "phone_code": "+673",
+        "max_length": 7
+    },
+    {
+        "name": "Bulgaria",
+        "code": "BG",
+        "phone_code": "+359",
+        "max_length": 9
+    },
+    {
+        "name": "Burkina Faso",
+        "code": "BF",
+        "phone_code": "+226",
+        "max_length": 8
+    },
+    {
+        "name": "Burundi",
+        "code": "BI",
+        "phone_code": "+257",
+        "max_length": 8
+    },
+    {
+        "name": "Cambodia",
+        "code": "KH",
+        "phone_code": "+855",
+        "max_length": 9
+    },
+    {
+        "name": "Cameroon",
+        "code": "CM",
+        "phone_code": "+237",
+        "max_length": 9
+    },
+    {
+        "name": "Canada",
+        "code": "CA",
+        "phone_code": "+1",
+        "max_length": 10
+    },
+    {
+        "name": "Cape Verde",
+        "code": "CV",
+        "phone_code": "+238",
+        "max_length": 7
+    },
+    {
+        "name": "Cayman Islands",
+        "code": "KY",
+        "phone_code": "+1-345",
+        "max_length": 10
+    },
+    {
+        "name": "Central African Republic",
+        "code": "CF",
+        "phone_code": "+236",
+        "max_length": 8
+    },
+    {
+        "name": "Chad",
+        "code": "TD",
+        "phone_code": "+235",
+        "max_length": 8
+    },
+    {
+        "name": "Chile",
+        "code": "CL",
+        "phone_code": "+56",
+        "max_length": 9
+    },
+    {
+        "name": "China",
+        "code": "CN",
+        "phone_code": "+86",
+        "max_length": 11
+    },
+    {
+        "name": "Christmas Island",
+        "code": "CX",
+        "phone_code": "+61",
+        "max_length": 9
+    },
+    {
+        "name": "Cocos Islands",
+        "code": "CC",
+        "phone_code": "+61",
+        "max_length": 9
+    },
+    {
+        "name": "Colombia",
+        "code": "CO",
+        "phone_code": "+57",
+        "max_length": 10
+    },
+    {
+        "name": "Comoros",
+        "code": "KM",
+        "phone_code": "+269",
+        "max_length": 7
+    },
+    {
+        "name": "Cook Islands",
+        "code": "CK",
+        "phone_code": "+682",
+        "max_length": 5
+    },
+    {
+        "name": "Costa Rica",
+        "code": "CR",
+        "phone_code": "+506",
+        "max_length": 8
+    },
+    {
+        "name": "Croatia",
+        "code": "HR",
+        "phone_code": "+385",
+        "max_length": 9
+    },
+    {
+        "name": "Cuba",
+        "code": "CU",
+        "phone_code": "+53",
+        "max_length": 8
+    },
+    {
+        "name": "Curacao",
+        "code": "CW",
+        "phone_code": "+599",
+        "max_length": 7
+    },
+    {
+        "name": "Cyprus",
+        "code": "CY",
+        "phone_code": "+357",
+        "max_length": 8
+    },
+    {
+        "name": "Czech Republic",
+        "code": "CZ",
+        "phone_code": "+420",
+        "max_length": 9
+    },
+    {
+        "name": "Democratic Republic of the Congo",
+        "code": "CD",
+        "phone_code": "+243",
+        "max_length": 9
+    },
+    {
+        "name": "Denmark",
+        "code": "DK",
+        "phone_code": "+45",
+        "max_length": 8
+    },
+    {
+        "name": "Djibouti",
+        "code": "DJ",
+        "phone_code": "+253",
+        "max_length": 8
+    },
+    {
+        "name": "Dominica",
+        "code": "DM",
+        "phone_code": "+1-767",
+        "max_length": 10
+    },
+    {
+        "name": "Dominican Republic",
+        "code": "DO",
+        "phone_code": "+1-809",
+        "max_length": 10
+    },
+    {
+        "name": "East Timor",
+        "code": "TL",
+        "phone_code": "+670",
+        "max_length": 8
+    },
+    {
+        "name": "Ecuador",
+        "code": "EC",
+        "phone_code": "+593",
+        "max_length": 9
+    },
+    {
+        "name": "Egypt",
+        "code": "EG",
+        "phone_code": "+20",
+        "max_length": 10
+    },
+    {
+        "name": "El Salvador",
+        "code": "SV",
+        "phone_code": "+503",
+        "max_length": 8
+    },
+    {
+        "name": "Equatorial Guinea",
+        "code": "GQ",
+        "phone_code": "+240",
+        "max_length": 9
+    },
+    {
+        "name": "Eritrea",
+        "code": "ER",
+        "phone_code": "+291",
+        "max_length": 7
+    },
+    {
+        "name": "Estonia",
+        "code": "EE",
+        "phone_code": "+372",
+        "max_length": 8
+    },
+    {
+        "name": "Ethiopia",
+        "code": "ET",
+        "phone_code": "+251",
+        "max_length": 9
+    },
+    {
+        "name": "Falkland Islands",
+        "code": "FK",
+        "phone_code": "+500",
+        "max_length": 5
+    },
+    {
+        "name": "Faroe Islands",
+        "code": "FO",
+        "phone_code": "+298",
+        "max_length": 6
+    },
+    {
+        "name": "Fiji",
+        "code": "FJ",
+        "phone_code": "+679",
+        "max_length": 7
+    },
+    {
+        "name": "Finland",
+        "code": "FI",
+        "phone_code": "+358",
+        "max_length": 10
+    },
+    {
+        "name": "France",
+        "code": "FR",
+        "phone_code": "+33",
+        "max_length": 9
+    },
+    {
+        "name": "French Polynesia",
+        "code": "PF",
+        "phone_code": "+689",
+        "max_length": 6
+    },
+    {
+        "name": "Gabon",
+        "code": "GA",
+        "phone_code": "+241",
+        "max_length": 8
+    },
+    {
+        "name": "Gambia",
+        "code": "GM",
+        "phone_code": "+220",
+        "max_length": 7
+    },
+    {
+        "name": "Georgia",
+        "code": "GE",
+        "phone_code": "+995",
+        "max_length": 9
+    },
+    {
+        "name": "Germany",
+        "code": "DE",
+        "phone_code": "+49",
+        "max_length": 11
+    },
+    {
+        "name": "Ghana",
+        "code": "GH",
+        "phone_code": "+233",
+        "max_length": 9
+    },
+    {
+        "name": "Gibraltar",
+        "code": "GI",
+        "phone_code": "+350",
+        "max_length": 8
+    },
+    {
+        "name": "Greece",
+        "code": "GR",
+        "phone_code": "+30",
+        "max_length": 10
+    },
+    {
+        "name": "Greenland",
+        "code": "GL",
+        "phone_code": "+299",
+        "max_length": 6
+    },
+    {
+        "name": "Grenada",
+        "code": "GD",
+        "phone_code": "+1-473",
+        "max_length": 10
+    },
+    {
+        "name": "Guam",
+        "code": "GU",
+        "phone_code": "+1-671",
+        "max_length": 10
+    },
+    {
+        "name": "Guatemala",
+        "code": "GT",
+        "phone_code": "+502",
+        "max_length": 8
+    },
+    {
+        "name": "Guernsey",
+        "code": "GG",
+        "phone_code": "+44-1481",
+        "max_length": 10
+    },
+    {
+        "name": "Guinea",
+        "code": "GN",
+        "phone_code": "+224",
+        "max_length": 9
+    },
+    {
+        "name": "Guinea-Bissau",
+        "code": "GW",
+        "phone_code": "+245",
+        "max_length": 7
+    },
+    {
+        "name": "Guyana",
+        "code": "GY",
+        "phone_code": "+592",
+        "max_length": 7
+    },
+    {
+        "name": "Haiti",
+        "code": "HT",
+        "phone_code": "+509",
+        "max_length": 8
+    },
+    {
+        "name": "Honduras",
+        "code": "HN",
+        "phone_code": "+504",
+        "max_length": 8
+    },
+    {
+        "name": "Hong Kong",
+        "code": "HK",
+        "phone_code": "+852",
+        "max_length": 8
+    },
+    {
+        "name": "Hungary",
+        "code": "HU",
+        "phone_code": "+36",
+        "max_length": 9
+    },
+    {
+        "name": "Iceland",
+        "code": "IS",
+        "phone_code": "+354",
+        "max_length": 7
+    },
+    {
+        "name": "India",
+        "code": "IN",
+        "phone_code": "+91",
+        "max_length": 10
+    },
+    {
+        "name": "Indonesia",
+        "code": "ID",
+        "phone_code": "+62",
+        "max_length": 11
+    },
+    {
+        "name": "Iran",
+        "code": "IR",
+        "phone_code": "+98",
+        "max_length": 10
+    },
+    {
+        "name": "Iraq",
+        "code": "IQ",
+        "phone_code": "+964",
+        "max_length": 10
+    },
+    {
+        "name": "Ireland",
+        "code": "IE",
+        "phone_code": "+353",
+        "max_length": 9
+    },
+    {
+        "name": "Isle of Man",
+        "code": "IM",
+        "phone_code": "+44-1624",
+        "max_length": 10
+    },
+    {
+        "name": "Israel",
+        "code": "IL",
+        "phone_code": "+972",
+        "max_length": 9
+    },
+    {
+        "name": "Italy",
+        "code": "IT",
+        "phone_code": "+39",
+        "max_length": 10
+    },
+    {
+        "name": "Ivory Coast",
+        "code": "CI",
+        "phone_code": "+225",
+        "max_length": 8
+    },
+    {
+        "name": "Jamaica",
+        "code": "JM",
+        "phone_code": "+1-876",
+        "max_length": 10
+    },
+    {
+        "name": "Japan",
+        "code": "JP",
+        "phone_code": "+81",
+        "max_length": 10
+    },
+    {
+        "name": "Jersey",
+        "code": "JE",
+        "phone_code": "+44-1534",
+        "max_length": 10
+    },
+    {
+        "name": "Jordan",
+        "code": "JO",
+        "phone_code": "+962",
+        "max_length": 9
+    },
+    {
+        "name": "Kazakhstan",
+        "code": "KZ",
+        "phone_code": "+7",
+        "max_length": 10
+    },
+    {
+        "name": "Kenya",
+        "code": "KE",
+        "phone_code": "+254",
+        "max_length": 9
+    },
+    {
+        "name": "Kiribati",
+        "code": "KI",
+        "phone_code": "+686",
+        "max_length": 5
+    },
+    {
+        "name": "Kosovo",
+        "code": "XK",
+        "phone_code": "+383",
+        "max_length": 8
+    },
+    {
+        "name": "Kuwait",
+        "code": "KW",
+        "phone_code": "+965",
+        "max_length": 8
+    },
+    {
+        "name": "Kyrgyzstan",
+        "code": "KG",
+        "phone_code": "+996",
+        "max_length": 9
+    },
+    {
+        "name": "Laos",
+        "code": "LA",
+        "phone_code": "+856",
+        "max_length": 9
+    },
+    {
+        "name": "Latvia",
+        "code": "LV",
+        "phone_code": "+371",
+        "max_length": 8
+    },
+    {
+        "name": "Lebanon",
+        "code": "LB",
+        "phone_code": "+961",
+        "max_length": 8
+    },
+    {
+        "name": "Lesotho",
+        "code": "LS",
+        "phone_code": "+266",
+        "max_length": 8
+    },
+    {
+        "name": "Liberia",
+        "code": "LR",
+        "phone_code": "+231",
+        "max_length": 8
+    },
+    {
+        "name": "Libya",
+        "code": "LY",
+        "phone_code": "+218",
+        "max_length": 9
+    },
+    {
+        "name": "Liechtenstein",
+        "code": "LI",
+        "phone_code": "+423",
+        "max_length": 7
+    },
+    {
+        "name": "Lithuania",
+        "code": "LT",
+        "phone_code": "+370",
+        "max_length": 8
+    },
+    {
+        "name": "Luxembourg",
+        "code": "LU",
+        "phone_code": "+352",
+        "max_length": 9
+    },
+    {
+        "name": "Macao",
+        "code": "MO",
+        "phone_code": "+853",
+        "max_length": 8
+    },
+    {
+        "name": "Macedonia",
+        "code": "MK",
+        "phone_code": "+389",
+        "max_length": 8
+    },
+    {
+        "name": "Madagascar",
+        "code": "MG",
+        "phone_code": "+261",
+        "max_length": 9
+    },
+    {
+        "name": "Malawi",
+        "code": "MW",
+        "phone_code": "+265",
+        "max_length": 9
+    },
+    {
+        "name": "Malaysia",
+        "code": "MY",
+        "phone_code": "+60",
+        "max_length": 9
+    },
+    {
+        "name": "Maldives",
+        "code": "MV",
+        "phone_code": "+960",
+        "max_length": 7
+    },
+    {
+        "name": "Mali",
+        "code": "ML",
+        "phone_code": "+223",
+        "max_length": 8
+    },
+    {
+        "name": "Malta",
+        "code": "MT",
+        "phone_code": "+356",
+        "max_length": 8
+    },
+    {
+        "name": "Marshall Islands",
+        "code": "MH",
+        "phone_code": "+692",
+        "max_length": 7
+    },
+    {
+        "name": "Mauritania",
+        "code": "MR",
+        "phone_code": "+222",
+        "max_length": 8
+    },
+    {
+        "name": "Mauritius",
+        "code": "MU",
+        "phone_code": "+230",
+        "max_length": 8
+    },
+    {
+        "name": "Mayotte",
+        "code": "YT",
+        "phone_code": "+262",
+        "max_length": 9
+    },
+    {
+        "name": "Mexico",
+        "code": "MX",
+        "phone_code": "+52",
+        "max_length": 10
+    },
+    {
+        "name": "Micronesia",
+        "code": "FM",
+        "phone_code": "+691",
+        "max_length": 7
+    },
+    {
+        "name": "Moldova",
+        "code": "MD",
+        "phone_code": "+373",
+        "max_length": 8
+    },
+    {
+        "name": "Monaco",
+        "code": "MC",
+        "phone_code": "+377",
+        "max_length": 8
+    },
+    {
+        "name": "Mongolia",
+        "code": "MN",
+        "phone_code": "+976",
+        "max_length": 8
+    },
+    {
+        "name": "Montenegro",
+        "code": "ME",
+        "phone_code": "+382",
+        "max_length": 8
+    },
+    {
+        "name": "Montserrat",
+        "code": "MS",
+        "phone_code": "+1-664",
+        "max_length": 10
+    },
+    {
+        "name": "Morocco",
+        "code": "MA",
+        "phone_code": "+212",
+        "max_length": 9
+    },
+    {
+        "name": "Mozambique",
+        "code": "MZ",
+        "phone_code": "+258",
+        "max_length": 9
+    },
+    {
+        "name": "Myanmar",
+        "code": "MM",
+        "phone_code": "+95",
+        "max_length": 9
+    },
+    {
+        "name": "Namibia",
+        "code": "NA",
+        "phone_code": "+264",
+        "max_length": 9
+    },
+    {
+        "name": "Nauru",
+        "code": "NR",
+        "phone_code": "+674",
+        "max_length": 7
+    },
+    {
+        "name": "Nepal",
+        "code": "NP",
+        "phone_code": "+977",
+        "max_length": 10
+    },
+    {
+        "name": "Netherlands",
+        "code": "NL",
+        "phone_code": "+31",
+        "max_length": 9
+    },
+    {
+        "name": "Netherlands Antilles",
+        "code": "AN",
+        "phone_code": "+599",
+        "max_length": 7
+    },
+    {
+        "name": "New Caledonia",
+        "code": "NC",
+        "phone_code": "+687",
+        "max_length": 6
+    },
+    {
+        "name": "New Zealand",
+        "code": "NZ",
+        "phone_code": "+64",
+        "max_length": 9
+    },
+    {
+        "name": "Nicaragua",
+        "code": "NI",
+        "phone_code": "+505",
+        "max_length": 8
+    },
+    {
+        "name": "Niger",
+        "code": "NE",
+        "phone_code": "+227",
+        "max_length": 8
+    },
+    {
+        "name": "Nigeria",
+        "code": "NG",
+        "phone_code": "+234",
+        "max_length": 10
+    },
+    {
+        "name": "Niue",
+        "code": "NU",
+        "phone_code": "+683",
+        "max_length": 4
+    },
+    {
+        "name": "North Korea",
+        "code": "KP",
+        "phone_code": "+850",
+        "max_length": 9
+    },
+    {
+        "name": "Northern Mariana Islands",
+        "code": "MP",
+        "phone_code": "+1-670",
+        "max_length": 10
+    },
+    {
+        "name": "Norway",
+        "code": "NO",
+        "phone_code": "+47",
+        "max_length": 8
+    },
+    {
+        "name": "Oman",
+        "code": "OM",
+        "phone_code": "+968",
+        "max_length": 8
+    },
+    {
+        "name": "Pakistan",
+        "code": "PK",
+        "phone_code": "+92",
+        "max_length": 10
+    },
+    {
+        "name": "Palau",
+        "code": "PW",
+        "phone_code": "+680",
+        "max_length": 7
+    },
+    {
+        "name": "Palestine",
+        "code": "PS",
+        "phone_code": "+970",
+        "max_length": 9
+    },
+    {
+        "name": "Panama",
+        "code": "PA",
+        "phone_code": "+507",
+        "max_length": 8
+    },
+    {
+        "name": "Papua New Guinea",
+        "code": "PG",
+        "phone_code": "+675",
+        "max_length": 8
+    },
+    {
+        "name": "Paraguay",
+        "code": "PY",
+        "phone_code": "+595",
+        "max_length": 9
+    },
+    {
+        "name": "Peru",
+        "code": "PE",
+        "phone_code": "+51",
+        "max_length": 9
+    },
+    {
+        "name": "Philippines",
+        "code": "PH",
+        "phone_code": "+63",
+        "max_length": 10
+    },
+    {
+        "name": "Pitcairn",
+        "code": "PN",
+        "phone_code": "+64",
+        "max_length": 9
+    },
+    {
+        "name": "Poland",
+        "code": "PL",
+        "phone_code": "+48",
+        "max_length": 9
+    },
+    {
+        "name": "Portugal",
+        "code": "PT",
+        "phone_code": "+351",
+        "max_length": 9
+    },
+    {
+        "name": "Puerto Rico",
+        "code": "PR",
+        "phone_code": "+1-787",
+        "max_length": 10
+    },
+    {
+        "name": "Qatar",
+        "code": "QA",
+        "phone_code": "+974",
+        "max_length": 8
+    },
+    {
+        "name": "Republic of the Congo",
+        "code": "CG",
+        "phone_code": "+242",
+        "max_length": 9
+    },
+    {
+        "name": "Reunion",
+        "code": "RE",
+        "phone_code": "+262",
+        "max_length": 9
+    },
+    {
+        "name": "Romania",
+        "code": "RO",
+        "phone_code": "+40",
+        "max_length": 10
+    },
+    {
+        "name": "Russia",
+        "code": "RU",
+        "phone_code": "+7",
+        "max_length": 10
+    },
+    {
+        "name": "Rwanda",
+        "code": "RW",
+        "phone_code": "+250",
+        "max_length": 9
+    },
+    {
+        "name": "Saint Barthelemy",
+        "code": "BL",
+        "phone_code": "+590",
+        "max_length": 9
+    },
+    {
+        "name": "Saint Helena",
+        "code": "SH",
+        "phone_code": "+290",
+        "max_length": 4
+    },
+    {
+        "name": "Saint Kitts and Nevis",
+        "code": "KN",
+        "phone_code": "+1-869",
+        "max_length": 10
+    },
+    {
+        "name": "Saint Lucia",
+        "code": "LC",
+        "phone_code": "+1-758",
+        "max_length": 10
+    },
+    {
+        "name": "Saint Martin",
+        "code": "MF",
+        "phone_code": "+590",
+        "max_length": 9
+    },
+    {
+        "name": "Saint Pierre and Miquelon",
+        "code": "PM",
+        "phone_code": "+508",
+        "max_length": 6
+    },
+    {
+        "name": "Saint Vincent and the Grenadines",
+        "code": "VC",
+        "phone_code": "+1-784",
+        "max_length": 10
+    },
+    {
+        "name": "Samoa",
+        "code": "WS",
+        "phone_code": "+685",
+        "max_length": 7
+    },
+    {
+        "name": "San Marino",
+        "code": "SM",
+        "phone_code": "+378",
+        "max_length": 9
+    },
+    {
+        "name": "Sao Tome and Principe",
+        "code": "ST",
+        "phone_code": "+239",
+        "max_length": 7
+    },
+    {
+        "name": "Saudi Arabia",
+        "code": "SA",
+        "phone_code": "+966",
+        "max_length": 9
+    },
+    {
+        "name": "Senegal",
+        "code": "SN",
+        "phone_code": "+221",
+        "max_length": 9
+    },
+    {
+        "name": "Serbia",
+        "code": "RS",
+        "phone_code": "+381",
+        "max_length": 9
+    },
+    {
+        "name": "Seychelles",
+        "code": "SC",
+        "phone_code": "+248",
+        "max_length": 7
+    },
+    {
+        "name": "Sierra Leone",
+        "code": "SL",
+        "phone_code": "+232",
+        "max_length": 8
+    },
+    {
+        "name": "Singapore",
+        "code": "SG",
+        "phone_code": "+65",
+        "max_length": 8
+    },
+    {
+        "name": "Sint Maarten",
+        "code": "SX",
+        "phone_code": "+1-721",
+        "max_length": 10
+    },
+    {
+        "name": "Slovakia",
+        "code": "SK",
+        "phone_code": "+421",
+        "max_length": 9
+    },
+    {
+        "name": "Slovenia",
+        "code": "SI",
+        "phone_code": "+386",
+        "max_length": 9
+    },
+    {
+        "name": "Solomon Islands",
+        "code": "SB",
+        "phone_code": "+677",
+        "max_length": 7
+    },
+    {
+        "name": "Somalia",
+        "code": "SO",
+        "phone_code": "+252",
+        "max_length": 8
+    },
+    {
+        "name": "South Africa",
+        "code": "ZA",
+        "phone_code": "+27",
+        "max_length": 9
+    },
+    {
+        "name": "South Korea",
+        "code": "KR",
+        "phone_code": "+82",
+        "max_length": 10
+    },
+    {
+        "name": "South Sudan",
+        "code": "SS",
+        "phone_code": "+211",
+        "max_length": 9
+    },
+    {
+        "name": "Spain",
+        "code": "ES",
+        "phone_code": "+34",
+        "max_length": 9
+    },
+    {
+        "name": "Sri Lanka",
+        "code": "LK",
+        "phone_code": "+94",
+        "max_length": 9
+    },
+    {
+        "name": "Sudan",
+        "code": "SD",
+        "phone_code": "+249",
+        "max_length": 9
+    },
+    {
+        "name": "Suriname",
+        "code": "SR",
+        "phone_code": "+597",
+        "max_length": 7
+    },
+    {
+        "name": "Svalbard and Jan Mayen",
+        "code": "SJ",
+        "phone_code": "+47",
+        "max_length": 8
+    },
+    {
+        "name": "Swaziland",
+        "code": "SZ",
+        "phone_code": "+268",
+        "max_length": 8
+    },
+    {
+        "name": "Sweden",
+        "code": "SE",
+        "phone_code": "+46",
+        "max_length": 9
+    },
+    {
+        "name": "Switzerland",
+        "code": "CH",
+        "phone_code": "+41",
+        "max_length": 9
+    },
+    {
+        "name": "Syria",
+        "code": "SY",
+        "phone_code": "+963",
+        "max_length": 9
+    },
+    {
+        "name": "Taiwan",
+        "code": "TW",
+        "phone_code": "+886",
+        "max_length": 9
+    },
+    {
+        "name": "Tajikistan",
+        "code": "TJ",
+        "phone_code": "+992",
+        "max_length": 9
+    },
+    {
+        "name": "Tanzania",
+        "code": "TZ",
+        "phone_code": "+255",
+        "max_length": 9
+    },
+    {
+        "name": "Thailand",
+        "code": "TH",
+        "phone_code": "+66",
+        "max_length": 9
+    },
+    {
+        "name": "Togo",
+        "code": "TG",
+        "phone_code": "+228",
+        "max_length": 8
+    },
+    {
+        "name": "Tokelau",
+        "code": "TK",
+        "phone_code": "+690",
+        "max_length": 4
+    },
+    {
+        "name": "Tonga",
+        "code": "TO",
+        "phone_code": "+676",
+        "max_length": 7
+    },
+    {
+        "name": "Trinidad and Tobago",
+        "code": "TT",
+        "phone_code": "+1-868",
+        "max_length": 10
+    },
+    {
+        "name": "Tunisia",
+        "code": "TN",
+        "phone_code": "+216",
+        "max_length": 8
+    },
+    {
+        "name": "Turkey",
+        "code": "TR",
+        "phone_code": "+90",
+        "max_length": 10
+    },
+    {
+        "name": "Turkmenistan",
+        "code": "TM",
+        "phone_code": "+993",
+        "max_length": 8
+    },
+    {
+        "name": "Turks and Caicos Islands",
+        "code": "TC",
+        "phone_code": "+1-649",
+        "max_length": 10
+    },
+    {
+        "name": "Tuvalu",
+        "code": "TV",
+        "phone_code": "+688",
+        "max_length": 6
+    },
+    {
+        "name": "U.S. Virgin Islands",
+        "code": "VI",
+        "phone_code": "+1-340",
+        "max_length": 10
+    },
+    {
+        "name": "Uganda",
+        "code": "UG",
+        "phone_code": "+256",
+        "max_length": 9
+    },
+    {
+        "name": "Ukraine",
+        "code": "UA",
+        "phone_code": "+380",
+        "max_length": 9
+    },
+    {
+        "name": "United Arab Emirates",
+        "code": "AE",
+        "phone_code": "+971",
+        "max_length": 9
+    },
+    {
+        "name": "United Kingdom",
+        "code": "GB",
+        "phone_code": "+44",
+        "max_length": 10
+    },
+    {
+        "name": "United States",
+        "code": "US",
+        "phone_code": "+1",
+        "max_length": 10
+    },
+    {
+        "name": "Uruguay",
+        "code": "UY",
+        "phone_code": "+598",
+        "max_length": 8
+    },
+    {
+        "name": "Uzbekistan",
+        "code": "UZ",
+        "phone_code": "+998",
+        "max_length": 9
+    },
+    {
+        "name": "Vanuatu",
+        "code": "VU",
+        "phone_code": "+678",
+        "max_length": 7
+    },
+    {
+        "name": "Vatican",
+        "code": "VA",
+        "phone_code": "+379",
+        "max_length": 10
+    },
+    {
+        "name": "Venezuela",
+        "code": "VE",
+        "phone_code": "+58",
+        "max_length": 10
+    },
+    {
+        "name": "Vietnam",
+        "code": "VN",
+        "phone_code": "+84",
+        "max_length": 9
+    },
+    {
+        "name": "Wallis and Futuna",
+        "code": "WF",
+        "phone_code": "+681",
+        "max_length": 6
+    },
+    {
+        "name": "Western Sahara",
+        "code": "EH",
+        "phone_code": "+212",
+        "max_length": 9
+    },
+    {
+        "name": "Yemen",
+        "code": "YE",
+        "phone_code": "+967",
+        "max_length": 9
+    },
+    {
+        "name": "Zambia",
+        "code": "ZM",
+        "phone_code": "+260",
+        "max_length": 9
+    },
+    {
+        "name": "Zimbabwe",
+        "code": "ZW",
+        "phone_code": "+263",
+        "max_length": 9
+    }
+]

@@ -566,6 +566,50 @@
     let activeMaterial = null;
     let originalValues = {}; // Store original values per material index
 
+    const textureLibrary = {
+        frame: [{
+                thumb: "{{ asset('images/assets/banner-bed.jpg') }}",
+                texture: "{{ asset('images/assets/banner-bed.jpg') }}",
+                title: "oak"
+            },
+            {
+                thumb: "{{ asset('images/assets/popular-bed.jpg') }}",
+                texture: "{{ asset('images/assets/popular-bed.jpg') }}",
+                title: "wood"
+            }
+        ],
+        legs: [{
+            thumb: "{{ asset('images/assets/deals-table.jpg') }}",
+            texture: "{{ asset('images/assets/deals-table.jpg') }}",
+            title: "wood"
+        }],
+        seat_cushion: [{
+            thumb: "{{ asset('images/assets/popular-bed.jpg') }}",
+            texture: "{{ asset('images/assets/popular-bed.jpg') }}",
+            title: "velvet"
+        }],
+        back_cushion: [{
+            thumb: "{{ asset('images/texture/backcushion1.png') }}",
+            texture: "{{ asset('images/texture/backcushion1.png') }}",
+            title: "velvet"
+        }],
+        arm_rest: [{
+            thumb: "{{ asset('images/texture/armrest1.png') }}",
+            texture: "{{ asset('images/texture/armrest1.png') }}",
+            title: "leather"
+        }],
+        support: [{
+            thumb: "{{ asset('images/texture/back1.png') }}",
+            texture: "{{ asset('images/texture/back1.png') }}",
+            title: "wood"
+        }],
+        panel: [{
+            thumb: "{{ asset('images/texture/support1.png') }}",
+            texture: "{{ asset('images/texture/support1.png') }}",
+            title: "oak"
+        }]
+    };
+
     function rgbToHex(r, g, b) {
         return '#' + [r, g, b]
             .map(v => Math.round(v * 255).toString(16).padStart(2, '0'))
@@ -620,12 +664,49 @@
         metallicNumberInput.value = pbr.metallicFactor;
         roughnessNumberInput.value = pbr.roughnessFactor;
 
+        // Update texture picker based on material name (lowercased for matching)
+        updateTexturePicker(activeMaterial.name);
+
         if (pbr.baseColorTexture?.texture?.source?.uri) {
             textureSlot.style.backgroundImage = `url(${pbr.baseColorTexture.texture.source.uri})`;
             baseColorTextureSlot.style.backgroundImage = `url(${pbr.baseColorTexture.texture.source.uri})`;
         } else {
             textureSlot.style.backgroundImage = '';
             baseColorTextureSlot.style.backgroundImage = '';
+        }
+    }
+
+    function updateTexturePicker(materialName) {
+        const texturePicker = document.querySelector('.texture-picker');
+        const uploadLabel = texturePicker.querySelector('.environment-upload-badge');
+
+        // Clear existing dynamic textures
+        const existingTextures = texturePicker.querySelectorAll('img[data-texture]');
+        existingTextures.forEach(img => img.remove());
+
+        const lowerName = (materialName || '').toLowerCase();
+        // console.log('Updating textures for material:', lowerName);
+
+        if (textureLibrary[lowerName]) {
+            textureLibrary[lowerName].forEach(tex => {
+                const img = document.createElement('img');
+                img.style.width = '30px';
+                img.style.height = '30px';
+                img.src = tex.thumb;
+                img.dataset.texture = tex.texture;
+                img.dataset.title = tex.title; // Add title as data attribute
+                img.title = tex.title;
+                img.addEventListener('click', async () => {
+                    await setTextureForMaterial(tex.texture);
+                    // Track the selected texture title globally
+                    window.selectedTextureTitles = window.selectedTextureTitles || {};
+                    window.selectedTextureTitles[materialSelect.value] = tex.title;
+                });
+                texturePicker.appendChild(img);
+            });
+            // console.log('Injected textures for', lowerName);
+        } else {
+            // console.log('No textures found for', lowerName);
         }
     }
 
@@ -715,9 +796,13 @@
     });
 
     // Texture picker events
+    // Texture picker events
     document.querySelectorAll('[data-texture]').forEach(el => {
         el.addEventListener('click', async () => {
             await setTextureForMaterial(el.dataset.texture);
+            // Track the selected texture title globally
+            window.selectedTextureTitles = window.selectedTextureTitles || {};
+            window.selectedTextureTitles[materialSelect.value] = el.dataset.title;
         });
     });
 
@@ -752,7 +837,7 @@
 
     // Reset All handler
     resetAll.addEventListener('click', () => {
-        // Reset all materials to their original values
+        // Reset all materials to their originals
         materials.forEach((mat, i) => {
             const orig = originalValues[i];
             if (orig) {
@@ -763,7 +848,7 @@
             }
         });
 
-        // Select the first material and update UI
+        // Select first material and refresh picker
         materialSelect.value = 0;
         selectMaterial(0);
     });
@@ -782,8 +867,7 @@
         baseColorInput.value = rgbToHex(orig.baseColor[0], orig.baseColor[1], orig.baseColor[2]);
     });
 
-    resetBtns[2].addEventListener('click', () => { // Reset Base Color Texture
-        if (!activeMaterial) return;
+    resetBtns[2].addEventListener('click', () => {
         const index = materialSelect.value;
         const orig = originalValues[index];
         activeMaterial.pbrMetallicRoughness.baseColorTexture.setTexture(orig.baseColorTexture);
@@ -794,6 +878,8 @@
             textureSlot.style.backgroundImage = '';
             baseColorTextureSlot.style.backgroundImage = '';
         }
+        // Refresh picker to reflect reset
+        updateTexturePicker(activeMaterial.name);
     });
 
     resetBtns[3].addEventListener('click', () => { // Reset Metallic

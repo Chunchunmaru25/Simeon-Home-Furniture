@@ -17,12 +17,13 @@ use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\RestrictByIP;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Shop\ShopController;
-use App\Http\Controllers\Error\Error;
+use App\Http\Controllers\OrderController;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
 use Illuminate\Http\Request;
 use App\Http\Middleware\EnsureGuestUserId;
 use App\Http\Middleware\IsClient;
 use App\Http\Controllers\CartController;
+use App\Http\Middleware\CheckCart;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -30,18 +31,20 @@ Route::middleware([])->group(function () {
 
     Route::prefix('shop')->name('shop.')->group(function () {
         Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
+        Route::get('/detailsAR', [ShopController::class, 'shopdetailsAR'])->name('detailsAR');
 
             Route::middleware(['auth'])->group(function () {
                 Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
             });
         
-            Route::middleware(['verified', 'auth'])->group(function () {
+            Route::middleware(['verified', 'auth', CheckCart::class])->group(function () {
                 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
+                Route::post('/checkout/place-order', [OrderController::class, 'PlaceOrder'])->name('PlaceOrder');
             });
     });
 })->name('shop.shop');
 
-Route::middleware([])->group(function () {
+Route::middleware(['auth'])->group(function () {
      Route::prefix('cart')->name('cart.')->group(function () {
             Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
             Route::post('/add-to-cart-default', [CartController::class, 'addToCartNoAR'])->name('addToCartNoAR');
