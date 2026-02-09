@@ -900,3 +900,29 @@
         roughnessNumberInput.value = orig.roughness;
     });
 </script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hotspotCheckbox = document.getElementById('hotspotCheckbox');
+        const hotspotElements = document.querySelectorAll('.hotspot');
+
+        function toggleHotspotVisibility() {
+            const isChecked = hotspotCheckbox.checked;
+            hotspotElements.forEach(el => {
+                el.style.display = isChecked ? 'block' : 'none';
+            });
+        }
+
+        toggleHotspotVisibility();
+
+        hotspotCheckbox.addEventListener('change', toggleHotspotVisibility);
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('question-mark')) {
+                const info = e.target.nextElementSibling;
+                if (info && info.classList.contains('info')) {
+                    info.classList.toggle('hidden');
+                }
+            }
+        });
+    });
+</script>

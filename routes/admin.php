@@ -8,6 +8,7 @@ use App\Http\Controllers\Users\Admin\InsertImageController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\Category\Section;
 use App\Http\Controllers\Jerome\J;
+use App\Http\Controllers\ModelController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -72,6 +73,7 @@ Route::middleware(['ip.restrict'])->group(function () {
             // ============================================== POST METHOD ===================================================== //
             Route::prefix('a')->name('a.')->group(function () {
                 // ADD NEW CATEGORY
+                Route::post('/UploadModel', [ModelController::class, 'UploadModel'])->name('UploadModel');
                 Route::post('/SaveAddColor', [InsertController::class, 'SaveAddColor'])->name('saveaddcolor');
                 Route::post('/SaveAddMaterial', [InsertController::class, 'SaveAddMaterial'])->name('saveaddmaterial');
                 route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
