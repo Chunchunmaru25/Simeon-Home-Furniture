@@ -18,17 +18,25 @@
     "4": {
         "id": 5,
         "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
-        "label": "bagoito",
-        "x": -35.635784254365916,
-        "y": 22.183020410292755,
-        "z": 10.963780012903445
+        "label": "pillow",
+        "x": -0.20612359093215477,
+        "y": 2.1582020440849874,
+        "z": -1.0196591155090093
     },
     "5": {
         "id": 6,
         "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
-        "label": "lamesa",
-        "x": -1.1720470162497918,
-        "y": 29.921264185059023,
-        "z": 10.085045169154805
+        "label": "leather",
+        "x": 1.7165605271498205,
+        "y": 0.9599245381631427,
+        "z": 0.8369171682578133
+    },
+    "6": {
+        "id": 7,
+        "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
+        "label": "wood",
+        "x": 1.6509012902580689,
+        "y": 0.14061773833795876,
+        "z": 3.5985716909271033
     }
 }

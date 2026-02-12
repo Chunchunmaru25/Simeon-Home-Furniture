@@ -34,6 +34,7 @@ if ($productDetails->HasModel <= 0 || $productDetails->HasModel === null) {
 <link rel="stylesheet" href="{{ asset('css/ARModel.css') }}">
 
 @if ($HasModel)
+    <a href="{{ route('products.ArModelUpdate', ['product_id' => $product_id]) }}">Upload New Model</a>
     @include('users_customers\contents\model-view')
 @else
     @include('users_admin\components\ar-model\uploadModel')

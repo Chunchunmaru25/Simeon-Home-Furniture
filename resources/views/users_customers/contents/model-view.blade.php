@@ -900,6 +900,7 @@
         roughnessNumberInput.value = orig.roughness;
     });
 </script>
+{{-- FOR HOTSPOT VISIBILITY --}}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const hotspotCheckbox = document.getElementById('hotspotCheckbox');

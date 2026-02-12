@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "start": "node server.js"
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.8",
@@ -22,7 +23,30 @@
         "vite": "^6.2.4"
     },
     "dependencies": {
+        "@google/generative-ai": "^0.24.1",
         "aos": "^2.3.4",
+        "body-parser": "^2.2.2",
+        "cors": "^2.8.6",
+        "dotenv": "^17.2.4",
+        "express": "^5.2.1",
         "openai": "^6.10.0"
-    }
+    },
+    "name": "furniture",
+    "version": "1.0.0",
+    "description": "<p align=\"center\"><a href=\"https://laravel.com\" target=\"_blank\"><img src=\"https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg\" width=\"400\" alt=\"Laravel Logo\"></a></p>",
+    "main": "postcss.config.js",
+    "directories": {
+        "test": "tests"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Chunchunmaru25/Furniture.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/Chunchunmaru25/Furniture/issues"
+    },
+    "homepage": "https://github.com/Chunchunmaru25/Furniture#readme"
 }

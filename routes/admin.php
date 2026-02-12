@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\IsActive;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\RestrictByIP;
+use App\Http\Controllers\SettingsController;
+
 
 Route::middleware(['ip.restrict'])->group(function () {
     Route::get('/control-panel', [AdminController::class, 'login'])->name('admin.login');
@@ -43,6 +45,7 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/archive', [DashboardController::class, 'archive'])->name('archive');
                 // AR Model
                 Route::get('/ArModel', [DashboardController::class, 'ArModel'])->name('ArModel');
+                Route::get('/ArModel-s023813212xxxc123', [DashboardController::class, 'ArModelUpdate'])->name('ArModelUpdate');
                 // reviews
                 Route::get('/reviews', [DashboardController::class, 'reviews'])->name('reviews');
                 // gallery
@@ -61,6 +64,7 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/allorders', [DashboardController::class, 'allorders'])->name('allorders');
                 Route::get('/ReturnAndRefunds', [DashboardController::class, 'ReturnAndRefunds'])->name('ReturnAndRefunds');
                 Route::get('/OrderTracking', [DashboardController::class, 'OrderTracking'])->name('OrderTracking');
+                Route::get('/History', [DashboardController::class, 'History'])->name('History');
             });
 
             Route::prefix('customers')->name('customers.')->group(function () {
@@ -68,6 +72,33 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/export', [J::class, 'export'])->name('export');
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
+
+
+
+            Route::middleware(['auth', 'verified'])->group(function () {
+                Route::prefix('s')->name('s.')->group(function () {
+                    Route::get('/settings', [SettingsController::class, 'settings'])->name('settings');
+
+                    Route::prefix('settings')->name('settings.')->group(function () {
+                        Route::get('/settings-edit', [SettingsController::class, 'settingsEdit'])->name('settings.edit');
+                        Route::post('/settings-update', [SettingsController::class, 'settingsUpdate'])->name('settings.update');
+                    });
+                });
+            })->name('settings.settings');
+
+            Route::middleware(['auth', 'verified'])->group(function () {
+                Route::prefix('p')->name('p.')->group(function () {
+                    Route::get('/profile', [ProfileController::class, 'index'])->name('index');
+
+                    Route::prefix('profile')->name('profile.')->group(function () {
+                        Route::get('/edit', [ProfileController::class, 'ProfileEdit'])->name('edit');
+                        Route::post('/update', [ProfileController::class, 'ProfileUpdate'])->name('update');
+                    });
+                });
+            })->name('profile.profile');
+
+
+
 
 
             // ============================================== POST METHOD ===================================================== //
@@ -79,25 +110,21 @@ Route::middleware(['ip.restrict'])->group(function () {
                 route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
                 route::post('/SaveAddType', [InsertController::class, 'SaveAddType'])->name('saveaddtype');
                 route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
-
                 // ADD NEW PRODUCT
                 route::post('/SaveNewProduct', [ProductController::class, 'SaveNewProduct'])->name('SaveNewProduct');
-
                 // GALLERY PRODUCT
                 route::post('/SaveProductImage', [InsertImageController::class, 'SaveProductImage'])->name('SaveProductImage');
                 route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail');
-
                 // ADD NEW IMAGE FOR COLOR PRODUCTS
                  Route::post('/SaveproductcolorAddImage/{Request_productId}/{ColorName}',[InsertImageController::class, 'SaveproductcolorAddImage'])->name('SaveproductcolorAddImage');
             });
+            // ============================================== POST METHOD ===================================================== //
 
+            // ============================================== DELETE METHOD ===================================================== //
             Route::prefix('category')->name('category.')->group(function () {
                 Route::delete('/category/{type}/{id}', [Section::class, 'destroy'])->name('category.destroy');
-
             });
-
-            
-            // ============================================== POST METHOD ===================================================== //
+            // ============================================== DELETE METHOD ===================================================== //
     });
     // ============================================== MUST ADMIN ===================================================== //
 });

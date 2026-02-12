@@ -65,7 +65,7 @@ class ProfileController extends Controller
     }
 
     public function index(){
-        return view('layouts.profile.index');
+        return view('users_admin\navigations\profile\index');
     }
 
     public function ProfileEdit(){

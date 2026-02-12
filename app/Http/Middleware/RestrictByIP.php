@@ -24,11 +24,12 @@ class RestrictByIP
             '192.168.1.5',
             '192.168.1.7',
             '192.168.1.3',
+            '192.168.1.10',
             '192.168.1.2'   // your LAN / office IP
         ];
 
         if (!in_array($request->ip(), $allowedIps)) {
-            abort(505, 'Access denied.');
+            return redirect()->route('welcome.index')->with('error', 'Access Denied');
         }
 
         return $next($request);

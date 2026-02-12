@@ -24,6 +24,7 @@ use App\Http\Middleware\EnsureGuestUserId;
 use App\Http\Middleware\IsClient;
 use App\Http\Controllers\CartController;
 use App\Http\Middleware\CheckCart;
+use App\Http\Middleware\ProfileVerified;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -37,7 +38,7 @@ Route::middleware([])->group(function () {
                 Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
             });
         
-            Route::middleware(['verified', 'auth', CheckCart::class])->group(function () {
+            Route::middleware(['verified', 'auth', CheckCart::class, ProfileVerified::class])->group(function () {
                 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
                 Route::post('/checkout/place-order', [OrderController::class, 'PlaceOrder'])->name('PlaceOrder');
             });

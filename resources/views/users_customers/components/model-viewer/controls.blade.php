@@ -164,7 +164,7 @@
     {{-- HOTSPOT --}}
     <div class="control-item">
         <span class="label">Hotspot:</span>
-        <input type="checkbox" id="hotspotCheckbox" checked>
+        <input type="checkbox" id="hotspotCheckbox">
         <img class="question-mark forNeutralLighting" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
             alt="question mark">
         <div class="info hidden">

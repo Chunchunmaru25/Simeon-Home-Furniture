@@ -2,7 +2,7 @@
     <div class="input-group prefix">
         <h6 class="title">QUANTITY <span class="required-inputs" style="color: red">*</span></h6>
         <div class="input-wrapper">
-            <input type="text" id="priceInput" class="number-only" placeholder="0" name="quantityInput" required>
+            <input type="text" id="quantityInput" class="number-only" placeholder="0" name="quantityInput" required>
         </div>
     </div>
 

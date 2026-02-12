@@ -1,214 +1,152 @@
-<!DOCTYPE html>
-<html lang="en">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    .typing-dots {
+        display: flex;
+        align-items: center;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Folder Stack with Add/Edit</title>
+    .dot {
+        width: 4px;
+        height: 4px;
+        background: #6b7280;
+        border-radius: 50%;
+        margin: 0 2px;
+        animation: bounce 1.4s infinite ease-in-out both;
+    }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+    .dot:nth-child(1) {
+        animation-delay: -0.32s;
+    }
+
+    .dot:nth-child(2) {
+        animation-delay: -0.16s;
+    }
+
+    .dot:nth-child(3) {
+        animation-delay: 0s;
+    }
+
+    @keyframes bounce {
+
+        0%,
+        80%,
+        100% {
+            transform: scale(0);
         }
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f0f0f0;
-            font-family: Arial, sans-serif;
+        40% {
+            transform: scale(1);
         }
+    }
+</style>
 
-        .share__btn {
-            width: 100px;
-            height: 70px;
-            border: none;
-            background: none;
-            cursor: pointer;
-            perspective: 800px;
-            position: relative;
-        }
+<!-- Chat Button -->
+<button id="chatToggle"
+    class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-indigo-600 text-white shadow-lg flex items-center justify-center hover:bg-indigo-700 transition">💬</button>
 
-        /* =========================
-   FOLDER BASE
-========================= */
-        .folder-stack {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 8px;
-            overflow: visible;
-        }
+<!-- Chatbox -->
+<div id="chatModal"
+    class="fixed bottom-24 right-6 w-80 max-w-full bg-white rounded-xl shadow-xl flex flex-col hidden h-[520px]">
+    <div class="bg-indigo-600 text-white px-4 py-3 rounded-t-xl flex justify-between items-center">
+        <span class="font-semibold">AI Assistant</span>
+        <button id="chatClose" class="text-white text-lg">✕</button>
+    </div>
 
-        .folder-stack::before,
-        .folder-stack::after {
-            z-index: 30;
-            /* folder skin */
-        }
-
-
-        /* Folder body */
-        .folder-stack::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, #f9d776, #e6b95b);
-            border-radius: 8px;
-            box-shadow:
-                inset 0 0 0 1px rgba(0, 0, 0, .08),
-                0 6px 14px rgba(0, 0, 0, .25);
-        }
-
-        /* Folder tab */
-        .folder-stack::after {
-            content: "";
-            position: absolute;
-            top: -8px;
-            left: 10px;
-            width: 36px;
-            height: 14px;
-            background: #f9d776;
-            border-radius: 6px 6px 0 0;
-            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
-        }
-
-        /* Folder label */
-        .folder-label {
-            position: absolute;
-            bottom: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-            z-index: 35;
-        }
-
-        .folder-stack img {
-            position: absolute;
-            bottom: 6px;
-            left: 6%;
-            width: 86%;
-            height: 78%;
-            object-fit: cover;
-            border-radius: 5px;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, .2);
-
-            z-index: 2;
-            /* UNDER folder body */
-
-            transition: transform .45s cubic-bezier(.25, .8, .25, 1),
-                z-index .2s;
-            transform:
-                translateX(var(--x, 0px)) translateY(var(--y, 0px)) rotate(var(--r, 0deg));
-            transform-origin: bottom center;
-        }
-
-
-        /* =========================
-   ACTION BUTTONS
-========================= */
-        .actions {
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            display: flex;
-            gap: 8px;
-            opacity: 0;
-            transition: .4s ease;
-            z-index: 20;
-        }
-
-        .actions a {
-            width: 32px;
-            height: 32px;
-            background: #fff;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 32px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, .25);
-        }
-
-        .share__btn.open .actions {
-            opacity: 1;
-            transform: translateX(-50%) translateY(-50px);
-        }
-    </style>
-</head>
-
-<body>
-
-    <button id="folderBtn" class="share__btn">
-        <div class="folder-stack">
-            <span class="folder-label">Folder 1</span>
-
-            <img src="https://picsum.photos/id/237/200/300">
-            <img src="https://picsum.photos/seed/a/200/300">
-            <img src="https://picsum.photos/seed/b/200/300">
-            <img src="https://picsum.photos/seed/c/200/300">
-            <img src="https://picsum.photos/seed/d/200/300">
-            <img src="https://picsum.photos/id/237/200/300">
-            <img src="https://picsum.photos/seed/a/200/300">
-            <img src="https://picsum.photos/seed/b/200/300">
-            <img src="https://picsum.photos/seed/c/200/300">
-            <img src="https://picsum.photos/seed/d/200/300">
-            <img src="https://picsum.photos/id/237/200/300">
-            <img src="https://picsum.photos/seed/a/200/300">
-            <img src="https://picsum.photos/seed/b/200/300">
-            <img src="https://picsum.photos/seed/c/200/300">
-            <img src="https://picsum.photos/seed/d/200/300">
-
-            <!-- Action buttons -->
-            <div class="actions">
-                <a href="#" class="add-new">+</a>
-                <a href="#" class="edit">✎</a>
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+        <div class="flex items-start">
+            <div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+                Hi 👋 How can I help you today?
             </div>
         </div>
-    </button>
+    </div>
 
+    <div class="border-t p-3 flex gap-2">
+        <input id="chatInput" type="text" placeholder="Type a message..."
+            class="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-indigo-300">
+        <button id="sendBtn"
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Send</button>
+    </div>
+</div>
 
-    <script>
-        const folderBtn = document.getElementById("folderBtn");
-        const images = folderBtn.querySelectorAll("img");
+<script>
+    const chatToggle = document.getElementById('chatToggle');
+    const chatModal = document.getElementById('chatModal');
+    const chatClose = document.getElementById('chatClose');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
 
-        function layoutImages(open = false) {
-            const count = images.length;
-            const spread = open ? 20 : 6;
-            const rotate = open ? 6 : 2;
-            const lift = open ? 90 : 0;
+    chatToggle.addEventListener('click', () => {
+        chatModal.classList.toggle('hidden');
+        chatInput.focus();
+    });
+    chatClose.addEventListener('click', () => chatModal.classList.add('hidden'));
 
-            images.forEach((img, i) => {
-                const mid = (count - 1) / 2;
-                const offset = i - mid;
+    async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
 
-                img.style.setProperty("--x", `${offset * spread}px`);
-                img.style.setProperty("--r", `${offset * rotate}deg`);
-                img.style.setProperty("--y", open ? `-${lift}px` : `0px`);
-                img.style.zIndex = i + 1;
+        const userMsg = document.createElement('div');
+        userMsg.className = 'flex justify-end';
+        userMsg.innerHTML =
+            `<div class="bg-indigo-600 text-white px-3 py-2 rounded-lg max-w-[75%]">${message}</div>`;
+        chatMessages.appendChild(userMsg);
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        const typingMsg = document.createElement('div');
+        typingMsg.className = 'flex items-start';
+        typingMsg.id = 'typingMsg';
+        typingMsg.innerHTML = `<div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+    <div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  </div>`;
+        chatMessages.appendChild(typingMsg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const response = await fetch('http://localhost:8000/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message
+                })
             });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            const typingElement = document.getElementById('typingMsg');
+            if (typingElement) chatMessages.removeChild(typingElement);
+
+            const botMsg = document.createElement('div');
+            botMsg.className = 'flex items-start';
+            botMsg.innerHTML =
+                `<div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">${data.reply}</div>`;
+            chatMessages.appendChild(botMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        } catch (err) {
+            console.error('Error sending message:', err);
+
+            const typingElement = document.getElementById('typingMsg');
+            if (typingElement) chatMessages.removeChild(typingElement);
+
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'flex items-start';
+            errorMsg.innerHTML =
+                `<div class="bg-red-200 text-red-800 px-3 py-2 rounded-lg max-w-[75%]">Sorry, I couldn't process your request. Please try again.</div>`;
+            chatMessages.appendChild(errorMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
         }
+    }
 
-        layoutImages();
-
-        folderBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            folderBtn.classList.toggle("open");
-            layoutImages(folderBtn.classList.contains("open"));
-        });
-
-        document.addEventListener("click", () => {
-            folderBtn.classList.remove("open");
-            layoutImages(false);
-        });
-    </script>
-
-
-</body>
-
-</html>
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>

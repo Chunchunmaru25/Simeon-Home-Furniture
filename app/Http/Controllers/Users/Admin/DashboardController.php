@@ -64,6 +64,10 @@ class DashboardController extends Controller
     public function ArModel(){
         return view('users_admin.navigations.ArModel');
     }
+
+    public function ArModelUpdate (){
+        return view ('users_admin.navigations.ArModel.ArModelUpdate');
+    }
     public function reviews(){
         return view('users_admin.navigations.reviews');
     }
@@ -81,6 +85,10 @@ class DashboardController extends Controller
     public function OrderTracking()
     {
         return view('users_admin.navigations.Orders.ordertracking');
+    }
+
+    public function History (){
+        return view('users_admin\navigations\Orders\history');
     }
 
     // CUSTOMERS

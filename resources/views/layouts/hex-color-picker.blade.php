@@ -171,13 +171,11 @@
 </div>
 
 <script>
-    // Utilities
     function clamp(v, a, b) {
         return Math.max(a, Math.min(b, v));
     }
 
     function hsvToRgb(h, s, v) {
-        // h: 0-360, s,v: 0-1
         const c = v * s;
         const hh = (h / 60) % 6;
         const x = c * (1 - Math.abs(hh % 2 - 1));
@@ -223,7 +221,6 @@
         return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
     }
 
-    // Elements
     const canvas = document.getElementById('wheel');
     const ctx = canvas.getContext('2d');
     const swatch = document.getElementById('swatch');
@@ -238,7 +235,6 @@
         cy = size / 2,
         radius = size / 2 - 2;
 
-    // Cache wheel image for performance
     let wheelImage = null;
 
     function drawColorWheel() {
@@ -273,7 +269,6 @@
 
     drawColorWheel();
 
-    // State
     let state = {
         h: 0,
         s: 1,
@@ -282,11 +277,9 @@
     };
 
     function updateSlidersBackground() {
-        const [r, g, b] = hsvToRgb(state.h, 1, 1); // Full saturation/value for gradient start
-        // Saturation slider: left = 0% sat (gray), right = full hue
+        const [r, g, b] = hsvToRgb(state.h, 1, 1);
         satSlider.style.background =
             `linear-gradient(to right, rgb(${state.v*255},${state.v*255},${state.v*255}) 0%, rgb(${r},${g},${b}) 100%)`;
-        // Value slider: left = black, right = full color at current saturation
         const [vr, vg, vb] = hsvToRgb(state.h, state.s, 1);
         valSlider.style.background = `linear-gradient(to right, rgb(0,0,0) 0%, rgb(${vr},${vg},${vb}) 100%)`;
     }
@@ -301,14 +294,12 @@
 
         const finalColorInput = document.querySelector('#final_color');
 
-        // ⛔ Don't update hex if image mode is active
         if (finalColorInput) {
             finalColorInput.value = hex;
         } else if (document.isImageMode !== true) {
             finalColorInput.value = hex;
         }
 
-        // Also update hidden hex field if exists
 
         sVal.textContent = Math.round(state.s * 100) + '%';
         vVal.textContent = Math.round(state.v * 100) + '%';
@@ -328,7 +319,7 @@
         const dx = x - cx;
         const dy = y - cy;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > radius) return false; // outside
+        if (dist > radius) return false;
         const sat = clamp(dist / radius, 0, 1);
         let angle = Math.atan2(dy, dx);
         let hue = (angle * 180 / Math.PI + 360) % 360;
@@ -338,7 +329,6 @@
         return true;
     }
 
-    // Pointer handling (mouse + touch)
     let dragging = false;
 
     function onPointerDown(e) {
@@ -370,7 +360,6 @@
     });
     window.addEventListener('touchend', onPointerUp);
 
-    // Slider handling
     satSlider.addEventListener('input', () => {
         state.s = satSlider.value / 100;
         updateUI();
@@ -381,11 +370,10 @@
         updateUI();
     });
 
-    // Hex input handling
     function applyHexInput() {
         let txt = hexInput.value.trim();
         if (txt[0] !== '#') txt = '#' + txt;
-        if (txt.length === 4) { // shorthand like #f00 expand
+        if (txt.length === 4) {
             const r = txt[1];
             const g = txt[2];
             const b = txt[3];
@@ -397,7 +385,6 @@
             return;
         }
         hexInput.style.borderColor = '';
-        // convert rgb -> hsv
         const [r, g, b] = rgb.map(v => v / 255);
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
@@ -421,10 +408,8 @@
         if (e.key === 'Enter') applyHexInput();
     });
 
-    // Initialize UI
     updateUI();
 
-    // Accessibility: keyboard arrow keys adjust hue and saturation/value
     window.addEventListener('keydown', (e) => {
         const step = e.shiftKey ? 5 : 1;
         if (e.key === 'ArrowLeft') {
@@ -445,7 +430,6 @@
         }
     });
 
-    // Resize handling: simple redraw if canvas size changes
     new ResizeObserver(() => {
         drawColorWheel();
         updateUI();
