@@ -1,54 +1,85 @@
-<div class="overflow-x-auto bg-gray-300 p-4 rounded-md h-64">
-    <table class="min-w-full border-collapse">
-      <thead class="bg-gray-400">
+<div class="bg-white rounded-xl shadow p-4">
 
-        <tr class="text-left text-sm sm:text-base">
-          <th class="p-2 whitespace-nowrap">Customer ID</th>
-          <th class="p-2 whitespace-nowrap">Firstname</th>
-          <th class="p-2 whitespace-nowrap">Lastname</th>
-          <th class="p-2 whitespace-nowrap">Email</th>
-          <th class="p-2 whitespace-nowrap">Date Registered</th>
-          <th class="p-2 whitespace-nowrap">Status</th>
-          <th class="p-2 whitespace-nowrap text-center">Actions</th>
-        </tr>
+    <div class="space-y-4">
 
-      </thead>
+        @foreach ($customers as $customer)
+            <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition">
 
-      <tbody>
-        @foreach($customers as $customer)
-        <tr class="border-b border-gray-500 text-sm sm:text-base">
-          <td class="p-2">{{ $customer->user_id }}</td>
-          <td class="p-2">{{ $customer->firstname }}</td>
-          <td class="p-2">{{ $customer->lastname }}</td>
-          <td class="p-2">{{ $customer->email ?? '-' }}</td>
-          <td class="p-2">{{ $customer->created_at->format('Y-m-d') }}</td>
-          <td class="p-2 font-bold {{ $customer->status === 'Active' ? 'text-blue-600' : 'text-orange-500' }}">
-            {{ $customer->status }}
-          </td>
+                <!-- Top Section -->
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
 
-          <td class="p-2 text-center">
-            <button
-              type="button"
-              class="btn btn-sm btn-light border"
-              data-bs-toggle="modal"
-              data-bs-target="#viewCustomerModal"
-              data-id="{{ $customer->user_id }}"
-              data-firstname="{{ $customer->firstname }}"
-              data-lastname="{{ $customer->lastname }}"
-              data-email="{{ $customer->email }}"
-              data-date="{{ $customer->created_at->format('Y-m-d') }}"
-              data-status="{{ $customer->status }}">
-              <img src="{{ asset('customerlist/vieww.png') }}" width="22">
-            </button>
+                    <!-- Left Info -->
+                    <div>
+                        <div class="text-sm text-gray-500">Customer ID</div>
+                        <div class="font-semibold text-gray-900">
+                            {{ $customer->user_id }}
+                        </div>
+                    </div>
 
-          </td>
+                    <!-- Status -->
+                    <div>
+                        <span
+                            class="px-3 py-1 text-xs font-semibold rounded-full
+                        {{ $customer->status === 'Active' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700' }}">
+                            {{ $customer->status }}
+                        </span>
+                    </div>
 
+                </div>
 
-        </tr>
+                <!-- Divider -->
+                <div class="my-4 border-t border-gray-200"></div>
+
+                <!-- Details Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+
+                    <div>
+                        <div class="text-gray-500">Firstname</div>
+                        <div class="font-medium text-gray-900">
+                            {{ $customer->firstname }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-gray-500">Lastname</div>
+                        <div class="font-medium text-gray-900">
+                            {{ $customer->lastname }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-gray-500">Email</div>
+                        <div class="font-medium text-gray-900 break-all">
+                            {{ $customer->email ?? '-' }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-gray-500">Date Registered</div>
+                        <div class="font-medium text-gray-900">
+                            {{ $customer->created_at->format('Y-m-d') }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Action Button -->
+                <div class="mt-4 flex justify-end">
+                    <button type="button"
+                        class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium transition"
+                        data-bs-toggle="modal" data-bs-target="#viewCustomerModal" data-id="{{ $customer->user_id }}"
+                        data-firstname="{{ $customer->firstname }}" data-lastname="{{ $customer->lastname }}"
+                        data-email="{{ $customer->email }}" data-date="{{ $customer->created_at->format('Y-m-d') }}"
+                        data-status="{{ $customer->status }}">
+
+                        <img src="{{ asset('customerlist/vieww.png') }}" class="w-4 h-4">
+                        View
+                    </button>
+                </div>
+
+            </div>
         @endforeach
-      </tbody>
-    </table>
-  </div>
 
+    </div>
 
 </div>

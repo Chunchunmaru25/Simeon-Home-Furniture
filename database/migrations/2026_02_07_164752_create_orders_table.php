@@ -29,7 +29,9 @@ return new class extends Migration
             $table->integer('additionalCost');
             $table->integer('totalBill');
             $table->string('order_number');
+            $table->string('cart_number');
             $table->enum('status', ['pending', 'approve', 'cancelled', 'rejected'])->default('pending');
+            $table->enum('PaymentStatus', ['pending', 'authorized', 'paid', 'failed', 'voided', 'refunded', 'chargeback', 'abandoned', 'settled'])->default('pending');
             $table->timestamps();
         });
     }

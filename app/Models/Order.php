@@ -23,7 +23,9 @@ class Order extends Model
         'additionalCost',
         'totalBill',
         'order_number',
+        'cart_number',
         'status',
+        'PaymentStatus',
         'cart_number',
     ];
 

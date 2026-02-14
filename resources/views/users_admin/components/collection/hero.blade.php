@@ -7,7 +7,7 @@
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero sunt placeat dolor inventore, dolore
                 nostrum? Inventore ex autem quo! Natus unde ducimus eveniet in amet ea inventore quo quod error?
             </p>
-            <a href="#" class="btn">SHOP NOW →</a>
+            <a href="#" class="btn">Edit →</a>
             <div class="social-icons">
                 <a href="#"><i class="fa fa-facebook"></i></a>
                 <a href="#"><i class="fa fa-twitter"></i></a>
