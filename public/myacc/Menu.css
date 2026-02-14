@@ -1,0 +1,54 @@
+/* ===============================
+   MOBILE GREETING CARD
+=================================*/
+.mobile-account-card {
+    display: none;
+}
+
+@media (max-width: 991px) {
+
+    .mobile-account-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 14px 16px;
+        margin: 10px 15px;
+        border-radius: 14px;
+        border: 1px solid #e5e5e5;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+    }
+
+    .mobile-account-card h5 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* TOGGLE IMAGE CARD */
+.mobile-card-toggle {
+    width: 42px;
+    height: 42px;
+    background: transparent;   /* tinanggal black */
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.mobile-card-toggle img {
+    width: 32px;   /* mas pinalaki */
+    height: 32px;
+    object-fit: contain;
+}
+
+
+
+}
+
+
+
+
+
