@@ -13,9 +13,8 @@ return new class extends Migration
     {
         Schema::create('admins', function (Blueprint $table) {
             $table->id();
-            $table->string('admin_id')->unique();
-            $table->string('admin_id_hash')->unique();
-            $table->foreign('admin_id_hash')->references('user_id_hash')->on('users')->onDelete('cascade');
+            $table->string('admin_id');
+            $table->foreign('admin_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
