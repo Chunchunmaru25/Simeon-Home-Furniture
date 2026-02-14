@@ -1,0 +1,181 @@
+/* =========================
+   GENERAL CLEAN LOOK
+========================= */
+.account-section {
+    background: #fafafa;
+}
+
+.account-sidebar-clean {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid #f0f0f0;
+}
+
+/* =========================
+   USER HEADER
+========================= */
+.account-user-clean {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.avatar-clean {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #111, #444);
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verified-clean {
+    font-size: 12px;
+    color: #2ecc71;
+}
+
+
+
+/* =========================
+   MENU STYLE
+========================= */
+.account-menu-clean {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.account-menu-clean li {
+    margin-bottom: 6px;
+}
+
+.account-menu-clean li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.account-menu-clean li a .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-menu-clean li a i {
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+/* Hover */
+.account-menu-clean li a:hover {
+    background: #f6f6f6;
+    transform: translateX(2px);
+}
+
+/* Active */
+.account-menu-clean li.active a {
+    background: #111;
+    color: #fff;
+}
+
+.account-menu-clean li.active a i {
+    opacity: 1;
+}
+
+/* Danger */
+.account-menu-clean li.danger a {
+    color: #c0392b;
+}
+
+.account-menu-clean li.danger a:hover {
+    background: #fdecec;
+}
+
+
+
+/* =========================
+   MOBILE SIDEBAR
+========================= */
+.account-sidebar-wrapper {
+    transition: 0.35s ease;
+}
+
+/* Backdrop */
+.account-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(3px);
+    z-index: 1049;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.account-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+    .account-sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        max-width: 320px;
+        height: 100%;
+        z-index: 1050;
+        padding: 20px;
+        background: #fff;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .account-sidebar-wrapper.show {
+        left: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===============================
+   SIDEBAR DIVIDER
+================================ */
+.sidebar-divider {
+    margin: 18px 0;
+    border-top: 1px dashed #e5e5e5;
+}
+
+/* ===============================
+   EXTRA LINKS
+================================ */
+
+
+/* ===============================
+   FOOTER
+================================ */
+.sidebar-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    text-align: center;
+    color: #999;
+}

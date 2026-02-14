@@ -58,6 +58,16 @@ Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function ()
     Route::get('/MyAccount', [Account::class, 'MyAccount'])->name('MyAccount.index');
 
     Route::prefix('MyAccount')->name('MyAccount.')->group(function () {
-
+        Route::get('/overview', [Account::class, 'overview'])->name('overview');
+        Route::get('/profile', [Account::class, 'profile'])->name('profile');
+        Route::get('/my-profile/edit', [Account::class, 'edit'])->name('profile.edit');
+        Route::get('/addresses', [Account::class, 'addresses'])->name('addresses');
+        Route::get('/addresses/Add_address', [Account::class, 'Add_address'])->name('addresses.Add_address');
+        Route::get('/addresses/Edit_address', [Account::class, 'Edit_address'])->name('addresses.Edit_address');
+        Route::get('/wishlist', [Account::class, 'wishlist'])->name('wishlist');
+        Route::get('/orders', [Account::class, 'orders'])->name('orders');
+        Route::get('/orders/Show_Order', [Account::class, 'Show_Order'])->name('orders.Show_Order');
+        Route::get('/change-password', [Account::class, 'changePassword'])->name('password');
+        Route::get('/delete-account', [Account::class, 'deleteAccount'])->name('delete');
     });
 })->name('my-account.my-account');

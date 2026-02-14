@@ -1,0 +1,167 @@
+/* ======================
+   WRAPPER
+====================== */
+.address-wrapper {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #f1f1f1;
+}
+
+/* ======================
+   HEADER
+====================== */
+.address-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.address-header h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.address-header p {
+    font-size: 13px;
+    color: #8a8a8a;
+    margin-top: 4px;
+}
+
+.btn-add-address {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 13px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-add-address:hover {
+    background: #222;
+}
+
+/* ======================
+   ADDRESS CARD
+====================== */
+.address-card {
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.address-card:hover {
+    border-color: #dcdcdc;
+    background: #fafafa;
+}
+
+/* 🔥 Active card — subtle lang */
+.address-card.active {
+    border: 1px solid #dcdcdc;
+    background: #f9f9f9;
+}
+
+/* ======================
+   TOP SECTION
+====================== */
+.address-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.address-info h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.address-info p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ======================
+   ACTION BUTTONS
+====================== */
+.address-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    border: 1px solid #e8e8e8;
+    background: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    color: #777;
+}
+
+.icon-btn:hover {
+    background: #f4f4f4;
+    border-color: #ddd;
+    color: #000;
+}
+
+/* ======================
+   BOTTOM
+====================== */
+.address-bottom {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f1f1;
+}
+
+.default-option {
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.default-option input {
+    accent-color: #333;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 992px) {
+
+    .address-wrapper {
+        padding: 22px;
+    }
+
+    .address-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-add-address {
+        width: 100%;
+    }
+
+    .address-top {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .address-actions {
+        margin-top: 10px;
+    }
+}
