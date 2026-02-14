@@ -32,6 +32,17 @@ class OrderController extends Controller
         return $cartNumber;
         
     }
+
+    public function show($id)
+    {
+        $order = Order::findOrFail($id);
+        return view('users_admin\components\orders\viewModal', compact('order'));
+    }
+
+    public function OrderModel (){
+        return view ('users_admin\components\ar-model\OrderModel');
+    }
+
     
     public function PlaceOrder(Request $request)
     {

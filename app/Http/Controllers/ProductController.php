@@ -61,6 +61,20 @@ class ProductController extends Controller
         return $sku;
     }
 
+    public function displayProduct($product_id)
+    {
+        $update = Product::where('product_id', $product_id)
+            ->update([
+                'display' => true
+            ]);
+
+        return redirect()->back()->with(
+            $update ? 'success' : 'error',
+            $update ? 'Product Published Successfully' : 'Product not found'
+        );
+    }
+
+
 
      // ADD NEW PRODUCT ->>>>>> ADDING NEW CATEGORY ITEMS
     public function SaveNewProduct(Request $request){
@@ -340,4 +354,5 @@ class ProductController extends Controller
             return redirect()->back()->with('error', 'Invalid input!');
         }
     }
+    
 }

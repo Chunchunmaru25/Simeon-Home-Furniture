@@ -9,6 +9,7 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\Category\Section;
 use App\Http\Controllers\Jerome\J;
 use App\Http\Controllers\ModelController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -65,6 +66,10 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/ReturnAndRefunds', [DashboardController::class, 'ReturnAndRefunds'])->name('ReturnAndRefunds');
                 Route::get('/OrderTracking', [DashboardController::class, 'OrderTracking'])->name('OrderTracking');
                 Route::get('/History', [DashboardController::class, 'History'])->name('History');
+
+
+                Route::get('/admin/orders/{id}', [OrderController::class, 'show']);
+                Route::get('/Model/View', [OrderController::class, 'OrderModel'])->name('OrderModel');
             });
 
             Route::prefix('customers')->name('customers.')->group(function () {
@@ -117,6 +122,8 @@ Route::middleware(['ip.restrict'])->group(function () {
                 route::post('/SaveThumbnail', [InsertImageController::class, 'SaveThumbnail'])->name('SaveThumbnail');
                 // ADD NEW IMAGE FOR COLOR PRODUCTS
                  Route::post('/SaveproductcolorAddImage/{Request_productId}/{ColorName}',[InsertImageController::class, 'SaveproductcolorAddImage'])->name('SaveproductcolorAddImage');
+                // DISPLAY = TRUE
+                route::post('/displayProduct/{product_id}', [ProductController::class, 'displayProduct'])->name('displayProduct');
             });
             // ============================================== POST METHOD ===================================================== //
 

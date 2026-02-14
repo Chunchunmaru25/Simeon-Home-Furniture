@@ -32,6 +32,35 @@
         Pivot_Color::where('product_id', $Request_productId)->pluck('colors_code'),
     )->get(['id', 'hex_code', 'image', 'name']);
 
+    $product = Product::where('product_id', $product_id)->first();
+    // ===================PRICE, DISCOUNT, INVENTORY=================== //
+    $discount = discount::where('product_id', $product_id)->first();
+    $inventory = inventory::where('product_id', $product_id)->first();
+
+    $DecryptSKU = Crypt::decryptString($inventory->sku);
+
+    $originalPrice = $inventory ? $inventory->price : $product->price;
+    $discountedPrice =
+        $discount && !is_null($discount->discount_value)
+            ? $originalPrice - $originalPrice * ($discount->discount_value / 100)
+            : null;
+    // ===================PRICE, DISCOUNT, INVENTORY=================== //
+
+    // ===================TYPE, ROOM, MATERIAL=================== //
+    $types = App\Models\Category\Pivot\Pivot_Type::where('product_id', $product_id)->pluck('types_code');
+    foreach ($types as $type) {
+        $Type_Name = App\Models\Category\Section\Products_Type::where('id', $type)->pluck('name');
+    }
+    $rooms = App\Models\Category\Pivot\Pivot_Room::where('product_id', $product_id)->pluck('rooms_code');
+    foreach ($rooms as $room) {
+        $Room_Name = App\Models\Category\Section\Products_Room::where('id', $room)->pluck('name');
+    }
+    $materials = App\Models\Category\Pivot\Pivot_Material::where('product_id', $product_id)->pluck('materials_code');
+    foreach ($materials as $material) {
+        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $room)->pluck('name');
+    }
+    // ===================TYPE, ROOM, MATERIAL=================== //
+
     $ImagesPath = 'product_list/' . $decryptId;
     $existFolder = Storage::disk('public')->exists($ImagesPath);
     if (!$existFolder) {
@@ -89,19 +118,23 @@
 </div>
 
 <section class="shop-details">
-    <h1>Sofa</h1>
+    <h1>{{ $product->name }}</h1>
 
     <div class="product-rating">
         <span class="stars">★★★★★</span> 5 Reviews
     </div>
 
     <div class="product-price">
-        <span class="current">₱2000.00</span>
-        <span class="old">4000.00</span>
+        @if ($discountedPrice)
+            <span class="current">&#8369;{{ number_format($discountedPrice, 2) }}</span>
+            <span class="old">&#8369;{{ number_format($originalPrice, 2) }}</span>
+        @else
+            <span class="current">&#8369;{{ number_format($originalPrice, 2) }}</span>
+        @endif
     </div>
 
     <p class="product-desc">
-        Coat with quilted lining and an adjustable hood...
+        {{ $product->description }}
     </p>
 
     <div class="product-options">
@@ -140,17 +173,12 @@
     </div>
 
     <div class="cart-actions">
-        <input type="number" value="1" disabled>
+        <input type="number" value="{{ $inventory->quantity }}" disabled>
         <a class="cart-actionsBtn"
             href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}">Edit</a>
     </div>
 
     <div class="product-links">
-        <a href="{{ route('products.product-details-edit', ['product_id' => $Request_productId]) }}"><img
-                src="{{ asset('images/svg/edit-svgrepo-com.svg') }}" alt=""
-                style="width: 20px; height: 20px; position: relative; bottom: 3px;">
-            EDIT PRODUCT
-        </a>
         <a href="#">♥ ADD TO WISHLIST</a>
         <a href="#">⇄ ADD TO COMPARE</a>
     </div>
@@ -158,9 +186,29 @@
     <div class="safe-checkout">Guaranteed Safe Checkout</div>
 
     <div class="product-meta">
-        SKU: <span>3812912</span><br>
-        Categories: <span>Clothes</span><br>
-        Tag: <span>Clothes, Skin, Body</span>
+        SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span><br>
+        Type:
+        <span>
+            @foreach ($Type_Name as $Type_Names)
+                {{ $Type_Names }}@if (!$loop->last)
+                    ,
+                @endif
+            @endforeach
+        </span><br>
+        Room: <span>
+            @foreach ($Room_Name as $Room_Names)
+                {{ $Room_Names }}@if (!$loop->last)
+                    ,
+                @endif
+            @endforeach
+        </span><br>
+        Material: <span>
+            @foreach ($Material_Name as $Material_Names)
+                {{ $Material_Names }}@if (!$loop->last)
+                    ,
+                @endif
+            @endforeach
+        </span>
     </div>
 </section>
 
@@ -174,7 +222,7 @@
 
     <!-- Tab Content -->
     <div class="tab-content active" id="description">
-        <p>Description will appear here.</p>
+        <p> {{ $product->description }}</p>
     </div>
 
     <div class="tab-content" id="reviews">
@@ -192,7 +240,6 @@
     <img id="modalImage" alt="">
 </div>
 <script src="{{ asset('js/admin/product/productColor-gallery.js') }}"></script>
-
 <script src="{{ asset('js/admin/product/productdetails.js') }}"></script>
 
 <script>
