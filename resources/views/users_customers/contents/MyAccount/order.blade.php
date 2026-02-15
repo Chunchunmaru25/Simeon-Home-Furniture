@@ -63,7 +63,6 @@
 
                 @include('users_customers.contents.MyAccount.Sidebar')
 
-                <!-- Online Order-->
                 <!-- Online Orders -->
                 <div class="col-lg-9 col-12">
                     <div class="orders-card">
@@ -107,8 +106,6 @@
 
                                 $status = $statusMap[$statusRaw] ?? 'topay';
                             @endphp
-                            {{-- {{ $orderNumber }}
-                            {{ $status->status }} --}}
                             <div class="order-item" data-status="{{ $status }}">
 
 
@@ -133,7 +130,7 @@
                                 <!-- BODY -->
                                 @foreach ($groupedCarts as $cartNumber => $cartItems)
                                     @php
-                                        $order = $cartItems->first(); // only first per cart
+                                        $order = $cartItems->first();
                                     @endphp
 
                                     <div class="order-body">
