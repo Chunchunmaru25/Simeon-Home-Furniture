@@ -10,7 +10,7 @@ $groupedOrders = $order_details->groupBy('cart_number');
             @endphp
             <!-- Single -->
             <div class="bg-white shadow-md rounded-xl p-4 border border-gray-200">
-                <p><span class="font-semibold">Product ID:</span> {{ $order->product_id }}</p>
+                <p><span class="font-semibold">Cart #:</span> {{ $order->cart_number }}</p>
                 <p><span class="font-semibold">Quantity:</span> {{ $order->quantity ?? 1 }}</p>
                 <p><span class="font-semibold">Width:</span> {{ $order->width }}</p>
                 <p><span class="font-semibold">Length:</span> {{ $order->length }}</p>

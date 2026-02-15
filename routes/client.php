@@ -24,6 +24,7 @@ use App\Http\Middleware\EnsureGuestUserId;
 use App\Http\Middleware\IsClient;
 use App\Http\Controllers\CartController;
 use App\Http\Middleware\CheckCart;
+use App\Http\Middleware\CreateAddress;
 use App\Http\Middleware\ProfileVerified;
 
 // SHOP ROUTES
@@ -38,7 +39,7 @@ Route::middleware([])->group(function () {
                 Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
             });
         
-            Route::middleware([CheckCart::class,'verified', 'auth'])->group(function () {
+            Route::middleware([CreateAddress::class, CheckCart::class,'verified', 'auth'])->group(function () {
                 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
                 Route::post('/checkout/place-order', [OrderController::class, 'PlaceOrder'])->name('PlaceOrder');
             });
@@ -62,6 +63,9 @@ Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function ()
         Route::get('/profile', [Account::class, 'profile'])->name('profile');
         Route::get('/my-profile/edit', [Account::class, 'edit'])->name('profile.edit');
         Route::get('/addresses', [Account::class, 'addresses'])->name('addresses');
+       Route::patch('/addresses/{id}/default', [Account::class, 'setDefault'])->name('setDefault');
+
+
         Route::get('/addresses/Add_address', [Account::class, 'Add_address'])->name('addresses.Add_address');
         Route::get('/addresses/Edit_address', [Account::class, 'Edit_address'])->name('addresses.Edit_address');
         Route::get('/wishlist', [Account::class, 'wishlist'])->name('wishlist');

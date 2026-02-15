@@ -59,22 +59,33 @@ $orders = Order::all();
             @php
                 $order_number = $order->order_number;
 
-                $statusStyles = [
+                $PaymentstatusStyles = [
                     'pending' => ['bg-yellow-100', 'text-yellow-700'],
                     'authorized' => ['bg-blue-100', 'text-blue-700'],
                     'paid' => ['bg-green-100', 'text-green-700'],
-                    'approved' => ['bg-green-100', 'text-green-700'],
                     'settled' => ['bg-green-100', 'text-green-700'],
                     'failed' => ['bg-red-100', 'text-red-700'],
-                    'rejected' => ['bg-red-100', 'text-red-700'],
                     'voided' => ['bg-gray-100', 'text-gray-700'],
                     'refunded' => ['bg-purple-100', 'text-purple-700'],
                     'chargeback' => ['bg-pink-100', 'text-pink-700'],
                     'abandoned' => ['bg-orange-100', 'text-orange-700'],
-                    'cancelled' => ['bg-orange-100', 'text-orange-700'],
+                ];
+                $statusStyles = [
+                    'topay' => ['bg-yellow-100', 'text-yellow-700'],
+                    'toship' => ['bg-orange-100', 'text-orange-700'],
+                    'toreceive' => ['bg-blue-100', 'text-blue-700'],
+                    'torate' => ['bg-green-100', 'text-green-700'],
                 ];
 
-                [$bgcolor, $txtcolor] = $statusStyles[$order->PaymentStatus] ?? ['bg-gray-100', 'text-gray-700'];
+                $statusMap = [
+                    'topay' => 'To Pay',
+                    'toship' => 'to Ship',
+                    'toreceive' => 'To Receive',
+                    'torate' => 'To Rate',
+                ];
+
+                [$bgcolor, $txtcolor] = $PaymentstatusStyles[$order->PaymentStatus] ?? ['bg-gray-100', 'text-gray-700'];
+                [$statsbgcolor, $statstxtcolor] = $statusStyles[$order->status] ?? ['bg-gray-100', 'text-gray-700'];
             @endphp
 
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition relative">
@@ -95,8 +106,8 @@ $orders = Order::all();
 
                     <!-- Status Badges -->
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs rounded-full {{ $bgcolor }} {{ $txtcolor }}">
-                            {{ $order->status }}
+                        <span class="px-3 py-1 text-xs rounded-full {{ $statsbgcolor }} {{ $statstxtcolor }} ">
+                            {{ $statusMap[$order->status] }}
                         </span>
 
                         <span class="px-3 py-1 text-xs rounded-full {{ $bgcolor }} {{ $txtcolor }}">

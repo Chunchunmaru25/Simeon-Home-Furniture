@@ -46,7 +46,7 @@ class CustomVerifyEmail extends Notification
             ->line('Click the button below to confirm your email and start using your account.')
             ->action('Verify Now', $verificationUrl)
             ->line('If you did not register, please ignore this email.')
-            ->salutation('Thanks, The Westbridge Team'); 
+            ->salutation('Thank you!'); 
     }
 
     protected function verificationUrl($notifiable)

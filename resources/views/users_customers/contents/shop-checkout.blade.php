@@ -38,7 +38,9 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
     </div>
 </section>
 <!-- Breadcrumb Section End -->
-
+@php
+    $defaultAddress = App\Models\DeliveryAddress::where('user_id', $user_id)->where('default', true)->first();
+@endphp
 <!-- Checkout Section Begin -->
 <section class="checkout spad">
     <div class="container">
@@ -64,14 +66,16 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                 <div class="col-lg-6">
                                     <div class="checkout__input">
                                         <p>Fist Name<span>*</span></p>
-                                        <input type="text" name="firstname" value="{{ $user->firstname }}" required>
+                                        <input type="text" name="firstname" value="{{ $defaultAddress->firstname }}"
+                                            required readonly>
                                     </div>
                                 </div>
                                 {{-- LASTNAME --}}
                                 <div class="col-lg-6">
                                     <div class="checkout__input">
                                         <p>Last Name<span>*</span></p>
-                                        <input type="text" name="lastname" value="{{ $user->lastname }}" required>
+                                        <input type="text" name="lastname" value="{{ $defaultAddress->lastname }}"
+                                            required readonly>
                                     </div>
                                 </div>
                             </div>
@@ -80,48 +84,16 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                 <div class="col-lg-6">
                                     <div class="checkout__input">
                                         <p>Phone<span>*</span></p>
-                                        <div style="display: flex;">
-                                            <select id="ph-country"
-                                                style="width: 10%; height: 100%; margin-right: 10px;" name="phoneCode"
-                                                required>
-                                                <option value="">-- Select Country --</option>
-                                            </select>
-                                            <input type="text" id="ph-number" name="phoneNumber"
-                                                placeholder="Phone Number" style="flex: 1;" maxlength="10" disabled
-                                                required>
-                                            <input type="hidden" id="full-phone" name="fullPhone" required>
-                                            <script>
-                                                const countrySelect = document.getElementById('ph-country');
-                                                const phoneInput = document.getElementById('ph-number');
-                                                const fullPhone = document.getElementById('full-phone');
-
-                                                function updateFullPhone() {
-                                                    const countryCode = countrySelect.value;
-                                                    const phoneNumber = phoneInput.value;
-
-                                                    if (countryCode && phoneNumber) {
-                                                        fullPhone.value = countryCode + phoneNumber;
-                                                    } else {
-                                                        fullPhone.value = '';
-                                                    }
-                                                }
-
-                                                // Enable phone input once country is selected
-                                                countrySelect.addEventListener('change', () => {
-                                                    phoneInput.disabled = !countrySelect.value;
-                                                    updateFullPhone();
-                                                });
-
-                                                phoneInput.addEventListener('input', updateFullPhone);
-                                            </script>
-                                        </div>
+                                        <input type="text" name="fullPhone" value="{{ $defaultAddress->phone }}"
+                                            required readonly>
                                     </div>
                                 </div>
                                 {{-- EMAIL --}}
                                 <div class="col-lg-6">
                                     <div class="checkout__input">
                                         <p>Email<span>*</span></p>
-                                        <input type="text" name="email" required>
+                                        <input type="text" value="{{ $defaultAddress->email }}" name="email"
+                                            required readonly>
                                     </div>
                                 </div>
                             </div>
@@ -147,39 +119,46 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                             <div class="checkout__input">
                                 <label for="state">State (Region)<span>*</span></label>
                                 <select id="state" name="region" required>
-                                    <option value="">-- Select State (Region) --</option>
+                                    <option value="{{ $defaultAddress->region }}" selected readonly>
+                                        {{ $defaultAddress->region }}
+                                    </option>
                                 </select>
                             </div>
                             {{-- PROVINCE --}}
                             <div class="checkout__input">
                                 <label for="city">City (Province)<span>*</span></label>
                                 <select id="city" name="city" required>
-                                    <option value="">-- Select City (Province) --</option>
+                                    <option value="{{ $defaultAddress->province }}" selected readonly>
+                                        {{ $defaultAddress->province }}
                                 </select>
                             </div>
                             {{-- CITY --}}
                             <div class="checkout__input">
                                 <label for="municipality">Municipality<span>*</span></label>
                                 <select id="municipality" name="municipality" required>
-                                    <option value="">-- Select Municipality --</option>
+                                    <option value="{{ $defaultAddress->municipality }}" selected readonly>
+                                        {{ $defaultAddress->municipality }}
                                 </select>
                             </div>
                             {{-- BARANGAY --}}
                             <div class="checkout__input">
                                 <label for="barangay">Barangay<span>*</span></label>
                                 <select id="barangay" name="barangay" required>
-                                    <option value="">-- Select Barangay --</option>
+                                    <option value="{{ $defaultAddress->barangay }}" selected readonly>
+                                        {{ $defaultAddress->barangay }}
                                 </select>
                             </div>
                             {{-- POSTCODE / ZIP --}}
                             <div class="checkout__input">
                                 <p>Postal<span>*</span></p>
-                                <input type="text" name="postal" required maxlength="10" pattern="\d{1,10}">
+                                <input type="text" name="postal" value="{{ $defaultAddress->postal }}" required
+                                    readonly maxlength="10" pattern="\d{1,10}">
                             </div>
                             {{-- STREET NAME, BUILDING, HOUSE NO. --}}
                             <div class="checkout__input">
                                 <p>Street name, Building, House No.<span>*</span></p>
-                                <input type="text" name="address" required>
+                                <input type="text" value="{{ $defaultAddress->address }}" name="address" required
+                                    readonly>
                             </div>
                             <div class="checkout__input__checkbox">
                                 <label for="diff-acc">
@@ -311,7 +290,6 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
 </section>
 <script src="{{ asset('js/user/shop-checkout.js') }}"></script>
 <script src="{{ asset('js/CountryState.js') }}"></script>
-<script src="{{ asset('js/PhoneState.js') }}"></script>
 <script>
     document.getElementById('submitOrder').addEventListener('click', async function() {
         console.log('Submit button clicked');

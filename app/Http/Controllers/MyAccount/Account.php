@@ -162,4 +162,29 @@ class Account extends Controller
     }
     }
 
+        public function setDefault($encryptedId)
+    {
+        $user = auth::user();
+
+
+        try {
+            $addressId = Crypt::decrypt($encryptedId);
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+            abort(404); 
+        }
+
+        $address = DeliveryAddress::findOrFail($addressId);
+
+        if ($address->user_id !== $user->getRawOriginal('user_id')) {
+            abort(403);
+        }
+
+
+        DeliveryAddress::where('user_id', $user->getRawOriginal('user_id'))->update(['default' => false]);
+        $address->default = true;
+        $address->save();
+
+        return redirect()->back()->with('success', 'Default address updated.');
+    }
+
 }

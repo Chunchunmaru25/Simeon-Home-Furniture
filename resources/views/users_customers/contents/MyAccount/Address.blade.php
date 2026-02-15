@@ -119,12 +119,18 @@ $addresses = DeliveryAddress::all();
                                 </div>
 
                                 <div class="address-bottom">
-                                    <label class="default-option">
-                                        <input type="radio" name="default_address" @checked($address->default)>
-                                        <span>
-                                            {{ $address->default ? 'Use as default address' : 'Set as default address' }}
-                                        </span>
-                                    </label>
+                                    <form action="{{ route('MyAccount.setDefault', ['id' => encrypt($address->id)]) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <label class="default-option">
+                                            <input type="radio" name="default_address" onchange="this.form.submit()"
+                                                @checked($address->default)>
+                                            <span>
+                                                {{ $address->default ? 'Use as default address' : 'Set as default address' }}
+                                            </span>
+                                        </label>
+                                    </form>
                                 </div>
 
                             </div>
