@@ -124,6 +124,7 @@ class OrderController extends Controller
                 }
 
                 $orderData = [
+                    'user_id' => $userId,
                     'firstname' => $request->firstname,
                     'lastname' => $request->lastname,
                     'fullPhone' => $request->fullPhone,
@@ -140,7 +141,6 @@ class OrderController extends Controller
                     'additionalCost' => $request->additionalCost,
                     'totalBill' => $request->totalBill,
                     'order_number' => $orderNumber,
-                    'status' => 'pending', 
                     'cart_number' => implode(',', $request->cartNumber),
                     'created_at' => now(),
                     'updated_at' => now(),

@@ -38,7 +38,7 @@ Route::middleware([])->group(function () {
                 Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
             });
         
-            Route::middleware(['verified', 'auth', CheckCart::class, ProfileVerified::class])->group(function () {
+            Route::middleware([CheckCart::class,'verified', 'auth'])->group(function () {
                 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
                 Route::post('/checkout/place-order', [OrderController::class, 'PlaceOrder'])->name('PlaceOrder');
             });
@@ -70,4 +70,9 @@ Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function ()
         Route::get('/change-password', [Account::class, 'changePassword'])->name('password');
         Route::get('/delete-account', [Account::class, 'deleteAccount'])->name('delete');
     });
+    Route::prefix('Update')->name('Update.')->group(function () {
+        Route::post('/Add-Address', [Account::class, 'AddAddress'])->name('AddAddress');
+        Route::post('/UpdateProfile', [Account::class, 'UpdateProfile'])->name('UpdateProfile');
+    });
+
 })->name('my-account.my-account');

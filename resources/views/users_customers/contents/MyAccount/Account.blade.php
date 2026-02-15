@@ -101,48 +101,75 @@
                                     <tr>
                                         <th>Order</th>
                                         <th>Date</th>
-                                        <th>Product</th>
+                                        <th>Status</th>
                                         <th>Total</th>
                                         <th></th>
                                     </tr>
                                 </thead>
+                                @php
+                                    $user = Auth::user();
+                                    $userId = $user->getRawOriginal('user_id');
+
+                                    // Get all order details for the user, grouped by order_number
+                                    $ordersGrouped = \App\Models\Order_Details::where('user_id', $userId)
+                                        ->get()
+                                        ->groupBy('order_number');
+                                @endphp
 
                                 <tbody>
-                                    @forelse($orders ?? [] as $order)
-                                    <tr>
-                                        <td class="fw-medium">
-                                            #{{ $order->order_number }}
-                                        </td>
+                                    @forelse($ordersGrouped as $orderNumber => $orderItems)
+                                        @php
+                                            $first = $orderItems->first(); // first item for display
+                                            $order = \App\Models\Order::where('order_number', $orderNumber)->first(); // order info
+                                        @endphp
 
-                                        <td class="text-muted">
-                                            {{ optional($order->created_at)->format('M d, Y') }}
-                                        </td>
+                                        <tr>
+                                            <td class="fw-medium">
+                                                {{-- <img src="{{ $first->image ?? 'https://via.placeholder.com/50' }}"
+                                                    class="order-img-rounded"> --}}
+                                                #{{ $orderNumber }}
 
-                                        <td>
-                                            <img
-                                                src="{{ $order->product_image ?? 'https://via.placeholder.com/50' }}"
-                                                class="order-img-rounded">
-                                        </td>
+                                            </td>
 
-                                        <td class="fw-semibold">
-                                            ₱{{ number_format($order->total ?? 0, 2) }}
-                                        </td>
+                                            <td class="text-muted">
+                                                {{ optional($order->created_at ?? null)->format('M d, Y') }}
+                                            </td>
 
-                                        <td class="text-end">
-                                            <a href="#" class="manage-btn">
-                                                Manage
-                                                <i class="fa-solid fa-chevron-right"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                            <td>
+                                                <div>
+                                                    @php
+                                                        $statusMapping = [
+                                                            'topay' => 'To_Pay',
+                                                            'toship' => 'To_Ship',
+                                                            'toreceive' => 'To_Receive',
+                                                            'torate' => 'To_Rate',
+                                                        ];
+                                                    @endphp
+                                                    {{ $statusMapping[$order->status] }}
+                                                </div>
+                                            </td>
+
+                                            <td class="fw-semibold">
+                                                ₱{{ number_format($order->totalBill ?? 0, 2) }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                <a href="#" class="manage-btn">
+                                                    Manage
+                                                    <i class="fa-solid fa-chevron-right"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+
                                     @empty
-                                    <tr>
-                                        <td colspan="5" class="text-center text-muted py-4">
-                                            No orders yet
-                                        </td>
-                                    </tr>
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                No orders yet
+                                            </td>
+                                        </tr>
                                     @endforelse
                                 </tbody>
+
                             </table>
                         </div>
                     </div>

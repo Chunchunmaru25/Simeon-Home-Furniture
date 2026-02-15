@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string('client_id');
+            $table->string('client_id')->unique();
             $table->foreign('client_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->string('phone')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable;
             $table->timestamps();
         });
     }

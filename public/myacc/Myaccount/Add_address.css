@@ -56,6 +56,16 @@
     transition: all 0.2s ease;
 }
 
+.form-group select{
+        height: 46px;
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 13.5px;
+    background: #fafafa;
+    transition: all 0.2s ease;
+}
+
 .form-group input::placeholder {
     color: #aaa;
 }

@@ -47,7 +47,7 @@
 
             <div class="mobile-card-left">
                 <h5>
-                    Hi, {{ $user->first_name ?? 'User' }}!
+                    Hi, {{ optional(Auth::user())->firstname ?? 'User' }}!
                 </h5>
             </div>
 
@@ -64,7 +64,10 @@
                 @include('users_customers.contents.MyAccount.Sidebar')
 
 
-
+                @php
+                    $userId = Auth::user()->getRawOriginal('user_id');
+                    $client = App\Models\Client::where('client_id', $userId)->first();
+                @endphp
                 <!-- PROFILE DETAILS CONTENT -->
                 <div class="col-lg-9 col-md-8">
                     <div class="profile-card">
@@ -83,27 +86,43 @@
                         <div class="profile-body">
                             <div class="profile-group">
                                 <label>First Name</label>
-                                <p>{{ $user->first_name ?? 'Jerome' }}</p>
+                                <p>{{ Auth::user()->firstname }}</p>
                             </div>
 
                             <div class="profile-group">
                                 <label>Email Address</label>
-                                <p>{{ $user->email ?? 'jerome@email.com' }}</p>
+                                <p>{{ Auth::user()->email }}</p>
+                            </div>
+
+                            <div class="profile-group">
+                                <label>Middlename</label>
+                                <p>{{ Auth::user()->middlename }}</p>
                             </div>
 
                             <div class="profile-group">
                                 <label>Last Name</label>
-                                <p>{{ $user->last_name ?? 'Olaviaga' }}</p>
+                                <p>{{ Auth::user()->lastname }}</p>
                             </div>
 
                             <div class="profile-group">
-                                <label>Mobile Number</label>
-                                <p>{{ $user->mobile ?? '09452397169' }}</p>
+                                <label>Phone</label>
+                                <p>
+                                    @if ($client && $client->phone)
+                                        <p>{{ $client->phone }}</p>
+                                    @else
+                                        <a href="{{ route('MyAccount.profile.edit') }}">Update Phone</a>
+                                    @endif
+                                </p>
+
                             </div>
 
                             <div class="profile-group">
                                 <label>Gender</label>
-                                <p>{{ $user->gender ?? 'Male' }}</p>
+                                @if ($client && $client->gender)
+                                    <p>{{ $client->gender }}</p>
+                                @else
+                                    <a href="{{ route('MyAccount.profile.edit') }}">Update Gender</a>
+                                @endif
                             </div>
                         </div>
 
@@ -115,7 +134,7 @@
             </div>
         </div>
     </section>
-  
+
 
     <link rel="stylesheet" href="{{ asset('myacc/Menu.css') }}">
     <link rel="stylesheet" href="{{ asset('myacc/Myaccount/Profile.css') }}">

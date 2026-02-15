@@ -28,7 +28,7 @@ class ProfileVerified
         return $next($request);
     }
 
-    return redirect()->route('MyAccount.index')
+    return redirect()->route('MyAccount.addresses.Add_address')
         ->with('error', 'Must Verify Profile before checkout.');
 }
 
