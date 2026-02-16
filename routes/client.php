@@ -26,6 +26,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Middleware\CheckCart;
 use App\Http\Middleware\CreateAddress;
 use App\Http\Middleware\ProfileVerified;
+use App\Http\Middleware\ClientAuth;
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -35,18 +36,19 @@ Route::middleware([])->group(function () {
         Route::get('/details', [ShopController::class, 'shopdetails'])->name('details');
         Route::get('/detailsAR', [ShopController::class, 'shopdetailsAR'])->name('detailsAR');
 
-            Route::middleware(['auth'])->group(function () {
+            Route::middleware([ClientAuth::class])->group(function () {
                 Route::get('/cart', [ShopController::class, 'shopcart'])->name('cart');
+                Route::get('/wishlistAdd/{product_id}', [ShopController::class, 'wishlistAdd'])->name('wishlistAdd');
             });
         
-            Route::middleware([CreateAddress::class, CheckCart::class,'verified', 'auth'])->group(function () {
+            Route::middleware([CreateAddress::class, CheckCart::class,'verified', ClientAuth::class])->group(function () {
                 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout');
                 Route::post('/checkout/place-order', [OrderController::class, 'PlaceOrder'])->name('PlaceOrder');
             });
     });
 })->name('shop.shop');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware([ClientAuth::class])->group(function () {
      Route::prefix('cart')->name('cart.')->group(function () {
             Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
             Route::post('/add-to-cart-default', [CartController::class, 'addToCartNoAR'])->name('addToCartNoAR');
@@ -55,7 +57,7 @@ Route::middleware(['auth'])->group(function () {
 })->name('cart.cart');
 
 // MY ACCOUNT
-Route::middleware([IsActive::class, IsClient::class, 'auth'])->group(function () {
+Route::middleware([ClientAuth::class, IsActive::class, IsClient::class])->group(function () {
     Route::get('/MyAccount', [Account::class, 'MyAccount'])->name('MyAccount.index');
 
     Route::prefix('MyAccount')->name('MyAccount.')->group(function () {

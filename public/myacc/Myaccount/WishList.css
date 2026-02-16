@@ -81,6 +81,14 @@ svg {
 @media (max-width: 576px) {
     .card {
         max-width: 100%;
+        height: auto;
+        min-height: 350px;
+    }
+    .text-title {
+        font-size: 1em;
+    }
+    .text-body {
+        font-size: 0.8em;
     }
 }
 

@@ -14,7 +14,7 @@ class IsOnleave
     {
         if (Auth::check() && Auth::user()->status === 'On-leave') {
             
-            return redirect()->back()->with('error', 'Unauthorized action.');
+            return redirect()->intended()->with('error', 'Unauthorized action.');
 
         }
             return $next($request);

@@ -1,5 +1,6 @@
 <?php
 use App\Models\Cart;
+use App\Models\Wishlist;
 
 $user_id = null;
 
@@ -11,6 +12,9 @@ $carts = Cart::where('user_id', $user_id)->get();
 
 $cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('cart_number');
 
+$wishlists = Wishlist::where('user_id', $user_id)->get();
+
+$wishlistCount = Wishlist::where('user_id', $user_id)->count('product_id');
 ?>
 <!-- Icon Desktop -->
 <div class="wrap-icon-header flex-w flex-r-m">
@@ -21,7 +25,7 @@ $cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('c
 
     {{-- CART DESKTOP --}}
     @auth
-        <div class="icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti js-show-cart"
+        <div class="icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 {{ $cartCount > 0 ? 'icon-header-noti' : '' }} js-show-cart"
             data-notify="{{ $cartCount }}">
             <i class="zmdi zmdi-shopping-cart"></i>
         </div>
@@ -33,13 +37,14 @@ $cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('c
 
     {{-- FAVORITE DESKTOP --}}
     @auth
-        <a href="#" class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 icon-header-noti"
-            data-notify="0">
+        <a href="{{ route('MyAccount.wishlist') }}"
+            class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 {{ $wishlistCount > 0 ? 'icon-header-noti' : '' }} "
+            data-notify="{{ $wishlistCount }}">
             <i class="zmdi zmdi-favorite-outline"></i>
         </a>
     @else
-        <a href="#" class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11">
+        <button class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-l-22 p-r-11 js-show-wishlist">
             <i class="zmdi zmdi-favorite-outline"></i>
-        </a>
+        </button>
     @endauth
 </div>

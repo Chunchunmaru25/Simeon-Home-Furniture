@@ -140,6 +140,7 @@
                                                     @php
                                                         $statusMapping = [
                                                             'topay' => 'To_Pay',
+                                                            'toprocess' => 'To_Process',
                                                             'toship' => 'To_Ship',
                                                             'toreceive' => 'To_Receive',
                                                             'torate' => 'To_Rate',

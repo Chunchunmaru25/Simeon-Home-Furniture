@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('barangay');
             $table->string('postal');
             $table->text('address');
-            $table->text('OrderNotes');
+            $table->text('OrderNotes')->nullable();
             $table->string('paymentMethod');
             $table->integer('subtotal');
             $table->integer('additionalCost');
