@@ -14,7 +14,7 @@ class IsVerifying
     {
         if (Auth::check() && Auth::user()->status === 'Verifying') {
             
-            return redirect()->back()->with('error', 'Unauthorized action.');
+            return redirect()->intended()->with('error', 'Unauthorized action.');
 
         }
             return $next($request);

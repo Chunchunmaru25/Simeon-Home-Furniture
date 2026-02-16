@@ -17,19 +17,6 @@ use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
-
-     public function sendEmail($email, $orderNumber)
-    {
-        try {
-            Mail::raw("Place order is ok. Your order number is: {$orderNumber}", function ($message) use ($email) {
-                $message->to($email)
-                        ->subject('Order Confirmation');
-            });
-        } catch (\Exception $e) {
-            // Handle email sending failure, e.g., log the error
-            Log::error('Failed to send order confirmation email: ' . $e->getMessage());
-        }
-    }
      private function generateUniqueOrderNumber()
     {
         do {
@@ -74,7 +61,7 @@ class OrderController extends Controller
             'barangay' => 'required|string|max:255',
             'postal' => 'required|numeric|digits_between:1,10',
             'address' => 'required|string|max:500',
-            'OrderNotes' => 'required|string|max:1000',
+            'OrderNotes' => 'nullable|string|max:1000',
             'paymentMethod' => 'required|string|max:255',
             'subtotal' => 'required|numeric|min:0',
             'additionalCost' => 'required|numeric|min:0',
@@ -168,8 +155,6 @@ class OrderController extends Controller
                 }
 
                 Cart::where('user_id', $userId)->delete();
-
-                $this->sendEmail($request->email, $orderNumber);
             });
 
              return response()->json(['success' => true, 'message' => 'Place Order Success!']);

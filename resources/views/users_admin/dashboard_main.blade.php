@@ -95,7 +95,7 @@
                 </div>
 
                 @yield('header-search')
-
+                @include('layouts\header\notification')
 
                 <div class="header-profile">
                     <div class="profile text-header">

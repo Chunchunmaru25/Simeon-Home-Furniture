@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\IsActive;
 use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\RestrictByIP;
 use App\Http\Controllers\SettingsController;
 
@@ -25,7 +26,7 @@ Route::middleware(['ip.restrict'])->group(function () {
     Route::post('/control-panel-verify', [AdminController::class, 'verifyCode'])->name('admin.verify');
     
     // ============================================== MUST ADMIN ===================================================== //
-    Route::middleware(['auth', 'ip.restrict', IsAdmin::class , IsActive::class])->group(function () {
+    Route::middleware([AdminAuth::class, IsAdmin::class , IsActive::class])->group(function () {
         
             // ============================================== SOLO SIDEBAR ===================================================== //
             Route::get('/main/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
@@ -80,7 +81,7 @@ Route::middleware(['ip.restrict'])->group(function () {
 
 
 
-            Route::middleware(['auth', 'verified'])->group(function () {
+            Route::middleware([AdminAuth::class, 'verified'])->group(function () {
                 Route::prefix('s')->name('s.')->group(function () {
                     Route::get('/settings', [SettingsController::class, 'settings'])->name('settings');
 
@@ -91,7 +92,7 @@ Route::middleware(['ip.restrict'])->group(function () {
                 });
             })->name('settings.settings');
 
-            Route::middleware(['auth', 'verified'])->group(function () {
+            Route::middleware([AdminAuth::class, 'verified'])->group(function () {
                 Route::prefix('p')->name('p.')->group(function () {
                     Route::get('/profile', [ProfileController::class, 'index'])->name('index');
 

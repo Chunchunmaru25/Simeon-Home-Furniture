@@ -15,7 +15,7 @@ class IsAdmin
             return $next($request);
         }
 
-        return redirect()->back()->with('error', 'Unauthorized action.');
+        return redirect()->intended()->with('error', 'Unauthorized action.');
         //abort(403);
     }
 }

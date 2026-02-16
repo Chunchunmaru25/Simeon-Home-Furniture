@@ -118,35 +118,26 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                             {{-- REGION --}}
                             <div class="checkout__input">
                                 <label for="state">State (Region)<span>*</span></label>
-                                <select id="state" name="region" required>
-                                    <option value="{{ $defaultAddress->region }}" selected readonly>
-                                        {{ $defaultAddress->region }}
-                                    </option>
-                                </select>
+                                <input type="text" value="{{ $defaultAddress->region }}" name="region" required
+                                    readonly>
                             </div>
                             {{-- PROVINCE --}}
                             <div class="checkout__input">
                                 <label for="city">City (Province)<span>*</span></label>
-                                <select id="city" name="city" required>
-                                    <option value="{{ $defaultAddress->province }}" selected readonly>
-                                        {{ $defaultAddress->province }}
-                                </select>
+                                <input type="text" value="{{ $defaultAddress->province }}" name="city" required
+                                    readonly>
                             </div>
                             {{-- CITY --}}
                             <div class="checkout__input">
                                 <label for="municipality">Municipality<span>*</span></label>
-                                <select id="municipality" name="municipality" required>
-                                    <option value="{{ $defaultAddress->municipality }}" selected readonly>
-                                        {{ $defaultAddress->municipality }}
-                                </select>
+                                <input type="text" value="{{ $defaultAddress->municipality }}" name="municipality"
+                                    required readonly>
                             </div>
                             {{-- BARANGAY --}}
                             <div class="checkout__input">
                                 <label for="barangay">Barangay<span>*</span></label>
-                                <select id="barangay" name="barangay" required>
-                                    <option value="{{ $defaultAddress->barangay }}" selected readonly>
-                                        {{ $defaultAddress->barangay }}
-                                </select>
+                                <input type="text" value="{{ $defaultAddress->barangay }}" name="barangay" required
+                                    readonly>
                             </div>
                             {{-- POSTCODE / ZIP --}}
                             <div class="checkout__input">
@@ -171,7 +162,7 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                 <p>Order notes</p>
                                 <input type="text"
                                     placeholder="Notes about your order, e.g. special notes for delivery."
-                                    name="OrderNotes" required>
+                                    name="OrderNotes">
                             </div>
                         </div>
 
@@ -289,7 +280,6 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
     </div>
 </section>
 <script src="{{ asset('js/user/shop-checkout.js') }}"></script>
-<script src="{{ asset('js/CountryState.js') }}"></script>
 <script>
     document.getElementById('submitOrder').addEventListener('click', async function() {
         console.log('Submit button clicked');

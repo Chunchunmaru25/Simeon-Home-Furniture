@@ -1,7 +1,6 @@
   <!-- SIDEBAR -->
   <div class="col-lg-3 col-md-4 account-sidebar-wrapper">
       <div class="account-sidebar-clean shadow-sm" id="accountSidebar">
-
           <!-- USER -->
           <div class="account-user-clean">
               <div class="avatar-clean">
@@ -10,12 +9,25 @@
 
               <div>
                   <h6 class="mb-0 fw-semibold">
-                      Hej {{ $user->first_name ?? 'User' }}
+                      Hej {{ Auth::user()->firstname ?? 'User' }}
                   </h6>
 
-                  @if (($user->is_verified ?? false) === true)
+                  @php
+                      $user = Auth::user();
+                      $defaultAddressExists = App\Models\DeliveryAddress::where(
+                          'user_id',
+                          $user->getRawOriginal('user_id'),
+                      )
+                          ->where('default', true)
+                          ->exists();
+                  @endphp
+                  @if ($defaultAddressExists)
                       <span class="verified-clean">
                           <i class="fa-solid fa-circle-check"></i> Verified
+                      </span>
+                  @else
+                      <span style="color: red" class="verified-clean">
+                          <i class="fa-solid fa-x"></i> Not Verified
                       </span>
                   @endif
               </div>

@@ -1,6 +1,6 @@
 <?php
 use App\Models\Cart;
-
+use App\Models\Wishlist;
 $user_id = null;
 
 $user = Auth::user();
@@ -10,6 +10,10 @@ if ($user) {
 $carts = Cart::where('user_id', $user_id)->get();
 
 $cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('cart_number');
+
+$wishlists = Wishlist::where('user_id', $user_id)->get();
+
+$wishlistCount = Wishlist::where('user_id', $user_id)->count('product_id');
 ?>
 <!-- Icon Mobile -->
 <div class="wrap-icon-header flex-w flex-r-m m-r-15">
@@ -19,16 +23,30 @@ $cartCount = Cart::where('user_id', $user_id)->distinct('cart_number')->count('c
     </div>
 
     {{-- CART MOBILE LOGO --}}
-    <a href="#" class="icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 icon-header-noti js-show-cart"
-        data-notify="{{ $cartCount }}">
-        <i class="zmdi zmdi-shopping-cart"></i>
-    </a>
+    @auth
+        <a href="#"
+            class="icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 {{ $cartCount > 0 ? 'icon-header-noti' : '' }}  js-show-cart"
+            data-notify="{{ $cartCount }}">
+            <i class="zmdi zmdi-shopping-cart"></i>
+        </a>
+    @else
+        <a href="#" class="icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 js-show-cart">
+            <i class="zmdi zmdi-shopping-cart"></i>
+        </a>
+    @endauth
 
     {{-- FAVORITE MOBILE LOGO --}}
-    <a href="#" class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 icon-header-noti"
-        data-notify="4">
-        <i class="zmdi zmdi-favorite-outline"></i>
-    </a>
+    @auth
+        <a href="{{ route('MyAccount.wishlist') }}"
+            class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 {{ $wishlistCount > 0 ? 'icon-header-noti' : '' }} "
+            data-notify="{{ $wishlistCount }}">
+            <i class="zmdi zmdi-favorite-outline"></i>
+        </a>
+    @else
+        <button class="dis-block icon-header-item cl2 hov-cl1 trans-04 p-r-11 p-l-10 js-show-wishlist">
+            <i class="zmdi zmdi-favorite-outline"></i>
+        </button>
+    @endauth
 </div>
 
 <!-- Button show menu -->

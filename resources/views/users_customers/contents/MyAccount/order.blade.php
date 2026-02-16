@@ -47,7 +47,7 @@
 
             <div class="mobile-card-left">
                 <h5>
-                    Hi, {{ $user->first_name ?? 'User' }}!
+                    Hi, {{ Auth::user()->firstname ?? 'User' }}!
                 </h5>
             </div>
 
@@ -75,6 +75,7 @@
                         <div class="order-tabs">
                             <button class="tab-btn active" data-tab="all">All</button>
                             <button class="tab-btn" data-tab="to_pay">To Pay</button>
+                            <button class="tab-btn" data-tab="to_process">To Process</button>
                             <button class="tab-btn" data-tab="to_ship">To Ship</button>
                             <button class="tab-btn" data-tab="to_receive">To Receive</button>
                             <button class="tab-btn" data-tab="to_rate">To Rate</button>
@@ -99,6 +100,7 @@
 
                                 $statusMap = [
                                     'topay' => 'to_pay',
+                                    'toprocess' => 'to_process',
                                     'toship' => 'to_ship',
                                     'toreceive' => 'to_receive',
                                     'torate' => 'to_rate',
@@ -116,6 +118,7 @@
                                     <span
                                         class="order-status
                                           @if ($statusRaw === 'topay') status-pay
+                                            @elseif ($statusRaw === 'toprocess') status-process
                                             @elseif ($statusRaw === 'toship') status-ship
                                             @elseif ($statusRaw === 'toreceive') status-receive
                                             @elseif ($statusRaw === 'torate') status-rate @endif
