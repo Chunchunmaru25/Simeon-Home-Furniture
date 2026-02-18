@@ -14,4 +14,10 @@ class Product extends Model
         'updated_at',
         'deleted_at',
     ];
+
+    public function orders()
+{
+    return $this->hasMany(Order::class, 'product_id');
+}
+
 }

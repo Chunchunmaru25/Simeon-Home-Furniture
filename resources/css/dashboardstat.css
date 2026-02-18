@@ -1,0 +1,33 @@
+.status-card {
+    position: relative;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.status-card .content h2 {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.status-card .content .number {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.status-card .content .subtext {
+    font-size: 13px;
+}
+
+.status-card .icon {
+    padding: 10px;
+    border-radius: 50%;
+}
+body {
+    background: red !important;
+}

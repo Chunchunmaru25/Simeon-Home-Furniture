@@ -69,6 +69,11 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return Crypt::decryptString($value);
     }
+    public function orders()
+{
+    return $this->hasMany(Order::class, 'user_id');
+}
+
 }
 // FOR SEARCH USE THE HASH
 
