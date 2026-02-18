@@ -56,7 +56,7 @@ class AdminController extends Controller
             return redirect()->route('admin.login')->withErrors(['error' => 'Session expired. Please log in again.']);
         }
 
-        $validCode = '1234';
+        $validCode = env('SECURITY_CODE');
 
         if ($request->code === $validCode) {
             Auth::login($user);

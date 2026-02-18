@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use App\Services\MailerService;
 
 class OrderController extends Controller
 {
@@ -157,6 +158,15 @@ class OrderController extends Controller
                 Cart::where('user_id', $userId)->delete();
             });
 
+            MailerService::send(
+                $user->email,
+                'Placed Order',
+                "Hi, {$user->firstname}!",
+                "Your Order Successfully Placed. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+                
+            );
              return response()->json(['success' => true, 'message' => 'Place Order Success!']);
 
         } catch (\Exception $e) {

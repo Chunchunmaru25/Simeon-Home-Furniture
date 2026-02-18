@@ -14,8 +14,8 @@ class MailerService
         $subject,
         $title,
         $message,
-        $buttonText = null,
-        $buttonUrl = null
+        $link = null,
+        $BtnTxt = null
     ) {
         try {
 
@@ -24,8 +24,8 @@ class MailerService
                     $subject,
                     $title,
                     $message,
-                    $buttonText,
-                    $buttonUrl
+                    $link,
+                    $BtnTxt
                 )
             );
 

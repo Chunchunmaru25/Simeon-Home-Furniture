@@ -67,23 +67,6 @@ class ShopController extends Controller
             return redirect()->back()->with('error', 'Wishlist Not Added');
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | SEND EMAIL AFTER SUCCESS
-        |--------------------------------------------------------------------------
-        */
-
-        $product = Product::where('product_id', $productID)->first();
-
-        MailerService::send(
-            $user->email,
-            'Product Added to Wishlist ❤️',
-            'Wishlist Updated',
-            "Hello {$user->name},\n\nYou successfully added \"{$product->product_name}\" to your wishlist.\n\nYou can view it anytime from your account.",
-            'View Wishlist',
-            route('MyAccount.wishlist')
-        );
-
         return redirect()->back()->with('success', 'Wishlist Added');
     }
 }

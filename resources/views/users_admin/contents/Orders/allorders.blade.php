@@ -55,7 +55,7 @@ $orders = Order::all();
     <!-- Table -->
     <div class="space-y-4">
 
-        @foreach ($orders as $order)
+        @forelse ($orders as $order)
             @php
                 $order_number = $order->order_number;
 
@@ -84,8 +84,21 @@ $orders = Order::all();
                     'torate' => 'To Rate',
                 ];
 
-                [$bgcolor, $txtcolor] = $PaymentstatusStyles[$order->PaymentStatus] ?? ['bg-gray-100', 'text-gray-700'];
-                [$statsbgcolor, $statstxtcolor] = $statusStyles[$order->status] ?? ['bg-gray-100', 'text-gray-700'];
+                // Default values
+                $bgcolor = 'bg-gray-100';
+                $txtcolor = 'text-gray-700';
+                $statsbgcolor = 'bg-gray-100';
+                $statstxtcolor = 'text-gray-700';
+
+                $paymentStatus = $order->PaymentStatus ?? null;
+                if (isset($PaymentstatusStyles[$paymentStatus])) {
+                    [$bgcolor, $txtcolor] = $PaymentstatusStyles[$paymentStatus];
+                }
+
+                $orderStatus = $order->status ?? null;
+                if (isset($statusStyles[$orderStatus])) {
+                    [$statsbgcolor, $statstxtcolor] = $statusStyles[$orderStatus];
+                }
             @endphp
 
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition relative">
@@ -97,21 +110,21 @@ $orders = Order::all();
                     <div>
                         <div class="text-sm text-gray-500">Customer</div>
                         <div class="font-semibold text-gray-900">
-                            {{ $order->firstname }} {{ $order->lastname }}
+                            {{ $order->firstname ?? 'N/A' }} {{ $order->lastname ?? '' }}
                         </div>
                         <div class="text-xs text-gray-500 mt-1">
-                            Order #: {{ $order->order_number }}
+                            Order #: {{ $order->order_number ?? 'N/A' }}
                         </div>
                     </div>
 
                     <!-- Status Badges -->
                     <div class="flex flex-wrap gap-2">
                         <span class="px-3 py-1 text-xs rounded-full {{ $statsbgcolor }} {{ $statstxtcolor }} ">
-                            {{ $statusMap[$order->status] }}
+                            {{ $statusMap[$orderStatus] ?? 'Unknown Status' }}
                         </span>
 
                         <span class="px-3 py-1 text-xs rounded-full {{ $bgcolor }} {{ $txtcolor }}">
-                            {{ $order->PaymentStatus }}
+                            {{ $order->paymentMethod ?? 'Unknown' }}
                         </span>
                     </div>
 
@@ -125,23 +138,23 @@ $orders = Order::all();
 
                     <div>
                         <div class="text-gray-500">Payment Method</div>
-                        <div class="font-medium">{{ $order->paymentMethod }}</div>
+                        <div class="font-medium">{{ $order->paymentMethod ?? 'N/A' }}</div>
                     </div>
 
                     <div>
                         <div class="text-gray-500">Sub Total</div>
-                        <div class="font-medium">₱{{ number_format($order->subtotal, 2) }}</div>
+                        <div class="font-medium">₱{{ number_format($order->subtotal ?? 0, 2) }}</div>
                     </div>
 
                     <div>
                         <div class="text-gray-500">Additional Cost</div>
-                        <div class="font-medium">₱{{ number_format($order->additionalCost, 2) }}</div>
+                        <div class="font-medium">₱{{ number_format($order->additionalCost ?? 0, 2) }}</div>
                     </div>
 
                     <div>
                         <div class="text-gray-500">Total Bill</div>
                         <div class="font-semibold text-gray-900">
-                            ₱{{ number_format($order->totalBill, 2) }}
+                            ₱{{ number_format($order->totalBill ?? 0, 2) }}
                         </div>
                     </div>
 
@@ -149,7 +162,8 @@ $orders = Order::all();
 
                 <!-- Action Button -->
                 <div class="absolute top-4 right-4">
-                    <button class="text-gray-500 hover:text-gray-700 action-btn" data-order-id="{{ $order->id }}">
+                    <button class="text-gray-500 hover:text-gray-700 action-btn"
+                        data-order-id="{{ $order->id ?? '' }}">
                         <i class="bx bx-dots-vertical-rounded text-xl"></i>
                     </button>
 
@@ -158,7 +172,7 @@ $orders = Order::all();
                         class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg border border-gray-100 z-50 menu-dropdown">
                         <ul class="py-2 text-sm text-gray-700">
                             <li>
-                                <button data-order-id="{{ $order->id }}" type="button"
+                                <button data-order-id="{{ $order->id ?? '' }}" type="button"
                                     class="w-full text-center px-4 py-2 hover:bg-gray-100 view-link">
                                     View
                                 </button>
@@ -166,54 +180,62 @@ $orders = Order::all();
                         </ul>
                     </div>
                 </div>
-
             </div>
-        @endforeach
 
-    </div>
+            {{-- VIEW --}}
+            <div id="view-modal"
+                class="fixed inset-0 hidden z-50 flex items-center justify-center px-4 sm:px-6 lg:px-8">
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-black/60 backdrop-blur-sm overlay"></div>
 
-</div>
-{{-- VIEW --}}
-<div id="view-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-    <!-- Overlay -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm overlay"></div>
-
-    <!-- Modal Content -->
-    <div id="modal-content"
-        class="relative w-full max-w-6xl min-w-[300px] h-[70vh] max-h-[90vh] bg-white rounded-2xl shadow-2xl
+                <!-- Modal Content -->
+                <div id="modal-content"
+                    class="relative w-full max-w-6xl min-w-[300px] h-[70vh] max-h-[90vh] bg-white rounded-2xl shadow-2xl
                transform transition-all duration-300 scale-95 opacity-0
                sm:p-6 p-4 z-10 flex flex-col overflow-hidden resize"
-        style="resize: both;">
-        <!-- Header -->
-        <div class="flex items-center justify-between border-b pb-4">
-            <h2 class="text-lg sm:text-2xl font-semibold text-gray-800">
-                View Details <span class="px-3 py-1 text-xs rounded-full {{ $bgcolor }} {{ $txtcolor }}">
-                    {{ $order->status }}
-                </span>
-            </h2>
-            <button class="text-gray-400 hover:text-gray-600 text-xl close-modal">
-                ✕
-            </button>
-        </div>
+                    style="resize: both;">
+                    <!-- Header -->
 
-        <!-- Content -->
-        <div class="py-5 overflow-y-auto overflow-x-hidden text-gray-600 text-sm sm:text-base flex-1">
-            @include('users_admin\components\orders\viewModal')
-        </div>
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <h2 class="text-lg sm:text-2xl font-semibold text-gray-800">
+                            <span>
+                                Order #{{ $order->order_number }}
+                            </span>
+                            <span class="px-3 py-1 text-xs rounded-full {{ $bgcolor }} {{ $txtcolor }}">
+                                {{ $order->status }}
+                            </span>
+                        </h2>
+                        <button class="text-gray-400 hover:text-gray-600 text-xl close-modal">
+                            ✕
+                        </button>
+                    </div>
 
-        <!-- Footer -->
-        <div class="flex justify-end gap-3 border-t pt-4">
-            <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 close-modal">
-                Cancel
-            </button>
+                    <!-- Content -->
+                    <div class="py-5 overflow-y-auto overflow-x-hidden text-gray-600 text-sm sm:text-base flex-1">
+                        @include('users_admin\components\orders\viewModal')
+                    </div>
 
-            @include('users_admin\components\orders\approvedBtn')
+                    <!-- Footer -->
+                    <div class="flex justify-end gap-3 border-t pt-4">
+                        <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 close-modal">
+                            Cancel
+                        </button>
 
-            <button class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white">
-                Decline
-            </button>
-        </div>
+                        @include('users_admin\components\orders\approvedBtn')
+
+                        @include('users_admin\components\orders\declinedBtn')
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm text-center">
+                <div class="text-gray-500">No orders Yet.</div>
+            </div>
+        @endforelse
+
     </div>
+
 </div>
+
 
 <script src="{{ asset('js/admin/order/allorders.js') }}"></script>

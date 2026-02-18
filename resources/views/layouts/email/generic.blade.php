@@ -4,7 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ $subject ?? 'Simeon Home Furniture' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poiret+One&display=swap"
+        rel="stylesheet">
+
+    <style>
+        #h1title {
+            font-family: "Libertinus Serif", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        #ptitle {
+            font-family: "Poiret One", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
 </head>
+
+@php
+
+@endphp
 
 <body style="margin:0; padding:0; background-color:#e5e7eb; font-family:Arial, sans-serif;">
 
@@ -18,105 +41,57 @@
                     <!-- HEADER -->
                     <tr>
                         <td align="center" style="padding:40px 20px 10px 20px;">
-                            <h1 style="margin:0; font-size:48px; font-weight:normal; color:#111827;">
-                                Simeon
-                            </h1>
-                            <p style="margin:5px 0 0 0; font-size:14px; letter-spacing:3px; color:#6b7280;">
-                                HOME FURNITURE
-                            </p>
-                        </td>
-                    </tr>
-
-                    <!-- HERO -->
-                    <tr>
-                        <td align="center" style="padding:20px;">
-                            <div
-                                style="
-                background-image:url('https://picsum.photos/600/300');
-                background-size:cover;
-                background-position:center;
-                border-radius:20px;
-                padding:80px 20px;
-                color:white;">
-
-                                <h2 style="margin:0; font-weight:normal;">
-                                    {{ $heroSubtitle ?? 'Welcome to' }}
-                                </h2>
-
-                                <h1 style="margin:15px 0 0 0; font-size:30px;">
-                                    {{ $heroTitle ?? 'Simeon' }}
+                            <a href="{{ env('APP_URL') }}" style="text-decoration: none">
+                                <h1 id="h1title" style="margin:0; font-size:48px; font-weight:normal; color:#111827;">
+                                    Simeon
                                 </h1>
-
-                                <p style="margin-top:15px; font-size:14px;">
-                                    Simeon Home Furniture
+                                <p id="ptitle"
+                                    style="margin:5px 0 0 0; font-size:14px; letter-spacing:3px; color:#6b7280;">
+                                    HOME FURNITURE
                                 </p>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- BODY -->
-                    <tr>
-                        <td align="center"
-                            style="padding:30px 40px; text-align:center; color:#4b5563; font-size:14px; line-height:1.6;">
-                            {!! nl2br(e($body ?? 'Your message goes here.')) !!}
-                        </td>
-                    </tr>
-
-                    <!-- DIVIDER -->
-                    <tr>
-                        <td style="padding:0 40px;">
-                            <hr style="border:none; border-top:1px solid #e5e7eb;">
+                            </a>
                         </td>
                     </tr>
 
                     <!-- SECTION -->
                     <tr>
-                        <td align="center" style="padding:40px;">
+                        <td align="left" style="padding:40px;">
+                            {{-- HI NAME --}}
                             <h2 style="margin:0; color:#111827;">
-                                {{ $sectionTitle ?? 'Your account is ready' }}
+                                {{ $Title ?? 'Hi! User.' }}
                             </h2>
-
-                            <div style="margin-top:20px;">
-                                <a href="{{ $link ?? '#' }}"
+                            <h6 style="padding: 20px">
+                                {{ $Message ?? 'Hello' }}
+                            </h6>
+                            {{-- MAIN BUTTON --}}
+                            <div align="center" style="margin-top:20px;">
+                                {{-- LINK --}}
+                                <a href="{{ $Link ?? '#' }}"
                                     style="border:1px solid black;
-                          background:black;
-                          color:white;
-                          padding:10px 20px;
-                          text-decoration:none;
-                          border-radius:8px;
-                          display:inline-block;">
-                                    Click Here
+                                    background:black;
+                                    color:white;
+                                    padding:10px 20px;
+                                    text-decoration:none;
+                                    border-radius:8px;
+                                    display:inline-block;">
+                                    {{-- BUTTON TEXT --}}
+                                    {{ $BtnTxt ?? 'Click Here' }}
                                 </a>
                             </div>
 
+                            <br>
+                            <hr>
+                            {{-- DESCRIPTUION --}}
                             <p style="margin-top:20px; font-size:13px; color:#6b7280;">
-                                {{ $sectionText ?? 'If you’re having trouble clicking the button, copy and paste this link into your browser:' }}
+                                {{ 'If you’re having trouble clicking the button, copy and paste this link into your browser:' }}
                                 <br>
-                                <a href="{{ $link ?? '#' }}" style="color:#2563eb;">
-                                    {{ $link ?? 'Link here' }}
+                                {{-- link --}}
+                                <a href="{{ $Link ?? '#' }}" style="color:#2563eb;">
+                                    {{ $Link ?? 'Link here' }}
                                 </a>
                             </p>
                         </td>
                     </tr>
-
-                    <!-- OPTIONAL CTA BUTTON -->
-                    @if (isset($buttonText) && isset($buttonUrl))
-                        <tr>
-                            <td align="center" style="padding-bottom:40px;">
-                                <a href="{{ $buttonUrl }}"
-                                    style="background:#000000;
-                      color:white;
-                      padding:14px 40px;
-                      text-decoration:none;
-                      border-radius:30px;
-                      font-weight:bold;
-                      display:inline-block;">
-                                    {{ $buttonText }}
-                                </a>
-                            </td>
-                        </tr>
-                    @endif
-
                     <!-- FOOTER -->
                     <tr>
                         <td style="background:#000000; color:white; padding:40px;">
@@ -126,12 +101,17 @@
                                 Start a live chat in the app,<br>
                                 or visit our Help Center anytime.
                             </p>
+                            <hr>
+                            <a href="{{ env('APP_URL') }}" style="text-decoration: none;">
+                                <p style="padding: 20px; font-size: 10px; color: gray; text-align: center;">Simeon Home
+                                    Furnitre</p>
+                            </a>
 
-                            <p style="font-size:11px; margin-top:20px; color:#9ca3af;">
+                            {{-- <p style="font-size:11px; margin-top:20px; color:#9ca3af;">
                                 No longer want to receive these emails?
                                 <a href="#" style="color:#9ca3af;">Unsubscribe</a><br>
                                 123 Anywhere St., Any City, ST 12345
-                            </p>
+                            </p> --}}
                         </td>
                     </tr>
 

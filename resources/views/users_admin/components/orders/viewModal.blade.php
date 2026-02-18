@@ -79,28 +79,11 @@ $groupedOrders = $order_details->groupBy('cart_number');
                             @endphp
                         @endforeach
                         <a href="{{ url()->route('orders.OrderModel', ['product_id' => $productId->product_id, 'cart_number' => $cartNumber]) . '?' . http_build_query($pass) }}"
-                            class="bg-black p-4 rounded-md" target="_blank">VIEW
+                            class="bg-gray-400 text-black-600 p-2 rounded-md" target="_blank">VIEW
                             MODEL</a>
                     </span>
                 </h3>
                 <div class="mb-4 space-y-4">
-                    <!-- Model Viewer -->
-                    {{-- <div class="w-full max-w-3xl mx-auto">
-                        @if ($ModelFileUrl)
-                            <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-                            <model-viewer id="model-viewer" src="{{ $ModelFileUrl }}" alt="3D model" loading="eager" ar
-                                ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
-                                camera-orbit="-30deg auto auto" max-camera-orbit="auto 100deg 20m" shadow-intensity="1"
-                                shadow-softness="1" camera-controls touch-action="pan-y" interpolation-decay="200"
-                                interaction-prompt="none"
-                                class="w-full h-[100vh] sm:h-[100vh] md:h-[100vh] rounded-xl overflow-hidden border border-black"
-                                style="resize: both">
-                            </model-viewer>
-                        @else
-                            <p class="text-center text-gray-500">No 3D model available.</p>
-                        @endif
-                    </div> --}}
-
                     <!-- Product Details -->
                     <p><span class="font-semibold">Product ID:</span> {{ Crypt::decryptString($first->product_id) }}
                     </p>

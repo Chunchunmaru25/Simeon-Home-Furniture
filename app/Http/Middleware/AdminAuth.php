@@ -18,7 +18,7 @@ class AdminAuth
     {
         $user = Auth::user();
         if(!$user){
-            return redirect()->intended('admin.login')->with('error', 'Please login your account');
+            return redirect()->route('admin.login')->with('error', 'Please login your account');
         }
         return $next($request);
     }

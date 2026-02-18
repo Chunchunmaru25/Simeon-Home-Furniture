@@ -27,6 +27,12 @@ use App\Http\Middleware\CheckCart;
 use App\Http\Middleware\CreateAddress;
 use App\Http\Middleware\ProfileVerified;
 use App\Http\Middleware\ClientAuth;
+use App\Http\Controllers\Users\Client\ClientCrudController;
+
+// NEWSPAPER
+Route::middleware([])->group(function () {
+ Route::post('/newspaper', [ClientCrudController::class, 'subscribe'])->name('subscribe');
+})->name('newspaper.subscribe');
 
 // SHOP ROUTES
 Route::middleware([])->group(function () {
@@ -53,6 +59,7 @@ Route::middleware([ClientAuth::class])->group(function () {
             Route::post('/add-to-cart', [CartController::class, 'addToCart'])->name('addToCart');
             Route::post('/add-to-cart-default', [CartController::class, 'addToCartNoAR'])->name('addToCartNoAR');
             Route::delete('/remove/{cart_number}', [CartController::class, 'removeCart'])->name('removeCart');
+            Route::post('/update', [CartController::class, 'update'])->name('update'); 
      });
 })->name('cart.cart');
 
