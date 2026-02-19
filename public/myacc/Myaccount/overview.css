@@ -1,0 +1,204 @@
+/* ===============================
+   ROOT
+================================ */
+:root {
+  --white: #ffffff;
+  --bg: #f9fafb;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #2563eb;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --shadow: 0 8px 24px rgba(0,0,0,.05);
+  --transition: all .25s ease;
+}
+
+/* ===============================
+   WRAPPER
+================================ */
+.account-content-clean {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+/* ===============================
+   HEADER
+================================ */
+.content-header h5 {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.content-header p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ===============================
+   INFO CARDS (ADDRESS)
+================================ */
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.info-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.info-card-header h6 {
+  font-size: .9rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+.badge-soft {
+  font-size: .7rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.badge-soft.dark {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.info-card p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.info-card strong {
+  color: var(--text);
+}
+
+/* ===============================
+   ORDERS TABLE – DESKTOP
+================================ */
+.orders-table thead th {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.orders-table tbody td {
+  padding: 14px 12px;
+  font-size: .9rem;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+/* PRODUCT IMAGE */
+.order-img-rounded {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* MANAGE LINK */
+.manage-btn {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.manage-btn i {
+  font-size: .7rem;
+  transition: var(--transition);
+}
+
+.manage-btn:hover i {
+  transform: translateX(4px);
+}
+
+/* ===============================
+   MOBILE – CLEAN LIST STYLE
+================================ */
+@media (max-width: 768px) {
+
+  .account-content-clean {
+    padding: 20px;
+  }
+
+  /* hide table header */
+  .orders-table thead {
+    display: none;
+  }
+
+  /* row becomes list item */
+  .orders-table tbody tr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .orders-table tbody td {
+    border: none;
+    padding: 0;
+    font-size: .85rem;
+  }
+
+  /* layout control */
+  .orders-table tbody td:nth-child(1) {
+    font-weight: 600;
+    min-width: 72px;
+  }
+
+  .orders-table tbody td:nth-child(2) {
+    display: none; /* date hidden for cleanliness */
+  }
+
+  .orders-table tbody td:nth-child(3) {
+    flex-shrink: 0;
+  }
+
+  .orders-table tbody td:nth-child(4) {
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .orders-table tbody td:nth-child(5) {
+    margin-left: 6px;
+  }
+
+  /* empty state */
+  .orders-table td[colspan] {
+    display: block;
+    text-align: center;
+    padding: 24px 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+

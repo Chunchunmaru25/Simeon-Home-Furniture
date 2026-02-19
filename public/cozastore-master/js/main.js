@@ -202,6 +202,14 @@
         }
     });
 
+    /*==================================================================
+    [ Wishlist ]*/
+    $('.js-show-wishlist').on('click', function (e) {
+        if (!isLoggedIn) {
+            modal.style.display = "flex";
+        }
+    });
+
 
     /*==================================================================
    [ MyAccount ]*/
@@ -209,7 +217,7 @@
         if (!isLoggedIn) {
             modal.style.display = "flex";
         } else {
-            location.href = "{{ route('account') }}";
+            location.href = "{{ route('MyAccount.index') }}";
         }
     });
 

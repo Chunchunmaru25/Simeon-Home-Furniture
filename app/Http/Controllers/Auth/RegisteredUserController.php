@@ -60,8 +60,10 @@ class RegisteredUserController extends Controller
         }
 
         $firstname = ucfirst(strtolower($request->firstname));
-        $middlename = ucfirst(strtolower($request->middlename));
+        // $middlename = ucfirst(strtolower($request->middlename));
         $lastname = ucfirst(strtolower($request->lastname));
+
+        $clientId = Crypt::encryptString($userId);
 
         // Create the user
         $user = User::create([
@@ -83,17 +85,17 @@ class RegisteredUserController extends Controller
             // 'password' => Hash::make($request->password), 
 
 
-            'user_id' =>  Crypt::encryptString($userId),
-            'user_id_hash' => hash('sha256', strtolower($userId)),
+            'user_id' => $clientId,
+            // 'user_id_hash' => hash('sha256', strtolower($userId)),
 
             'firstname' => Crypt::encryptString($firstname),
-            'firstname_hash' => hash('sha256', strtolower($firstname)),
+            // 'firstname_hash' => hash('sha256', strtolower($firstname)),
 
-            'middlename' => Crypt::encryptString($middlename),
-            'middlename_hash' => hash('sha256', strtolower($middlename)),
+            // 'middlename' => Crypt::encryptString($middlename),
+            // 'middlename_hash' => hash('sha256', strtolower($middlename)),
 
             'lastname' => Crypt::encryptString($lastname),
-            'lastname_hash' => hash('sha256', strtolower($lastname)),
+            // 'lastname_hash' => hash('sha256', strtolower($lastname)),
 
             'email' => ($request->email),
             'email_enc' => Crypt::encryptString($request->email),
@@ -104,8 +106,7 @@ class RegisteredUserController extends Controller
         $client = Client::create([
             // 'client_id' => ($userId),
             // 'client_id_hash' => hash('sha256', strtolower($userId)),
-            'client_id' =>  Crypt::encryptString($userId),
-            'client_id_hash' => hash('sha256', strtolower($userId)),
+            'client_id' =>  $clientId,
         ]);
 
 

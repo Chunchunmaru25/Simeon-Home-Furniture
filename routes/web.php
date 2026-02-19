@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserEventController;
 use App\Http\Controllers\Shop\ShopController;
 use App\Http\Controllers\Error\Error;
+use App\Http\Controllers\SettingsController;
 use Symfony\Component\HttpKernel\Controller\ErrorController;
 use Illuminate\Http\Request;
 use App\Http\Middleware\EnsureGuestUserId;
@@ -25,7 +26,7 @@ Route::get('clear-cache', function(){
     Artisan::call('cache:clear');
     Artisan::call('route:clear');
     Artisan::call('view:clear');
-    dd('all cache clear......');
+    return;
 });
 
 Route::get('/testing', function () {
@@ -69,15 +70,6 @@ Route::middleware([])->group(function () {
 // Route::fallback(function () {
 //     return redirect()->route('error.404');
 // });
-
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
-
-     Route::prefix('profile')->name('profile.')->group(function () {
-        Route::get('/edit', [ProfileController::class, 'ProfileEdit'])->name('profile.edit');
-        Route::post('/update', [ProfileController::class, 'ProfileUpdate'])->name('profile.update');
-    });
-})->name('profile.profile');
 
 // JUMP HANDLER ROUTE
 Route::get('/jump-handler', function () {

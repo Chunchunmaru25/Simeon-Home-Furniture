@@ -26,7 +26,7 @@ class CheckCart
 
         if ($cartCount < 1) {
             // No carts found, redirect back with a message
-            return redirect()->back()->with('error', 'Your cart is empty. Add items before checkout.');
+            return redirect()->route('shop.index')->with('error', 'Your cart is empty. Add items before checkout.');
         }
 
         return $next($request);

@@ -180,23 +180,16 @@ class AppServiceProvider extends ServiceProvider
                     $finalOrderedProducts[] = $product->product_id;
                 }
             }
-
-            // // Optional: Display final array order
-            // echo '<b>Final Ordered Product IDs:</b><br><br>';
-            // foreach ($finalOrderedProducts as $index => $productId) {
-            //     echo $index + 1 . '. ' . $productId . '<br><br>';
-            // }
-
-            // Share the variables with the view
             $view->with('finalRanking', $finalRanking);
             $view->with('remainingProducts', $remainingProducts);
         });
+
+
+
         Route::middleware('web') // or 'api'
         ->group(base_path('routes/admin.php'));
         Route::middleware('web') // or 'api'
         ->group(base_path('routes/client.php'));
-        Route::middleware('web') // or 'api'
-        ->group(base_path('routes/AR.php'));
     if (request()->header('x-forwarded-proto') === 'https') {
         URL::forceScheme('https');
     }

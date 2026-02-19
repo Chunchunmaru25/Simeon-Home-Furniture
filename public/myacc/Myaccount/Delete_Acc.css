@@ -1,0 +1,90 @@
+.delete-account-wrapper {
+  background: #fff;
+  padding: 40px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.delete-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.delete-desc {
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.delete-list {
+  padding-left: 18px;
+  margin-bottom: 15px;
+}
+
+.delete-list li {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.delete-note {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.password-label {
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+.password-sub {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.password-input {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.password-input input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+}
+
+.delete-account-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #000;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.delete-account-btn:hover {
+  background: #333;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .delete-account-wrapper {
+    padding: 20px;
+  }
+
+  .delete-title {
+    font-size: 22px;
+  }
+}

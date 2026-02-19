@@ -14,16 +14,13 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('user_id')->unique();
-            $table->string('user_id_hash')->unique();
+            // $table->string('user_id_hash')->unique();
 
             $table->text('firstname');          
-            $table->string('firstname_hash'); 
 
             $table->text('middlename')->nullable();
-            $table->string('middlename_hash')->nullable();
 
             $table->text('lastname');
-            $table->string('lastname_hash');
 
             $table->enum('role', ['Client', 'Admin'])->default('Client');
             $table->enum('status', ['Active', 'In-active','Suspended','On-leave','Verifying'])->default('Active');

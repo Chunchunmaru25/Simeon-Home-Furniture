@@ -243,31 +243,31 @@ async function addUserEvent(productId, action, weight = 1, timestamp = null) {
         console.error('Failed to save guest event to database:', err);
     }
 
-    // =====================
-    // LocalStorage fallback
-    // =====================
-    const userData = getUserEvents();
+    // // =====================
+    // // LocalStorage fallback
+    // // =====================
+    // const userData = getUserEvents();
 
-    const existingEvent = userData.events.find(
-        e =>
-            e.product_id === productId &&
-            e.action === action &&
-            e.visit_id === VISIT_ID
-    );
+    // const existingEvent = userData.events.find(
+    //     e =>
+    //         e.product_id === productId &&
+    //         e.action === action &&
+    //         e.visit_id === VISIT_ID
+    // );
 
-    if (existingEvent) {
-        if (action === 'scroll-depth') {
-            existingEvent.weight = Math.max(existingEvent.weight, finalWeight);  // Max for scroll-depth
-        } else {
-            existingEvent.weight += finalWeight;
-        }
-        existingEvent.timestamp = ts;
-    } else {
-        userData.events.push({
-            ...event,
-            visit_id: VISIT_ID
-        });
-    }
+    // if (existingEvent) {
+    //     if (action === 'scroll-depth') {
+    //         existingEvent.weight = Math.max(existingEvent.weight, finalWeight);  // Max for scroll-depth
+    //     } else {
+    //         existingEvent.weight += finalWeight;
+    //     }
+    //     existingEvent.timestamp = ts;
+    // } else {
+    //     userData.events.push({
+    //         ...event,
+    //         visit_id: VISIT_ID
+    //     });
+    // }
 
     saveUserEvents(userData);
 }

@@ -3,235 +3,171 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Philippines Location Selector</title>
+    <title>Chatbot UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
+        .typing-dots {
+            display: flex;
+            align-items: center;
         }
 
-        .loc-container {
-            max-width: 600px;
-            margin: auto;
+        .dot {
+            width: 4px;
+            height: 4px;
+            background-color: #6b7280;
+            /* gray-500 */
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: bounce 1.4s infinite ease-in-out both;
         }
 
-        select,
-        button {
-            display: block;
-            width: 100%;
-            margin-bottom: 10px;
-            padding: 8px;
+        .dot:nth-child(1) {
+            animation-delay: -0.32s;
         }
 
-        label {
-            font-weight: bold;
+        .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
         }
     </style>
 </head>
 
-<body>
-    <style>
-        .loc-discount form {
-            display: flex;
-            align-items: stretch;
-            /* same height */
-        }
+<body class="bg-gray-100 h-screen">
 
-        .loc-discount input[type='text'] {
-            flex: 1;
-            /* take remaining space */
-            padding: 12px 15px;
-            border: 1px solid #ccc;
-            border-right: none;
-            /* remove double border */
-            border-radius: 4px 0 0 4px;
-            font-size: 14px;
-        }
+    <!-- Floating Chat Button -->
+    <button id="chatToggle"
+        class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-indigo-600 text-white shadow-lg flex items-center justify-center hover:bg-indigo-700 transition">
+        💬
+    </button>
 
-        .loc-discount button {
-            padding: 12px 20px;
-            border: 1px solid #ccc;
-            border-radius: 0 4px 4px 0;
-            background-color: #000;
-            color: #fff;
-            cursor: pointer;
-            font-size: 14px;
-        }
+    <!-- Chatbot Modal -->
+    <div id="chatModal"
+        class="fixed bottom-24 right-6 w-80 max-w-full bg-white rounded-xl shadow-xl flex flex-col hidden
+           h-[520px]">
 
-        .loc-discount button:hover {
-            background-color: #333;
-        }
-    </style>
 
-    <div class="loc-discount">
-        <h6>Discount codes</h6>
-        <form action="#">
-            <input type="text" placeholder="Coupon code">
-            <button type="submit">Apply</button>
-        </form>
-    </div>
+        <!-- Header -->
+        <div class="bg-indigo-600 text-white px-4 py-3 rounded-t-xl flex justify-between items-center">
+            <span class="font-semibold">AI Assistant</span>
+            <button id="chatClose" class="text-white text-lg">✕</button>
+        </div>
 
-    <div class="loc-container">
-        <h2>Select Location</h2>
-        <form>
-            <!-- Country (Fixed to Philippines for this dataset) -->
-            <div>
-                <label for="loc-country">Country</label>
-                <select id="loc-country" disabled>
-                    <option value="philippines">Philippines</option>
-                </select>
+        <!-- Messages -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+
+            <!-- Bot Message -->
+            <div class="flex items-start">
+                <div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+                    Hi 👋 How can I help you today?
+                </div>
             </div>
 
-            <!-- State (Region) -->
-            <div>
-                <label for="loc-state">State (Region)</label>
-                <select id="loc-state">
-                    <option value="">-- Select State (Region) --</option>
-                </select>
-            </div>
+        </div>
 
-            <!-- City (Province) -->
-            <div>
-                <label for="loc-city">City (Province)</label>
-                <select id="loc-city">
-                    <option value="">-- Select City (Province) --</option>
-                </select>
-            </div>
-
-            <!-- Municipality (City / Municipality) -->
-            <div>
-                <label for="loc-municipality">Municipality</label>
-                <select id="loc-municipality">
-                    <option value="">-- Select Municipality --</option>
-                </select>
-            </div>
-
-            <!-- Barangay -->
-            <div>
-                <label for="loc-barangay">Barangay</label>
-                <select id="loc-barangay">
-                    <option value="">-- Select Barangay --</option>
-                </select>
-            </div>
-
-            <button type="button" onclick="alert('Selected: ' + JSON.stringify(loc_getSelectedValues()))">Submit
-                (Demo)</button>
-        </form>
+        <!-- Input -->
+        <div class="border-t p-3 flex gap-2">
+            <input id="chatInput" type="text" placeholder="Type a message..."
+                class="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-indigo-300">
+            <button id="sendBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                Send
+            </button>
+        </div>
     </div>
 
     <script>
-        let loc_regions = [],
-            loc_provinces = [],
-            loc_municipalities = [],
-            loc_barangays = [];
+        const chatToggle = document.getElementById('chatToggle');
+        const chatModal = document.getElementById('chatModal');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
 
-        // Fetch URLs based on your XAMPP setup (assuming served from / in Furniture/public)
-        // If this HTML is in public/, paths are relative to the server root.
-        const loc_basePath = '/data/philippines-province-city-barangay-database-master/json/';
-
-        Promise.all([
-            fetch(loc_basePath + 'table_region.json').then(r => {
-                if (!r.ok) throw new Error('Failed to load regions: ' + r.status);
-                return r.json();
-            }),
-            fetch(loc_basePath + 'table_province.json').then(r => {
-                if (!r.ok) throw new Error('Failed to load provinces: ' + r.status);
-                return r.json();
-            }),
-            fetch(loc_basePath + 'table_municipality.json').then(r => {
-                if (!r.ok) throw new Error('Failed to load municipalities: ' + r.status);
-                return r.json();
-            }),
-            fetch(loc_basePath + 'table_barangay.json').then(r => {
-                if (!r.ok) throw new Error('Failed to load barangays: ' + r.status);
-                return r.json();
-            }),
-        ]).then(data => {
-            [loc_regions, loc_provinces, loc_municipalities, loc_barangays] = data;
-            console.log('Data loaded:', loc_regions.length, loc_provinces.length, loc_municipalities.length,
-                loc_barangays.length);
-            loc_populateStates(); // Populate Regions as States
-        }).catch(error => {
-            console.error('Error:', error);
-            alert(
-                'Failed to load data. Ensure this HTML is served by XAMPP (e.g., via http://localhost/Furniture/public/index.html) and files are in public/data/...'
-            );
+        // Toggle Chat
+        chatToggle.addEventListener('click', () => {
+            chatModal.classList.toggle('hidden');
+            chatInput.focus();
         });
 
-        function loc_populateStates() {
-            const stateSelect = document.getElementById('loc-state');
-            loc_regions.forEach(r => {
-                const option = document.createElement('option');
-                option.value = r.region_id;
-                option.textContent = r.region_name;
-                stateSelect.appendChild(option);
-            });
+        chatClose.addEventListener('click', () => {
+            chatModal.classList.add('hidden');
+        });
+
+        // Send Message
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // User bubble
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex justify-end';
+            userMsg.innerHTML = `
+        <div class="bg-indigo-600 text-white px-3 py-2 rounded-lg max-w-[75%]">
+            ${message}
+        </div>
+    `;
+            chatMessages.appendChild(userMsg);
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Fake typing indicator inside chatbox
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'flex items-start';
+            typingMsg.id = 'typingMsg';
+            typingMsg.innerHTML = `
+        <div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+            <div class="typing-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    `;
+            chatMessages.appendChild(typingMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                // Remove typing indicator
+                const typingElement = document.getElementById('typingMsg');
+                if (typingElement) {
+                    chatMessages.removeChild(typingElement);
+                }
+
+                // Bot reply placeholder
+                const botMsg = document.createElement('div');
+                botMsg.className = 'flex items-start';
+                botMsg.innerHTML = `
+            <div class="bg-gray-200 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+                This is a placeholder reply. Backend goes here 🤖
+            </div>
+        `;
+                chatMessages.appendChild(botMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1200);
         }
 
-        // On state (region) change, populate cities (provinces)
-        document.getElementById('loc-state').addEventListener('change', function() {
-            const regionId = this.value;
-            const citySelect = document.getElementById('loc-city');
-            citySelect.innerHTML = '<option value="">-- Select City (Province) --</option>';
+        sendBtn.addEventListener('click', sendMessage);
 
-            const filteredProvinces = loc_provinces.filter(p => p.region_id == regionId);
-            filteredProvinces.forEach(p => {
-                const option = document.createElement('option');
-                option.value = p.province_id;
-                option.textContent = p.province_name;
-                citySelect.appendChild(option);
-            });
-
-            // Reset lower selects
-            document.getElementById('loc-municipality').innerHTML =
-                '<option value="">-- Select Municipality --</option>';
-            document.getElementById('loc-barangay').innerHTML = '<option value="">-- Select Barangay --</option>';
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendMessage();
         });
-
-        // On city (province) change, populate municipalities
-        document.getElementById('loc-city').addEventListener('change', function() {
-            const provinceId = this.value;
-            const municipalitySelect = document.getElementById('loc-municipality');
-            municipalitySelect.innerHTML = '<option value="">-- Select Municipality --</option>';
-
-            const filteredMunicipalities = loc_municipalities.filter(m => m.province_id == provinceId);
-            filteredMunicipalities.forEach(m => {
-                const option = document.createElement('option');
-                option.value = m.municipality_id;
-                option.textContent = m.municipality_name;
-                municipalitySelect.appendChild(option);
-            });
-
-            // Reset barangays
-            document.getElementById('loc-barangay').innerHTML = '<option value="">-- Select Barangay --</option>';
-        });
-
-        // On municipality change, populate barangays
-        document.getElementById('loc-municipality').addEventListener('change', function() {
-            const municipalityId = this.value;
-            const barangaySelect = document.getElementById('loc-barangay');
-            barangaySelect.innerHTML = '<option value="">-- Select Barangay --</option>';
-
-            const filteredBarangays = loc_barangays.filter(b => b.municipality_id == municipalityId);
-            filteredBarangays.forEach(b => {
-                const option = document.createElement('option');
-                option.value = b.barangay_id;
-                option.textContent = b.barangay_name;
-                barangaySelect.appendChild(option);
-            });
-        });
-
-        function loc_getSelectedValues() {
-            return {
-                country: document.getElementById('loc-country').value,
-                state: document.getElementById('loc-state').value,
-                city: document.getElementById('loc-city').value,
-                municipality: document.getElementById('loc-municipality').value,
-                barangay: document.getElementById('loc-barangay').value
-            };
-        }
     </script>
+
 </body>
 
 </html>

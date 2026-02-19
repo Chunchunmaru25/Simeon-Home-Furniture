@@ -1,0 +1,50 @@
+{
+    "2": {
+        "id": 3,
+        "product_id": "eyJpdiI6IndHUmhGVjdObEtkYzdEeEpUMnBOQUE9PSIsInZhbHVlIjoiWWJ3V0lYMytvY0EvZFJueWFEZFhmUT09IiwibWFjIjoiNTJlZTY3OWQ4NTg5M2ViZTM2MTBkN2FjNWRiNDg5NTA2MDA5OThhMDM1MWZjNWQyMzZlMjk2ZDJjZWQ5YzlmYSIsInRhZyI6IiJ9",
+        "label": "ditokabobobo",
+        "x": -0.6468196163424529,
+        "y": 0.35124593917081093,
+        "z": 0.6548856166404807
+    },
+    "3": {
+        "id": 4,
+        "product_id": "eyJpdiI6IndHUmhGVjdObEtkYzdEeEpUMnBOQUE9PSIsInZhbHVlIjoiWWJ3V0lYMytvY0EvZFJueWFEZFhmUT09IiwibWFjIjoiNTJlZTY3OWQ4NTg5M2ViZTM2MTBkN2FjNWRiNDg5NTA2MDA5OThhMDM1MWZjNWQyMzZlMjk2ZDJjZWQ5YzlmYSIsInRhZyI6IiJ9",
+        "label": "pillowito",
+        "x": 0.03135482940441947,
+        "y": 0.6848461648132893,
+        "z": -0.3125547688062379
+    },
+    "4": {
+        "id": 5,
+        "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
+        "label": "pillow",
+        "x": -0.20612359093215477,
+        "y": 2.1582020440849874,
+        "z": -1.0196591155090093
+    },
+    "5": {
+        "id": 6,
+        "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
+        "label": "leather",
+        "x": 1.7165605271498205,
+        "y": 0.9599245381631427,
+        "z": 0.8369171682578133
+    },
+    "6": {
+        "id": 7,
+        "product_id": "eyJpdiI6IjRUMWZDN2gxcDQ5ZXNNdnByUTZjMXc9PSIsInZhbHVlIjoiZzBHT0t6WExjUEJlVW5kWDZZUXVKUT09IiwibWFjIjoiODY5NTA1NThkYzNhMWQ4MTgyODE3NDIzYjU4YWU4ZGU0YTkxMTRhNzQ5NjgyNzkyNjkxOWY5NGNhMjRjN2Y5NCIsInRhZyI6IiJ9",
+        "label": "wood",
+        "x": 1.6509012902580689,
+        "y": 0.14061773833795876,
+        "z": 3.5985716909271033
+    },
+    "7": {
+        "id": 8,
+        "product_id": "eyJpdiI6IjNJMTJDclN2b2ttSS9yeSs3WEQ4cXc9PSIsInZhbHVlIjoib3oyazFMdHZTQzZaWjFoTHkwYnREUT09IiwibWFjIjoiYWJlZmE4MmZlNTc5MDgxMDgyMjcyMzZlOTY0MTY5YzNhZjY0YTU5ZDQxNTM0ZjYwNDVlNThhM2M0Y2I0N2EzNiIsInRhZyI6IiJ9",
+        "label": "leather",
+        "x": 1.613415089683261,
+        "y": 1.320853881518435,
+        "z": 3.314632790100309
+    }
+}

@@ -1,0 +1,232 @@
+.card {
+    width: 100%;
+    max-width: 190px;
+    height: 350px;
+    padding: .8em;
+    background: #f5f5f5;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    margin: 0 auto;
+}
+
+.card-img {
+    background-color: #ffcaa6;
+    height: 40%;
+    width: 100%;
+    border-radius: .5rem;
+    transition: .3s ease;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.card-info {
+    padding-top: 10%;
+}
+
+.text-title {
+    font-weight: 900;
+    font-size: 1.2em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.text-body {
+    font-size: .9em;
+    padding-bottom: 10px;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+}
+
+.card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.card-button {
+    border: 1px solid #252525;
+    display: flex;
+    padding: .3em;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: .3s ease-in-out;
+    text-decoration: none;
+}
+
+.card-img:hover {
+    transform: scale(1.1);
+    box-shadow: rgba(226, 196, 63, 0.25) 0px 13px 47px -5px, rgba(180, 71, 71, 0.3) 0px 8px 16px -8px;
+}
+
+.card-button:hover {
+    border: 1px solid #ffcaa6;
+    background-color: #ffcaa6;
+}
+
+@media (max-width: 576px) {
+    .card {
+        max-width: 100%;
+        height: auto;
+        min-height: 350px;
+    }
+    .text-title {
+        font-size: 1em;
+    }
+    .text-body {
+        font-size: 0.8em;
+    }
+}
+
+/* ===============================
+   WISHLIST WRAPPER
+================================= */
+.wishlist-wrapper {
+    background: #fff;
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+}
+
+.wishlist-header h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 35px;
+    color: #111;
+}
+
+/* ===============================
+   GRID
+================================= */
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* ===============================
+   CARD
+================================= */
+.wishlist-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* Image */
+.wishlist-image {
+    display: block;
+    background: #f9f9f9;
+    padding: 20px;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    transition: 0.3s ease;
+}
+
+.wishlist-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Body */
+.wishlist-body {
+    padding: 18px 20px 22px;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.product-name:hover {
+    color: #000;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+/* Button */
+.btn-add-cart {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    border: none;
+    height: 40px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.btn-add-cart:hover {
+    background: #000;
+}
+
+/* Empty */
+.empty-wishlist {
+    padding: 60px 0;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+@media (max-width: 1200px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .wishlist-wrapper {
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: none;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .wishlist-header h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+}

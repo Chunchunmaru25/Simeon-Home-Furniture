@@ -9,6 +9,8 @@ use App\Models\UserEvent;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\Wishlist;
+use App\Services\MailerService;
 
 class ShopController extends Controller
 {
@@ -36,5 +38,35 @@ class ShopController extends Controller
     public function checkout()
     {
         return view('users_customers.navigations.shop-checkout');
+    }
+
+    public function wishlistAdd($productID)
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            abort(403);
+        }
+
+        $userId = $user->getRawOriginal('user_id');
+
+        $exist = Wishlist::where('product_id', $productID)
+                        ->where('user_id', $userId)
+                        ->first();
+
+        if ($exist) {
+            return redirect()->back()->with('error', 'Product Already Exist');
+        }
+
+        $wishlist = Wishlist::create([
+            'user_id'    => $userId,
+            'product_id' => $productID,
+        ]);
+
+        if (!$wishlist) {
+            return redirect()->back()->with('error', 'Wishlist Not Added');
+        }
+
+        return redirect()->back()->with('success', 'Wishlist Added');
     }
 }

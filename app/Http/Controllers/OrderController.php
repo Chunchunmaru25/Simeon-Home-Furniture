@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Services\MailerService;
+
 class OrderController extends Controller
 {
      private function generateUniqueOrderNumber()
@@ -32,6 +35,18 @@ class OrderController extends Controller
         return $cartNumber;
         
     }
+
+    public function show($id)
+    {
+        $order = Order::findOrFail($id);
+        return view('users_admin\components\orders\viewModal', compact('order'));
+    }
+
+    public function OrderModel (){
+        return view ('users_admin\components\ar-model\OrderModel');
+    }
+    
+
     
     public function PlaceOrder(Request $request)
     {
@@ -47,7 +62,7 @@ class OrderController extends Controller
             'barangay' => 'required|string|max:255',
             'postal' => 'required|numeric|digits_between:1,10',
             'address' => 'required|string|max:500',
-            'OrderNotes' => 'required|string|max:1000',
+            'OrderNotes' => 'nullable|string|max:1000',
             'paymentMethod' => 'required|string|max:255',
             'subtotal' => 'required|numeric|min:0',
             'additionalCost' => 'required|numeric|min:0',
@@ -113,6 +128,7 @@ class OrderController extends Controller
                 }
 
                 $orderData = [
+                    'user_id' => $userId,
                     'firstname' => $request->firstname,
                     'lastname' => $request->lastname,
                     'fullPhone' => $request->fullPhone,
@@ -129,7 +145,6 @@ class OrderController extends Controller
                     'additionalCost' => $request->additionalCost,
                     'totalBill' => $request->totalBill,
                     'order_number' => $orderNumber,
-                    'status' => 'pending', 
                     'cart_number' => implode(',', $request->cartNumber),
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -143,6 +158,15 @@ class OrderController extends Controller
                 Cart::where('user_id', $userId)->delete();
             });
 
+            MailerService::send(
+                $user->email,
+                'Placed Order',
+                "Hi, {$user->firstname}!",
+                "Your Order Successfully Placed. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+                
+            );
              return response()->json(['success' => true, 'message' => 'Place Order Success!']);
 
         } catch (\Exception $e) {

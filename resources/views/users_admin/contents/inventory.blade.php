@@ -18,49 +18,44 @@
     $pivots_types = Pivot_Type::all();
 @endphp
 
+<div class="w-full overflow-x-auto bg-white rounded-xl shadow">
+    <table class="hidden md:table min-w-full text-sm text-left text-gray-700">
 
-<div class="table-container">
-    <table>
-        <thead>
+
+        <!-- HEADER -->
+        <thead class="bg-gray-100 text-xs uppercase text-gray-600 tracking-wider">
             <tr>
-                <th>
-                    <svg class="checkbox" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor"
-                            stroke-width="2" />
-                        <path d="M7 12l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
-                    <svg class="checkbox" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <rect id="checkbox" x="3" y="3" width="18" height="18" rx="2"
-                            stroke="currentColor" stroke-width="2" fill="black" />
-                        <path d="M6 6l12 12M18 6l-12 12" stroke="white" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </th>
-                <th>
-                    <div class="table-content">
-                        <div class="header-text">
-                            SKU
-                        </div>
-                        <div class="filter-arrow">
-                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <polygon points="8,4 2,12 14,12" fill="none" stroke="gray" stroke-width="1" />
-                            </svg>
-                            <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <polygon points="8,11 2,4 14,4" fill="gray" stroke="gray" stroke-width="1" />
-                            </svg>
-                        </div>
+                <th class="px-4 py-3">
+                    <div class="flex items-center justify-center">
+                        <!-- Checkbox Icon -->
+                        <input type="checkbox">
                     </div>
                 </th>
-                <th>IMAGE</th>
-                <th>QUANTITY</th>
-                <th>PRICE</th>
-                <th>STATUS</th>
-                <th>ACTION</th>
+
+                <th class="px-4 py-3">
+                    {{-- <div class="flex items-center justify-between"> --}}
+                    <span>SKU</span>
+                    {{-- <div class="flex flex-col">
+                            <svg class="w-3 h-3 text-gray-400" viewBox="0 0 16 16">
+                                <polygon points="8,4 2,12 14,12" fill="none" stroke="gray" stroke-width="1" />
+                            </svg>
+                            <svg class="w-3 h-3 text-gray-400" viewBox="0 0 16 16">
+                                <polygon points="8,11 2,4 14,4" fill="gray" stroke="gray" stroke-width="1" />
+                            </svg>
+                        </div> --}}
+                    {{-- </div> --}}
+                </th>
+
+                <th class="px-4 py-3">IMAGE</th>
+                <th class="px-4 py-3">QUANTITY</th>
+                <th class="px-4 py-3">PRICE</th>
+                <th class="px-4 py-3">STATUS</th>
+                <th class="px-4 py-3 text-center">ACTION</th>
             </tr>
         </thead>
-        <tbody>
+
+        <!-- BODY -->
+        <tbody class="divide-y divide-gray-200">
             @if (!empty($products) && count($products) > 0)
                 @foreach ($products as $product)
                     @php
@@ -75,98 +70,172 @@
                         $firstThumbnail = $thumbnails[0] ?? null;
 
                         $sku = Inventory::where('product_id', $product_id)->value('sku');
-                        $decryptSKU = crypt::decryptString($sku);
+                        $decryptSKU = Crypt::decryptString($sku);
 
                         $status = Inventory::where('product_id', $product_id)->value('status');
                         $statusUpper = ucwords($status);
 
                         $price = Inventory::where('product_id', $product_id)->value('price');
                     @endphp
-                    <tr>
-                        <td data-label="radio"><input class="checklist" type="checkbox"></td>
-                        <td>{{ $decryptSKU }}</td>
-                        <td data-label="images">
+
+                    <tr class="hover:bg-gray-50 transition">
+
+                        <!-- Checkbox -->
+                        <td class="px-4 py-3">
+                            <input type="checkbox" class="w-4 h-4 text-black border-gray-300 rounded focus:ring-black">
+                        </td>
+
+                        <!-- SKU -->
+                        <td class="px-4 py-3 font-medium text-gray-900">
+                            {{ $decryptSKU }}
+                        </td>
+
+                        <!-- Image -->
+                        <td class="px-4 py-3">
                             @if ($firstThumbnail)
-                                <img class="table-image" src="{{ asset('storage/' . $firstThumbnail) }}" alt="">
+                                <img class="w-14 h-14 object-cover rounded-lg border"
+                                    src="{{ asset('storage/' . $firstThumbnail) }}">
                             @else
-                                <img class="table-image" src="{{ asset('images/default/noimage.png') }}" alt="">
+                                <img class="w-14 h-14 object-cover rounded-lg border"
+                                    src="{{ asset('images/default/noimage.png') }}">
                             @endif
                         </td>
-                        <td class="quantity" data-label="quantity"><input type="number"
-                                value="{{ Inventory::where('product_id', $product_id)->value('quantity') }}" readonly>
+
+                        <!-- Quantity -->
+                        <td class="px-4 py-3">
+                            <input type="number"
+                                value="{{ Inventory::where('product_id', $product_id)->value('quantity') }}" readonly
+                                class="w-20 px-2 py-1 border rounded-md bg-gray-50 text-center">
                         </td>
-                        <td class="quantity" data-label="quantity">
+
+                        <!-- Price -->
+                        <td class="px-4 py-3">
                             @if ($price >= 0.00000001)
-                                <input type="number" value="{{ $price }}" readonly>
+                                <input type="number" value="{{ $price }}" readonly
+                                    class="w-24 px-2 py-1 border rounded-md bg-gray-50 text-center">
                             @else
-                                <input type="number" value="0.00" readonly>
+                                <input type="number" value="0.00" readonly
+                                    class="w-24 px-2 py-1 border rounded-md bg-gray-50 text-center">
                             @endif
                         </td>
-                        <td>{{ $statusUpper }}</td>
 
-
-                        <td data-label="icon">
-                            <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
-                                <path
-                                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5H9v-.5a.5.5 0 0 1 .5-.5H10v-.5a.5.5 0 0 1 .5-.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
-                            </svg>
+                        <!-- Status -->
+                        <td class="px-4 py-3">
+                            <span
+                                class="px-2 py-1 text-xs font-semibold rounded-full
+                                {{ $status == 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                                {{ $statusUpper }}
+                            </span>
                         </td>
+
+                        <!-- Action -->
+                        <td class="px-4 py-3 text-center">
+                            <button class="p-2 rounded-lg hover:bg-gray-200 transition">
+                                <svg class="w-4 h-4 text-gray-600 hover:text-black" xmlns="http://www.w3.org/2000/svg"
+                                    fill="currentColor" viewBox="0 0 16 16">
+                                    <path
+                                        d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z" />
+                                </svg>
+                            </button>
+                        </td>
+
                     </tr>
                 @endforeach
             @else
                 <tr>
-                    <td colspan="11" class="text-center">NO PRODUCT YET</td>
+                    <td colspan="7" class="text-center py-6 text-gray-500">
+                        NO PRODUCT YET
+                    </td>
                 </tr>
             @endif
         </tbody>
     </table>
 </div>
 
+
 {{-- MOBILE --}}
-<div class="mobile-offer-list">
-    <div class="offer-card">
-        <div class="offer-select">
-            <svg class="checkbox" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
-                <path d="M7 12l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            <svg class="checkbox" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <rect id="checkbox" x="3" y="3" width="18" height="18" rx="2" stroke="currentColor"
-                    stroke-width="2" fill="black" />
-                <path d="M6 6l12 12M18 6l-12 12" stroke="white" stroke-width="2" stroke-linecap="round" />
-            </svg>
-        </div>
-        <div class="offer-sku">
-            SKU: 4693691121
-        </div>
-        <div class="offer-header">
-            <div class="offer-amount">$612,239</div>
-            <span class="offer-status pending">Awaiting Response</span>
-        </div>
-        <div class="offer-row">
-            <span>Offer Date</span>
-            <span>3/29/2021</span>
-        </div>
+<div class="md:hidden space-y-4 mt-4">
+    @if (!empty($products) && count($products) > 0)
+        @foreach ($products as $product)
+            @php
+                $product_id = $product->product_id;
+                $decryptId = Crypt::decryptString($product_id);
 
-        <div class="offer-row">
-            <span>Pre-Approved</span>
-            <span>Yes</span>
-        </div>
+                $thumnailpath = 'product_list/' . $decryptId . '/' . 'thumbnail';
+                $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
+                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                    ->values()
+                    ->all();
+                $firstThumbnail = $thumbnails[0] ?? null;
 
-        <div class="offer-row">
-            <span>Expiration Date</span>
-            <span>4/2/2021</span>
+                $inventory = Inventory::where('product_id', $product_id)->first();
+
+                $decryptSKU = $inventory ? Crypt::decryptString($inventory->sku) : '';
+                $statusUpper = $inventory ? ucwords($inventory->status) : '';
+                $price = $inventory ? $inventory->price : 0;
+                $quantity = $inventory ? $inventory->quantity : 0;
+            @endphp
+
+            <div class="bg-white rounded-xl shadow p-4 space-y-3">
+
+                <!-- Top Row -->
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="w-4 h-4 text-black border-gray-300 rounded focus:ring-black">
+
+                        @if ($firstThumbnail)
+                            <img class="w-16 h-16 object-cover rounded-lg border"
+                                src="{{ asset('storage/' . $firstThumbnail) }}">
+                        @else
+                            <img class="w-16 h-16 object-cover rounded-lg border"
+                                src="{{ asset('images/default/noimage.png') }}">
+                        @endif
+                    </div>
+
+                    <span
+                        class="px-2 py-1 text-xs font-semibold rounded-full
+                        {{ $statusUpper == 'Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                        {{ $statusUpper }}
+                    </span>
+                </div>
+
+                <!-- SKU -->
+                <div class="text-sm font-semibold text-gray-900">
+                    SKU: {{ $decryptSKU }}
+                </div>
+
+                <!-- Quantity + Price -->
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-gray-500 text-xs">Quantity</div>
+                        <div class="font-medium">{{ $quantity }}</div>
+                    </div>
+
+                    <div>
+                        <div class="text-gray-500 text-xs">Price</div>
+                        <div class="font-medium">
+                            ₱{{ number_format($price, 2) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="pt-2">
+                    <button
+                        class="w-full bg-gray-100 hover:bg-gray-200 text-sm font-medium py-2 rounded-lg transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z" />
+                        </svg>
+                        Edit Product
+                    </button>
+                </div>
+
+            </div>
+        @endforeach
+    @else
+        <div class="text-center text-gray-500 py-10">
+            NO PRODUCT YET
         </div>
-        <button type="button" class="offer-btn">
-            <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
-                <path
-                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5H9v-.5a.5.5 0 0 1 .5-.5H10v-.5a.5.5 0 0 1 .5-.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
-            </svg>
-        </button>
-    </div>
+    @endif
 </div>

@@ -27,8 +27,8 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-
-        return redirect()->intended(route('dashboard.dashboard', absolute: false));
+         return redirect()->intended('/');
+    // return redirect()->intended(route('dashboard.dashboard', absolute: false));
     //    $credentials = $request->validate([
     //         'email' => ['required'],
     //         'password' => ['required'],

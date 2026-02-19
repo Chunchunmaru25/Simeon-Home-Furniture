@@ -161,6 +161,17 @@
         </div>
     </div>
 
+    {{-- HOTSPOT --}}
+    <div class="control-item">
+        <span class="label">Hotspot:</span>
+        <input type="checkbox" id="hotspotCheckbox">
+        <img class="question-mark forNeutralLighting" src="{{ asset('images/svg/questionMarkblack.svg') ?? '' }}"
+            alt="question mark">
+        <div class="info hidden">
+            Enable Hotspot.
+        </div>
+    </div>
+
     {{-- SHADOW CONTROLS --}}
     <div class="control-item">
         <span class="label">Shadow Intensity: <!--<span id="intensity-value">1</span>--></span>

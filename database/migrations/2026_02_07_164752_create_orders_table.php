@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->string('user_id');
+            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->string('firstname');
             $table->string('lastname');
             $table->string('fullPhone');
@@ -23,13 +25,15 @@ return new class extends Migration
             $table->string('barangay');
             $table->string('postal');
             $table->text('address');
-            $table->text('OrderNotes');
+            $table->text('OrderNotes')->nullable();
             $table->string('paymentMethod');
             $table->integer('subtotal');
             $table->integer('additionalCost');
             $table->integer('totalBill');
             $table->string('order_number');
-            $table->enum('status', ['pending', 'approve', 'cancelled', 'rejected'])->default('pending');
+            $table->string('cart_number');
+            $table->enum('status', ['topay', 'toship', 'toreceive', 'torate'])->default('topay');
+            $table->enum('PaymentStatus', ['pending', 'authorized', 'paid', 'failed', 'voided', 'refunded', 'chargeback', 'abandoned', 'settled'])->default('pending');
             $table->timestamps();
         });
     }

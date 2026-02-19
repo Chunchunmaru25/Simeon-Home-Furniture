@@ -13,12 +13,17 @@ return new class extends Migration
     {
         Schema::create('order__details', function (Blueprint $table) {
             $table->id();
+
             $table->string('user_id')->nullable();
             $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
+
             $table->string('product_id');
             $table->foreign('product_id')->references('product_id')->on('products')->onDelete('cascade');
             $table->string('cart_number')->nullable();
+            
             $table->string('order_number');
+            // $table->foreign('order_number')->references('order_number')->on('orders')->onDelete('cascade');
+
             $table->integer('material_index')->nullable();
             $table->string('base_color')->nullable();
             $table->string('texture_path')->nullable();

@@ -17,6 +17,7 @@
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_right_alt" />
     <!-- ✅ BOOTSTRAP ICONS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -37,6 +38,7 @@
     <link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
     {{-- @include('components/loading-overlay') --}}
+
 
     @include('layouts.additional-sessions')
 
@@ -93,7 +95,7 @@
                 </div>
 
                 @yield('header-search')
-
+                @include('layouts\header\notification')
 
                 <div class="header-profile">
                     <div class="profile text-header">

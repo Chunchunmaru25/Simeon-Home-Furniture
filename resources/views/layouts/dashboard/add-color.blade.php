@@ -54,10 +54,10 @@
         <input type="text" id="colorName" name="color_name" placeholder="e.g. Red">
 
         <button class="hex-color-picker" id="hex-color-picker" type="button">COLOR PICKER</button>
-        <button class="upload-image" id="upload-image" type="button">UPLOAD IMAGE</button>
+        {{-- <button class="upload-image" id="upload-image" type="button">UPLOAD IMAGE</button> --}}
 
         {{-- COLOR PICKER --}}
-        <div class="color-picker-show" style="display:none;">
+        <div class="color-picker-show" style="display:block;">
             <div>@include('layouts/hex-color-picker')</div>
             <input type="hidden" id="final_color" name="final_color" value="#ff0000">
         </div>

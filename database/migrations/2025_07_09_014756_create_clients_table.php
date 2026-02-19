@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->string('client_id')->unique();
-            $table->string('client_id_hash')->unique();
-            $table->foreign('client_id_hash')->references('user_id_hash')->on('users')->onDelete('cascade');
+            $table->foreign('client_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->string('phone')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable;
             $table->timestamps();
         });
     }

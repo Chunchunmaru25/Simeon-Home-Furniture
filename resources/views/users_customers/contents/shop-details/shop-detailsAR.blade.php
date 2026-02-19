@@ -155,8 +155,8 @@
                 <div class="col-lg-6 col-md-9">
                     <div class="product__details__pic__item" style="position: relative;">
                         @if ($FirstImageFiles)
-                            <img id="mainImage" class="main-product-img" src="{{ asset('images/assets/inst-bed.jpg') }}"
-                                alt="">
+                            <img id="mainImage" class="main-product-img"
+                                src="{{ asset('storage/' . $FirstImageFiles) }}" alt="">
                         @else
                             <img id="mainImage" class="main-product-img"
                                 src="{{ asset('images/default/noimage.avif') }}" alt="">
@@ -301,7 +301,9 @@
 
 
         <div class="additional-actions">
-            <a href="">♥ ADD TO WISHLIST</a>
+            <form action="{{ route('shop.wishlistAdd', ['product_id' => $product_id]) }}">
+                <button style="color: black" type="submit">♥ ADD TO WISHLIST</button>
+            </form>
             <a href=""><i class="fa fa-share-alt"></i>
                 Share</a>
         </div>

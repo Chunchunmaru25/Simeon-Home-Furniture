@@ -173,4 +173,18 @@ public function addToCart(Request $request)
             return back()->with('error', 'Delete failed. Nothing was removed.');
         }
     }
+
+    public function update(Request $request){
+           $cartData = json_decode($request->cart_data, true);
+
+    foreach ($cartData as $cartNumber => $items) {
+        // Loop through all items in this cart_number
+        foreach ($items as $item) {
+            Cart::where('cart_number', $cartNumber)
+                ->update(['quantity' => $item['quantity']]);
+        }
+    }
+
+    return redirect()->back()->with('success', 'Cart updated successfully!');
+    }
 }
