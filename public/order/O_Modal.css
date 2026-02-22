@@ -1,0 +1,88 @@
+
+    .modern-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f3f3f3;
+    }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 20px;
+        color: #111;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .info-row strong {
+        color: #111;
+        font-weight: 600;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 17px;
+        color: #000;
+    }
+
+    .stepper-wrapper {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .stepper-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 18px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #e9ecef;
+    }
+
+    .step {
+        text-align: center;
+        position: relative;
+        width: 100%;
+        z-index: 1;
+    }
+
+    .step-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #e9ecef;
+        line-height: 38px;
+        margin: auto;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .step.active .step-circle,
+    .step.completed .step-circle {
+        background: #111;
+        color: #fff;
+    }
+
+    .step-label {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6c757d;
+    }
+
+    .step.active .step-label,
+    .step.completed .step-label {
+        color: #111;
+    }
