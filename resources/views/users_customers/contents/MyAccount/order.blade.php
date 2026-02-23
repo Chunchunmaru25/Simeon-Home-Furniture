@@ -180,6 +180,12 @@
                                         </button>
                                     @endif
 
+                                    @if ($statusRaw === 'toreceive')
+                                        <button class="btn-cancel" data-id="{{ $firstOrder->id ?? '' }}">
+                                            Received
+                                        </button>
+                                    @endif
+
                                     @if ($statusRaw === 'toreceive' || $statusRaw === 'torate')
                                         <button class="btn-cancel" data-id="{{ $firstOrder->id ?? '' }}">
                                             Contact Seller
@@ -189,6 +195,9 @@
                                     @if ($statusRaw === 'torate')
                                         <button class="btn-feedback" data-id="{{ $firstOrder->id ?? '' }}">
                                             Write Feedback
+                                        </button>
+                                        <button class="btn-feedback" data-id="{{ $firstOrder->id ?? '' }}">
+                                            Refund
                                         </button>
                                     @endif
 

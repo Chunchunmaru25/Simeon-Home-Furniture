@@ -35,6 +35,7 @@ return new class extends Migration
                 'recently-viewed-items',
                 'theme-choice',
                 'clicked',
+                'click',
                 'view',
                 'share',
                 'review',

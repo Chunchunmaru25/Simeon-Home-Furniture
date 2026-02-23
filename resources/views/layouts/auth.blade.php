@@ -1,3 +1,12 @@
+<!-- Script to open modal -->
+@if (request('openAuthModal') == true)
+    <script>
+        window.addEventListener("load", function() {
+            var modal = document.getElementById('authModal');
+            if (modal) modal.style.display = "flex";
+        });
+    </script>
+@endif
 <!-- Trigger button -->
 <button id="openAuthModal">Open Auth Modal</button>
 

@@ -19,6 +19,11 @@
 
 
 <body>
+    {{-- <a href="html/slf" class="track-behavior"
+        data-product="eyJpdiI6IjRtb2FYa3hYNVJvbi9KcEJ3RW42c2c9PSIsInZhbHVlIjoiV21YZ2JvQ09aTWI1UWR2cXlIWXY3QT09IiwibWFjIjoiMzkwYzEwMWY0NTRhZWNjYTUxM2NlZGVjNjZkZDRiYTBmOGU0NmFlYTkwNTc2ZDM4N2FkMzAzYjAyOWM1ZDhiZiIsInRhZyI6IiJ9"
+        data-action="like">
+        Share Product
+    </a> --}}
     @include('layouts.additional-sessions')
 
     @include('layouts.header')

@@ -57,7 +57,8 @@ $productDetails = Inventory::where('product_id', $product_id)->first();
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="purchase-button cart-button" id="cartBtn1" type="button" modal="modalyarn">
+                <button class="purchase-button cart-button track-behavior" data-action="add-to-cart"
+                    data-product="{{ $product_id }}" id="cartBtn1" type="button" modal="modalyarn">
                     <span class="add-to-cart">
                         <img style="width: 30px" src="{{ asset('images/svg/add-cart-ecommerce-svgrepo-white.svg') }}">
                     </span>

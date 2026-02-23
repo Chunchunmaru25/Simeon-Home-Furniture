@@ -1,6 +1,10 @@
     <link rel="stylesheet" href="{{ asset('css/skeleton.css') }}">
     <script src="{{ asset('js/main.js') }}"></script>
-
+    @php
+        $MAX_RECOMMENDATIONS = PHP_INT_MAX;
+        $collected = [];
+        $allProducts = [];
+    @endphp
     <section class="hero">
         <div class="hero__slider owl-carousel">
             <!-- HERO ITEM 1 -->

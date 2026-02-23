@@ -185,16 +185,19 @@
                             <span class="label">{{ $Discount->discount_value }}% Off</span>
                         @endif
                         <ul class="product__hover">
-                            <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                            <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
+                                    href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
                                         src="{{ asset('images/svg/view.svg') }}" alt=""><span>Details</span></a>
                             </li>
                             @if ($HasModel)
-                                <li><a href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}"><img
+                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
+                                        href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}"><img
                                             src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}"
                                             alt=""><span>AR</span></a>
                                 </li>
                             @else
-                                <li><a href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
+                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
+                                        href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
                                             src="{{ asset('images/svg/no-Ar.svg') }}"
                                             alt=""><span>AR</span></a>
                                 </li>
@@ -203,7 +206,7 @@
                     </div>
                     <div class="product__item__text">
                         <h6>{{ $productDetails->name }}</h6>
-                        <a href="#" class="add-cart">+ Add To Cart</a>
+                        <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="add-cart">View Product</a>
                         <div class="rating">
                             <i class="fa fa-star-o"></i>
                             <i class="fa fa-star-o"></i>
@@ -221,11 +224,11 @@
                         @else
                             <h5>&#8369;{{ number_format($inventoryDetails->price ?? '0.00') }}</h5>
                         @endif
-                        <div class="product__color__select">
+                        {{-- <div class="product__color__select">
                             <label for="pc-4"><input type="radio" id="pc-4"></label>
                             <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
                             <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

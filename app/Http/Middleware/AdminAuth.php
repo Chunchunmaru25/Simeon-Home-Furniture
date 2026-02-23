@@ -20,6 +20,10 @@ class AdminAuth
         if(!$user){
             return redirect()->route('admin.login')->with('error', 'Please login your account');
         }
+        if($user->role !== 'admin'){
+            return redirect()->route('admin.login')->with('error', 'Unauthorized access');
+
+        }
         return $next($request);
     }
 }

@@ -20,6 +20,9 @@ class ClientAuth
         if(!$user){
             return redirect()->intended()->with('openModal', true);
         }
+        if($user->role !== 'Client'){
+            return redirect()->route('error.401');
+        }
         return $next($request);
     }
 }

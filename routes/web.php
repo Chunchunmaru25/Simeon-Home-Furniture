@@ -38,6 +38,7 @@ Route::get('/try', function () {
 })->name('try.page');
 
 Route::get('/', [AuthController::class, 'welcome'])->name('welcome.index');
+Route::get('/signin', [AuthController::class, 'welcomeOpenModal'])->name('welcomeOpenModal');
 
 
 Route::get('/dashboard', function () {
@@ -54,6 +55,7 @@ Route::get('/dashboard', function () {
 
 // ERROR ROUTES
 Route::middleware([])->group(function () {
+        Route::get('/401', [Error::class, 'Error_401'])->name('error.401');
         Route::get('/404', [Error::class, 'Error_404'])->name('error.404');
         Route::get('/403', [Error::class, 'Error_403'])->name('error.403');
         Route::get('/503', [Error::class, 'Error_503'])->name('error.503');
