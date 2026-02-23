@@ -24,20 +24,3 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     });
 });
-
-
-
-
-
-const declineButtons = document.getElementById('declineOrder');
-const declineModal = document.getElementById('declineModal');
-const reasonInput = document.getElementById('reason');
-const approveButtons = document.getElementById('approveOrder');
-const shipButtons = document.getElementById('shipOrder');
-const pickupButtons = document.getElementById('pickupOrder');
-const messageCustomer = document.getElementById('messageCustomer');
-
-function decline() {
-    declineModal.style.display = 'block';
-    console.log("declined clicked");
-}

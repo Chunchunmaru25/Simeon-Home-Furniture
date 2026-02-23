@@ -8,6 +8,8 @@ use App\Models\Cart;
 use App\Models\Carts_Information;
 use App\Models\Order;
 use App\Models\Order_Details;
+use App\Models\OrderDetailsHistory;
+use App\Models\OrdersHistory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Crypt;
@@ -40,6 +42,11 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($id);
         return view('users_admin\components\orders\viewModal', compact('order'));
+    }
+    public function showHistory($id)
+    {
+        $order = OrdersHistory::findOrFail($id);
+        return view('users_admin\contents\Orders\history', compact('order'));
     }
 
     public function OrderModel (){
@@ -195,4 +202,127 @@ class OrderController extends Controller
         }
     }
 
+
+public function declineOrder(Request $request, $id, $orderNumber)
+    {
+        $admin = Auth::user();
+
+        $order = Order::where('id', $id)
+            ->where('order_number', $orderNumber)
+            ->first();
+
+        if (!$order) {
+            return back()->with('error', 'Order not found.');
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $orderData = $order->toArray();
+            unset($orderData['id']); 
+
+            $orderData['updated_by'] = Auth::user()->getRawOriginal('user_id');
+            $orderData['reason'] = $request->input('reason', 'Not specified');
+            $orderData['orderStatus'] = 'declined';
+
+            OrdersHistory::create($orderData);
+
+            $details = Order_Details::where('order_number', $orderNumber)->get();
+
+            foreach ($details as $detail) {
+                $detailData = $detail->toArray();
+                unset($detailData['id']);
+
+                // $detailData['archived_at'] = now();
+                // // Optional: $detailData['declined_by'] = $admin->id;
+
+                OrderDetailsHistory::create($detailData);
+            }
+
+            Order_Details::where('order_number', $orderNumber)->delete();
+            $order->delete();
+
+            MailerService::send(
+                $order->email,
+                'Order Declined',
+                "Hi, {$order->firstname}!",
+                "Your order (#{$orderNumber}) has been declined.",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "View Order Details"
+            );
+
+            DB::commit();
+
+            return back()->with('success', 'Order declined and archived successfully.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Failed to decline & archive order #' . $orderNumber, [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return back()->with('error', 'Failed to decline order. Please try again.');
+        }
+    }
+
+    public function approveOrder(Request $request, $id, $orderNumber){
+        $user = Auth::user();
+        $update = Order::where('id', $id)->update(['status' => 'toprocess']);
+
+        if($update){
+            MailerService::send(
+                $user->email,
+                'Order Approved',
+                "Hi, {$user->firstname}!",
+                "Your Order has been Approved. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+            );
+            return back()->with('success', 'Order approved successfully.');
+        } else {
+            return back()->with('error', 'Failed to approve order.');
+        }   
+    }
+
+    public function shipOrder(Request $request, $id, $orderNumber){
+        $user = Auth::user();
+        $update = Order::where('id', $id)->update(['status' => 'toship']);
+
+        if($update){
+            MailerService::send(
+                $user->email,
+                'Order Shipped',
+                "Hi, {$user->firstname}!",
+                "Your Order has been Shipped. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+                
+            );
+            return back()->with('success', 'Order shipped successfully.');
+        } else {
+            return back()->with('error', 'Failed to ship order.');
+        }
+    }
+
+    public function pickupOrder(Request $request, $id, $orderNumber){
+        $user = Auth::user();
+        $update = Order::where('id', $id)->update(['status' => 'toreceive']);
+
+        if($update){
+            MailerService::send(
+                $user->email,
+                'Order Picked Up',
+                "Hi, {$user->firstname}!",
+                "Your Order has been Picked Up. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+            );
+            return back()->with('success', 'Order picked up successfully.');
+        } else {
+            return back()->with('error', 'Failed to pick up order.');
+        }
+
+    }
 }
