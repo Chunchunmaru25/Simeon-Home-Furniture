@@ -70,7 +70,10 @@ Route::middleware(['ip.restrict'])->group(function () {
 
 
                 Route::get('/admin/orders/{id}', [OrderController::class, 'show']);
+                Route::get('/admin/orders/details/{id}', [OrderController::class, 'show']);
+                Route::get('/admin/orders/update-status/{id}', [OrderController::class, 'updateStatus']);
                 Route::get('/Model/View', [OrderController::class, 'OrderModel'])->name('OrderModel');
+
             });
 
             Route::prefix('customers')->name('customers.')->group(function () {

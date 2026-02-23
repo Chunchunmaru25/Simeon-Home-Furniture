@@ -45,7 +45,7 @@ Route::get('/dashboard', function () {
     $user = Auth::user();
 
     if ($user->role === 'Client') {
-        return redirect()->route('welcome.index')->with('just_logged_in', true);
+        return redirect()->route('welcome.index');
     }
     else{
         return redirect()->route('diffuser.logout');

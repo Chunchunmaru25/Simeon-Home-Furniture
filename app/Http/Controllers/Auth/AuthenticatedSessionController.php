@@ -35,6 +35,14 @@ class AuthenticatedSessionController extends Controller
     $request->session()->regenerate();
 
     $user = Auth::user();
+
+    if($user->role !== 'Client'){
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/')->with('error', 'Unauthorized access. Only clients can log in.');
+
+    }
     $currentUserId = (string) $user->getRawOriginal('user_id');
 
     $guestUserId = $request->cookie('guest_user_id');

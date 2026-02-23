@@ -180,14 +180,12 @@ $orders = Order::all();
                         </ul>
                         <ul class="py-2 text-sm text-gray-700">
                             <li>
-                            <button
-                                type="button"
-                                class="w-full text-center px-4 py-2 hover:bg-gray-100 open-order-details"
-                                data-id="{{ $order->id }}"
-                                data-bs-toggle="modal"
-                                data-bs-target="#orderDetailsModal">
-                                Order Details
-                            </button>
+                                <button id="orderDetailsBtn-{{ $order->id }}" type="button"
+                                    class="w-full text-center px-4 py-2 hover:bg-gray-100 open-order-details"
+                                    data-id="{{ $order->id }}" data-bs-toggle="modal"
+                                    data-bs-target="#orderDetailsModal">
+                                    Order Details
+                                </button>
                             </li>
                         </ul>
                     </div>
@@ -235,10 +233,6 @@ $orders = Order::all();
                         <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 close-modal">
                             Cancel
                         </button>
-
-                        @include('users_admin\components\orders\approvedBtn')
-
-                        @include('users_admin\components\orders\declinedBtn')
                     </div>
                 </div>
             </div>
