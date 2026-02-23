@@ -71,7 +71,7 @@ Route::middleware(['ip.restrict'])->group(function () {
 
                 Route::get('/admin/orders/{id}', [OrderController::class, 'show']);
                 Route::get('/admin/orders/details/{id}', [OrderController::class, 'show']);
-                Route::get('/admin/orders/update-status/{id}', [OrderController::class, 'updateStatus']);
+                Route::get('/admin/orders/details/history/{id}', [OrderController::class, 'showHistory']);
                 Route::get('/Model/View', [OrderController::class, 'OrderModel'])->name('OrderModel');
 
             });
@@ -128,6 +128,12 @@ Route::middleware(['ip.restrict'])->group(function () {
                  Route::post('/SaveproductcolorAddImage/{Request_productId}/{ColorName}',[InsertImageController::class, 'SaveproductcolorAddImage'])->name('SaveproductcolorAddImage');
                 // DISPLAY = TRUE
                 route::post('/displayProduct/{product_id}', [ProductController::class, 'displayProduct'])->name('displayProduct');
+
+
+                route::post('/declineOrder/{id}/{order_number}', [OrderController::class, 'declineOrder'])->name('declineOrder');
+                route::post('/approveOrder/{id}/{order_number}', [OrderController::class, 'approveOrder'])->name('approveOrder');
+                route::post('/shipOrder/{id}/{order_number}', [OrderController::class, 'shipOrder'])->name('shipOrder');
+                route::post('/pickupOrder/{id}/{order_number}', [OrderController::class, 'pickupOrder'])->name('pickupOrder');
             });
             // ============================================== POST METHOD ===================================================== //
 

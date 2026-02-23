@@ -176,40 +176,17 @@
                     Close
                 </button> --}}
                 @if ($order->status === 'topay')
-                    <button onclick="decline()" id="declineOrder"
-                        class="btn bg-red-500 hover:bg-red-800 rounded-pill px-4 change-status">
-                        Decline
-                    </button>
-                    <div id="declineModal" style="display: none">
-                        <div
-                            class="p-4 bg-red-100 rounded-lg z-40000000 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                            <form action="">
-                                <span>Reason for Declining</span>
-                                <input type="text" id="reason" placeholder="Reason for declining"
-                                    class="form-control">
-                            </form>
-                        </div>
-                    </div>
-                    <button id="approveOrder"
-                        class="btn bg-green-400 hover:bg-green-600 rounded-pill px-4 change-status"
-                        data-status="toprocess">
-                        Approve
-                    </button>
+                    @include('users_admin.components.orders.detailsBtn.decline')
+                    @include('users_admin.components.orders.detailsBtn.approve')
                 @elseif ($order->status === 'toprocess')
                     <button id="MessageCustomer"
                         class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"
                         data-id="{{ $order->id }}">
                         Message Customer
                     </button>
-                    <button id="shipOrder" class="btn bg-green-400 hover:bg-green-600 rounded-pill px-4 change-status"
-                        data-status="toship">
-                        Ship
-                    </button>
+                    @include('users_admin.components.orders.detailsBtn.ship')
                 @elseif ($order->status === 'toship')
-                    <button id="pickupOrder" class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"
-                        data-status="toreceive">
-                        Picked Up
-                    </button>
+                    @include('users_admin.components.orders.detailsBtn.pickup')
                 @elseif ($order->status === 'toreceive')
                     <button id="MessageCustomer"
                         class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"

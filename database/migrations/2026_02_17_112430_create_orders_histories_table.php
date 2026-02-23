@@ -34,6 +34,9 @@ return new class extends Migration
             $table->string('cart_number');  
             $table->enum('status', ['topay', 'toship', 'toreceive', 'torate'])->default('topay');
             $table->enum('PaymentStatus', ['pending', 'authorized', 'paid', 'failed', 'voided', 'refunded', 'chargeback', 'abandoned', 'settled'])->default('pending');
+            $table->string('updated_by')->nullable();
+            $table->string('reason')->nullable();
+            $table->string('orderStatus')->nullable();
             $table->timestamps();
         });
     }
