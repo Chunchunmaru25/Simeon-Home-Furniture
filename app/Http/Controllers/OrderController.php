@@ -45,9 +45,30 @@ class OrderController extends Controller
     public function OrderModel (){
         return view ('users_admin\components\ar-model\OrderModel');
     }
-    
 
-    
+    public function details($id)
+    {
+        $order = Order::findOrFail($id);
+
+        return view('users_admin\components\orders\DetailsModal', compact('order'));
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $order = Order::findOrFail($id);
+        $newStatus = $request->input('status');
+
+        if (!in_array($newStatus, ['topay', 'toprocess', 'toship', 'toreceive', 'torate'])) {
+            return response()->json(['error' => 'Invalid status value.'], 400);
+        }
+
+        $order->status = $newStatus;
+        $order->save();
+
+        return response()->json(['success' => true, 'message' => 'Order status updated successfully.']);
+    }
+
+
     public function PlaceOrder(Request $request)
     {
         // Validation for request inputs

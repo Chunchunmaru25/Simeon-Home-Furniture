@@ -1,47 +1,43 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-    document.addEventListener("DOMContentLoaded", function() {
+    let currentOrderId = null;
 
-        let currentOrderId = null;
+    document.addEventListener('click', function (e) {
+        const viewBtn = e.target.closest('.open-order-details');
+        if (!viewBtn) return;
+        currentOrderId = viewBtn.dataset.id;
+        console.log("Identifier ID:", currentOrderId);
 
-        document.querySelectorAll(".open-order-details").forEach(btn => {
-            btn.addEventListener("click", function() {
-                currentOrderId = this.dataset.id;
-                console.log("Identifier ID:", currentOrderId);
+        const modal = document.getElementById('orderDetailsModal');
+        const modalbody = modal.getElementById('OrderDetailsKatawan');
+
+        modalbody.innerHTML = "Loading...";
+
+        fetch(`/orders/admin/orders/details/${currentOrderId}`)
+            .then(response => response.text())
+            .then(html => {
+                modalbody.innerHTML = html;
+                console.log("Fetched details for Order ID:", currentOrderId);
+            })
+            .catch(error => {
+                console.error("Error fetching order details:", error);
             });
-        });
-
-        const steps = document.querySelectorAll(".step");
-        const statusText = document.getElementById("modalStatusText");
-        const alertBox = document.getElementById("statusSuccessAlert");
-
-        document.querySelectorAll(".change-status").forEach(item => {
-            item.addEventListener("click", function() {
-
-                let stepNumber = parseInt(this.dataset.step);
-
-                steps.forEach(step => {
-                    let stepVal = parseInt(step.dataset.step);
-
-                    step.classList.remove("active", "completed");
-
-                    if (stepVal < stepNumber) {
-                        step.classList.add("completed");
-                    }
-                    if (stepVal === stepNumber) {
-                        step.classList.add("active");
-                    }
-                });
-
-                statusText.innerText = this.innerText;
-
-                alertBox.classList.remove("d-none");
-                setTimeout(() => {
-                    alertBox.classList.add("d-none");
-                }, 2000);
-
-                console.log("Updated ID:", currentOrderId);
-                console.log("New Step:", stepNumber);
-            });
-        });
-
     });
+});
+
+
+
+
+
+const declineButtons = document.getElementById('declineOrder');
+const declineModal = document.getElementById('declineModal');
+const reasonInput = document.getElementById('reason');
+const approveButtons = document.getElementById('approveOrder');
+const shipButtons = document.getElementById('shipOrder');
+const pickupButtons = document.getElementById('pickupOrder');
+const messageCustomer = document.getElementById('messageCustomer');
+
+function decline() {
+    declineModal.style.display = 'block';
+    console.log("declined clicked");
+}
