@@ -177,7 +177,6 @@ $cartCount = $groupedCarts->count();
 
                         <img class="img" style="object-fit: cover;" src="{{ asset('images/main/logo.png') }}"
                             alt="">
-
                         <p class="job">It seems you cart doesn't have item yet.</p>
                         <a href="{{ route('shop.index') }}">Shop</a>
                     </div>

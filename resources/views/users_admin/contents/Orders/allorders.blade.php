@@ -178,9 +178,24 @@ $orders = Order::all();
                                 </button>
                             </li>
                         </ul>
+                        <ul class="py-2 text-sm text-gray-700">
+                            <li>
+                            <button
+                                type="button"
+                                class="w-full text-center px-4 py-2 hover:bg-gray-100 open-order-details"
+                                data-id="{{ $order->id }}"
+                                data-bs-toggle="modal"
+                                data-bs-target="#orderDetailsModal">
+                                Order Details
+                            </button>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
+
+            <!--Details Modal-->
+            @include('users_admin\components\orders\DetailsModal')
 
             {{-- VIEW --}}
             <div id="view-modal"
@@ -236,6 +251,6 @@ $orders = Order::all();
     </div>
 
 </div>
-
-
+<link rel="stylesheet" href="{{ asset('order/O_Modal.css') }}">
+<script src="{{ asset('order/O_Modal.js') }}"></script>
 <script src="{{ asset('js/admin/order/allorders.js') }}"></script>
