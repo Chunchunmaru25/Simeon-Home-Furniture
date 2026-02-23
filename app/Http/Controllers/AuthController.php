@@ -36,4 +36,14 @@ class AuthController extends Controller
             'Expires' => '0',
         ]);
     }
+    public function welcomeOpenModal(){
+        Auth::logout();
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+        return redirect()->route('welcome.index', ['openAuthModal' => true])->withHeaders([
+            'Cache-Control' => 'no-cache, no-store, must-revalidate',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
+    }
 }

@@ -1,4 +1,13 @@
 {{-- MODAL POP UP --}}
+@if (request('openAuthModal') == true)
+    <script>
+        window.addEventListener("load", function() {
+            modal.style.display = "flex";
+        });
+    </script>
+@endif
+
+
 @if (session('openModal'))
     <script>
         window.addEventListener("load", function() {

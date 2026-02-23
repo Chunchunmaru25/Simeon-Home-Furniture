@@ -9,6 +9,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
+use Illuminate\Support\Facades\Cookie;
+use App\Models\UserEvent;
+use App\Models\Cart;
+use App\Models\Wishlist;
+
 class AuthenticatedSessionController extends Controller
 {
     /**
@@ -23,31 +28,37 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
+{
+    // 1️⃣ Authenticate
+    $request->authenticate();
 
-        $request->session()->regenerate();
-         return redirect()->intended('/');
-    // return redirect()->intended(route('dashboard.dashboard', absolute: false));
-    //    $credentials = $request->validate([
-    //         'email' => ['required'],
-    //         'password' => ['required'],
-    //     ]);
+    $request->session()->regenerate();
 
-    //     $hashedEmail = hash('sha256', strtolower($credentials['email']));
+    $user = Auth::user();
+    $currentUserId = (string) $user->getRawOriginal('user_id');
 
-    //     if (Auth::attempt([
-    //         'email' => $hashedEmail,
-    //         'password' => $credentials['password'],
-    //     ])) {
-    //         $request->session()->regenerate();
-    //         return redirect()->intended(route('dashboard.dashboard', absolute: false));
-    //     }
+    $guestUserId = $request->cookie('guest_user_id');
 
-    //     return back()->withErrors([
-    //         'email' => 'The provided credentials do not match our recordsssss.',
-    //     ]);
+    if ($guestUserId) {
+        UserEvent::where('guest_user_id', $guestUserId)
+            ->update(['user_id' => $currentUserId, 'guest_user_id' => null]);
+
+        Cart::where('user_id', $guestUserId)
+            ->update(['user_id' => $currentUserId]);
+
+        Wishlist::where('user_id', $guestUserId)
+            ->update(['user_id' => $currentUserId]);
+
+        UserEvent::where('guest_user_id', $guestUserId)->delete();
+        Cart::where('user_id', $guestUserId)->delete();
+        Wishlist::where('user_id', $guestUserId)->delete();
+
+        // // 8️⃣ Forget the guest cookie
+        // Cookie::queue(Cookie::forget('guest_user_id'));
     }
+
+    return redirect()->intended('/');
+}
 
     /**
      * Destroy an authenticated session.

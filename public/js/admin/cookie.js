@@ -27,6 +27,8 @@ const EVENT_CATEGORY = {
     clicked: 'analytics',
     click: 'analytics',
     view: 'analytics',
+    order: 'analytics',
+    purchase: 'analytics',
     share: 'analytics',
     review: 'analytics',
     'time-spent-on-page': 'analytics',
@@ -34,29 +36,6 @@ const EVENT_CATEGORY = {
     'abandoned-cart': 'analytics',
     'session-duration': 'analytics',
     'number-of-sessions': 'analytics',
-    login: 'essential',
-    session: 'essential'
-};
-
-const WEIGHT_CATEGORY = {
-    filter: '0.5',
-    'add-to-favorite': '0.5',
-    'add-to-wishlist': '0.5',
-    'add-to-cart': '1',
-    starred: '0.5',
-    like: '1',
-    dislike: '1',
-    search: '1',
-    'recently-viewed-items': '0.5',
-    'theme-choice': '0.5',
-    clicked: '0.5',
-    click: '0.5',  // Added to match
-    view: '0.5',
-    share: '1',
-    review: '0.5',
-    'abandoned-cart': '0.5',
-    'session-duration': '0.5',
-    'number-of-sessions': '0.5',
     login: 'essential',
     session: 'essential'
 };
@@ -160,26 +139,12 @@ function saveUserEvents(data) {
 }
 
 // ================= ADD EVENT =================
-function resolveWeight(action, passedWeight) {
-    if (action === 'scroll-depth' || action === 'time-spent-on-page') {
-        return passedWeight;
-    }
-
-    const categoryWeight = WEIGHT_CATEGORY[action];
-    if (categoryWeight !== undefined) {
-        const numericWeight = Number(categoryWeight);
-        return Number.isFinite(numericWeight) ? numericWeight : 0;
-    }
-
-    return passedWeight ?? 1;
-}
-
 async function addUserEvent(productId, action, weight = 1, timestamp = null) {
     if (!productId) return;
     if (!isCategoryAllowed(action)) return;
 
     const ts = timestamp || getLocalDatetime();
-    const finalWeight = resolveWeight(action, weight);
+    const finalWeight = weight;
 
     const event = {
         product_id: productId,

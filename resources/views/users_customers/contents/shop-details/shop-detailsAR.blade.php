@@ -57,7 +57,7 @@
     }
     $materials = App\Models\Category\Pivot\Pivot_Material::where('product_id', $product_id)->pluck('materials_code');
     foreach ($materials as $material) {
-        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $room)->pluck('name');
+        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $material)->pluck('name');
     }
     // ===================TYPE, ROOM, MATERIAL=================== //
 
@@ -106,7 +106,7 @@
             <div class="row">
                 <div class="col-lg-3 col-md-3">
                     <ul class="nav nav-tabs" role="tablist">
-                        @if ($AllimageFiles)
+                        {{-- @if ($AllimageFiles)
                             @foreach ($AllimageFiles as $AllimageFile)
                                 <li class="nav-item">
                                     <a class="nav-linked active" href="#"
@@ -124,7 +124,7 @@
                                         alt="Product Thumbnail">
                                 </a>
                             </li>
-                        @endif
+                        @endif --}}
                         @if ($HasModel)
                             <li class="nav-item">
                                 <a class="nav-linked View-Model" id="ViewModel" href="#">
@@ -154,17 +154,17 @@
 
                 <div class="col-lg-6 col-md-9">
                     <div class="product__details__pic__item" style="position: relative;">
-                        @if ($FirstImageFiles)
+                        {{-- @if ($FirstImageFiles)
                             <img id="mainImage" class="main-product-img"
                                 src="{{ asset('storage/' . $FirstImageFiles) }}" alt="">
                         @else
                             <img id="mainImage" class="main-product-img"
                                 src="{{ asset('images/default/noimage.avif') }}" alt="">
-                        @endif
-                        <div id="modelView" style="display: none;">
+                        @endif --}}
+                        <div id="modelView" style="display: block;">
                             @include('users_customers.contents.model-view')
                         </div>
-                        <div class="OpenImage">
+                        <div class="OpenImage" style="display: none;">
                             <img src="{{ asset('images/svg/zoom-in-1-svgrepo-com.svg') }}" alt="Zoom Icon">
                         </div>
                     </div>
@@ -212,17 +212,23 @@
                     @endphp
 
                     @if (!empty($ImageValue))
-                        <a href="{{ route('shop.details', ['product_id' => $product_id, 'colorName' => $colorName]) }}"
-                            target="_blank"
-                            style="background-image: url('data:image/jpeg;base64,{{ base64_encode($ImageValue) }}'); background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                        <div class="color-swatch"
+                            style="width: 30px; height: 30px; border: 1px solid #ccc; border-radius: 50%;
+               background-image: url('data:image/jpeg;base64,{{ base64_encode($ImageValue) }}');
+               background-size: cover; background-repeat: no-repeat; background-position: center;">
+                        </div>
                     @elseif (!empty($HexValue))
-                        <a href="{{ route('shop.details', ['product_id' => $product_id, 'colorName' => $colorName]) }}"
-                            target="_blank"
-                            style=" background: {{ $HexValue }}; background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                        <div class="color-swatch"
+                            style="width: 30px; height: 30px; border: 1px solid #ccc; border-radius: 50%;
+               background: {{ $HexValue }};
+               background-size: cover; background-repeat: no-repeat; background-position: center;">
+                        </div>
                     @else
-                        <a href="{{ route('shop.details', ['product_id' => $product_id, 'colorName' => $colorName]) }}"
-                            target="_blank"
-                            style=" background: url('{{ asset('images/default/noimage.avif') }}'); background-size: cover; background-repeat: no-repeat; background-position: center;"></a>
+                        <div class="color-swatch"
+                            style="width: 30px; height: 30px; border: 1px solid #ccc; border-radius: 50%;
+               background: url('{{ asset('images/default/noimage.avif') }}');
+               background-size: cover; background-repeat: no-repeat; background-position: center;">
+                        </div>
                     @endif
                 @endforeach
             </div>
@@ -286,7 +292,8 @@
                         <div id="modal-hidden-inputs" style="display: none;"></div>
                     </div>
                     <div class="modal-footer">
-                        <button class="cart-button" id="submitSummary" type="button" modal="modalyarn">
+                        <button class="cart-button track-behavior" data-product="{{ $product_id }}"
+                            data-action="purchase" id="submitSummary" type="button" modal="modalyarn">
                             <span class="add-to-cart"><img style="width: 30px"
                                     src="{{ asset('images/svg/add-cart-ecommerce-svgrepo-white.svg') }}"
                                     alt=""></span> <span class="added">added
@@ -301,11 +308,223 @@
 
 
         <div class="additional-actions">
+            <style>
+                .btn {
+                    width: 180px;
+                    height: 45px;
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    letter-spacing: 2px;
+                    border-radius: 20px;
+                    background-color: transparent;
+                    cursor: pointer;
+                    transition: 0.3s ease;
+                    filter: drop-shadow(1px 1px 3px rgba(122, 122, 122, 0.4));
+                }
+
+                .socials {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-around;
+                    list-style: none;
+                    bottom: 0;
+                    left: 0;
+                    transition: .3s ease;
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+                .share-btn:hover>.socials {
+                    opacity: 1;
+                    visibility: visible;
+                    bottom: -120%;
+                }
+
+                .socials a,
+                .socials button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: 0.2s ease;
+                }
+
+                .socials a:hover,
+                .socials button:hover {
+                    transform: scale(1.2);
+                }
+
+                .copy {
+                    --button-bg: #ffffff;
+                    --button-hover-bg: #464646;
+                    --button-text-color: #474747;
+                    --button-hover-text-color: #8bb9fe;
+                    --button-border-radius: 10px;
+                    --button-diameter: 36px;
+                    --button-outline-width: 1px;
+                    --button-outline-color: rgb(141, 141, 141);
+                    --tooltip-bg: #f4f3f3;
+                    --toolptip-border-radius: 4px;
+                    --tooltip-font-family: Menlo, Roboto Mono, monospace;
+                    --tooltip-font-size: 12px;
+                    --tootip-text-color: rgb(50, 50, 50);
+                    --tooltip-padding-x: 7px;
+                    --tooltip-padding-y: 7px;
+                    --tooltip-offset: 8px;
+                }
+
+                .copy {
+                    box-sizing: border-box;
+                    width: var(--button-diameter);
+                    height: var(--button-diameter);
+                    color: var(--button-text-color);
+                    border: none;
+                    cursor: pointer;
+                    position: relative;
+                    outline: none;
+                }
+
+                .tooltip {
+                    position: absolute;
+                    opacity: 0;
+                    visibility: 0;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    white-space: nowrap;
+                    font: var(--tooltip-font-size) var(--tooltip-font-family);
+                    color: var(--tootip-text-color);
+                    background: var(--tooltip-bg);
+                    padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+                    border-radius: var(--toolptip-border-radius);
+                    pointer-events: none;
+                    transition: all var(--tooltip-transition-duration) cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                }
+
+                .tooltip::before {
+                    content: attr(data-text-initial);
+                }
+
+                .tooltip::after {
+                    content: "";
+                    position: absolute;
+                    bottom: calc(var(--tooltip-padding-y) / 2 * -1);
+                    width: var(--tooltip-padding-y);
+                    height: var(--tooltip-padding-y);
+                    background: inherit;
+                    left: 50%;
+                    transform: translateX(-50%) rotate(45deg);
+                    z-index: -999;
+                    pointer-events: none;
+                }
+
+                .checkmark {
+                    display: none;
+                }
+
+                /* actions */
+
+                .copy:hover .tooltip,
+                .copy:focus:not(:focus-visible) .tooltip {
+                    opacity: 1;
+                    visibility: visible;
+                    top: calc((100% + var(--tooltip-offset)) * -1);
+                }
+
+                .copy:focus:not(:focus-visible) .tooltip::before {
+                    content: attr(data-text-end);
+                }
+
+                .copy:focus:not(:focus-visible) .clipboard {
+                    display: none;
+                }
+
+                .copy:focus:not(:focus-visible) .checkmark {
+                    display: block;
+                }
+
+                .copy:active {
+                    outline: var(--button-outline-width) solid var(--button-outline-color);
+                }
+            </style>
             <form action="{{ route('shop.wishlistAdd', ['product_id' => $product_id]) }}">
-                <button style="color: black" type="submit">♥ ADD TO WISHLIST</button>
+                <button type="submit" class="btn track-behavior" data-action="add-to-wishlist"
+                    data-product="{{ $product_id }}">
+                    ♥ Add To Wishlist
+                </button>
             </form>
-            <a href=""><i class="fa fa-share-alt"></i>
-                Share</a>
+
+            <!-- Share Button -->
+            <div class="btn share-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="20px"
+                    width="20px">
+                    <path stroke-linecap="round" stroke-width="2" stroke="#000000"
+                        d="M15.2141 7.39294L8.68387 10.6581M8.68387 10.6581C8.19134 9.67492 7.17449 9 6 9C4.34315 9 3 10.3431 3 12C3 13.6569 4.34315 15 6 15C7.17449 15 8.19134 14.3251 8.68387 13.3419M15.2141 16.6071L8.68387 13.3419M21 6C21 7.65685 19.6569 9 18 9C16.3431 9 15 7.65685 15 6C15 4.34315 16.3431 3 18 3C19.6569 3 21 4.34315 21 6ZM21 18C21 19.6569 19.6569 21 18 21C16.3431 21 15 19.6569 15 18C15 16.3431 16.3431 15 18 15C19.6569 15 21 16.3431 21 18Z">
+                    </path>
+                </svg>
+
+                Share
+                <ul class="socials">
+                    <li class="track-behavior" data-action="share" data-product="{{ $product_id }}">
+                        <button onclick="myFunction()">
+                            <!-- From Uiverse.io by Juanes200122 -->
+                            <button class="copy">
+                                <span class="tooltip" data-text-initial="Copy to clipboard"
+                                    data-text-end="Copied!"></span>
+                                <span>
+                                    <svg class="clipboard" xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                        xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20"
+                                        x="0" y="0" viewBox="0 0 6.35 6.35" style="enable-background:new 0 0 512 512"
+                                        xml:space="preserve">
+                                        <g>
+                                            <path
+                                                d="M2.43.265c-.3 0-.548.236-.573.53h-.328a.74.74 0 0 0-.735.734v3.822a.74.74 0 0 0 .735.734H4.82a.74.74 0 0 0 .735-.734V1.529a.74.74 0 0 0-.735-.735h-.328a.58.58 0 0 0-.573-.53zm0 .529h1.49c.032 0 .049.017.049.049v.431c0 .032-.017.049-.049.049H2.43c-.032 0-.05-.017-.05-.049V.843c0-.032.018-.05.05-.05zm-.901.53h.328c.026.292.274.528.573.528h1.49a.58.58 0 0 0 .573-.529h.328a.2.2 0 0 1 .206.206v3.822a.2.2 0 0 1-.206.205H1.53a.2.2 0 0 1-.206-.205V1.529a.2.2 0 0 1 .206-.206z"
+                                                fill="currentColor"></path>
+                                        </g>
+                                    </svg>
+                                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                        xmlns:xlink="http://www.w3.org/1999/xlink" width="18" height="18"
+                                        x="0" y="0" viewBox="0 0 24 24" style="enable-background:new 0 0 512 512"
+                                        xml:space="preserve">
+                                        <g>
+                                            <path
+                                                d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"
+                                                fill="currentColor" data-original="#000000"></path>
+                                        </g>
+                                    </svg>
+                                </span>
+                            </button>
+
+                        </button>
+
+                        <script>
+                            function myFunction() {
+                                const currentUrl = window.location.href;
+
+                                navigator.clipboard.writeText(currentUrl)
+                            }
+                        </script>
+                    </li>
+
+                    <li class="track-behavior" data-action="share" data-product="{{ $product_id }}">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request()->fullUrl() }}"
+                            target="_blank" rel="noopener">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                    </li>
+
+                    <li class="track-behavior" data-action="share" data-product="{{ $product_id }}">
+                        <a href="fb-messenger://share/?link={{ request()->fullUrl() }}" target="_blank">
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
 
         <div class="security-notice">Guaranteed Safe Checkout</div>
@@ -361,160 +580,17 @@
 
 </div>
 <!-- Related Section Begin -->
-<section class="related spad">
+{{-- <section class="related spad">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
                 <h3 class="related-title">Related Product</h3>
             </div>
         </div>
-        <div class="row">
-            <div class="col-lg-3 col-md-6 col-sm-6 col-sm-6">
-                <div class="product__item">
-                    <div class="product__item__pic set-bg" data-setbg="{{ asset('images/assets/banner-bed.jpg') }}">
-                        <span class="label">New</span>
-                        <ul class="product__hover">
-                            <li><a href="#"><img src="img/icon/compare.png" alt="">
-                                    <span>Compare</span></a></li>
-                            <li><a href="#"><img src="{{ asset('images/svg/add-category-svgrepo-com.svg') }}"
-                                        alt="">
-                                    <span>Compare</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="product__item__text">
-                        <h6>Piqué Biker Jacket</h6>
-                        <a href="#" class="add-cart">+ Add To Cart</a>
-                        <div class="rating">
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                        </div>
-                        <h5>$67.24</h5>
-                        <div class="product__color__select">
-                            <label for="pc-1">
-                                <input type="radio" id="pc-1">
-                            </label>
-                            <label class="active black" for="pc-2">
-                                <input type="radio" id="pc-2">
-                            </label>
-                            <label class="grey" for="pc-3">
-                                <input type="radio" id="pc-3">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 col-sm-6">
-                <div class="product__item">
-                    <div class="product__item__pic set-bg" data-setbg="img/product/product-2.jpg">
-                        <ul class="product__hover">
-                            <li><a href="#"><img src="img/icon/heart.png" alt=""></a></li>
-                            <li><a href="#"><img src="img/icon/compare.png" alt="">
-                                    <span>Compare</span></a></li>
-                            <li><a href="#"><img src="img/icon/search.png" alt=""></a></li>
-                        </ul>
-                    </div>
-                    <div class="product__item__text">
-                        <h6>Piqué Biker Jacket</h6>
-                        <a href="#" class="add-cart">+ Add To Cart</a>
-                        <div class="rating">
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                        </div>
-                        <h5>$67.24</h5>
-                        <div class="product__color__select">
-                            <label for="pc-4">
-                                <input type="radio" id="pc-4">
-                            </label>
-                            <label class="active black" for="pc-5">
-                                <input type="radio" id="pc-5">
-                            </label>
-                            <label class="grey" for="pc-6">
-                                <input type="radio" id="pc-6">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 col-sm-6">
-                <div class="product__item sale">
-                    <div class="product__item__pic set-bg" data-setbg="img/product/product-3.jpg">
-                        <span class="label">Sale</span>
-                        <ul class="product__hover">
-                            <li><a href="#"><img src="img/icon/heart.png" alt=""></a></li>
-                            <li><a href="#"><img src="{{ asset('images/svg/add-category-svgrepo-com.svg') }}"
-                                        alt="">
-                                    <span>Compare</span></a></li>
-                            <li><a href="#"><img src="img/icon/search.png" alt=""></a></li>
-                        </ul>
-                    </div>
-                    <div class="product__item__text">
-                        <h6>Multi-pocket Chest Bag</h6>
-                        <a href="#" class="add-cart">+ Add To Cart</a>
-                        <div class="rating">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star-o"></i>
-                        </div>
-                        <h5>$43.48</h5>
-                        <div class="product__color__select">
-                            <label for="pc-7">
-                                <input type="radio" id="pc-7">
-                            </label>
-                            <label class="active black" for="pc-8">
-                                <input type="radio" id="pc-8">
-                            </label>
-                            <label class="grey" for="pc-9">
-                                <input type="radio" id="pc-9">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 col-sm-6">
-                <div class="product__item">
-                    <div class="product__item__pic set-bg" data-setbg="img/product/product-4.jpg">
-                        <ul class="product__hover">
-                            <li><a href="#"><img src="img/icon/heart.png" alt=""></a></li>
-                            <li><a href="#"><img src="img/icon/compare.png" alt="">
-                                    <span>Compare</span></a></li>
-                            <li><a href="#"><img src="img/icon/search.png" alt=""></a></li>
-                        </ul>
-                    </div>
-                    <div class="product__item__text">
-                        <h6>Diagonal Textured Cap</h6>
-                        <a href="#" class="add-cart">+ Add To Cart</a>
-                        <div class="rating">
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                        </div>
-                        <h5>$60.9</h5>
-                        <div class="product__color__select">
-                            <label for="pc-10">
-                                <input type="radio" id="pc-10">
-                            </label>
-                            <label class="active black" for="pc-11">
-                                <input type="radio" id="pc-11">
-                            </label>
-                            <label class="grey" for="pc-12">
-                                <input type="radio" id="pc-12">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="row"> --}}
+@include('users_customers\components\product-details\relatedProducts')
+{{-- </div>
     </div>
-</section>
+</section> --}}
 <!-- Related Section End -->
 <script src="{{ asset('js/user/shop-details.js') }}"></script>

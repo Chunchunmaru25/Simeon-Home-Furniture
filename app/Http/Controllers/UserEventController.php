@@ -16,12 +16,14 @@ class UserEventController extends Controller
 {
     // EventController.php
     protected $actionCategoryMap;
+    protected $weightCategoryMap;
     public function __construct()
     {
         $this->actionCategoryMap = [
             'filter'                 => 'preference',
             'add-to-favorite'        => 'preference',
             'add-to-wishlist'        => 'preference',
+            'add-to-cart'            => 'preference',
             'starred'                => 'preference',
             'like'                   => 'preference',
             'dislike'                => 'preference',
@@ -31,6 +33,8 @@ class UserEventController extends Controller
             'clicked'                => 'analytics',
             'view'                   => 'analytics',
             'share'                  => 'analytics',
+            'order'                  => 'analytics',
+            'purchase'               => 'analytics',
             'review'                 => 'analytics',
             'time-spent-on-page'     => 'analytics',
             'scroll-depth'           => 'analytics',
@@ -40,7 +44,34 @@ class UserEventController extends Controller
             'login'                  => 'essential',
             'session'                => 'essential',
         ];
+
+        $this->weightCategoryMap = [
+            'filter'                 => 1,
+            'add-to-favorite'        => 3,
+            'add-to-wishlist'        => 3,
+            'add-to-cart'            => 3,
+            'starred'                => 3,
+            'like'                   => 3,
+            'dislike'                => -3,
+            'search'                 => 1,
+            'recently-viewed-items'  => 1,
+            'theme-choice'           => 1,
+            'clicked'                => 1,
+            'view'                   => 1,
+            'share'                  => 1,
+            'order'                  => 1,
+            'purchase'               => 1,
+            'review'                 => 1,
+            'time-spent-on-page'     => 1,
+            'scroll-depth'           => 1,
+            'abandoned-cart'         => 1,
+            'session-duration'       => 1,
+            'number-of-sessions'     => 1,
+            'login'                  => 1,
+            'session'                => 1,
+        ];
     }
+
 public function store(Request $request)
 {
     if (!Auth::check()) {
@@ -55,16 +86,18 @@ public function store(Request $request)
     ]);
     try {
         foreach ($request->events as $event) {
-            $category = $this->actionCategoryMap[$event['action']];
+            $category = $this->actionCategoryMap[$event['action']] ?? 'analytics';
+            $multiplier = $this->weightCategoryMap[$event['action']] ?? 1;
+            $weight = ($event['weight'] ?? 1) * $multiplier;
 
             UserEvent::create([
                 'user_id' => $userId, 
                 'product_id' => $event['product_id'],
                 'action' => $event['action'],
-                'weight' => $event['weight'],
+                'weight' => $weight,
                 'category' => $category,
-                'created_at' => $event['timestamp'] ? Carbon::now('Asia/Manila')->format('Y-m-d H:i:s') : now(),
-                'updated_at' => $event['timestamp'] ? Carbon::now('Asia/Manila')->format('Y-m-d H:i:s') : now(),
+                'created_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
+                'updated_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
                 'expires_at' => now()->addHours(24),
             ]);
         }
@@ -80,7 +113,7 @@ public function loggedInUsers(Request $request)
         'events' => 'required|array',
         'events.*.product_id' => 'required|string',
         'events.*.action' => 'required|string',
-        'events.*.weight' => 'required|numeric',
+        'events.*.weight' => 'nullable|numeric',
         'events.*.timestamp' => 'nullable|date',
         'events.*.visit_id' => 'nullable|string',  
     ]);
@@ -89,6 +122,8 @@ public function loggedInUsers(Request $request)
 
     foreach ($request->events as $event) {
         $category = $this->actionCategoryMap[$event['action']] ?? 'analytics';
+        $multiplier = $this->weightCategoryMap[$event['action']] ?? 1;
+        $weight = ($event['weight'] ?? 1) * $multiplier;
 
         $eventTime = isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now();
 
@@ -105,13 +140,13 @@ public function loggedInUsers(Request $request)
         if ($existingEvent && $existingEvent->created_at->gt($eventTime->copy()->subHours(24))) {
             if ($event['action'] === 'scroll-depth') {
                 $existingEvent->update([
-                    'weight'     => max($existingEvent->weight, $event['weight']),
+                    'weight'     => max($existingEvent->weight, $weight),
                     'updated_at' => now(),
                     'expires_at' => Carbon::now('Asia/Manila')->addDay(),
                 ]);
             } else {
                 $existingEvent->update([
-                    'weight'     => $existingEvent->weight + $event['weight'],
+                    'weight'     => $existingEvent->weight + $weight,
                     'updated_at' => now(),
                     'expires_at' => Carbon::now('Asia/Manila')->addDay(),
                 ]);
@@ -122,7 +157,7 @@ public function loggedInUsers(Request $request)
                 'guest_user_id' => null,  
                 'product_id' => $event['product_id'],
                 'action'     => $event['action'],
-                'weight'     => $event['weight'],
+                'weight'     => $weight,
                 'category'   => $category,
                 'visit_id'   => $event['visit_id'] ?? null,  
                 'created_at' => $eventTime,
@@ -141,13 +176,15 @@ public function loggedInUsers(Request $request)
         'guest_user_id' => 'required|string',
         'product_id'    => 'required|string',
         'action'        => 'required|string',
-        'weight'        => 'required|numeric',
+        'weight'        => 'nullable|numeric',
         'timestamp'     => 'nullable|date',
         'visit_id'      => 'nullable|string', 
     ]);
 
     try {
         $category = $this->actionCategoryMap[$request->action] ?? 'analytics';
+        $multiplier = $this->weightCategoryMap[$request->action] ?? 1;
+        $weight = ($request->weight ?? 1) * $multiplier;
 
         $eventTime = $request->timestamp
             ? Carbon::parse($request->timestamp)
@@ -166,13 +203,13 @@ public function loggedInUsers(Request $request)
         if ($existingEvent) {
             if ($request->action === 'scroll-depth') {
                 $existingEvent->update([
-                    'weight'     => max($existingEvent->weight, $request->weight),
+                    'weight'     => max($existingEvent->weight, $weight),
                     'updated_at' => now(),
                     'expires_at' => Carbon::now('Asia/Manila')->addHours(24),
                 ]);
             } else {
                 $existingEvent->update([
-                    'weight'     => $existingEvent->weight + $request->weight,
+                    'weight'     => $existingEvent->weight + $weight,
                     'updated_at' => now(),
                     'expires_at' => Carbon::now('Asia/Manila')->addHours(24),
                 ]);
@@ -183,7 +220,7 @@ public function loggedInUsers(Request $request)
                 'guest_user_id' => $request->guest_user_id,
                 'product_id'    => $request->product_id,
                 'action'        => $request->action,
-                'weight'        => $request->weight,
+                'weight'        => $weight,
                 'category'      => $category,
                 'visit_id'      => $request->visit_id,  // Added
                 'created_at'    => $eventTime,

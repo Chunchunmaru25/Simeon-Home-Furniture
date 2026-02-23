@@ -22,4 +22,8 @@ class Error extends Controller
     {
         return view('layouts.error.navigation.503');
     }
+    public function Error_401()
+    {
+        return view('layouts.error.navigation.401');
+    }
 }

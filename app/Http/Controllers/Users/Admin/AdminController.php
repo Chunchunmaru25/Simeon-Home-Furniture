@@ -71,80 +71,32 @@ class AdminController extends Controller
 
 
     public function dashboard(){
-        // Basic Counts
-        $totalOrders = Order::count();
-        $totalProducts = Product::count();
-        $totalUsers = User::where('role','client')->count();
-        $totalRevenue = Order::sum('totalBill'); // make sure column exists
-
-            // Order Status Data (example structure)
-        $processing = Order::where('status', 'Processing')->count();
-        $inTransit  = Order::where('status', 'In Transit')->count();
-        $delivered  = Order::where('status', 'Delivered')->count();
-        $canceled   = Order::where('status', 'Canceled')->count();
-
-
-        $customers = User::latest()->take(5)->get();
-        $products = Product::latest()->take(5)->get();
-
-
-        return view('users_admin.navigations.dashboard', compact(
-            'totalUsers',
-            'totalProducts',
-            'totalOrders',
-            'totalRevenue',
-            'processing',
-            'inTransit',
-            'delivered',
-            'canceled',
-            'products',
-            'customers'
-        ));
+        return view('users_admin.navigations.dashboard');
     }
 
 }
+// $totalOrders = Order::count();
+// $completed = Order::where('status', 'completed')->count();
+// $pending = Order::where('status', 'pending')->count();
+// $cancelled = Order::where('status', 'cancelled')->count();
+// $refunded = Order::where('status', 'refunded')->count();
 
-/*public function dashboard()
-{
-    // Basic Counts
-    $totalOrders = Order::count();
-    $totalProducts = Product::count();
-    $totalUsers = User::count();
-    $totalRevenue = Order::sum('totalBill');
+// $ordersData = [
+//     'labels' => ["Total", "Completed", "Pending", "Cancelled", "Refunded"],
+//     'values' => [$totalOrders, $completed, $pending, $cancelled, $refunded]
+// ];
+// return view('analytics', [
+//     'charts' => [
+//         'orders' => $ordersData,
+//         'sales' => $salesTimeData,
+//         'product' => $productData,
+//         'value' => $valueData,
+//     ]
+// ]);
 
-    // Order Status Data (example structure)
-    $processing = Order::where('status', 'Processing')->count();
-    $inTransit  = Order::where('status', 'In Transit')->count();
-    $delivered  = Order::where('status', 'Delivered')->count();
-    $canceled   = Order::where('status', 'Canceled')->count();
+// const charts = @json($charts);
 
-    // Product Category Count (adjust if you have category column)
-    $categoryData = Product::selectRaw('category, COUNT(*) as total')
-        ->groupBy('category')
-        ->pluck('total', 'category');
-
-    // Latest Products
-    $products = Product::latest()->take(5)->get();
-
-    // Top Customers (based on revenue)
-    $customers = Order::selectRaw('user_id, COUNT(*) as total_orders, SUM(totalBill) as total_spent')
-        ->groupBy('user_id')
-        ->with('user')
-        ->take(5)
-        ->get();
-
-    return view('users_admin.navigations.dashboard', compact(
-        'totalOrders',
-        'totalProducts',
-        'totalUsers',
-        'totalRevenue',
-        'processing',
-        'inTransit',
-        'delivered',
-        'canceled',
-        'categoryData',
-        'products',
-        'customers'
-    ));
-}
-*/
+// createChart("ordersChart", "doughnut", charts.orders.labels, charts.orders.values);
+// createChart("salesTimeChart", "line", charts.sales.labels, charts.sales.values);
+// createChart("productChart", "bar", charts.product.labels, charts.product.values);
+// createChart("valueChart", "bar", charts.value.labels, charts.value.values);
