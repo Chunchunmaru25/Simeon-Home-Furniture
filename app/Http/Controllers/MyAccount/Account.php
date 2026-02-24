@@ -122,8 +122,6 @@ class Account extends Controller
             'firstname' => 'string|max:255',
             'middlename' => 'nullable|string|max:255',
             'lastname' => 'string|max:255',
-            'fullPhone' => 'required|string|max:255',
-            'gender' => 'required|string|in:male,female',
         ]);
          $userId = Auth::user()->getRawOriginal('user_id');
 
@@ -143,16 +141,6 @@ class Account extends Controller
 
             if (!$updatedUser) {
                 throw new \Exception('Failed to update user.');
-            }
-
-            // Update Client table (no encryption for phone/gender)
-            $updatedClient = Client::where('client_id', $userId)->update([
-                'phone' => $request->fullPhone,
-                'gender' => $request->gender,
-            ]);
-
-            if (!$updatedClient) {
-                throw new \Exception('Failed to update client.');
             }
         });
 

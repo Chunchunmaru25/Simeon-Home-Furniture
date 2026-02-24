@@ -1,10 +1,3 @@
-<?php
-
-use App\Models\DeliveryAddress;
-
-$addresses = DeliveryAddress::all();
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -86,8 +79,12 @@ $addresses = DeliveryAddress::all();
                                     delivery address</a>
                             </button>
                         </div>
-
-                        @foreach ($addresses as $address)
+                        @php
+                            $user = Auth::user();
+                            $user_id = $user->getRawOriginal('user_id');
+                            $addresses = App\Models\DeliveryAddress::where('user_id', $user_id)->get();
+                        @endphp
+                        @forelse ($addresses as $address)
                             <div class="address-card {{ $address->default ? 'active' : '' }}">
 
                                 <div class="address-top">
@@ -134,7 +131,12 @@ $addresses = DeliveryAddress::all();
                                 </div>
 
                             </div>
-                        @endforeach
+                        @empty
+                            <div>
+                                <p>No addresses found. Please add a delivery address to manage your orders effectively.
+                                </p>
+                            </div>
+                        @endforelse
 
                     </div>
                 </div>

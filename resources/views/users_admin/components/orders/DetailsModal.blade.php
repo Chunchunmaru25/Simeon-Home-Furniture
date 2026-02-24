@@ -19,21 +19,38 @@
                     </div>
 
                     <!-- CENTER -->
-                    {{-- <div class="col-md-4 text-center">
+                    <div class="col-md-4 text-center">
                         <div class="dropdown d-inline-block">
                             <button class="btn btn-dark rounded-pill px-4 py-2 shadow-sm" data-bs-toggle="dropdown">
                                 Change Status
                             </button>
 
                             <ul class="dropdown-menu shadow border-0 rounded-3">
-                                <li><a class="dropdown-item change-status" data-status="topay">To Pay</a></li>
-                                <li><a class="dropdown-item change-status" data-status="toprocess">To Process</a></li>
-                                <li><a class="dropdown-item change-status" data-status="toship">To Ship</a></li>
-                                <li><a class="dropdown-item change-status" data-status="toreceive">To Receive</a></li>
-                                <li><a class="dropdown-item change-status" data-status="torate">To Rate</a></li>
+                                @if ($order->status === 'topay')
+                                    <li>@include('users_admin.components.orders.detailsBtn.decline')</li>
+                                    <li>@include('users_admin.components.orders.detailsBtn.approve')</li>
+                                @elseif ($order->status === 'toprocess')
+                                    <li><button id="MessageCustomer" class="dropdown-item change-status"
+                                            data-id="{{ $order->id }}">
+                                            Message Customer
+                                        </button></li>
+                                    <li>@include('users_admin.components.orders.detailsBtn.ship')</li>
+                                @elseif ($order->status === 'toship')
+                                    <li></li>@include('users_admin.components.orders.detailsBtn.pickup')</li>
+                                @elseif ($order->status === 'toreceive')
+                                    <li><button id="MessageCustomer" class="dropdown-item change-status"
+                                            data-id="{{ $order->id }}">
+                                            Message Customer
+                                        </button></li>
+                                @elseif ($order->status === 'torate')
+                                    <li><button id="MessageCustomer" class="dropdown-item change-status"
+                                            data-id="{{ $order->id }}">
+                                            Message Customer
+                                        </button></li>
+                                @endif
                             </ul>
                         </div>
-                    </div> --}}
+                    </div>
 
                     <!-- RIGHT -->
                     <div class="col-md-4 text-md-end mt-3 mt-md-0">
@@ -172,34 +189,10 @@
 
             <!-- FOOTER -->
             <div class="modal-footer border-0 justify-content-end pb-4 px-4">
-                {{-- <button class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                <button class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
                     Close
-                </button> --}}
-                @if ($order->status === 'topay')
-                    @include('users_admin.components.orders.detailsBtn.decline')
-                    @include('users_admin.components.orders.detailsBtn.approve')
-                @elseif ($order->status === 'toprocess')
-                    <button id="MessageCustomer"
-                        class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"
-                        data-id="{{ $order->id }}">
-                        Message Customer
-                    </button>
-                    @include('users_admin.components.orders.detailsBtn.ship')
-                @elseif ($order->status === 'toship')
-                    @include('users_admin.components.orders.detailsBtn.pickup')
-                @elseif ($order->status === 'toreceive')
-                    <button id="MessageCustomer"
-                        class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"
-                        data-id="{{ $order->id }}">
-                        Message Customer
-                    </button>
-                @elseif ($order->status === 'torate')
-                    <button id="MessageCustomer"
-                        class="btn bg-blue-400 hover:bg-blue-600 rounded-pill px-4 change-status"
-                        data-id="{{ $order->id }}">
-                        Message Customer
-                    </button>
-                @endif
+                </button>
+
             </div>
 
         </div>
