@@ -109,56 +109,6 @@
                                             placeholder="Enter email">
                                     </div>
 
-                                    <!-- MOBILE -->
-                                    <div class="form-group">
-                                        <select id="ph-country" style="width: 100%; height: 100%; margin-right: 10px;"
-                                            name="phoneCode" required>
-                                            <option value="">-- Select Country --</option>
-                                        </select>
-                                        <input type="text" id="ph-number" name="phoneNumber"
-                                            placeholder="Phone Number" style="flex: 1;" maxlength="10" disabled
-                                            required>
-                                        <input type="hidden" id="full-phone" name="fullPhone" required>
-                                        <script>
-                                            const countrySelect = document.getElementById('ph-country');
-                                            const phoneInput = document.getElementById('ph-number');
-                                            const fullPhone = document.getElementById('full-phone');
-
-                                            function updateFullPhone() {
-                                                const countryCode = countrySelect.value;
-                                                const phoneNumber = phoneInput.value;
-
-                                                if (countryCode && phoneNumber) {
-                                                    fullPhone.value = countryCode + phoneNumber;
-                                                } else {
-                                                    fullPhone.value = '';
-                                                }
-                                            }
-
-                                            countrySelect.addEventListener('change', () => {
-                                                phoneInput.disabled = !countrySelect.value;
-                                                updateFullPhone();
-                                            });
-
-                                            phoneInput.addEventListener('input', updateFullPhone);
-                                        </script>
-                                        <script src="{{ asset('js/PhoneState.js') }}"></script>
-                                    </div>
-
-                                    <!-- GENDER -->
-                                    <div class="form-group full-width">
-                                        <label>Gender</label>
-                                        <select name="gender">
-                                            <option value="">Select Gender</option>
-                                            <option value="male" {{ $client->gender == 'male' ? 'selected' : '' }}>
-                                                Male
-                                            </option>
-                                            <option value="female" {{ $client->gender == 'female' ? 'selected' : '' }}>
-                                                Female
-                                            </option>
-                                        </select>
-                                    </div>
-
                                 </div>
 
                                 <div class="form-actions">

@@ -90,11 +90,6 @@
                             </div>
 
                             <div class="profile-group">
-                                <label>Email Address</label>
-                                <p>{{ Auth::user()->email }}</p>
-                            </div>
-
-                            <div class="profile-group">
                                 <label>Middlename</label>
                                 <p>{{ Auth::user()->middlename }}</p>
                             </div>
@@ -105,24 +100,8 @@
                             </div>
 
                             <div class="profile-group">
-                                <label>Phone</label>
-                                <p>
-                                    @if ($client && $client->phone)
-                                        <p>{{ $client->phone }}</p>
-                                    @else
-                                        <a href="{{ route('MyAccount.profile.edit') }}">Update Phone</a>
-                                    @endif
-                                </p>
-
-                            </div>
-
-                            <div class="profile-group">
-                                <label>Gender</label>
-                                @if ($client && $client->gender)
-                                    <p>{{ $client->gender }}</p>
-                                @else
-                                    <a href="{{ route('MyAccount.profile.edit') }}">Update Gender</a>
-                                @endif
+                                <label>Email Address</label>
+                                <p>{{ Auth::user()->email }}</p>
                             </div>
                         </div>
 

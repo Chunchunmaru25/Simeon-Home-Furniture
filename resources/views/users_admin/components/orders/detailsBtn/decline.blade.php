@@ -1,9 +1,8 @@
-<button onclick="decline()" id="declineOrder" class="btn bg-red-500 hover:bg-red-800 rounded-pill px-4 change-status">
+<button type="button" id="declineOrder" class="btn dropdown-item change-status">
     Decline
 </button>
 <div id="declineModal" style="display: none">
-    <div
-        class="p-4 bg-red-100 rounded-lg z-40000000 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+    <div class="p-4 bg-red-100 rounded-lg z-40000000 fixed">
         <form action="{{ route('a.declineOrder', ['id' => $order->id, 'order_number' => $order->order_number]) }}"
             method="post">
             @csrf
@@ -13,3 +12,11 @@
         </form>
     </div>
 </div>
+<script>
+    const declineBtn = document.getElementById('declineOrder');
+    const declineModal = document.getElementById('declineModal');
+
+    declineBtn.addEventListener('click', () => {
+        declineModal.style.display = 'block';
+    });
+</script>
