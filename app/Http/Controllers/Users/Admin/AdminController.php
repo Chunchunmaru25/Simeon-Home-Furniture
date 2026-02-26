@@ -70,10 +70,40 @@ class AdminController extends Controller
     }
 
 
-    public function dashboard(){
-        return view('users_admin.navigations.dashboard');
+            
+    public function dashboard(){ /* TEST CHANGE */
+        // Basic Counts
+        $totalOrders = Order::count();
+        $totalProducts = Product::count();
+        $totalUsers = User::where('role','client')->count();
+        $totalRevenue = Order::sum('totalBill'); // make sure column exists
+
+            // Order Status Data (example structure)
+        $processing = Order::where('status', 'Processing')->count();
+        $inTransit  = Order::where('status', 'In Transit')->count();
+        $delivered  = Order::where('status', 'Delivered')->count();
+        $canceled   = Order::where('status', 'Canceled')->count();
+
+
+        $customers = User::latest()->take(5)->get();
+        $products = Product::latest()->take(5)->get();
+
+
+        return view('users_admin.navigations.dashboard', compact(
+            'totalUsers',
+            'totalProducts',
+            'totalOrders',
+            'totalRevenue',
+            'processing',
+            'inTransit',
+            'delivered',
+            'canceled',
+            'products',
+            'customers'
+        ));
     }
 
+    
 }
 // $totalOrders = Order::count();
 // $completed = Order::where('status', 'completed')->count();

@@ -621,6 +621,27 @@ a.has-icon .icon {
     visibility: visible;
 }
 
+/*STATUS BOX */ /* TEST CHANGE */
+#ordersLegend {
+        max-width: 200px;
+        font-weight: 500;
+    }
+    #ordersLegend span {
+        white-space: nowrap;
+    }
+    .status-card-hover {
+    transition: all 0.2s ease;
+    }
+
+    .status-card-hover:hover {
+    transform: translateY(-4px);
+    }
+    @media (max-width: 768px) {
+        canvas {
+            max-height: 200px !important;
+        }
+    }
+
 @media (max-width: 1019px) {
     .header-text h1 {
         font-size: 22px;
