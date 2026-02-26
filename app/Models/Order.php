@@ -30,4 +30,14 @@ class Order extends Model
         'cart_number',
     ];
 
+    public function orderDetails()
+{
+    return $this->hasMany(Order_Details::class, 'order_number', 'order_number');
+}
+
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id');
+}
+
 }

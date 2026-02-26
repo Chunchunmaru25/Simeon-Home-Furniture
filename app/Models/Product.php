@@ -21,9 +21,8 @@ class Product extends Model
         'deleted_at',
     ];
 
-    public function orders()
-{
-    return $this->hasMany(Order::class, 'product_id');
-}
-
+    public function orderDetails()
+    {
+        return $this->hasMany(Order_Details::class, 'product_id', 'product_id');
+    }
 }

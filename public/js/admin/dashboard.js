@@ -104,14 +104,18 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 // END ICON HOVER
 
-// STATUS_BOX DASHBOARD /* TEST CHANGE */
+// STATUS BOX DASHBOARD
 
 document.addEventListener("DOMContentLoaded", function () {
-     /*orderChart Legend */
-        
+
+    /* ===============================
+       LEGEND GENERATOR
+    =============================== */
     function generateLegend(chart, containerId) {
         const legendContainer = document.getElementById(containerId);
-        legendContainer.innerHTML = ''; // clear previous legend
+        if (!legendContainer) return;
+
+        legendContainer.innerHTML = '';
 
         const data = chart.data;
         const dataset = data.datasets[0];
@@ -129,10 +133,10 @@ document.addEventListener("DOMContentLoaded", function () {
             colorBox.style.width = '10px';
             colorBox.style.height = '10px';
             colorBox.style.minWidth = '10px';
-            colorBox.style.display = 'inline-block';
+
             colorBox.style.borderRadius = '3px';
             colorBox.style.flexShrink = '0';
-
+            
             const text = document.createElement('span');
             text.innerText = `${label} → ${value} (${percentage}%)`;
 
@@ -143,129 +147,144 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-     /*Create Chart */
-        function createChart(id, type, labels, dataValues) {
+    /* ===============================
+       CREATE CHART FUNCTION
+    =============================== */
+    function createChart(id, type, labels, dataValues) {
 
-            const ctx = document.getElementById(id).getContext('2d');
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
 
-            const chart = new Chart(ctx, {
-                type: type,
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        data: dataValues,
-                        borderWidth: 2,
-                        tension: 0.4,
-                        fill: type === 'line',
-                        backgroundColor: [
-                            "#3b82f6",
-                            "#10b981",
-                            "#f59e0b",
-                            "#ef4444",
-                            "#8b5cf6"
-                        ]
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    resizeDelay: 0,
-                    animation: false,
+        const ctx = canvas.getContext('2d');
 
-                    plugins: {
-                        legend: {
-                            display: type !== "doughnut", // hide legend for doughnut
-                            position: "bottom",
-                            labels: {
-                                font: {
-                                    size: 11
-                                },
-                                boxWidth: 10,
-                                boxHeight: 10
-                            }
-                        }
-                    },
-
-                    scales: type === "doughnut" ? {} : {
-                        x: {
-                            ticks: {
-                                font: { size: 10 }
-                            },
-                            grid: {
-                                display: true
-                            }
-                        },
-                        y: {
-                            ticks: {
-                                font: { size: 10 }
-                            },
-                            grid: {
-                                display: true
-                            },
-                            beginAtZero: true
-                        }
-                    },
-
-                    onClick: (event, elements) => {
-                        if (elements.length > 0) {
-                            const index = elements[0].index;
-                            const label = chart.data.labels[index];
-                            window.location.href = `/orders?status=${label}`;
+        return new Chart(ctx, {
+            type: type,
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataValues,
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: type === 'line',
+                    backgroundColor: [
+                        "#3b82f6",
+                        "#10b981",
+                        "#f59e0b",
+                        "#ef4444",
+                        "#8b5cf6"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: {
+                    legend: {
+                        display: type !== "doughnut",
+                        position: "bottom",
+                        labels: {
+                            font: { size: 11 },
+                            boxWidth: 10,
+                            boxHeight: 10
                         }
                     }
+                },
+                scales: type === "doughnut" ? {} : {
+                    x: { ticks: { font: { size: 10 } } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 10 } }
+                    }
                 }
-            });
+            }
+        });
+    }
 
-            return chart;
-        }
+    /* ===============================
+       ORDER OVERVIEW CHART
+    =============================== */
 
-        const ordersChart = createChart(
-            "ordersChart",
-            "doughnut",
-            ["Completed", "Processing", "Pending", "Cancelled"],
-            [950, 150, 70, 30]
-        );
-        // Generate legend
+    const orderData = window.dashboardData?.orderStatuses || {};
+
+    const ordersChart = createChart(
+        "ordersChart",
+        "doughnut",
+        ["Completed", "Processing", "Pending", "Cancelled"],
+        [
+            orderData.Completed ?? 0,
+            orderData.Processing ?? 0,
+            orderData.Pending ?? 0,
+            orderData.Cancelled ?? 0
+        ]
+    );
+
+    if (ordersChart) {
         generateLegend(ordersChart, "ordersLegend");
+    }
 
-        const salesData = [1200, 950, 3000, 8500, 7800];
+    /* ===============================
+       SALES BY TIME
+    =============================== */
+    const salesData = window.dashboardData?.sales || {};
 
-        createChart(
-            "salesTimeChart",
-            "bar",
-            ["Today", "Yesterday", "This Week", "This Month", "Last Month"],
-            salesData
-        );
-        
+    const salesArray = [
+        salesData.today ?? 0,
+        salesData.yesterday ?? 0,
+        salesData.this_week ?? 0,
+        salesData.this_month ?? 0,
+        salesData.last_month ?? 0
+    ];
 
-        const insightsCtx = document.getElementById("insightsChart").getContext("2d");
+    createChart(
+        "salesTimeChart",
+        "bar",
+        ["Today", "Yesterday", "This Week", "This Month", "Last Month"],
+        salesArray
+    );
+
+
+    /* ===============================
+    USER INSIGHTS CHART
+    =============================== */
+    const insightsData = window.dashboardData || {};
+
+    const activeData = insightsData.activeData || [];
+    const newData = insightsData.newData || [];
+    const guestData = insightsData.guestData || [];
+
+    const insightsCanvas = document.getElementById("insightsChart");
+
+    if (insightsCanvas) {
+
+        const insightsCtx = insightsCanvas.getContext("2d");
 
         new Chart(insightsCtx, {
             type: "line",
             data: {
-                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
                 datasets: [
                     {
                         label: "Active Users",
-                        data: [120, 150, 180, 170, 210, 250, 354, 223, 154, 345,346, 575, 645],
+                        data: activeData,
                         borderColor: "#3b82f6",
-                        backgroundColor: "transparent",
+                        
                         tension: 0.4,
                         fill: true
                     },
                     {
                         label: "New Users",
-                        data: [80, 110, 140, 130, 160, 190, 123, 146, 135, 254, 345, 541],
+                        data: newData,
                         borderColor: "#10b981",
-                        backgroundColor: "transparent",
+                        
                         tension: 0.4,
                         fill: true
                     },
                     {
                         label: "Guest Users",
-                        data: [200, 230, 260, 240, 300, 350, 544, 245, 213, 541, 356, 356],
+                        data: guestData,
                         borderColor: "#f59e0b",
-                        backgroundColor: "transparent",
+                       
                         tension: 0.4,
                         fill: true
                     }
@@ -292,7 +311,7 @@ document.addEventListener("DOMContentLoaded", function () {
                      x: {
                         ticks: {
                             font: {
-                                size: 10
+                                size: 9
                             }
                         }
                     },
@@ -302,14 +321,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             }
         });
+            }
+        });
+    
+    
+    /* ===============================
+       SALES COMPARISON (SAFE)
+    =============================== */
 
-        const today = salesData[0];
-        const yesterday = salesData[1];
+    const comparisonEl = document.getElementById("salesComparison");
+    if (comparisonEl) {
 
-        const difference = today - yesterday;
-        const percent = ((difference / yesterday) * 100).toFixed(1);
+        const today = salesData[0] || 0;
+        const yesterday = salesData[1] || 0;
 
-        const comparisonEl = document.getElementById("salesComparison");
+        let difference = today - yesterday;
+        let percent = 0;
+
+        if (yesterday > 0) {
+            percent = ((difference / yesterday) * 100).toFixed(1);
+        }
 
         if (difference > 0) {
             comparisonEl.innerHTML =
@@ -321,6 +352,4 @@ document.addEventListener("DOMContentLoaded", function () {
             comparisonEl.innerHTML =
                 `<span class="text-gray-600">No change compared to yesterday</span>`;
         }
-
-
-});
+    };

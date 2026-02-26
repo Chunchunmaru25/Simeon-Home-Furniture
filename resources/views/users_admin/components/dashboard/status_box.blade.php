@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> 
 </head>
 
-<body class="w-full ">{{-- TEST CHANGE --}}
+<body class="w-full ">
 
     {{-- Status Card --}}
-    <div class="row g-3 mb-3">
+    <div class="row g-3 mb-3 mt-0">
             <!-- Total Order -->
         <div class="col-md-6 col-xl-3">
         <div class="card shadow-sm border-0 h-100 status-card-hover"
@@ -22,11 +22,26 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-gray-600">
-                    Total Orders <span class="text-xs text-gray-400">(month)</span>
+                    Total Orders <span class="text-xs text-gray-400">({{ now()->format('F') }})</span>
                 </h2>
                 <h4 class="fw-bold mb-1">{{ $totalOrders }}</h4>
-                <small class="text-success fw-medium text-xs">
-                    +5% from yesterday orders placed
+
+                @php
+                    $isPositive = $difference >= 0;
+                @endphp
+
+                <small class="fw-medium text-xs {{ $isPositive ? 'text-success' : 'text-danger' }}">
+
+                    {{-- Arrow --}}
+                    {!! $isPositive ? '↑' : '↓' !!}
+
+                    {{-- Count Difference --}}
+                    {{ abs($difference) }}
+                    {{ $isPositive ? 'more' : 'less' }} than yesterday
+
+                    {{-- Percentage --}}
+                    ({{ $isPositive ? '+' : '-' }}{{ round(abs($percentageChange), 1) }}%)
+
                 </small>
             </div>
 
@@ -49,17 +64,22 @@
             <div class="card-body d-flex justify-content-between align-items-center py-3">
 
             <div>
-                <h6 class="text-muted fw-semibold mb-1">Total Products</h6>
-                <h4 class="fw-bold mb-1">{{ $totalProducts }}</h4>
-                <small class="text-warning fw-medium text-xs">
-                    +6% from yesterday items sold
+                <h6 class="text-muted fw-semibold mb-1">Items Sold</h6>
+                <h4 class="fw-bold mb-1">{{ $todayItemsSold  }}</h4>
+                <small class="fw-medium text-xs 
+                    {{ $itemDifference >= 0 ? 'text-success' : 'text-danger' }}">
+
+                    {{ $itemDifference >= 0 ? '+' : '' }}{{ $itemDifference }}
+                    from yesterday
+                    ({{ number_format($itemPercentage, 1) }}%)
+
                 </small>
             </div>
 
             <div class="rounded-circle d-flex align-items-center justify-content-center"
                 style="width:45px; height:45px; background:#fef9c3;">
                 <svg width="20" height="20" fill="none" stroke="#ca8a04" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M20 13V7a2 2 0 00-2-2h-3V3H9v2H6a2 2 0 00-2 2v6h16z"/>
+                    <path d="M20 13V7a2 2 0 00-2-2h-3V3H9v2H6a2 2 0 00-2 2v6h16z"/>
                 </svg>
             </div>
 
@@ -76,10 +96,24 @@
 
             <div>
                 <h6 class="text-muted fw-semibold mb-1">New Users</h6>
-                <h4 class="fw-bold mb-1">{{ $totalUsers }}</h4>
-                <small class="text-danger fw-medium text-xs">
-                +10% from yesterday
-                </small>
+                <h4 class="fw-bold mb-1">{{ $todayUsers }}</h4>
+                    <small class="fw-medium text-xs">
+
+                    @if($userDifference > 0)
+                        <span class="text-success">
+                            ▲ Increased by {{ number_format($userPercentage, 1) }}%
+                        </span>
+                    @elseif($userDifference < 0)
+                        <span class="text-danger">
+                            ▼ Decreased by {{ number_format(abs($userPercentage), 1) }}%
+                        </span>
+                    @else
+                        <span class="text-muted">
+                            No change compared to yesterday
+                        </span>
+                    @endif
+
+                    </small>
             </div>
 
             <div class="rounded-circle d-flex align-items-center justify-content-center"
@@ -102,10 +136,16 @@
 
             <div>
                 <h6 class="text-muted fw-semibold mb-1">Daily Sales</h6>
-                <h4 class="fw-bold mb-1">₱ {{ number_format($totalRevenue, 2) }}</h4>
-                <small class="text-primary fw-medium text-xs">
-                    +20% growth from yesterday
-                </small>
+                <h4 class="fw-bold mb-1">₱ {{ number_format($todayRevenue, 2) }}</h4>
+                    @php
+                        $isPositive = $revenueDifference >= 0;
+                    @endphp
+
+                    <small class="fw-medium text-xs {{ $isPositive ? 'text-success' : 'text-danger' }}">
+                        {!! $isPositive ? '↑' : '↓' !!}
+                        {{ abs(round($revenuePercentage, 1)) }}%
+                        {{ $isPositive ? 'growth' : 'decrease' }} from yesterday
+                    </small>
             </div>
 
             <div class="rounded-circle d-flex align-items-center justify-content-center"
@@ -178,8 +218,8 @@
     </div>
     
 
-
-    <div class="row g-2 mt-3">
+    {{-- Table Monitor --}}
+    <div class="row g-2 mt-2">
 
         <!-- LEFT: Furniture Products -->
         <div class="col-lg-6">
@@ -191,14 +231,26 @@
                         <h5 class="fw-semibold mb-0">Top high sell product</h5>
 
                         <div class="d-flex gap-2 align-items-center">
-                            <form method="GET" id="filterForm">
-                                <select name="filter"
-                                    class="text-xs border border-gray-300 rounded-md px-2 py-1
-                                        focus:outline-none focus:ring-1 focus:ring-blue-500"
+                            <form method="GET">
+                                <select name="product_filter"
+                                    class="text-xs border border-gray-300 rounded-md px-2 py-1"
                                     onchange="this.form.submit();">
-                                    <option value="most_sell">Monthly</option>
-                                    <option value="latest">Weekly</option>
-                                    <option value="highest_revenue">Today</option>
+
+                                    <option value="most_sell"
+                                        {{ request('product_filter') == 'most_sell' ? 'selected' : '' }}>
+                                        Monthly
+                                    </option>
+
+                                    <option value="latest"
+                                        {{ request('product_filter') == 'latest' ? 'selected' : '' }}>
+                                        Weekly
+                                    </option>
+
+                                    <option value="highest_revenue"
+                                        {{ request('product_filter') == 'highest_revenue' ? 'selected' : '' }}>
+                                        Today
+                                    </option>
+
                                 </select>
                             </form>
 
@@ -217,35 +269,53 @@
                                     <th>No.</th>
                                     <th>Image</th>
                                     <th>Product</th>
+                                    <th>Price</th>
                                     <th>Units Sold</th>
                                     <th>Revenue</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                @foreach($products as $index => $product)
-                                <tr>
-                                    <td>{{ $index + 1 }}</td>
-                                    <td>
-                                        <img src="{{ asset('storage/' . $product->image) }}"
-                                            class="rounded"
-                                            style="height:50px; object-fit:cover;">
-                                    </td>
-                                    <td class="fw-medium">{{ $product->name }}</td>
-                                    <td>₱{{ number_format($product->price, 2) }}</td>
-                                    <td>
-                                        @if($product->stock > 0)
-                                            <span class="badge bg-success-subtle text-success">
-                                                In Stock ({{ $product->stock }})
-                                            </span>
-                                        @else
-                                            <span class="badge bg-danger-subtle text-danger">
-                                                Out of Stock
-                                            </span>
-                                        @endif
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
+                                <tbody>
+                                    @forelse($productsSold as $index => $product)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+
+                                        <td>
+                                            @if(!empty($product['image']))
+                                                <img src="{{ asset('storage/' . $product['image']) }}"
+                                                    class="rounded"
+                                                    style="height:50px; width:50px; object-fit:cover;">
+                                            @else
+                                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                    style="height:50px; width:50px;">
+                                                    N/A
+                                                </div>
+                                            @endif
+                                        </td>
+
+                                        <td class="fw-medium">
+                                            {{ $product['name'] }}
+                                        </td>
+
+                                        <td>
+                                            ₱{{ number_format($product['price'], 2) }}
+                                        </td>
+
+                                        <td>
+                                            {{ $product['units_sold'] }}
+                                        </td>
+
+                                        <td>
+                                            ₱{{ number_format($product['revenue'], 2) }}
+                                        </td>
+                                    </tr>
+                                    @empty
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">
+                                            No data available
+                                        </td>
+                                    </tr>
+                                    @endforelse
+                                </tbody>
                         </table>
                     </div>
 
@@ -262,14 +332,26 @@
                     <h5 class="fw-semibold mb-4">High-Value Customers</h5>
 
                         <div class="d-flex gap-2 align-items-center">
-                            <form method="GET" id="filterForm">
-                                <select name="filter"
-                                    class="text-xs border border-gray-300 rounded-md px-2 py-1
-                                        focus:outline-none focus:ring-1 focus:ring-blue-500"
+                            <form method="GET">
+                                <select name="customer_filter"
+                                    class="text-xs border border-gray-300 rounded-md px-2 py-1"
                                     onchange="this.form.submit();">
-                                    <option value="most_sell">Monthly</option>
-                                    <option value="latest">Weekly</option>
-                                    <option value="highest_revenue">Today</option>
+
+                                    <option value="most_sell"
+                                        {{ request('customer_filter') == 'most_sell' ? 'selected' : '' }}>
+                                        Monthly
+                                    </option>
+
+                                    <option value="latest"
+                                        {{ request('customer_filter') == 'latest' ? 'selected' : '' }}>
+                                        Weekly
+                                    </option>
+
+                                    <option value="highest_revenue"
+                                        {{ request('customer_filter') == 'highest_revenue' ? 'selected' : '' }}>
+                                        Today
+                                    </option>
+
                                 </select>
                             </form>
 
@@ -291,16 +373,29 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($customers as $customer)
+                                @forelse($topCustomers as $index => $customer)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $index + 1 }}</td>
+
                                     <td class="fw-medium">
-                                        {{ $customer->user->name ?? 'N/A' }}
+                                        {{ $customer['user_name'] }}
                                     </td>
-                                    <td>{{ $customer->total_orders }}</td>
-                                    <td>₱{{ number_format($customer->total_spent, 2) }}</td>
+
+                                    <td>
+                                        {{ $customer['units_order'] }}
+                                    </td>
+
+                                    <td>
+                                        ₱{{ number_format($customer['revenue'], 2) }}
+                                    </td>
                                 </tr>
-                                @endforeach
+                                @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No data available
+                                    </td>
+                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
@@ -313,6 +408,16 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    window.dashboardData = {
+        orderStatuses: @json($orderStatuses),
+        sales: @json($sales),
+        activeData: @json($activeData),
+        newData: @json($newData),
+        guestData: @json($guestData)
+    };
+</script>
 <script src="{{ asset('js/dashboard.js') }}"></script>
 
 </body>
