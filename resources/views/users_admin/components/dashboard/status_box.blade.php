@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> 
 </head>
 
-<body class="w-full ">
+<body class="w-full ">    {{-- test only --}}
 
     {{-- Status Card --}}
     <div class="row g-3 mb-3 mt-0">

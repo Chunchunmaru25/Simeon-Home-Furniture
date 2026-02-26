@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
     {
-    protected $fillable = [
+    protected $fillable = [ //test lang 
         'user_id',
         'firstname',
         'lastname',

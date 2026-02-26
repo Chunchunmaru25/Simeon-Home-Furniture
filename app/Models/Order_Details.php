@@ -7,7 +7,7 @@ use App\Models\t_addproduct;
 
 class Order_Details extends Model
 {
-    protected $fillable = [
+    protected $fillable = [ //test lang 
         'user_id',
         'product_id',
         'cart_number',

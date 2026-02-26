@@ -108,9 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* ===============================
-       LEGEND GENERATOR
-    =============================== */
+    /* LEGEND GENERATOR */
     function generateLegend(chart, containerId) {
         const legendContainer = document.getElementById(containerId);
         if (!legendContainer) return;
@@ -147,9 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* ===============================
-       CREATE CHART FUNCTION
-    =============================== */
+    /* CREATE CHART FUNCTION */
     function createChart(id, type, labels, dataValues) {
 
         const canvas = document.getElementById(id);
@@ -325,9 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     
     
-    /* ===============================
-       SALES COMPARISON (SAFE)
-    =============================== */
+    /* SALES COMPARISON */
 
     const comparisonEl = document.getElementById("salesComparison");
     if (comparisonEl) {

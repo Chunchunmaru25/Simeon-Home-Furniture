@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $primaryKey = 'product_id'; 
+    protected $primaryKey = 'product_id'; //test lang 
     public $incrementing = false;        
     protected $keyType = 'string';       
     public $timestamps = true;          
