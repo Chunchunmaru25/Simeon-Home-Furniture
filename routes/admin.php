@@ -76,6 +76,10 @@ Route::middleware(['ip.restrict'])->group(function () {
 
             });
 
+            Route::prefix('notifications')->name('notifications.')->group(function () {
+                Route::post('/mark-as-read/{notificationId}', [OrderController::class, 'markAsRead'])->name('markAsRead');
+            });
+
             Route::prefix('customers')->name('customers.')->group(function () {
                 Route::get('/list', [J::class, 'customerList'])->name('list');
                 Route::get('/export', [J::class, 'export'])->name('export');

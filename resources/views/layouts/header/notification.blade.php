@@ -166,8 +166,12 @@
         color: inherit;
     }
 
-    .notification-item:hover {
-        background: #f0f0f0;
+    .notification-item.unread {
+        background: #dbdedf;
+    }
+
+    .notification-item.read {
+        background: #fafafa;
     }
 
     .notification-item:last-child {
@@ -210,29 +214,54 @@
         }
     }
 </style>
-
+@php
+    $user = Auth::user();
+    $user_id = $user->getRawOriginal('user_id');
+    $notifications = \App\Models\Notification::where('user_id', $user_id)->orderBy('created_at', 'desc')->get();
+    $notificationCount = $notifications->count();
+    $newNotification = \App\Models\Notification::where('user_id', $user_id)->where('created_at', '>=', now()->subDay());
+    $newNotificationCount = $newNotification->count();
+@endphp
 <div class="bell-notification" id="bell-notification">
     <div class="bell-container">
         <div class="bell-icon"></div>
     </div>
-    <span class="bell-badge">1</span>
+    @if ($notificationCount > 0)
+        <span class="bell-badge">{{ $notificationCount }}</span>
+    @endif
 </div>
 
 <div class="bell-modal" id="bell-modal">
     <div class="modal-content">
         <div class="bell-modal-header">
             <h3 class="bell-modal-title">Notifications</h3>
-            <p class="bell-modal-summary">You have 1 new notification.</p>
+            <p class="bell-modal-summary">You have {{ $newNotificationCount }} new notification.</p>
             <button class="bell-close-btn" id="bell-close-modal">&times;</button>
         </div>
-        <div class="bell-modal-body">
-            <a class="notification-item" href="#">
-                <p class="notification-message">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-                    tempor incididunt ut labore et dolore magna aliqua.</p>
-                <p class="notification-time">2 hours ago</p>
-                {{-- <span class="bell-mark-unread-text">Mark as Unread</span> --}}
-            </a>
-        </div>
+        @forelse($notifications as $notification)
+            @php
+                $status = [
+                    false => 'unread',
+                    true => 'read',
+                ];
+            @endphp
+            <div class="bell-modal-body">
+                <a class="notification-status notification-item {{ $status[$notification->is_read] }}"
+                    data-id="{{ $notification->id }}" href="{{ $notification->link }}">
+                    <p class="notification-message">{{ $notification->message }}</p>
+                    <p class="notification-time">{{ $notification->created_at->diffForHumans() }}</p>
+                    {{-- <span class="bell-mark-unread-text">Mark as Unread</span> --}}
+                </a>
+            </div>
+        @empty
+            <div class="bell-modal-body">
+                <div class="notification-item">
+                    <p class="notification-message text-center">No New Notification</p>
+                    {{-- <p class="notification-time"></p> --}}
+                    {{-- <span class="bell-mark-unread-text">Mark as Unread</span> --}}
+                </div>
+            </div>
+        @endforelse
     </div>
 </div>
 
@@ -261,5 +290,34 @@
         text.addEventListener('click', () => {
             alert('Marked as unread!');
         });
+    });
+
+
+    // UPDATE READ STATUS
+    document.addEventListener('click', function(e) {
+        const item = e.target.closest('.notification-status');
+        if (!item) return;
+
+        const notificationId = item.getAttribute('data-id');
+        try {
+            fetch(`/notifications/mark-as-read/${notificationId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('Notification marked as read');
+                        item.classList.remove('unread');
+                        item.classList.add('read');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        } catch (error) {
+            console.error('Error:', error);
+        }
     });
 </script>

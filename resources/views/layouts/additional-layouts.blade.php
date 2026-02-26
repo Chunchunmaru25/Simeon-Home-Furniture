@@ -4,6 +4,9 @@
 {{-- COOKIE CONSENT --}}
 @include('layouts.reusable.cookie')
 
+{{-- CHATBOT --}}
+@include('layouts\chatbot\chatbot')
+
 <style>
     /* ===== TOP PROGRESS BAR ===== */
     .progress-bar-container {
