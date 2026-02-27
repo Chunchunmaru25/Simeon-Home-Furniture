@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
     {
-    protected $fillable = [
+    protected $fillable = [ //test lang 
         'user_id',
         'firstname',
         'lastname',
@@ -29,5 +29,15 @@ class Order extends Model
         'PaymentStatus',
         'cart_number',
     ];
+
+    public function orderDetails()
+{
+    return $this->hasMany(Order_Details::class, 'order_number', 'order_number');
+}
+
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id');
+}
 
 }

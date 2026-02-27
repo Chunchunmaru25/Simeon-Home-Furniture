@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $primaryKey = 'product_id'; 
+    protected $primaryKey = 'product_id'; //test lang 
     public $incrementing = false;        
     protected $keyType = 'string';       
     public $timestamps = true;          
@@ -21,9 +21,8 @@ class Product extends Model
         'deleted_at',
     ];
 
-    public function orders()
-{
-    return $this->hasMany(Order::class, 'product_id');
-}
-
+    public function orderDetails()
+    {
+        return $this->hasMany(Order_Details::class, 'product_id', 'product_id');
+    }
 }
