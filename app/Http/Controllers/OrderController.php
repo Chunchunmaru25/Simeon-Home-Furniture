@@ -17,6 +17,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use App\Services\MailerService;
+use App\Models\Notification;
+use App\Models\User;
 
 class OrderController extends Controller
 {
@@ -186,12 +188,28 @@ class OrderController extends Controller
                 Cart::where('user_id', $userId)->delete();
             });
 
+            $firstname = $request->input('firstname');
+            $order_number = $orderNumber;
+
+            // send notification to all admins about the new order
+            User::where('role', 'admin')->get()->each(function ($admin) use ($order_number, $firstname) {
+                Notification::create([
+                    'user_id' => $admin->getRawOriginal('user_id'),
+                    'message' => "New order placed by {$firstname}. Order Number: {$order_number}",
+                    'link' => route('orders.allorders', ['order_number' => Crypt::encrypt($order_number)]),
+                    'is_read' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            });
+
+            // send notification to the user about the successful order placement
             MailerService::send(
                 $user->email,
                 'Placed Order',
                 "Hi, {$user->firstname}!",
-                "Your Order Successfully Placed. Your Order Number is {$orderNumber}",
-                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Your Order Successfully Placed. Your Order Number is {$order_number}",
+                route('MyAccount.orders', ['order_number' => Crypt::encrypt($order_number)]),
                 "Check Here",
                 
             );
@@ -324,5 +342,19 @@ public function declineOrder(Request $request, $id, $orderNumber)
             return back()->with('error', 'Failed to pick up order.');
         }
 
+    }
+
+
+    public function markAsRead($notificationId)
+    {
+        $notification = Notification::findOrFail($notificationId);
+        // Optionally, authorize: if ($notification->user_id !== auth()->id()) { abort(403); }
+        if (!$notification) {
+            return response()->json(['error' => 'Notification not found.'], 404);
+        }
+        
+        $notification->update(['is_read' => true]);
+        
+        return response()->json(['success' => true]);
     }
 }

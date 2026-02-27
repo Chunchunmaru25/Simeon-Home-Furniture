@@ -98,7 +98,7 @@ public function store(Request $request)
                 'category' => $category,
                 'created_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
                 'updated_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
-                'expires_at' => now()->addHours(24),
+                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
             ]);
         }
         return;
@@ -142,13 +142,13 @@ public function loggedInUsers(Request $request)
                 $existingEvent->update([
                     'weight'     => max($existingEvent->weight, $weight),
                     'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addDay(),
+                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
                 ]);
             } else {
                 $existingEvent->update([
                     'weight'     => $existingEvent->weight + $weight,
                     'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addDay(),
+                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
                 ]);
             }
         } else {
@@ -162,7 +162,7 @@ public function loggedInUsers(Request $request)
                 'visit_id'   => $event['visit_id'] ?? null,  
                 'created_at' => $eventTime,
                 'updated_at' => now(),
-                'expires_at' => now()->addHours(24),
+                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
             ]);
         }
     }
@@ -205,13 +205,13 @@ public function loggedInUsers(Request $request)
                 $existingEvent->update([
                     'weight'     => max($existingEvent->weight, $weight),
                     'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addHours(24),
+                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
                 ]);
             } else {
                 $existingEvent->update([
                     'weight'     => $existingEvent->weight + $weight,
                     'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addHours(24),
+                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
                 ]);
             }
         } else {
@@ -225,7 +225,7 @@ public function loggedInUsers(Request $request)
                 'visit_id'      => $request->visit_id,  // Added
                 'created_at'    => $eventTime,
                 'updated_at'    => now(),
-                'expires_at'    => Carbon::now('Asia/Manila')->addHours(24),
+                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
             ]);
         }
 
