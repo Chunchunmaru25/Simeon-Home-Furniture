@@ -7,28 +7,39 @@ const inputArea = document.getElementById("chatInputArea");
 const input = document.getElementById("chatInput");
 const sendBtn = document.getElementById("sendBtn");
 
-// FETCH HISTORY
+// FETCH SESSION
 let chatHistory = JSON.parse(sessionStorage.getItem("C_HTR")) || [];
-
+const CI_V = sessionStorage.getItem('CI_V');
 if (chatHistory.length > 0) {
 
     const endChat = chatHistory[chatHistory.length - 1].text;
 
     if (endChat.trim().includes("Hi! I'm Simeon your virtual assistant, what do you like?")) {
+        if (CI_V === "true") {
+            removeHiddenInput();
+            enableInput();
+        }
         chatHistory.forEach(element => {
             addMessage(element.text, element.sender, false);
         });
-        chatBox.classList.remove('hidden');
-        showOptions();
+        showTyping();
+        setTimeout(() => {
+            removeTyping();
+            showOptions();
+        }, 800)
     }
     else {
+        if (CI_V === "true") {
+            removeHiddenInput();
+            enableInput();
+        }
         chatHistory.forEach(element => {
             addMessage(element.text, element.sender, false);
         });
-        chatBox.classList.remove('hidden');
         sendGetStarted("get started");
     }
 } else {
+    addHiddenInput();
     showStartButton();
 }
 
@@ -37,11 +48,11 @@ if (chatHistory.length > 0) {
 // SHOW START BUTTON
 function showStartButton() {
     const wrapper = document.createElement("div");
-    wrapper.className = "flex justify-center";
+    wrapper.className = "flex-center";
 
     const btn = document.createElement("button");
     btn.textContent = '"Get Started"';
-    btn.className = "bg-blue-600 text-white px-6 py-2 rounded-lg absolute bottom-0 mb-3";
+    btn.className = "start-btn";
     btn.addEventListener("click", startChat);
 
     wrapper.appendChild(btn);
@@ -74,7 +85,7 @@ function sendGetStarted(startMessage = null) {
 // SHOW BUTTON OPTIONS
 function showOptions() {
     const container = document.createElement("div");
-    container.className = "bg-gray-200 px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal";
+    container.className = "bot-message-bubble";
 
     const mainOption = [
         { id: "faqs", text: "Frequently Ask Question" },
@@ -84,7 +95,7 @@ function showOptions() {
     mainOption.forEach(option => {
         const btn = document.createElement("button");
         btn.textContent = option.text;
-        btn.className = "bg-blue-500 text-white px-3 py-1.5 rounded w-full my-1 text-left break-words whitespace-normal";
+        btn.className = "option-btn";
         btn.addEventListener("click", () => {
             sendUserMessage(option.id, option.text);
         });
@@ -108,7 +119,7 @@ function sendUserMessage(id = null, text = null) {
 
     addMessage(message, "user");
 
-    input.value = "";
+    input.value = " ";
     botReply(optionId);
 }
 // RESPONSE
@@ -160,7 +171,7 @@ function botReply(userText) {
 
 function showFaqs() {
     const container = document.createElement('div');
-    container.className = "bg-gray-200 px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal";
+    container.className = "bot-message-bubble";
 
     const Faqs = [
         { id: "shippingperiod", text: "How long does delivery take?" },
@@ -184,7 +195,7 @@ function showFaqs() {
     Faqs.forEach(faqs => {
         const btn = document.createElement('button');
         btn.textContent = faqs.text;
-        btn.className = "bg-blue-500 text-white px-3 py-1.5 rounded w-full my-1 text-left break-words whitespace-normal";
+        btn.className = "option-btn";
         btn.addEventListener('click', () => {
             faqsMessage(faqs.id, faqs.text);
         })
@@ -221,7 +232,7 @@ function faqsReply(id) {
 // ========================================================================================================= ACCOUNTS ======================================================================================== //
 function showAccounts() {
     const container = document.createElement('div')
-    container.className = "bg-gray-200 px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal"
+    container.className = "bot-message-bubble"
 
     const accounts = [
         { id: "create", text: "How to Create Account?" },
@@ -233,7 +244,7 @@ function showAccounts() {
     accounts.forEach(accs => {
         const btn = document.createElement('button');
         btn.textContent = accs.text;
-        btn.className = "bg-blue-500 text-white px-3 py-1.5 rounded w-full my-1 text-left break-words whitespace-normal";
+        btn.className = "option-btn";
         btn.addEventListener('click', () => {
             accountMessage(accs.id, accs.text);
         });
@@ -290,15 +301,15 @@ function addMessage(text, sender, shouldSave = true) {
     const row = document.createElement("div");
 
     row.className = sender === "user"
-        ? "flex justify-end"
-        : "flex";
+        ? "user-message-row"
+        : "bot-message-row";
 
     const bubble = document.createElement("div");
 
     bubble.className =
         sender === "user"
-            ? "bg-indigo-600 text-white px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal"
-            : "bg-gray-200 px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal";
+            ? "user-message-bubble"
+            : "bot-message-bubble";
 
     bubble.innerHTML = text;
 
@@ -316,7 +327,7 @@ function addMessage(text, sender, shouldSave = true) {
 // END QUESTION
 function endQuestion() {
     const container = document.createElement("div");
-    container.className = "bg-gray-200 px-4 py-2 rounded-xl max-w-[80%] text-left break-words whitespace-normal";
+    container.className = "bot-message-bubble";
 
     const end = [
         { id: "menu", text: "Menu" },
@@ -325,7 +336,7 @@ function endQuestion() {
     end.forEach(option => {
         const btn = document.createElement("button");
         btn.textContent = option.text;
-        btn.className = "bg-blue-500 text-white px-3 py-1.5 rounded w-full my-1 text-left break-words whitespace-normal";
+        btn.className = "option-btn";
         btn.addEventListener("click", () => {
             sendUserMessage(option.id, option.text);
         });
@@ -344,12 +355,6 @@ closeBtn.addEventListener("click", closeChat);
 
 function openChat() {
     chatBox.classList.remove("hidden");
-
-    if (messages.children.length === 0) {
-        showStartButton();
-    } else {
-        scrollToBottom();
-    }
 }
 function closeChat() {
     chatBox.classList.add("hidden");
@@ -369,7 +374,7 @@ function DeleteSession() {
 }
 
 // BLOCK INPUT DISABLED
-function blockInput() {
+function disableInput() {
     input.setAttribute("disabled", "");
 }
 
@@ -380,19 +385,21 @@ function enableInput() {
 
 function removeHiddenInput() {
     inputArea.classList.remove("hidden");
+    sessionStorage.setItem('CI_V', JSON.stringify(true))
 }
 // INPUT SHOW
 function addHiddenInput() {
     inputArea.classList.add("hidden");
+    sessionStorage.removeItem('CI_V');
 }
 
 function showTyping() {
     const row = document.createElement("div");
     row.id = "typing";
-    row.className = "flex";
+    row.className = "bot-message-row";
 
     row.innerHTML = `
-    <div class="bg-gray-200 px-4 py-3 rounded-xl">
+    <div class="typing-bubble">
         <div class="typing-dots">
             <div class="dot"></div>
             <div class="dot"></div>
@@ -416,12 +423,24 @@ function scrollToBottom() {
 }
 
 // WHEN CHAT INPUT IS OPEN
-sendBtn.addEventListener("click", () => sendUserMessage());
+const chat = document.getElementById('chatInput').value;
+sendBtn.addEventListener("click", () => {
+    const chat = input.value;
+    RealTimeChat(chat, "user");
+});
+
 input.addEventListener("keydown", e => {
     if (e.key === "Enter") {
-        sendUserMessage();
+        const chat = input.value;
+        RealTimeChat(chat, "user");
     }
 });
+
+function RealTimeChat(chat, user) {
+    console.log(chat);
+    addMessage(chat, user);
+    input.value = "";
+}
 
 // TIMER
 let timer = null;
