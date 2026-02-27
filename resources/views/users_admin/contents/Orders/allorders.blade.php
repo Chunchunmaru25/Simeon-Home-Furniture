@@ -3,6 +3,17 @@ use App\Models\Order;
 use App\Models\Order_Details;
 
 $orders = Order::all();
+$orderCount = $orders->count();
+$requestId = request('order_number');
+$CryptRequestId = null;
+
+if (!empty($requestId)) {
+    try {
+        $CryptRequestId = decrypt($requestId);
+    } catch (\Exception $e) {
+        $CryptRequestId = null; // prevent crash if invalid
+    }
+}
 
 ?>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/boxicons.min.css" rel="stylesheet">
@@ -13,13 +24,13 @@ $orders = Order::all();
     <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
         <h5 class="text-lg font-semibold">
             Order List
-            <span class="text-gray-400 font-normal">(834)</span>
+            <span class="text-gray-400 font-normal">({{ $orderCount }})</span>
         </h5>
 
         <div class="flex flex-wrap items-center justify-end gap-3">
             <!-- Search -->
             <div class="relative">
-                <input type="text" placeholder="Search orders..."
+                <input type="text" placeholder="Search orders..." value="{{ $CryptRequestId ?? '' }}"
                     class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                 <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
             </div>
