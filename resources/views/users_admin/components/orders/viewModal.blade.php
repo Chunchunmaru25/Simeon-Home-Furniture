@@ -1,6 +1,8 @@
 <?php
 $order_details = App\Models\Order_Details::where('order_number', $order->order_number)->get();
 $groupedOrders = $order_details->groupBy('cart_number');
+
+$user = Auth::user() ?? null;
 ?>
 <div class="space-y-6">
     @foreach ($groupedOrders as $cartNumber => $orders)
@@ -16,6 +18,7 @@ $groupedOrders = $order_details->groupBy('cart_number');
                 <p><span class="font-semibold">Length:</span> {{ $order->length }}</p>
                 <p><span class="font-semibold">Height:</span> {{ $order->height }}</p>
                 <p><span class="font-semibold">Base Color:</span> {{ $order->base_color }}</p>
+                <p><span class="font-semibold">Additional Info:</span> {{ $order->additional_information }}</p>
             </div>
         @else
             <!-- Multiple -->
@@ -101,6 +104,7 @@ $groupedOrders = $order_details->groupBy('cart_number');
                         <p><span class="font-semibold">Texture:</span> {{ $order->texture_path }}</p>
                         <p><span class="font-semibold">Metallic:</span> {{ $order->metallic }}</p>
                         <p><span class="font-semibold">Roughness:</span> {{ $order->roughness }}</p>
+                        <p><span class="font-semibold">Roughness:</span> {{ $order->additional_information }}</p>
                     </div>
                 @endforeach
             </div>

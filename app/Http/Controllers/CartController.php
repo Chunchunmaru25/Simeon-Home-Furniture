@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use App\Models\Order;
+use App\Models\OrdersHistory;
+use App\Models\Order_Details;
+use App\Models\OrderDetailsHistory;
+use App\Services\MailerService;
 class CartController extends Controller
 { 
 
@@ -186,5 +191,69 @@ public function addToCart(Request $request)
     }
 
     return redirect()->back()->with('success', 'Cart updated successfully!');
+    }
+
+
+    public function UpdateOrder(Request $request, $id, $orderNumber, $status){
+        $admin = Auth::user();
+
+        $order = Order::where('id', $id)
+            ->where('order_number', $orderNumber)
+            ->first();
+
+        if (!$order) {
+            return back()->with('error', 'Order not found.');
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $orderData = $order->toArray();
+            unset($orderData['id']); 
+
+            $orderData['updated_by'] = Auth::user()->getRawOriginal('user_id');
+            $orderData['reason'] = $request->input('reasonInput', 'Not specified');
+            $orderData['orderStatus'] = $status;
+
+            OrdersHistory::create($orderData);
+
+            $details = Order_Details::where('order_number', $orderNumber)->get();
+
+            foreach ($details as $detail) {
+                $detailData = $detail->toArray();
+                unset($detailData['id']);
+
+                // $detailData['archived_at'] = now();
+                // // Optional: $detailData['declined_by'] = $admin->id;
+
+                OrderDetailsHistory::create($detailData);
+            }
+
+            Order_Details::where('order_number', $orderNumber)->delete();
+            $order->delete();
+
+            MailerService::send(
+                $order->email,
+                'Order Declined',
+                "Hi, {$order->firstname}!",
+                "Your order (#{$orderNumber}) has been declined.",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "View Order Details"
+            );
+
+            DB::commit();
+
+            return back()->with('success', 'Order declined and archived successfully.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Failed to decline & archive order #' . $orderNumber, [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return back()->with('error', 'Failed to decline order. Please try again.');
+        }
     }
 }

@@ -6,10 +6,25 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\DeliveryAddress;
 use App\Models\User;
+use App\Models\feedback;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Carbon\Carbon;
+use App\Models\Order;
+use Illuminate\Support\Facades\Log;
+use App\Models\Cart;
+use App\Models\Carts_Information;
+use App\Models\Order_Details;
+use App\Models\OrderDetailsHistory;
+use App\Models\OrdersHistory;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use App\Services\MailerService;
+use App\Models\Notification;
 
 class Account extends Controller
 {
@@ -75,10 +90,121 @@ class Account extends Controller
         return view('users_customers.contents.MyAccount.Show_Order');
     }
 
+    public function OrderDetails(){
+        return view ('users_customers\components\Modal\order_modal');
+    }
+    
+    public function ViewModel (){
+        return view ('users_customers\components\Modal\view-model');
+    }
+
+    public function rateProduct(){
+        return view('users_customers\components\Feedback\feedback');
+    }
+    
+
 
 
 
     // POST METHODS
+
+    public function Feedback(Request $request){
+
+        $user = Auth::user();
+        $user_id = $user->getRawOriginal('user_id');
+        if (!$request->has('products')) {
+            return redirect()->route('MyAccount.orders')->with('error', 'No feedback submitted.');
+        }
+
+        foreach ($request->products as $encryptedId => $data) {
+
+            $product_id = $data['product_id'];
+
+            $rating = $data['rating'] ?? null;
+            $comment = $data['comment'] ?? null;
+
+            if (!$rating) {
+                continue;
+            }
+
+            $exists = feedback::where('user_id', Auth::id())
+                ->where('product_id', $product_id)
+                ->exists();
+
+            if ($exists) {
+                continue;
+            }
+
+            $feedback = feedback::create([
+                'user_id' => $user_id,
+                'product_id' => $product_id,
+                'rating' => $rating,
+                'comment' => $comment,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ]);
+
+            if($feedback){
+                $order_number = $request->order_number;
+                $order = Order::where('order_number', $order_number)->first();
+
+                 if (!$order) {
+                    return;
+                }
+
+                DB::beginTransaction();
+
+                try {
+                    $orderData = $order->toArray();
+                    unset($orderData['id']); 
+
+                    $orderData['updated_by'] = Auth::user()->getRawOriginal('user_id');
+                    $orderData['reason'] = $request->input('reason', 'Not specified');
+                    $orderData['orderStatus'] = 'complete';
+
+                    OrdersHistory::create($orderData);
+
+                    $details = Order_Details::where('order_number', $order_number)->get();
+
+                    foreach ($details as $detail) {
+                        $detailData = $detail->toArray();
+                        unset($detailData['id']);
+
+                        // $detailData['archived_at'] = now();
+                        // // Optional: $detailData['declined_by'] = $admin->id;
+
+                        OrderDetailsHistory::create($detailData);
+                    }
+
+                    Order_Details::where('order_number', $order_number)->delete();
+                    $order->delete();
+
+                    MailerService::send(
+                        $order->email,
+                        'Thankyou for purchase',
+                        "Hi, {$order->firstname}!",
+                        "Your order (#{$order_number}) has completed.",
+                        route('MyAccount.orders', ['order_number' => $order_number]),
+                        "View Order Details"
+                    );
+
+                    DB::commit();
+
+                            return redirect()->route('MyAccount.orders')->with('success', 'Feedback submitted successfully.');
+
+                } catch (\Exception $e) {
+                    DB::rollBack();
+
+                    Log::error('Failed to decline & archive order #' . $order_number, [
+                        'error' => $e->getMessage(),
+                        'trace' => $e->getTraceAsString()
+                    ]);
+
+                    return redirect()->route('MyAccount.orders')->with('error', 'Failed to feedback. Please try again.');
+                }
+            }
+        }
+    }
 
     public function AddAddress (Request $request){
         $request->validate([

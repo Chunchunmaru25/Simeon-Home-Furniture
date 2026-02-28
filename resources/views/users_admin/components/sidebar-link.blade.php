@@ -122,7 +122,7 @@
                 <span class="text">All Orders</span>
             </a>
         </li>
-        <li class="{{ Route::currentRouteName() === 'orders.ReturnAndRefunds' ? 'active' : '' }}">
+        {{-- <li class="{{ Route::currentRouteName() === 'orders.ReturnAndRefunds' ? 'active' : '' }}">
             <a href="{{ route('orders.ReturnAndRefunds') }}" class="menu-item">
                 <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     fill="currentColor" class="bi bi-arrow-return-left" viewBox="0 0 16 16">
@@ -141,7 +141,7 @@
                 </svg>
                 <span class="text">Order Tracking</span>
             </a>
-        </li>
+        </li> --}}
         <li class="{{ Route::currentRouteName() === 'orders.History' ? 'active' : '' }}">
             <a href="{{ route('orders.History') }}" class="menu-item">
                 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none"

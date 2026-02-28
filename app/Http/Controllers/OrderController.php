@@ -221,7 +221,7 @@ class OrderController extends Controller
     }
 
 
-public function declineOrder(Request $request, $id, $orderNumber)
+    public function declineOrder(Request $request, $id, $orderNumber)
     {
         $admin = Auth::user();
 
@@ -341,7 +341,25 @@ public function declineOrder(Request $request, $id, $orderNumber)
         } else {
             return back()->with('error', 'Failed to pick up order.');
         }
+    }
 
+    public function receivedOrder(Request $request, $id, $orderNumber){
+        $user = Auth::user();
+        $update = Order::where('id', $id)->update(['status' => 'torate']);
+
+        if($update){
+            MailerService::send(
+                $user->email,
+                'Order Received',
+                "Hi, {$user->firstname}!",
+                "Your Order has been Recevied. Your Order Number is {$orderNumber}",
+                route('MyAccount.orders', ['order_number' => $orderNumber]),
+                "Check Here",
+            );
+            return back()->with('success', 'Order picked up successfully.');
+        } else {
+            return back()->with('error', 'Failed to pick up order.');
+        }
     }
 
 

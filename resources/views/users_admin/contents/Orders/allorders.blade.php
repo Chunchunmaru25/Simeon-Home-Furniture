@@ -185,7 +185,7 @@ if (!empty($requestId)) {
                             <li>
                                 <button data-order-id="{{ $order->id ?? '' }}" type="button"
                                     class="w-full text-center px-4 py-2 hover:bg-gray-100 view-link">
-                                    View
+                                    Customized
                                 </button>
                             </li>
                         </ul>
