@@ -61,7 +61,11 @@ Route::middleware([ClientAuth::class])->group(function () {
             Route::delete('/remove/{cart_number}', [CartController::class, 'removeCart'])->name('removeCart');
             Route::post('/update', [CartController::class, 'update'])->name('update'); 
      });
+      Route::prefix('c_Order')->name('c_Order.')->group(function () {
+        Route::post('/client/update/{id}/{order_number}/{status}', [CartController::class, 'UpdateOrder'])->name('UpdateOrder');
+      });
 })->name('cart.cart');
+
 
 // MY ACCOUNT
 Route::middleware([ClientAuth::class, IsActive::class, IsClient::class])->group(function () {
@@ -82,10 +86,19 @@ Route::middleware([ClientAuth::class, IsActive::class, IsClient::class])->group(
         Route::get('/orders/Show_Order', [Account::class, 'Show_Order'])->name('orders.Show_Order');
         Route::get('/change-password', [Account::class, 'changePassword'])->name('password');
         Route::get('/delete-account', [Account::class, 'deleteAccount'])->name('delete');
+
+        Route::get('/rate_product', [Account::class, 'rateProduct'])->name('rateProduct');
+
+
+        Route::get('/order-details', [Account::class, 'OrderDetails'])->name('OrderDetails');
+        Route::get('/view-model', [Account::class, 'ViewModel'])->name('ViewModel');
+
+        Route::post('/submit/feedback', [Account::class, 'Feedback'])->name('Feedback');
     });
     Route::prefix('Update')->name('Update.')->group(function () {
         Route::post('/Add-Address', [Account::class, 'AddAddress'])->name('AddAddress');
         Route::post('/UpdateProfile', [Account::class, 'UpdateProfile'])->name('UpdateProfile');
+        route::post('/receivedOrder/{id}/{order_number}', [OrderController::class, 'receivedOrder'])->name('receivedOrder');
     });
 
 })->name('my-account.my-account');

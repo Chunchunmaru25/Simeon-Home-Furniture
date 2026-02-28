@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-             $table->string('user_id');
+            $table->string('user_id');
             $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->text('message')->nullable();
-            $table->string('link')->nullable();
+            $table->text('link')->nullable();
             $table->boolean('is_read')->default(false);
             $table->timestamps();
         });

@@ -10,7 +10,9 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('app:delete-expired-user-events')->monthly();
+Schedule::command('app:un-feedback-order')->everyFifteenMinutes();
+
+// Schedule::command('app:delete-expired-user-events')->monthly();
 
 // Schedule::call(function () {
 //     $orderReminder = DB::table('orders')
@@ -30,10 +32,4 @@ Schedule::command('app:delete-expired-user-events')->monthly();
 //     }
 // })->hourly();
 
-Schedule::command('queue:work --stop-when-empty')->everyMinute();
-// Schedule::command('backup:run')->dailyAt('02:00');
-// Schedule::command('backup:clean')->dailyAt('03:00');
-// Schedule::command('backup:monitor')->dailyAt('04:00');
-// Schedule::command('backup:notify')->dailyAt('05:00');
-// Schedule::command('backup:list')->dailyAt('06:00');
-// Schedule::command('backup:run --only-db')->weeklyOn(1, '02:00');
+Schedule::command('queue:work --stop-when-empty')->everyFifteenSeconds();

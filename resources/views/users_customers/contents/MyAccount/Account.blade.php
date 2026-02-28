@@ -155,7 +155,11 @@
                                             </td>
 
                                             <td class="text-end">
-                                                <a href="#" class="manage-btn">
+                                                @php
+                                                    $encryptedOrder = Crypt::encryptString($orderNumber); // encrypt to send in URL
+                                                @endphp
+                                                <a href="{{ route('MyAccount.OrderDetails', ['order' => $encryptedOrder]) }}"
+                                                    class="manage-btn">
                                                     Manage
                                                     <i class="fa-solid fa-chevron-right"></i>
                                                 </a>
