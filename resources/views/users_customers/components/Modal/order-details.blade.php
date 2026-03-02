@@ -1,10 +1,6 @@
-<?php
-$order_details = App\Models\Order_Details::where('order_number', $order->order_number)->get();
-$groupedOrders = $order_details->groupBy('cart_number');
-
-$user = Auth::user() ?? null;
-?>
 <style>
+    <style>
+
     /* Reset & base */
     .order-groups-wrapper {
         width: 100%;
@@ -229,6 +225,13 @@ $user = Auth::user() ?? null;
         }
     }
 </style>
+</style>
+<?php
+// $order_details = App\Models\Order_Details::where('order_number', $order->order_number)->get();
+// $groupedOrders = $order_details->groupBy('cart_number');
+
+$user = Auth::user() ?? null;
+?>
 <div class="order-groups-wrapper">
 
     @foreach ($groupedOrders as $cartNumber => $orders)
@@ -276,8 +279,11 @@ $user = Auth::user() ?? null;
                 <div class="card-header">
                     <h3>Cart #{{ $cartNumber }}</h3>
                     @php
-                        $productId = App\Models\Order_Details::where('cart_number', $cartNumber)->first();
                         $first = $orders->first();
+
+                        $productId = $first;
+
+                        $Information = App\Models\Carts_Information::where('cart_number', $cartNumber)->first();
                         $pass = [
                             'width' => $first->width,
                             'length' => $first->length,
@@ -293,7 +299,7 @@ $user = Auth::user() ?? null;
                                 'roughness' => $order->roughness,
                             ];
                         }
-                        $Information = App\Models\Carts_Information::where('cart_number', $order->cart_number)->first();
+                        // $Information = App\Models\Carts_Information::where('cart_number', $order->cart_number)->first();
                     @endphp
                     <a href="{{ route('MyAccount.ViewModel', ['product_id' => $productId->product_id, 'cart_number' => $cartNumber]) . '?' . http_build_query($pass) }}"
                         class="view-model-btn" target="_blank">VIEW MODEL</a>

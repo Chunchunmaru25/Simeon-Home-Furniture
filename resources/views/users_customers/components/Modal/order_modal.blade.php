@@ -60,14 +60,37 @@
 
         <div class="container">
             @php
-                $Reqorder = request('order');
+                $Reqorder = request('orderHistory') ?? request('order');
+
+                if (!$Reqorder) {
+                    echo '<script>
+                        window.history.back();
+                    </script>';
+                    exit();
+                }
+
                 $Decryptorder = Crypt::decryptString($Reqorder);
 
-                $order = App\Models\Order::where('order_number', $Decryptorder)->first();
+                $isHistory = request()->has('orderHistory');
 
-                $order_details = App\Models\Order_Details::where('order_number', $order->order_number)->get();
+                if ($isHistory) {
+                    $order = App\Models\OrdersHistory::where('order_number', $Decryptorder)->first();
+                    $order_details = App\Models\OrderDetailsHistory::where('order_number', $Decryptorder)->get();
+                } else {
+                    $order = App\Models\Order::where('order_number', $Decryptorder)->first();
+                    $order_details = App\Models\Order_Details::where('order_number', $Decryptorder)->get();
+                }
+
+                if (!$order) {
+                    echo '<script>
+                        window.history.back();
+                    </script>';
+                    exit();
+                }
+
                 $groupedOrders = $order_details->groupBy('cart_number');
             @endphp
+
             <div class="row g-4">
 
                 @include('users_customers.contents.MyAccount.Sidebar')
@@ -75,27 +98,31 @@
                 <div class="col-lg-8">
                     <div class="add-address-wrapper">
 
-                        <h2 class="page-title">Add delivery address</h2>
                         <h4>Order #{{ $order->order_number }}</h4>
 
-                        <form action="{{ route('Update.AddAddress') }}" method="POST">
+                        <form method="POST">
                             @csrf
 
                             <div class="form-grid">
-                                @include('users_customers\components\Modal\order-details')
+
+                                {{-- PASS DATA HERE --}}
+                                @include('users_customers.components.Modal.order-details', [
+                                    'groupedOrders' => $groupedOrders,
+                                    'order' => $order,
+                                    'isHistory' => $isHistory,
+                                ])
+
                             </div>
-                            <!-- BUTTONS -->
+
                             <div class="form-actions">
                                 <button type="submit" class="btn-save">Save</button>
-                                <a href="#" class="btn-cancel">Cancel</a>
+                                <a href="{{ url()->previous() }}" class="btn-cancel">Cancel</a>
                             </div>
 
                         </form>
 
                     </div>
                 </div>
-
-
 
             </div>
         </div>

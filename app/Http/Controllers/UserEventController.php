@@ -30,6 +30,7 @@ class UserEventController extends Controller
             'search'                 => 'preference',
             'recently-viewed-items'  => 'preference',
             'theme-choice'           => 'preference',
+            'ar_try_on'              => 'preference',
             'clicked'                => 'analytics',
             'view'                   => 'analytics',
             'share'                  => 'analytics',
@@ -57,11 +58,12 @@ class UserEventController extends Controller
             'recently-viewed-items'  => 1,
             'theme-choice'           => 1,
             'clicked'                => 1,
+            'ar_try_on'              => 1,
             'view'                   => 1,
             'share'                  => 1,
             'order'                  => 1,
-            'purchase'               => 1,
-            'review'                 => 1,
+            'purchase'               => 5,
+            'review'                 => 5,
             'time-spent-on-page'     => 1,
             'scroll-depth'           => 1,
             'abandoned-cart'         => 1,
@@ -83,94 +85,94 @@ public function store(Request $request)
 
     $request->validate([
         'events' => 'required|array',
+        'events.*.product_id' => 'required|string',
+        'events.*.action'     => 'required|string',
+        'events.*.weight'     => 'nullable|numeric',
+        'events.*.timestamp'  => 'nullable|date',
     ]);
+
     try {
         foreach ($request->events as $event) {
-            $category = $this->actionCategoryMap[$event['action']] ?? 'analytics';
+            $category  = $this->actionCategoryMap[$event['action']] ?? 'analytics';
             $multiplier = $this->weightCategoryMap[$event['action']] ?? 1;
-            $weight = ($event['weight'] ?? 1) * $multiplier;
+            $weight    = ($event['weight'] ?? 1) * $multiplier;
+
+            $eventTime = isset($event['timestamp'])
+                ? Carbon::parse($event['timestamp'])
+                : now();
 
             UserEvent::create([
-                'user_id' => $userId, 
+                'user_id'    => $userId,
+                'guest_user_id' => null,
                 'product_id' => $event['product_id'],
-                'action' => $event['action'],
-                'weight' => $weight,
-                'category' => $category,
-                'created_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
-                'updated_at' => isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now(),
+                'action'     => $event['action'],
+                'weight'     => $weight,
+                'category'   => $category,
+                'visit_id'   => $event['visit_id'] ?? null,
+                'created_at' => $eventTime,
+                'updated_at' => $eventTime,           // or now() — your choice
                 'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
             ]);
         }
-        return;
+
+        return response()->json(['status' => 'ok']);
     } catch (\Exception $e) {
-        return; 
+        \Log::error('Batch event store failed: ' . $e->getMessage());
+        return response()->json(['error' => 'Server error'], 500);
     }
 }
 
+/**
+ * Logged-in users - always create new record
+ */
 public function loggedInUsers(Request $request)
 {
     $request->validate([
         'events' => 'required|array',
         'events.*.product_id' => 'required|string',
-        'events.*.action' => 'required|string',
-        'events.*.weight' => 'nullable|numeric',
-        'events.*.timestamp' => 'nullable|date',
-        'events.*.visit_id' => 'nullable|string',  
+        'events.*.action'     => 'required|string',
+        'events.*.weight'     => 'nullable|numeric',
+        'events.*.timestamp'  => 'nullable|date',
+        'events.*.visit_id'   => 'nullable|string',
     ]);
 
     $userId = Auth::user()->getRawOriginal('user_id');
 
-    foreach ($request->events as $event) {
-        $category = $this->actionCategoryMap[$event['action']] ?? 'analytics';
-        $multiplier = $this->weightCategoryMap[$event['action']] ?? 1;
-        $weight = ($event['weight'] ?? 1) * $multiplier;
+    try {
+        foreach ($request->events as $event) {
+            $category   = $this->actionCategoryMap[$event['action']] ?? 'analytics';
+            $multiplier = $this->weightCategoryMap[$event['action']] ?? 1;
+            $weight     = ($event['weight'] ?? 1) * $multiplier;
 
-        $eventTime = isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now();
+            $eventTime = isset($event['timestamp'])
+                ? Carbon::parse($event['timestamp'])
+                : now();
 
-        $query = UserEvent::where('user_id', $userId)
-            ->where('product_id', $event['product_id'])
-            ->where('action', $event['action']);
-
-        if ($event['action'] === 'scroll-depth' && isset($event['visit_id'])) {
-            $query->where('visit_id', $event['visit_id']);
-        }
-
-        $existingEvent = $query->latest('created_at')->first();
-
-        if ($existingEvent && $existingEvent->created_at->gt($eventTime->copy()->subHours(24))) {
-            if ($event['action'] === 'scroll-depth') {
-                $existingEvent->update([
-                    'weight'     => max($existingEvent->weight, $weight),
-                    'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
-                ]);
-            } else {
-                $existingEvent->update([
-                    'weight'     => $existingEvent->weight + $weight,
-                    'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
-                ]);
-            }
-        } else {
             UserEvent::create([
-                'user_id'    => $userId,
-                'guest_user_id' => null,  
-                'product_id' => $event['product_id'],
-                'action'     => $event['action'],
-                'weight'     => $weight,
-                'category'   => $category,
-                'visit_id'   => $event['visit_id'] ?? null,  
-                'created_at' => $eventTime,
-                'updated_at' => now(),
-                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
+                'user_id'       => $userId,
+                'guest_user_id' => null,
+                'product_id'    => $event['product_id'],
+                'action'        => $event['action'],
+                'weight'        => $weight,
+                'category'      => $category,
+                'visit_id'      => $event['visit_id'] ?? null,
+                'created_at'    => $eventTime,
+                'updated_at'    => now(),
+                'expires_at'    => Carbon::now('Asia/Manila')->addYears(1),
             ]);
         }
-    }
 
-    return response()->json(['status' => 'ok']);
+        return response()->json(['status' => 'ok']);
+    } catch (\Exception $e) {
+        \Log::error('Logged-in events failed: ' . $e->getMessage());
+        return response()->json(['error' => 'Server error'], 500);
+    }
 }
 
-    public function storeGuest(Request $request)
+/**
+ * Guest users - always create new record (no update)
+ */
+public function storeGuest(Request $request)
 {
     $request->validate([
         'guest_user_id' => 'required|string',
@@ -178,62 +180,35 @@ public function loggedInUsers(Request $request)
         'action'        => 'required|string',
         'weight'        => 'nullable|numeric',
         'timestamp'     => 'nullable|date',
-        'visit_id'      => 'nullable|string', 
+        'visit_id'      => 'nullable|string',
     ]);
 
     try {
-        $category = $this->actionCategoryMap[$request->action] ?? 'analytics';
+        $category   = $this->actionCategoryMap[$request->action] ?? 'analytics';
         $multiplier = $this->weightCategoryMap[$request->action] ?? 1;
-        $weight = ($request->weight ?? 1) * $multiplier;
+        $weight     = ($request->weight ?? 1) * $multiplier;
 
         $eventTime = $request->timestamp
             ? Carbon::parse($request->timestamp)
             : now();
 
-        $query = UserEvent::where('guest_user_id', $request->guest_user_id)
-            ->where('product_id', $request->product_id)
-            ->where('action', $request->action);
-
-        if ($request->action === 'scroll-depth' && $request->visit_id) {
-            $query->where('visit_id', $request->visit_id);
-        }
-
-        $existingEvent = $query->first();
-
-        if ($existingEvent) {
-            if ($request->action === 'scroll-depth') {
-                $existingEvent->update([
-                    'weight'     => max($existingEvent->weight, $weight),
-                    'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
-                ]);
-            } else {
-                $existingEvent->update([
-                    'weight'     => $existingEvent->weight + $weight,
-                    'updated_at' => now(),
-                    'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
-                ]);
-            }
-        } else {
-            UserEvent::create([
-                'user_id'       => null,
-                'guest_user_id' => $request->guest_user_id,
-                'product_id'    => $request->product_id,
-                'action'        => $request->action,
-                'weight'        => $weight,
-                'category'      => $category,
-                'visit_id'      => $request->visit_id,  // Added
-                'created_at'    => $eventTime,
-                'updated_at'    => now(),
-                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
-            ]);
-        }
+        UserEvent::create([
+            'user_id'       => null,
+            'guest_user_id' => $request->guest_user_id,
+            'product_id'    => $request->product_id,
+            'action'        => $request->action,
+            'weight'        => $weight,
+            'category'      => $category,
+            'visit_id'      => $request->visit_id,
+            'created_at'    => $eventTime,
+            'updated_at'    => now(),
+            'expires_at'    => Carbon::now('Asia/Manila')->addYears(1),
+        ]);
 
         return response()->json(['status' => 'ok'], 200);
-
     } catch (\Exception $e) {
         Log::error('Guest event save failed: ' . $e->getMessage());
-        return response()->json(['status' => 'error'], 500);
+        return response()->json(['status' => 'error', 'message' => 'Failed to save event'], 500);
     }
 }
 

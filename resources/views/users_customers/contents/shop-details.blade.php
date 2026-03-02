@@ -295,7 +295,7 @@
                         <a style="background-color:black; color:white; padding:10px 20px; border-radius:5px; text-decoration:none;"
                             href="{{ route('shop.detailsAR', ['product_id' => $product_id]) }}">CUSTOMIZE PRODUCT</a>
                         <button class="cart-button track-behavior" data-product="{{ $product_id }}"
-                            data-action="purchase" id="submitSummary" type="button" modal="modalyarn">
+                            data-action="add-to-cart" id="submitSummary" type="button" modal="modalyarn">
                             <span class="add-to-cart"><img style="width: 30px"
                                     src="{{ asset('images/svg/add-cart-ecommerce-svgrepo-white.svg') }}"
                                     alt=""></span> <span class="added">added
@@ -477,7 +477,8 @@
 
                 Share
                 <ul class="socials">
-                    <li class="track-behavior" data-action="share" data-product="{{ $product_id }}">
+                    <li id="copyClipboard" class="track-behavior" data-action="share"
+                        data-product="{{ $product_id }}">
                         <button onclick="myFunction()">
                             <!-- From Uiverse.io by Juanes200122 -->
                             <button class="copy">
@@ -510,10 +511,15 @@
                         </button>
 
                         <script>
+                            document.getElementById('copyClipboard').addEventListener('click', myFunction);
+
                             function myFunction() {
+                                console.log('Copying URL to clipboard...');
                                 const currentUrl = window.location.href;
 
                                 navigator.clipboard.writeText(currentUrl)
+                                    .then(() => console.log('Copied!'))
+                                    .catch(err => console.error('Failed to copy: ', err));
                             }
                         </script>
                     </li>

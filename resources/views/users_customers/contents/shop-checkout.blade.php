@@ -266,7 +266,9 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                             </div> --}}
                             <p>Lorem ipsum dolor sit amet, consectetur adip elit, sed do eiusmod tempor incididunt
                                 ut labore et dolore magna aliqua.</p>
-                            <button class="cart-button" id="submitOrder" type="button" modal="modalyarn">
+                            <button class="cart-button track-behavior" data-action="purchase"
+                                data-product="{{ $product_id }}" id="submitOrder" type="button"
+                                modal="modalyarn">
                                 <span class="add-to-cart">PLACE ORDER</span> <span class="added">added
                                 </span>
                                 <i class="fa fa-circle-thin"></i>

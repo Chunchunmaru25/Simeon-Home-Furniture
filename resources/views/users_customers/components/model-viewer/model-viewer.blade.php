@@ -53,7 +53,8 @@ if (File::exists($hotspotsJsonPath)) {
     camera-orbit="-30deg auto auto" max-camera-orbit="auto 100deg 20m" shadow-intensity="1" shadow-softness="1"
     camera-controls touch-action="pan-y" interpolation-decay="200" interaction-prompt="none"
     src="{{ asset($ModelFileUrl) }}" ar-placement="floor" alt="A 3D model">
-    <button slot="ar-button" id="ar-button" style="background-image: url('{{ asset('images/gif/eye.gif') }}');">
+    <button class="track-behavior" data-product="{{ $product_id }}" data-action="ar_try_on" slot="ar-button"
+        id="ar-button" style="background-image: url('{{ asset('images/gif/eye.gif') }}');">
         View in your space
     </button>
 

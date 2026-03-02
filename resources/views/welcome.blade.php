@@ -18,6 +18,11 @@
 
     @include('layouts.css')
 </head>
+{{-- <a href="html/slf" class="track-behavior"
+    data-product="eyJpdiI6IkNCeDRhdU1YQlJlYkdvSC9weXBObFE9PSIsInZhbHVlIjoiU2VITkZpVWxuZjNvSDZrUmtBRGVXUT09IiwibWFjIjoiZTUyYTUzZWYxODE4MTVjNDQ4ZjhjNWE1NmQ0YmIxYTc3MDQyZjU2OGRiYTIyNTEwNDVjYWY0YTFkYzEzOGE2NyIsInRhZyI6IiJ9"
+    data-action="add-to-cart">
+    Share Product
+</a> --}}
 
 <body>
     @include('layouts.additional-sessions')

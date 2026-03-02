@@ -25,6 +25,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Services\MailerService;
 use App\Models\Notification;
+use App\Models\UserEvent;
 
 class Account extends Controller
 {
@@ -115,8 +116,8 @@ class Account extends Controller
         if (!$request->has('products')) {
             return redirect()->route('MyAccount.orders')->with('error', 'No feedback submitted.');
         }
-
         foreach ($request->products as $encryptedId => $data) {
+
 
             $product_id = $data['product_id'];
 
@@ -134,15 +135,27 @@ class Account extends Controller
             if ($exists) {
                 continue;
             }
-
-            $feedback = feedback::create([
+            $event = UserEvent::create([
                 'user_id' => $user_id,
                 'product_id' => $product_id,
-                'rating' => $rating,
-                'comment' => $comment,
+                'action' => 'review',
+                'category' => 'analytics',
+                'weight' => $rating,
+                'expires_at' => Carbon::now('Asia/Manila')->addYears(1),
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
-            ]);
+            ]); 
+
+            if($event){
+                $feedback = feedback::create([
+                    'user_id' => $user_id,
+                    'product_id' => $product_id,
+                    'rating' => $rating,
+                    'comment' => $comment,
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
+                ]);
+            }
 
             if($feedback){
                 $order_number = $request->order_number;

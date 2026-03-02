@@ -97,13 +97,13 @@ class OrderController extends Controller
             'subtotal' => 'required|numeric|min:0',
             'additionalCost' => 'required|numeric|min:0',
             'totalBill' => 'required|numeric|min:0',
-            'cartNumber' => 'required|array', // Array from form
+            'cartNumber' => 'required|array', 
             'cartNumber.*' => 'required|string',
         ]);
 
         $user = Auth::user();
         if (!$user) {
-            return response()->json(['error' => 'User not authenticated'], 401);
+            return redirect()->route('welcome.index')->with('error', "You're not authenticated");
         }
         $userId = $user->getRawOriginal('user_id');
 

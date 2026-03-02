@@ -239,6 +239,161 @@
                             </div>
                         @endforelse
 
+                        {{-- +================================================================================================================================== --}}
+                        @php
+                            $userId = Auth::user()->getRawOriginal('user_id');
+
+                            $orders = \App\Models\OrderDetailsHistory::where('user_id', $userId)
+                                ->get()
+                                ->groupBy('order_number');
+                        @endphp
+
+
+                        @forelse ($orders as $orderNumber => $orderGroup)
+
+                            @php
+                                $firstOrder = $orderGroup->first();
+                                $groupedCarts = $orderGroup->groupBy('cart_number');
+                                $statusModel = App\Models\OrdersHistory::where('order_number', $orderNumber)->first();
+                                $statusRaw = $statusModel->orderStatus ?? 'cancelled';
+
+                                $statusMap = [
+                                    'cancelled' => 'Cancelled',
+                                    'declined' => 'Declined',
+                                ];
+
+                                $status = $statusMap[$statusRaw] ?? 'cancelled';
+                            @endphp
+                            <div class="order-item" data-status="{{ $status }}">
+
+
+                                <!-- HEADER -->
+                                <div class="order-top">
+                                    <span class="store-name">{{ $orderNumber }}</span>
+
+                                    <span
+                                        class="order-status
+                                            @if ($statusRaw === 'cancelled') status-all
+                                            @elseif ($statusRaw === 'cancelled') status-all @endif
+
+                                        ">
+                                        {{ ucfirst(str_replace('_', ' ', $status)) }}
+
+                                    </span>
+                                </div>
+
+
+                                <!-- BODY -->
+                                @foreach ($groupedCarts as $cartNumber => $cartItems)
+                                    @php
+                                        $order = $cartItems->first();
+                                        $product_id = $order->product_id;
+                                        $product = App\Models\Product::where('product_id', $product_id)->first();
+                                        $inventory_table = App\Models\Inventory::where(
+                                            'product_id',
+                                            $product_id,
+                                        )->first();
+                                        $order_table = App\Models\OrdersHistory::where(
+                                            'order_number',
+                                            $orderNumber,
+                                        )->first();
+                                    @endphp
+
+                                    <div class="order-body">
+
+                                        <!-- PRINT CART NUMBER -->
+                                        {{-- <div class="text-sm text-gray-500 mb-2">
+                                            Cart #: {{ $cartNumber }}
+                                        </div> --}}
+
+                                        <img src="{{ $order->image ?? asset('images/sample-chair.jpg') }}"
+                                            class="order-img">
+
+                                        <div class="order-info">
+                                            <h6 class="product-name">
+                                                {{ $product->name ?? 'Sample Product Name' }}
+                                            </h6>
+
+                                            <div class="product-meta">
+                                                {{-- <span>Color: {{ $order->base_color ?? 'N/A' }}</span> --}}
+                                                <span>
+                                                    Size:
+                                                    {{ $order->width }} ×
+                                                    {{ $order->length }} ×
+                                                    {{ $order->height }}
+                                                </span>
+                                            </div>
+
+                                            <div class="product-price">
+                                                ₱{{ number_format($inventory_table->price ?? 0, 2) }}
+                                                <small> qty {{ $order->quantity ?? 1 }}</small>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                @endforeach
+
+                                <!-- ACTIONS -->
+                                <div class="order-actions">
+                                    <style>
+                                        .cancelModal {
+                                            position: fixed;
+                                            top: 50%;
+                                            left: 50%;
+                                            transform: translate(-50%, -50%);
+                                            background: white;
+                                            border: 1px solid #ccc;
+                                            padding: 20px;
+                                            z-index: 1000;
+                                            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                                        }
+
+                                        .cancelModal input {
+                                            display: block;
+                                            width: 100%;
+                                            margin-bottom: 10px;
+                                            padding: 5px;
+                                        }
+
+                                        .cancelModal button {
+                                            margin-right: 10px;
+                                        }
+                                    </style>
+                                    @if ($statusRaw === 'topay' || $statusRaw === 'toprocess')
+                                        <button class="btn-cancel" type="button" id="CancelBtn"
+                                            data-id="{{ $order_table->id }}">Cancel</button>
+
+                                        <form method="post"
+                                            action="{{ route('c_Order.UpdateOrder', [$order_table->id, $order_table->order_number, 'cancelled']) }}">
+                                            @csrf
+                                            <div id="cancelModalInput"></div>
+                                        </form>
+                                    @elseif ($statusRaw === 'toreceive')
+                                        <form method="post"
+                                            action="{{ route('Update.receivedOrder', [$order_table->id, $order_table->order_number]) }}">
+                                            @csrf
+                                            <button type="submit" class="btn-feedback">Received</button>
+                                        </form>
+                                    @elseif ($statusRaw === 'torate')
+                                        <a
+                                            href="{{ route('MyAccount.rateProduct', ['order_number' => Crypt::encryptString($orderNumber)]) }}">Write
+                                            a feedback</a>
+                                        <button class="btn-feedback" data-id="{{ $firstOrder->id ?? '' }}">Request
+                                            Refund</button>
+                                    @endif
+                                    <a href="{{ route('MyAccount.OrderDetails', ['orderHistory' => Crypt::encryptString($orderNumber)]) }}"
+                                        class="btn-details" data-order="{{ $orderNumber }}">Order Details</a>
+                                    <button class="btn-cancel" data-id="{{ $firstOrder->id ?? '' }}">Contact
+                                        Seller</button>
+                                </div>
+
+                            </div>
+
+                        @empty
+                            <div class="empty-orders">
+                                <p>No history found.</p>
+                            </div>
+                        @endforelse
 
                     </div>
                 </div>
