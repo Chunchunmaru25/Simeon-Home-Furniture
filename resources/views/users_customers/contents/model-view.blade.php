@@ -568,46 +568,192 @@
 
     const textureLibrary = {
         frame: [{
-                thumb: "{{ asset('images/assets/banner-bed.jpg') }}",
-                texture: "{{ asset('images/assets/banner-bed.jpg') }}",
+                thumb: "{{ asset('images/texture/oak.png') }}",
+                texture: "{{ asset('images/texture/oak.png') }}",
                 title: "oak"
             },
             {
-                thumb: "{{ asset('images/assets/popular-bed.jpg') }}",
-                texture: "{{ asset('images/assets/popular-bed.jpg') }}",
+                thumb: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                texture: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                title: "mahogany_lumber"
+            },
+            {
+                thumb: "{{ asset('images/texture/walnut.png') }}",
+                texture: "{{ asset('images/texture/walnut.png') }}",
+                title: "walnut"
+            },
+            {
+                thumb: "{{ asset('images/texture/steel.png') }}",
+                texture: "{{ asset('images/texture/steel.png') }}",
+                title: "steel"
+            },
+            {
+                thumb: "{{ asset('images/texture/plywood.png') }}",
+                texture: "{{ asset('images/texture/plywood.png') }}",
+                title: "plywood"
+            },
+        ],
+        legs: [{
+                thumb: "{{ asset('images/texture/oak.png') }}",
+                texture: "{{ asset('images/texture/oak.png') }}",
+                title: "oak"
+            },
+            {
+                thumb: "{{ asset('images/texture/walnut.png') }}",
+                texture: "{{ asset('images/texture/walnut.png') }}",
+                title: "walnut"
+            },
+            {
+                thumb: "{{ asset('images/texture/steel.png') }}",
+                texture: "{{ asset('images/texture/steel.png') }}",
+                title: "steel"
+            },
+            {
+                thumb: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                texture: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                title: "mahogany_lumber"
+            },
+            {
+                thumb: "{{ asset('images/texture/wood.png') }}",
+                texture: "{{ asset('images/texture/wood.png') }}",
                 title: "wood"
             }
         ],
-        legs: [{
-            thumb: "{{ asset('images/assets/deals-table.jpg') }}",
-            texture: "{{ asset('images/assets/deals-table.jpg') }}",
-            title: "wood"
-        }],
         seat_cushion: [{
-            thumb: "{{ asset('images/assets/popular-bed.jpg') }}",
-            texture: "{{ asset('images/assets/popular-bed.jpg') }}",
-            title: "velvet"
-        }],
+                thumb: "{{ asset('images/texture/velvet.png') }}",
+                texture: "{{ asset('images/texture/velvet.png') }}",
+                title: "velvet"
+            },
+            {
+                thumb: "{{ asset('images/texture/leather.jpg') }}",
+                texture: "{{ asset('images/texture/leather.jpg') }}",
+                title: "leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/faux_leather.jpg') }}",
+                texture: "{{ asset('images/texture/faux_leather.jpg') }}",
+                title: "faux_leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/bonded_leather.png') }}",
+                texture: "{{ asset('images/texture/bonded_leather.png') }}",
+                title: "bonded_leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/linen.png') }}",
+                texture: "{{ asset('images/texture/linen.png') }}",
+                title: "linen"
+            },
+            {
+                thumb: "{{ asset('images/texture/polyester.png') }}",
+                texture: "{{ asset('images/texture/polyester.png') }}",
+                title: "polyester"
+            }
+        ],
         back_cushion: [{
-            thumb: "{{ asset('images/texture/backcushion1.png') }}",
-            texture: "{{ asset('images/texture/backcushion1.png') }}",
-            title: "velvet"
-        }],
+                thumb: "{{ asset('images/texture/velvet.png') }}",
+                texture: "{{ asset('images/texture/velvet.png') }}",
+                title: "velvet"
+            },
+            {
+                thumb: "{{ asset('images/texture/leather.jpg') }}",
+                texture: "{{ asset('images/texture/leather.jpg') }}",
+                title: "leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/linen.png') }}",
+                texture: "{{ asset('images/texture/linen.png') }}",
+                title: "linen"
+            },
+            {
+                thumb: "{{ asset('images/texture/bonded_leather.png') }}",
+                texture: "{{ asset('images/texture/bonded_leather.png') }}",
+                title: "bonded_leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/faux_leather.jpg') }}",
+                texture: "{{ asset('images/texture/faux_leather.jpg') }}",
+                title: "faux_leather"
+            },
+        ],
         arm_rest: [{
-            thumb: "{{ asset('images/texture/armrest1.png') }}",
-            texture: "{{ asset('images/texture/armrest1.png') }}",
-            title: "leather"
-        }],
+                thumb: "{{ asset('images/texture/velvet.png') }}",
+                texture: "{{ asset('images/texture/velvet.png') }}",
+                title: "velvet"
+            },
+            {
+                thumb: "{{ asset('images/texture/leather.jpg') }}",
+                texture: "{{ asset('images/texture/leather.jpg') }}",
+                title: "leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/wood.png') }}",
+                texture: "{{ asset('images/texture/wood.png') }}",
+                title: "wood"
+            },
+            {
+                thumb: "{{ asset('images/texture/bonded_leather.png') }}",
+                texture: "{{ asset('images/texture/bonded_leather.png') }}",
+                title: "bonded_leather"
+            },
+            {
+                thumb: "{{ asset('images/texture/faux_leather.jpg') }}",
+                texture: "{{ asset('images/texture/faux_leather.jpg') }}",
+                title: "faux_leather"
+            },
+        ],
         support: [{
-            thumb: "{{ asset('images/texture/back1.png') }}",
-            texture: "{{ asset('images/texture/back1.png') }}",
-            title: "wood"
-        }],
+                thumb: "{{ asset('images/texture/pine.png') }}",
+                texture: "{{ asset('images/texture/pine.png') }}",
+                title: "pine"
+            },
+            {
+                thumb: "{{ asset('images/texture/plywood.png') }}",
+                texture: "{{ asset('images/texture/plywood.png') }}",
+                title: "plywood"
+            },
+            {
+                thumb: "{{ asset('images/texture/steel.png') }}",
+                texture: "{{ asset('images/texture/steel.png') }}",
+                title: "steel"
+            },
+            {
+                thumb: "{{ asset('images/texture/metal.png') }}",
+                texture: "{{ asset('images/texture/metal.png') }}",
+                title: "metal"
+            }
+        ],
         panel: [{
-            thumb: "{{ asset('images/texture/support1.png') }}",
-            texture: "{{ asset('images/texture/support1.png') }}",
-            title: "oak"
-        }]
+                thumb: "{{ asset('images/texture/oak.png') }}",
+                texture: "{{ asset('images/texture/oak.png') }}",
+                title: "oak"
+            },
+            {
+                thumb: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                texture: "{{ asset('images/texture/mahogany_lumber.png') }}",
+                title: "mahogany_lumber"
+            },
+            {
+                thumb: "{{ asset('images/texture/walnut.png') }}",
+                texture: "{{ asset('images/texture/walnut.png') }}",
+                title: "walnut"
+            },
+            {
+                thumb: "{{ asset('images/texture/plywood.png') }}",
+                texture: "{{ asset('images/texture/plywood.png') }}",
+                title: "plywood"
+            },
+            {
+                thumb: "{{ asset('images/texture/laminate.png') }}",
+                texture: "{{ asset('images/texture/laminate.png') }}",
+                title: "laminated"
+            },
+            {
+                thumb: "{{ asset('images/texture/veneer.png') }}",
+                texture: "{{ asset('images/texture/veneer.png') }}",
+                title: "veneer"
+            },
+        ]
     };
 
     function rgbToHex(r, g, b) {

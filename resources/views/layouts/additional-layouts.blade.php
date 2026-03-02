@@ -7,6 +7,8 @@
 {{-- CHATBOT --}}
 @include('layouts\chatbot\chatbot')
 
+{{-- SCROLL BAR --}}
+@include('layouts.reusable.scrollbar')
 {{-- Promotions --}}
 <!--FLASH SALE MODAL -->
 <div class="modal fade" id="flashSaleModal" tabindex="-1">

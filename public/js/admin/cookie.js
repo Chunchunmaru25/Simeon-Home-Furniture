@@ -22,6 +22,7 @@ const EVENT_CATEGORY = {
     like: 'preference',
     dislike: 'preference',
     search: 'preference',
+    ar_try_on: 'preference',
     'recently-viewed-items': 'preference',
     'theme-choice': 'preference',
     clicked: 'analytics',

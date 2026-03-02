@@ -34,14 +34,22 @@
     .bell-notification {
         background: transparent;
         border: none;
-        padding: 15px 15px;
+        padding: 15px;
         border-radius: 50px;
         cursor: pointer;
-        transition: 300ms;
+        transition: background 300ms;
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .bell-notification:hover {
+        background: rgba(170, 170, 170, 0.062);
+    }
+
+    .bell-notification:hover>.bell-container {
+        animation: bell-ring-animation 650ms ease-out forwards;
     }
 
     .bell-badge {
@@ -58,14 +66,6 @@
         justify-content: center;
         align-items: center;
         z-index: 1000;
-    }
-
-    .bell-notification:hover {
-        background: rgba(170, 170, 170, 0.062);
-    }
-
-    .bell-notification:hover>.bell-container {
-        animation: bell-ring-animation 650ms ease-out 0s 1 normal both;
     }
 
     @keyframes bell-ring-animation {
@@ -93,7 +93,6 @@
         }
     }
 
-    /* Modal styles */
     .bell-modal {
         display: none;
         position: absolute;
@@ -103,34 +102,37 @@
         width: 350px;
         background: white;
         border: 1px solid #ccc;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
         z-index: 1001;
         margin-top: 10px;
-        max-height: 400px;
+        max-height: 300px;
+        overflow: hidden;
+        flex-direction: column;
+        display: flex;
     }
 
     .bell-modal-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 15px;
+        padding: 12px 16px;
         border-bottom: 1px solid #eee;
         background: #f9f9f9;
-        border-radius: 8px 8px 0 0;
         flex-shrink: 0;
     }
 
     .bell-modal-title {
         font-size: 16px;
-        font-weight: bold;
+        font-weight: 600;
         margin: 0;
-        color: black;
+        color: #111;
     }
 
     .bell-modal-summary {
         font-size: 12px;
         color: #666;
-        margin: 0 10px;
+        margin: 0 12px;
         flex: 1;
         text-align: center;
     }
@@ -138,9 +140,10 @@
     .bell-close-btn {
         background: none;
         border: none;
-        font-size: 20px;
+        font-size: 22px;
         cursor: pointer;
-        color: #666;
+        color: #777;
+        line-height: 1;
     }
 
     .bell-close-btn:hover {
@@ -148,16 +151,14 @@
     }
 
     .bell-modal-body {
-        padding: 0;
-        margin: 0;
-        max-height: 300px;
-        overflow-y: auto;
         flex: 1;
+        overflow-y: auto;
+        padding: 8px 0;
+        max-height: calc(300px - 50px);
     }
 
     .notification-item {
-        padding: 15px;
-        margin: 5px 0;
+        padding: 14px 16px;
         border-bottom: 1px solid #eee;
         background: #fafafa;
         transition: background 0.2s;
@@ -166,62 +167,55 @@
         color: inherit;
     }
 
-    .notification-item.unread {
-        background: #dbdedf;
-    }
-
-    .notification-item.read {
-        background: #fafafa;
-    }
-
     .notification-item:last-child {
         border-bottom: none;
     }
 
+    .notification-item.unread {
+        background: #e6e9f0;
+        font-weight: 500;
+    }
+
+    .notification-item:hover {
+        background: #f0f0f0;
+    }
+
     .notification-message {
         font-size: 14px;
-        margin: 0 0 5px 0;
+        margin: 0 0 6px;
         line-height: 1.4;
         color: #000;
     }
 
     .notification-time {
         font-size: 12px;
-        color: #999;
-        margin: 0 0 10px 0;
-    }
-
-    .bell-mark-unread-text {
-        font-size: 12px;
-        color: #007bff;
-        cursor: pointer;
-        text-decoration: none;
-    }
-
-    .bell-mark-unread-text:hover {
-        text-decoration: underline;
+        color: #888;
+        margin: 0;
     }
 
     @media (max-width: 768px) {
         .bell-modal {
             position: fixed;
-            top: 60px;
-            right: 10px;
-            width: 300px;
+            top: 56px;
+            right: 12px;
+            left: auto;
             transform: none;
+            width: 320px;
+            max-height: 80vh;
             z-index: 10000;
-            max-height: 400px;
+            margin-top: 0;
         }
     }
 </style>
+
 @php
     $user = Auth::user();
     $user_id = $user->getRawOriginal('user_id');
     $notifications = \App\Models\Notification::where('user_id', $user_id)->orderBy('created_at', 'desc')->get();
     $notificationCount = $notifications->count();
-    $newNotification = \App\Models\Notification::where('user_id', $user_id)->where('created_at', '>=', now()->subDay());
-    $newNotificationCount = $newNotification->count();
+    $newNotificationCount = $notifications->where('created_at', '>=', now()->subDay())->count();
 @endphp
+
 <div class="bell-notification" id="bell-notification">
     <div class="bell-container">
         <div class="bell-icon"></div>
@@ -232,92 +226,74 @@
 </div>
 
 <div class="bell-modal" id="bell-modal">
-    <div class="modal-content">
-        <div class="bell-modal-header">
-            <h3 class="bell-modal-title">Notifications</h3>
-            <p class="bell-modal-summary">You have {{ $newNotificationCount }} new notification.</p>
-            <button class="bell-close-btn" id="bell-close-modal">&times;</button>
-        </div>
-        @forelse($notifications as $notification)
+    <div class="bell-modal-header">
+        <h3 class="bell-modal-title">Notifications</h3>
+        <p class="bell-modal-summary">You have {{ $newNotificationCount }} new notification</p>
+        <button class="bell-close-btn" id="bell-close-modal">×</button>
+    </div>
+
+    <div class="bell-modal-body">
+        @forelse ($notifications as $notification)
             @php
-                $status = [
-                    false => 'unread',
-                    true => 'read',
-                ];
+                $statusClass = $notification->is_read ? 'read' : 'unread';
             @endphp
-            <div class="bell-modal-body">
-                <a class="notification-status notification-item {{ $status[$notification->is_read] }}"
-                    data-id="{{ $notification->id }}" href="{{ $notification->link }}">
-                    <p class="notification-message">{{ $notification->message }}</p>
-                    <p class="notification-time">{{ $notification->created_at->diffForHumans() }}</p>
-                    {{-- <span class="bell-mark-unread-text">Mark as Unread</span> --}}
-                </a>
-            </div>
+            <a class="notification-item notification-status {{ $statusClass }}" data-id="{{ $notification->id }}"
+                href="{{ $notification->link ?? '#' }}">
+                <p class="notification-message">{{ $notification->message }}</p>
+                <p class="notification-time">{{ $notification->created_at->diffForHumans() }}</p>
+            </a>
         @empty
-            <div class="bell-modal-body">
-                <div class="notification-item">
-                    <p class="notification-message text-center">No New Notification</p>
-                    {{-- <p class="notification-time"></p> --}}
-                    {{-- <span class="bell-mark-unread-text">Mark as Unread</span> --}}
-                </div>
+            <div class="notification-item text-center py-10 text-gray-500">
+                No notifications yet
             </div>
         @endforelse
     </div>
 </div>
 
 <script>
-    const bellNotification = document.getElementById('bell-notification');
-    const bellModal = document.getElementById('bell-modal');
-    const bellCloseBtn = document.getElementById('bell-close-modal');
-    const bellMarkUnreadTexts = document.querySelectorAll('.bell-mark-unread-text');
+    document.addEventListener('DOMContentLoaded', function() {
 
-    bellNotification.addEventListener('click', (e) => {
-        e.stopPropagation();
-        bellModal.style.display = 'block';
-    });
-    bellCloseBtn.addEventListener('click', () => {
-        bellModal.style.display = 'none';
-    });
-    document.addEventListener('click', (e) => {
-        if (!bellModal.contains(e.target)) {
-            bellModal.style.display = 'none';
-        }
-    });
-    bellModal.addEventListener('click', (e) => {
-        e.stopPropagation();
-    });
-    bellMarkUnreadTexts.forEach(text => {
-        text.addEventListener('click', () => {
-            alert('Marked as unread!');
+        const bell = document.getElementById('bell-notification');
+        const modal = document.getElementById('bell-modal');
+        const closeBtn = document.getElementById('bell-close-modal');
+
+        bell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
         });
-    });
 
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modal.style.display = 'none';
+        });
 
-    // UPDATE READ STATUS
-    document.addEventListener('click', function(e) {
-        const item = e.target.closest('.notification-status');
-        if (!item) return;
+        modal.addEventListener('click', async function(e) {
+            const item = e.target.closest('.notification-item');
+            if (!item) return;
 
-        const notificationId = item.getAttribute('data-id');
-        try {
-            fetch(`/notifications/mark-as-read/${notificationId}`, {
+            const id = item.dataset.id;
+            if (!id) return;
+            try {
+                const res = await fetch(`/notifications/mark-as-read/${id}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        console.log('Notification marked as read');
-                        item.classList.remove('unread');
-                        item.classList.add('read');
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        } catch (error) {
-            console.error('Error:', error);
-        }
+                });
+                if (res.ok) {
+                    return;
+                }
+            } catch (error) {
+                console.error('Failed to mark notification as read', error);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!modal.contains(e.target) && !bell.contains(e.target)) {
+                modal.style.display = 'none';
+            }
+        });
+
     });
 </script>

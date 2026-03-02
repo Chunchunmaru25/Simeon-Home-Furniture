@@ -3,245 +3,290 @@
     use Illuminate\Support\Facades\DB;
     use Illuminate\Support\Facades\Auth;
 
-    // ─── Cosine similarity helper ──────────────────────────────────────
-    if (!function_exists('cosine_similarity')) {
-        function cosine_similarity(array $a, array $b): float
+    // =========================================================================
+    // USER-BASED COLLABORATIVE FILTERING (UBCF)
+    // Pearson Correlation Similarity + Mean-Centered Prediction
+    // =========================================================================
+
+    // ─── Pearson Correlation ─────────────────────────────────────────────────
+    if (!function_exists('pearson_correlation')) {
+        function pearson_correlation(array $ratingsA, array $ratingsB): float
         {
-            $keys = array_unique(array_merge(array_keys($a), array_keys($b)));
-            $dot = $nA = $nB = 0.0;
-            foreach ($keys as $k) {
-                $va = $a[$k] ?? 0;
-                $vb = $b[$k] ?? 0;
-                $dot += $va * $vb;
-                $nA += $va * $va;
-                $nB += $vb * $vb;
+            $commonItems = array_intersect(array_keys($ratingsA), array_keys($ratingsB));
+
+            if (count($commonItems) < 2) {
+                return 0.0;
             }
-            return $nA == 0 || $nB == 0 ? 0.0 : $dot / (sqrt($nA) * sqrt($nB));
+
+            $rA = [];
+            $rB = [];
+
+            foreach ($commonItems as $item) {
+                $rA[] = $ratingsA[$item];
+                $rB[] = $ratingsB[$item];
+            }
+
+            $n = count($rA);
+
+            $meanA = array_sum($rA) / $n;
+            $meanB = array_sum($rB) / $n;
+
+            $numerator = 0.0;
+            $denomA = 0.0;
+            $denomB = 0.0;
+
+            for ($i = 0; $i < $n; $i++) {
+                $devA = $rA[$i] - $meanA;
+                $devB = $rB[$i] - $meanB;
+
+                $numerator += $devA * $devB;
+                $denomA += $devA * $devA;
+                $denomB += $devB * $devB;
+            }
+
+            $denominator = sqrt($denomA) * sqrt($denomB);
+
+            return $denominator == 0 ? 0.0 : $numerator / $denominator;
         }
     }
 
-    // ─── 0. Identify current user or guest ───────────────────────────
+    // =========================================================================
+    // STEP 0: Identify current user
+    // =========================================================================
     $isLoggedIn = Auth::check();
-    $currentId = $isLoggedIn ? Auth::user()->getAttributes()['user_id'] : request()->cookie('guest_user_id');
+
+    $currentId = $isLoggedIn
+        ? (string) Auth::user()->getAttributes()['user_id']
+        : (string) request()->cookie('guest_user_id');
+
     $typeLabel = $isLoggedIn ? 'User' : 'Guest';
     $idColumn = $isLoggedIn ? 'user_id' : 'guest_user_id';
 
     if (!$currentId) {
-        echo "No identifier → fallback to popular items\n";
+        echo "No identifier found → stopping recommendation.\n";
         return;
     }
+
+    echo "========================================================\n";
+    echo " USER-BASED COLLABORATIVE FILTERING (Pearson Correlation)\n";
+    echo " Rating Source: SUM(weight) per user-product from UserEvent\n";
+    echo "========================================================\n\n";
+
     echo "Step 0: Current {$typeLabel} ID = {$currentId}\n\n";
 
-    // ─── 1. Build raw scores ─────────────────────────────────────────
-    $rawScores = [];
+    echo '<br><br><br>';
 
-    // A. UserEvent (only source of data)
-    $eventScores = UserEvent::select($idColumn, 'product_id', 'action', 'weight')->get();
-    echo "Step 1A: UserEvent data:\n";
-    foreach ($eventScores as $event) {
-        $uid = (string) $event->$idColumn;
-        $pid = (string) $event->product_id;
-        $weight = $event->weight ?? 0;
+    // =========================================================================
+    // STEP 1: Build Rating Matrix
+    // =========================================================================
+    $ratingMatrix = [];
 
-        // Extra weight for preference actions
-        if (
-            in_array($event->action, [
-                'add-to-favorite',
-                'add-to-wishlist',
-                'add-to-cart',
-                'starred',
-                'like',
-                'filter',
-                'search',
-                'recently-viewed-items',
-                'theme-choice',
-            ])
-        ) {
-            $weight += 3; // boost for positive preference actions
-        } elseif ($event->action === 'dislike') {
-            $weight -= 3; // negative boost for dislike
-        } elseif (
-            in_array($event->action, [
-                'clicked',
-                'view',
-                'share',
-                'review',
-                'time-spent-on-page',
-                'scroll-depth',
-                'abandoned-cart',
-                'session-duration',
-                'number-of-sessions',
-            ])
-        ) {
-            $weight += 1; // lower boost for analytics
-        } // no boost for essential like login/session
+    $rows = UserEvent::select($idColumn, 'product_id', DB::raw('SUM(weight) as total_weight'))
+        ->whereNotNull('product_id')
+        ->whereNotNull($idColumn)
+        ->groupBy($idColumn, 'product_id')
+        ->get();
 
-        $rawScores[$uid][$pid] = ($rawScores[$uid][$pid] ?? 0) + $weight;
-        echo "- User {$uid} → Product {$pid} (action: {$event->action}, weight: {$weight})\n";
-    }
-    echo "\n";
+    echo "Step 1: Building Rating Matrix...\n";
+    echo str_repeat('-', 56) . "\n";
 
-    // ─── 2. Print interacted products per user ───────────────────────
-    echo "Step 2: Interacted products per user:\n";
-    foreach ($rawScores as $uid => $products) {
-        echo "User {$uid} interacted with " . count($products) . " products:\n";
-        foreach ($products as $pid => $score) {
-            echo "   - Product {$pid} (total score: {$score})\n";
+    echo '<br><br><br>';
+
+    foreach ($rows as $row) {
+        $uid = (string) $row->$idColumn;
+        $pid = (string) $row->product_id;
+        $rating = (float) $row->total_weight;
+
+        if ($rating <= 0) {
+            echo "  - User {$uid} → Product {$pid} | score: {$rating} (skipped)\n";
+            continue;
         }
-        echo "\n";
+
+        $ratingMatrix[$uid][$pid] = $rating;
+
+        echo "  - User {$uid} → Product {$pid} | score: {$rating}\n";
     }
 
-    // ─── 3. Current user's interactions ──────────────────────────────
-$myRaw = $rawScores[$currentId] ?? [];
-$myProducts = array_keys($myRaw);
-echo "Step 3: Current {$typeLabel} interactions:\n";
-if (empty($myProducts)) {
-    echo "→ No interactions recorded.\n\n";
-} else {
-    foreach ($myProducts as $i => $pid) {
-        echo sprintf("%2d. Product %s   (score: %.1f)\n", $i + 1, $pid, $myRaw[$pid]);
-    }
-}
-echo "\n";
+    echo "\n<br><br><br>";
 
-// Compute user means (μu) for mean-centering
-// Why mean-centering is required: It normalizes for user bias (e.g., some users interact more positively overall),
-// allowing similarity to focus on relative preferences rather than absolute magnitudes, improving recommendation quality.
-$userMeans = [];
-foreach ($rawScores as $uid => $scores) {
-    if (empty($scores)) {
-        continue;
-    }
-    $userMeans[$uid] = array_sum($scores) / count($scores);
-    echo "- User {$uid} mean score: {$userMeans[$uid]}\n";
-}
-$myMean = $userMeans[$currentId] ?? 0;
-echo "\n";
+    // =========================================================================
+    // STEP 2: Rating Matrix Summary
+    // =========================================================================
+    echo "Step 2: Rating Matrix Summary:\n";
 
-// ─── 4. Create mean-centered vectors for similarity, with signed damping ────────
-// We center first, then apply signed damping to handle magnitude while preserving signs.
-$centeredScores = [];
-foreach ($rawScores as $uid => $scores) {
-    if (count($scores) < 1) {
-        continue; // skip users with no interactions
-    }
-    $mean = $userMeans[$uid] ?? 0;
-    foreach ($scores as $pid => $val) {
-        $centered = $val - $mean;
-        // Apply signed damping: preserves negative values, reduces extreme magnitudes
-        $centeredScores[$uid][$pid] = ($centered < 0 ? -1 : 1) * log(1 + abs($centered));
-    }
-}
-$myCentered = $centeredScores[$currentId] ?? [];
-echo "Step 4: Mean-centered and damped vectors for current user:\n";
-foreach ($myCentered as $pid => $val) {
-    echo "- Product {$pid} centered damped score: {$val}\n";
-}
-echo "\n";
+    foreach ($ratingMatrix as $uid => $products) {
+        $parts = [];
 
-// Step 5: Compute similarity (relax thresholds for small datasets)
-// Use signed cosine similarity on mean-centered vectors.
-// Why signed similarity improves quality: It allows modeling opposition (negative similarity),
-// so users with conflicting preferences (e.g., one likes what another dislikes) are treated as dissimilar,
-// enabling better differentiation and potentially anti-recommendations if needed.
+        foreach ($products as $pid => $rating) {
+            $parts[] = "P{$pid}=" . number_format($rating, 1);
+        }
+
+        echo "  User {$uid}: " . implode(', ', $parts) . "\n";
+    }
+
+    echo "\n<br><br><br>";
+
+    // =========================================================================
+    // STEP 3: Current user's ratings
+// =========================================================================
+$myRatings = $ratingMatrix[$currentId] ?? [];
+
+if (empty($myRatings)) {
+    echo "Step 3: No interactions found → stopping recommendation.\n";
+    return;
+}
+
+echo "Step 3: Current {$typeLabel} ratings:\n";
+
+foreach ($myRatings as $pid => $rating) {
+    echo "  Product {$pid} → {$rating}\n";
+}
+
+echo "\n<br><br><br>";
+
+// =========================================================================
+// STEP 4: Current user mean
+// =========================================================================
+$myMean = array_sum($myRatings) / count($myRatings);
+
+echo "Step 4: Mean score = {$myMean}\n";
+
+echo '<br><br><br>';
+
+// =========================================================================
+// STEP 5: Similarity computation
+// =========================================================================
+echo "Step 5: Computing similarities...\n";
+
 $similarity = [];
-$simThreshold = 0.01; // lowered from 0.05
-$minOverlap = 2; // lowered from 3 – your data has many 2-overlaps
-echo "Step 5: Similarity with other users:\n";
-foreach ($centeredScores as $otherId => $vec) {
+
+foreach ($ratingMatrix as $otherId => $otherRatings) {
     if ($otherId === $currentId) {
         continue;
     }
-    $common = array_intersect(array_keys($myCentered), array_keys($vec));
-    echo "- Potential neighbor {$otherId}: " . count($common) . " common products\n"; // added debug
-    if (count($common) < $minOverlap) {
+
+    $common = array_intersect(array_keys($myRatings), array_keys($otherRatings));
+
+    if (count($common) < 2) {
+        echo "  User {$otherId} skipped (not enough common items)\n";
         continue;
     }
 
-    $sim = cosine_similarity($myCentered, $vec);
-    echo "- Calculated sim for {$otherId}: {$sim}\n"; // added debug
-    if (abs($sim) > $simThreshold) {
-        // Consider magnitude for neighbor selection
+    $sim = pearson_correlation($myRatings, $otherRatings);
+
+    echo "  sim({$currentId}, {$otherId}) = {$sim}\n";
+
+    if ($sim > 0) {
         $similarity[$otherId] = $sim;
     }
 }
-arsort($similarity); // Sort by similarity descending (positive first)
-$k = $isLoggedIn ? 12 : 8;
+
+echo "\n<br><br><br>";
+
+// =========================================================================
+// STEP 6: Select neighbors
+// =========================================================================
+arsort($similarity);
+
+$k = $isLoggedIn ? 10 : 5;
+
 $neighbors = array_slice($similarity, 0, $k, true);
-echo "\nStep 5B: Top neighbors:\n";
-foreach ($neighbors as $nid => $score) {
-    echo "- Neighbor {$nid} with similarity {$score}\n";
-}
-echo "\n";
 
-// Step 6: Predict unseen (add debug for each potential product)
-// Use mean-centered prediction formula:
-// r̂(u,i) = μu + [Σ sim(u,v) * (r(v,i) - μv)] / Σ |sim(u,v)|
-// Why denominator uses absolute similarity: To normalize weights without flipping signs from negative similarities,
-// ensuring the prediction aggregates deviations correctly while allowing negative sim to pull in the opposite direction.
-$predictions = [];
-echo "Step 6: Predictions for unseen products:\n";
 if (empty($neighbors)) {
-    echo "→ No qualifying neighbors found. Check overlaps/thresholds.\n";
-} else {
-    // Collect all potential unseen products from neighbors
-    $candidateProducts = [];
-    foreach ($neighbors as $neighborId => $simScore) {
-        foreach ($rawScores[$neighborId] ?? [] as $pid => $rawVal) {
-            if (!isset($myRaw[$pid])) {
-                $candidateProducts[$pid] = true;
-            }
-        }
-    }
+    echo "Step 6: No neighbors found → stopping recommendation.\n";
+    return;
+}
 
-    foreach (array_keys($candidateProducts) as $pid) {
-        $num = 0.0;
-        $den = 0.0;
-        foreach ($neighbors as $neighborId => $simScore) {
-            if (isset($rawScores[$neighborId][$pid])) {
-                $vMean = $userMeans[$neighborId] ?? 0;
-                $dev = $rawScores[$neighborId][$pid] - $vMean;
-                $num += $simScore * $dev;
-                $den += abs($simScore);
-                echo "- For Product {$pid}, Neighbor {$neighborId}: sim {$simScore} * dev {$dev} (denom + " .
-                    abs($simScore) .
-                    ")\n";
-            }
-        }
-        if ($den > 0) {
-            $pred = $myMean + $num / $den;
-            $predictions[$pid] = $pred;
-            echo "- Final prediction for {$pid}: {$myMean} + ({$num} / {$den}) = {$pred}\n";
+echo "Step 6: Neighbors:\n";
+
+foreach ($neighbors as $nid => $sim) {
+    echo "  User {$nid} sim={$sim}\n";
+}
+
+echo '<br><br><br>';
+
+// =========================================================================
+// STEP 7: Predictions
+// =========================================================================
+echo "Step 7: Predicting products...\n";
+
+$neighborMeans = [];
+
+foreach ($neighbors as $nid => $sim) {
+    $r = $ratingMatrix[$nid];
+    $neighborMeans[$nid] = array_sum($r) / count($r);
+}
+
+$candidateProducts = [];
+
+foreach ($neighbors as $nid => $sim) {
+    foreach ($ratingMatrix[$nid] as $pid => $rating) {
+        if (!isset($myRatings[$pid])) {
+            $candidateProducts[$pid] = true;
         }
     }
 }
+
+$predictions = [];
+
+foreach (array_keys($candidateProducts) as $pid) {
+    $num = 0;
+    $den = 0;
+
+    echo "\nPredicting Product {$pid}\n";
+
+    foreach ($neighbors as $nid => $sim) {
+        if (!isset($ratingMatrix[$nid][$pid])) {
+            continue;
+        }
+
+        $rv = $ratingMatrix[$nid][$pid];
+        $meanv = $neighborMeans[$nid];
+        $dev = $rv - $meanv;
+
+        $num += $sim * $dev;
+        $den += abs($sim);
+
+        echo "  Neighbor {$nid} contribution: " . $sim * $dev . "\n";
+    }
+
+    if ($den > 0) {
+        $pred = $myMean + $num / $den;
+
+        $predictions[$pid] = $pred;
+
+        echo "  Predicted score = {$pred}\n";
+    }
+}
+
+echo '<br><br><br>';
+
+// =========================================================================
+// STEP 8: Final Recommendations
+// =========================================================================
 arsort($predictions);
 
-// Step 7: Top recommended products (add fallback if empty)
-echo "\nStep 7: Top recommended products:\n";
 if (empty($predictions)) {
-    echo "→ No new products could be predicted. Falling back to popular items.\n";
-    // Add fallback logic here, e.g., top products by total events
-    $popular = UserEvent::select('product_id', DB::raw('SUM(weight) as total_weight'))
-        ->groupBy('product_id')
-        ->orderByDesc('total_weight')
-            ->limit(12)
-            ->get();
-        foreach ($popular as $i => $item) {
-            echo sprintf(
-                "%2d. Popular Product %s (total score: %.1f)\n",
-                $i + 1,
-                $item->product_id,
-                $item->total_weight,
-            );
-        }
-    } else {
-        $rank = 1;
-        foreach ($predictions as $pid => $score) {
-            echo sprintf("%2d. Product %s (predicted score: %.3f)\n", $rank++, $pid, $score);
-            if ($rank > 12) {
-                break;
-            }
-        }
+    echo "Step 8: No predictions available → stopping recommendation.\n";
+    return;
+}
+
+echo "Step 8: Final Recommendations\n";
+
+$rank = 1;
+
+foreach ($predictions as $pid => $score) {
+    echo "{$rank}. Product {$pid} score={$score}\n";
+
+    $rank++;
+
+    if ($rank > 10) {
+        break;
     }
+}
+
+echo '<br><br><br>';
+
+    echo "Recommendation process completed successfully.\n";
+
 @endphp

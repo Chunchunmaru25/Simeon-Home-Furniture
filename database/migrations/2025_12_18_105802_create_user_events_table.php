@@ -25,9 +25,11 @@ return new class extends Migration
                 ->onDelete('cascade');
 
             $table->enum('action', [
+                'ar_try_on',
                 'filter',
                 'add-to-favorite',
                 'add-to-wishlist',
+                'add-to-cart',
                 'starred',
                 'like',
                 'dislike',
@@ -39,6 +41,7 @@ return new class extends Migration
                 'view',
                 'share',
                 'review',
+                'purchase',
                 'time-spent-on-page',
                 'scroll-depth',
                 'abandoned-cart',
