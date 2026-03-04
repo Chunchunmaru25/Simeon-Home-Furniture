@@ -19,5 +19,3 @@
 @include('users_admin\components\collection\card')
 @include('users_admin\components\collection\instagram')
 @include('users_admin\components\collection\blog')
-<style>
-</style>

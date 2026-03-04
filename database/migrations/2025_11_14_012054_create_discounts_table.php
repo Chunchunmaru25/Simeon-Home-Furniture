@@ -19,7 +19,8 @@ return new class extends Migration
                 ->on('products')
                 ->onDelete('cascade');
             $table->decimal('discount_value', 10, 2)->nullable();
-            
+            $table->dateTime('starts_at')->nullable();
+            $table->dateTime('ends_at')->nullable();
             $table->timestamps();
         });
     }

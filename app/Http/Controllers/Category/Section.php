@@ -31,6 +31,8 @@ public function destroy($type, $id)
     return back()->with('success', 'Delete Success');
 }
 
-
+public function edit(){
+    return view('users_admin\navigations\EditCollection\EditCollection');
+}
 
 }

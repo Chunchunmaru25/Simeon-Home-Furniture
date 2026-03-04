@@ -1,5 +1,8 @@
 <link rel="stylesheet" href="{{ asset('css/Jerome.css') }}">
-
+@php
+    use Carbon\Carbon;
+    $discounts = App\Models\discount::inRandomOrder()->limit(3)->get();
+@endphp
 <div class="modal fade" id="flashSaleModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content modern-modal border-0" style="overflow: visible;">
@@ -32,34 +35,73 @@
                         </p>
 
                         <div class="countdown-wrapper mt-3">
+                            @php
+                                $endsIn = Carbon::now()->addDays(5);
+                            @endphp
+                            <input type="text" id="couponDate" value="{{ $endsIn }}" style="display:none">
                             <div class="count-box">
-                                <span>{{ $days ?? '02' }}</span>
+                                <span id="days">00</span>
                                 <small>Days</small>
                             </div>
                             <div class="count-box">
-                                <span>{{ $hours ?? '14' }}</span>
+                                <span id="hours">00</span>
                                 <small>Hours</small>
                             </div>
                             <div class="count-box">
-                                <span>{{ $minutes ?? '23' }}</span>
+                                <span id="minutes">00</span>
                                 <small>Min</small>
                             </div>
                             <div class="count-box">
-                                <span>{{ $seconds ?? '56' }}</span>
+                                <span id="seconds">00</span>
                                 <small>Sec</small>
                             </div>
                         </div>
 
-                        <div class="d-flex flex-wrap gap-3 mt-4">
-                            <div class="coupon-modern">
-                                <strong>50%</strong>
-                                <span style="color: black;">Coupon</span>
+                        <script>
+                            const couponDate = document.getElementById('couponDate');
+                            const coupon = couponDate.value;
+                            const countdownTarget = new Date(coupon).getTime();
+
+                            const countdown = setInterval(() => {
+                                const now = new Date().getTime();
+                                const distance = countdownTarget - now;
+
+                                if (distance < 0) {
+                                    clearInterval(countdown);
+                                    document.getElementById("days").textContent = '00';
+                                    document.getElementById("hours").textContent = '00';
+                                    document.getElementById("minutes").textContent = '00';
+                                    document.getElementById("seconds").textContent = '00';
+                                    return;
+                                }
+
+                                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                document.getElementById("days").textContent = String(days).padStart(2, '0');
+                                document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                                document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                                document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+                            }, 1000);
+                        </script>
+                        <a href="">
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+                                <div class="coupon-modern">
+                                    <strong>50%</strong>
+                                    <span style="color: black;">Coupon</span>
+                                </div>
+                                <div class="coupon-modern">
+                                    <strong>20%</strong>
+                                    <span style="color: black;">Coupon</span>
+                                </div>
+                                <div class="coupon-modern">
+                                    <strong style="font-size: small">Free Delivery</strong>
+                                    <span style="color: black;">Coupon</span>
+                                </div>
                             </div>
-                            <div class="coupon-modern">
-                                <strong>20%</strong>
-                                <span style="color: black;">Coupon</span>
-                            </div>
-                        </div>
+                        </a>
 
                     </div>
 
@@ -68,64 +110,43 @@
                         <div class="modern-right-header position-relative">
                             <h5 class="fw-bold mb-4 m-3">🔥 Featured Deals</h5>
                         </div>
+                        @forelse($discounts as $discount)
+                            @php
+                                $pid = $discount->product_id;
+                                $product_id = Crypt::decryptString($pid);
 
-                        @foreach ($featuredProducts ?? [
-        (object)
-[
-            'image' => 'https://via.placeholder.com/100',
-            'name' => 'Luxury Sofa Collection',
-            'discount' => 40,
-            'price' => 53999,
-            'old_price' => 89999,
-        ],
-        (object) [
-            'image' => 'https://via.placeholder.com/100',
-            'name' => 'Modern Dining Set',
-            'discount' => 35,
-            'price' => 32999,
-            'old_price' => 49999,
-        ],
-        (object) [
-            'image' => 'https://via.placeholder.com/100',
-            'name' => 'Elegant Coffee Table',
-            'discount' => 25,
-            'price' => 14999,
-            'old_price' => 19999,
-        ],
-        (object) [
-            'image' => 'https://via.placeholder.com/100',
-            'name' => 'Modern Dining Set',
-            'discount' => 35,
-            'price' => 32999,
-            'old_price' => 49999,
-        ],
-    ] as $product)
-                            <div class="deal-card">
+                                $thumnailpath = 'product_list/' . $product_id . '/' . 'thumbnail';
+                                $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
+                                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                    ->values()
+                                    ->first();
 
-                                <img src="{{ $product->image }}">
-
-                                <div class="flex-grow-1 ms-3">
-                                    <span class="discount-badge">
-                                        -{{ $product->discount }}%
-                                    </span>
-
-                                    <h6 class="fw-semibold mt-2 mb-1">
-                                        {{ $product->name }}
-                                    </h6>
-
-                                    <div>
-                                        <span class="price-modern">
-                                            ₱{{ number_format($product->price) }}
+                            @endphp
+                            <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="bobosikayl">
+                                <div class="deal-card">
+                                    <img src="{{ asset('storage/' . $thumbnails) }}">
+                                    <div class="flex-grow-1 ms-3">
+                                        <span class="discount-badge">
+                                            %
                                         </span>
-                                        <small class="text-muted text-decoration-line-through ms-2">
-                                            ₱{{ number_format($product->old_price) }}
-                                        </small>
+
+                                        <h6 class="fw-semibold mt-2 mb-1">
+                                            name
+                                        </h6>
+
+                                        <div>
+                                            <span class="price-modern">
+                                                ₱{{ number_format(10000) }}
+                                            </span>
+                                            <small class="text-muted text-decoration-line-through ms-2">
+                                                ₱{{ number_format(10000) }}
+                                            </small>
+                                        </div>
                                     </div>
                                 </div>
-
-                            </div>
-                        @endforeach
-
+                            </a>
+                        @empty
+                        @endforelse
                     </div>
 
                 </div>
@@ -139,8 +160,8 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const min = 10000;
-        const max = 100000;
+        const min = 1000;
+        const max = 3000;
 
         try {
             const cookieSettings = JSON.parse(localStorage.getItem("cookie_settings"));
@@ -163,6 +184,12 @@
                         modal.hide();
                         sessionStorage.setItem('P_AD', JSON.stringify('true'));
                     });
+                    document.addEventListener('click', (e) => {
+                        const href = e.target.closest('.bobosikayl');
+                        if (href) {
+                            sessionStorage.setItem('P_AD', JSON.stringify('true'));
+                        }
+                    })
 
                 }, randomDelay);
             }
