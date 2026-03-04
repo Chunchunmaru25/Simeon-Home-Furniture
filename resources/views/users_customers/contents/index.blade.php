@@ -7,89 +7,140 @@
     @endphp
     <section class="hero">
         <div class="hero__slider owl-carousel">
-            <!-- HERO ITEM 1 -->
-            <div class="hero__items set-bg skeleton-container" data-setbg="{{ asset('images/assets/banner-sofa.jpg') }}">
-                <div class="skeleton skeleton-bg"></div>
+            @php
+                $heros = App\Models\Category::where('type', 'H_K2')->inRandomOrder()->get();
+            @endphp
+            @forelse($heros as $hero)
+                @php
+                    $product_id = $hero->product_id;
+                    $decryptId = Crypt::decryptString($product_id);
+                    $folderPath = 'product_list/' . $decryptId . '/thumbnail';
+                    $thumbnailPath = collect(Storage::disk('public')->files($folderPath))
+                        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                        ->values()
+                        ->first();
+                @endphp
+                <div class="hero__items set-bg skeleton-container" data-setbg="{{ asset('storage/' . $thumbnailPath) }}">
+                    <div class="skeleton skeleton-bg"></div>
 
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-5 col-lg-7 col-md-8">
-                            <div class="hero__text">
-                                <div class="skeleton skeleton-small"></div>
-                                <div class="skeleton skeleton-large"></div>
-                                <div class="skeleton skeleton-medium"></div>
-                                <div class="skeleton skeleton-medium"></div>
-                                <div class="skeleton skeleton-button"></div>
-                                <div class="mt-3">
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xl-5 col-lg-7 col-md-8">
+                                <div class="hero__text">
+                                    <div class="skeleton skeleton-small"></div>
+                                    <div class="skeleton skeleton-large"></div>
+                                    <div class="skeleton skeleton-medium"></div>
+                                    <div class="skeleton skeleton-medium"></div>
+                                    <div class="skeleton skeleton-button"></div>
+                                    <div class="mt-3">
+                                        <span class="skeleton skeleton-icon"></span>
+                                        <span class="skeleton skeleton-icon"></span>
+                                        <span class="skeleton skeleton-icon"></span>
+                                        <span class="skeleton skeleton-icon"></span>
+                                    </div>
 
-                                <div class="real-content">
-                                    <h6>Collection</h6>
-                                    <h2>Sofa Bed</h2>
-                                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vero sunt placeat dolor
-                                        inventore, dolore nostrum? Inventore ex autem quo! Natus unde ducimus eveniet in
-                                        amet ea
-                                        inventore quo quod error?</p>
-                                    <a href="#" class="primary-btn">Shop now <span class="arrow_right"></span></a>
-                                    <div class="hero__social">
-                                        <a href="{{ route('admin.auth') }}"><i class="fa fa-facebook"></i></a>
-                                        <a href="#"><i class="fa fa-twitter"></i></a>
-                                        <a href="#"><i class="fa fa-pinterest"></i></a>
-                                        <a href="#"><i class="fa fa-instagram"></i></a>
+                                    <div class="real-content">
+                                        <h6>Collection</h6>
+                                        <h2>{{ $hero->title }}</h2>
+                                        <p>{{ $hero->description }}</p>
+                                        <a href="{{ route('shop.details', ['product_id' => $product_id]) }}"
+                                            class="primary-btn">Shop now <span class="arrow_right"></span></a>
+                                        <div class="hero__social">
+                                            <a href="{{ route('admin.auth') }}"><i class="fa fa-facebook"></i></a>
+                                            <a href="#"><i class="fa fa-twitter"></i></a>
+                                            <a href="#"><i class="fa fa-pinterest"></i></a>
+                                            <a href="#"><i class="fa fa-instagram"></i></a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @empty
+                @php
+                    $MAX_RECOMMENDATIONS = 3;
+                    $collected = [];
+                    $allProducts = [];
 
-            <!-- HERO ITEM 2 -->
-            <div class="hero__items set-bg skeleton-container"
-                data-setbg="{{ asset('images/assets/banner-table.jpg') }}">
-                <div class="skeleton skeleton-bg"></div>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xl-5 col-lg-7 col-md-8">
-                            <div class="hero__text">
-                                <!-- Skeleton placeholders for text -->
-                                <div class="skeleton skeleton-small"></div>
-                                <div class="skeleton skeleton-large"></div>
-                                <div class="skeleton skeleton-medium"></div>
-                                <div class="skeleton skeleton-medium"></div>
-                                <div class="skeleton skeleton-button"></div>
-                                <div class="mt-3">
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                    <span class="skeleton skeleton-icon"></span>
-                                </div>
+                    if (!empty($finalRanking)) {
+                        foreach ($finalRanking as $rank => $productIds) {
+                            foreach ($productIds as $pid) {
+                                $allProducts[] = $pid;
+                            }
+                        }
+                    }
 
-                                <!-- Real content -->
-                                <div class="real-content">
-                                    <h6>ASDASDASDASDSAD</h6>
-                                    <h2>ASDASDSADADSSAD</h2>
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi quisquam porro
-                                        accusantium explicabo, quasi nulla nesciunt voluptatum dicta repellat
-                                        consectetur
-                                        asperiores quos earum fugiat, a reprehenderit tempore? Eos, voluptates sint.</p>
-                                    <a href="#" class="primary-btn">Shop now <span class="arrow_right"></span></a>
-                                    <div class="hero__social">
-                                        <a href="#"><i class="fa fa-facebook"></i></a>
-                                        <a href="#"><i class="fa fa-twitter"></i></a>
-                                        <a href="#"><i class="fa fa-pinterest"></i></a>
-                                        <a href="#"><i class="fa fa-instagram"></i></a>
+                    if (!empty($remainingProducts)) {
+                        foreach ($remainingProducts as $product) {
+                            $pid = is_object($product) ? $product->product_id : $product;
+                            $allProducts[] = $pid;
+                        }
+                    }
+                @endphp
+                @foreach ($allProducts as $pid)
+                    @php
+                        $product = App\Models\Product::where('product_id', $pid)->first();
+                        $product_id = $product->product_id;
+                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                        $thumbnailPath = $folderPath
+                            ? collect(Storage::disk('public')->files($folderPath))
+                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                ->first()
+                            : null;
+
+                        // Fallback URL if no thumbnail found
+                        $imageUrl = $thumbnailPath
+                            ? asset('storage/' . $thumbnailPath)
+                            : asset('images/default/noimage.avif');
+
+                        // Fallback route if no product_id
+                        $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                    @endphp
+                    <!-- Start Column 2 -->
+                    <div class="hero__items set-bg skeleton-container" data-setbg="{{ $imageUrl }}">
+                        <div class="skeleton skeleton-bg"></div>
+
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xl-5 col-lg-7 col-md-8">
+                                    <div class="hero__text">
+                                        <div class="skeleton skeleton-small"></div>
+                                        <div class="skeleton skeleton-large"></div>
+                                        <div class="skeleton skeleton-medium"></div>
+                                        <div class="skeleton skeleton-medium"></div>
+                                        <div class="skeleton skeleton-button"></div>
+                                        <div class="mt-3">
+                                            <span class="skeleton skeleton-icon"></span>
+                                            <span class="skeleton skeleton-icon"></span>
+                                            <span class="skeleton skeleton-icon"></span>
+                                            <span class="skeleton skeleton-icon"></span>
+                                        </div>
+
+                                        <div class="real-content">
+                                            <h6>Collection</h6>
+                                            <h2>{{ $product->name }}</h2>
+                                            <p>{{ $product->description }}</p>
+                                            <a href="{{ $shopUrl }}" class="primary-btn">Shop now <span
+                                                    class="arrow_right"></span></a>
+                                            <div class="hero__social">
+                                                <a href="{{ route('admin.auth') }}"><i class="fa fa-facebook"></i></a>
+                                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                                <a href="#"><i class="fa fa-pinterest"></i></a>
+                                                <a href="#"><i class="fa fa-instagram"></i></a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
+                @endforeach
+            @endforelse
+
         </div>
     </section>
     <!-- Hero Section End -->
@@ -107,18 +158,50 @@
                         <div class="skeleton skeleton-text"></div>
 
                         <!-- Real Content (Hidden Initially) -->
+                        @php
+                            // Get the sofa category
+                            $sofas = App\Models\Category::where('type', 'S_2KP')
+                                ->where('title', 'S0F4')
+                                ->where('description', 'S0F4')
+                                ->first();
+                        @endphp
+
                         <div class="real-content">
-                            <div class="banner__item">
-                                <div class="banner__item__pic" data-aos="fade-left">
-                                    <img src="{{ asset('images/assets/banner-bed.jpg') }}" alt=""
-                                        style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
-                                        loading="lazy">
+                            @if ($sofas)
+                                @php
+                                    $product_id = $sofas->product_id ?? null;
+                                    $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                    $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                    $thumbnailPath = $folderPath
+                                        ? collect(Storage::disk('public')->files($folderPath))
+                                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                            ->first()
+                                        : null;
+
+                                    // Fallback URL if no thumbnail
+                                    $imageUrl = $thumbnailPath
+                                        ? asset('storage/' . $thumbnailPath)
+                                        : asset('images/default/noimage.avif');
+
+                                    // Fallback route
+                                    $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                                @endphp
+
+                                <div class="banner__item">
+                                    <div class="banner__item__pic" data-aos="fade-left">
+                                        <img src="{{ $imageUrl }}"
+                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                            loading="lazy">
+                                    </div>
+                                    <div class="banner__item__text" data-aos="fade-right">
+                                        <h2>SOFA</h2>
+                                        <a href="{{ $shopUrl }}">Shop now</a>
+                                    </div>
                                 </div>
-                                <div class="banner__item__text" data-aos="fade-right">
-                                    <h2>SOFA</h2>
-                                    <a href="#">Shop now</a>
-                                </div>
-                            </div>
+                            @else
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -132,21 +215,66 @@
 
                         <!-- Real Content (Hidden Initially) -->
                         <div class="real-content">
-                            <div class="banner__item banner__item--middle">
-                                <div class="banner__item__pic" data-aos="fade-right">
-                                    <img src="{{ asset('images/assets/banner-sofa.jpg') }}" alt=""
-                                        style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
-                                        loading="lazy">
+                            @php
+                                // Get the tables category using the provided filters
+                                $tables = App\Models\Category::where('type', 'S_2KP')
+                                    ->where('title', 'T4B73')
+                                    ->where('description', 'T4B73')
+                                    ->first();
+                            @endphp
+
+                            @if ($tables)
+                                @php
+                                    $product_id = $tables->product_id ?? null;
+                                    $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                    $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                    $thumbnailPath = $folderPath
+                                        ? collect(Storage::disk('public')->files($folderPath))
+                                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                            ->first()
+                                        : null;
+
+                                    // Fallback URL if no thumbnail found
+                                    $imageUrl = $thumbnailPath
+                                        ? asset('storage/' . $thumbnailPath)
+                                        : asset('images/default/noimage.avif');
+
+                                    // Fallback route if no product_id
+                                    $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                                @endphp
+
+                                <div class="banner__item banner__item--middle">
+                                    <div class="banner__item__pic" data-aos="fade-right">
+                                        <img src="{{ $imageUrl }}"
+                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                            loading="lazy" alt="Tables">
+                                    </div>
+                                    <div class="banner__item__text" data-aos="fade-right">
+                                        <h2>TABLES</h2>
+                                        <a href="{{ $shopUrl }}">Shop now</a>
+                                    </div>
                                 </div>
-                                <div class="banner__item__text" data-aos="fade-right">
-                                    <h2>TABLES</h2>
-                                    <a href="#">Shop now</a>
-                                </div>
-                            </div>
+                            @else
+                                <!-- Optional: fallback when no matching category/product is found -->
+                                {{-- <div class="banner__item banner__item--middle">
+                                    <div class="banner__item__pic" data-aos="fade-right">
+                                        <img src="{{ asset('images/default/noimage.avif') }}"
+                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                            loading="lazy" alt="Tables">
+                                    </div>
+                                    <div class="banner__item__text" data-aos="fade-right">
+                                        <h2>TABLES</h2>
+                                        <a href="#">Shop now</a>
+                                    </div>
+                                </div> --}}
+                            @endif
                         </div>
                     </div>
                 </div>
 
+                <!-- Third Banner Item -->
                 <!-- Third Banner Item -->
                 <div class="col-lg-7">
                     <div class="skeleton-container">
@@ -156,17 +284,61 @@
 
                         <!-- Real Content (Hidden Initially) -->
                         <div class="real-content">
-                            <div class="banner__item banner__item--last">
-                                <div class="banner__item__pic" data-aos="fade-left">
-                                    <img src="{{ asset('images/assets/banner-table.jpg') }}" alt=""
-                                        style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
-                                        loading="lazy">
+                            @php
+                                // Get the chairs category
+                                $chairs = App\Models\Category::where('type', 'S_2KP')
+                                    ->where('title', 'C#41R')
+                                    ->where('description', 'C#41R')
+                                    ->first();
+                            @endphp
+
+                            @if ($chairs)
+                                @php
+                                    $product_id = $chairs->product_id ?? null;
+                                    $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                    $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                    $thumbnailPath = $folderPath
+                                        ? collect(Storage::disk('public')->files($folderPath))
+                                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                            ->first()
+                                        : null;
+
+                                    // Fallback URL if no thumbnail found
+                                    $imageUrl = $thumbnailPath
+                                        ? asset('storage/' . $thumbnailPath)
+                                        : asset('images/default/noimage.avif');
+
+                                    // Fallback route if no product_id
+                                    $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                                @endphp
+
+                                <div class="banner__item banner__item--last">
+                                    <div class="banner__item__pic" data-aos="fade-left">
+                                        <img src="{{ $imageUrl }}"
+                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                            loading="lazy" alt="Chairs">
+                                    </div>
+                                    <div class="banner__item__text" data-aos="fade-left">
+                                        <h2>CHAIRS</h2>
+                                        <a href="{{ $shopUrl }}">Shop now</a>
+                                    </div>
                                 </div>
-                                <div class="banner__item__text" data-aos="fade-left">
-                                    <h2>CHAIRS</h2>
-                                    <a href="#">Shop now</a>
-                                </div>
-                            </div>
+                            @else
+                                <!-- Fallback when no matching category/product is found -->
+                                {{-- <div class="banner__item banner__item--last">
+                                    <div class="banner__item__pic" data-aos="fade-left">
+                                        <img src="{{ asset('images/default/noimage.avif') }}"
+                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                            loading="lazy" alt="Chairs">
+                                    </div>
+                                    <div class="banner__item__text" data-aos="fade-left">
+                                        <h2>CHAIRS</h2>
+                                        <a href="#">Shop now</a>
+                                    </div>
+                                </div> --}}
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -204,84 +376,128 @@
                     </div>
                 </div>
                 <!-- End Column 1 -->
+                @php
+                    $showcases = App\Models\Category::where('type', 'D_7XZ')->inRandomOrder()->limit(3)->get();
+                @endphp
+                @if ($showcases)
+                    @forelse ($showcases as $showcase)
+                        @php
+                            $product_id = $showcase->product_id;
+                            $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
 
-                <!-- Start Column 2 -->
-                <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
-                    <div class="skeleton-container">
-                        <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-image"></div>
-                        <div class="skeleton skeleton-small"></div>
-                        <div class="skeleton skeleton-icon"></div>
+                            $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
 
-                        <!-- Real Content -->
-                        <div class="real-content">
-                            <a class="product-item" href="cart.html">
-                                <img src="{{ asset('images/assets/product-bed.jpg') }}"
-                                    class="img-fluid product-thumbnail"
-                                    style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
-                                <h3 class="product-title">Nordic Chair</h3>
-                                <strong class="product-price">123</strong>
+                            $thumbnailPath = $folderPath
+                                ? collect(Storage::disk('public')->files($folderPath))
+                                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                    ->first()
+                                : null;
 
-                                <span class="icon-cross">
-                                    <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid" loading="lazy">
-                                </span>
-                            </a>
+                            // Fallback URL if no thumbnail found
+                            $imageUrl = $thumbnailPath
+                                ? asset('storage/' . $thumbnailPath)
+                                : asset('images/default/noimage.avif');
+
+                            // Fallback route if no product_id
+                            $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                        @endphp
+                        <!-- Start Column 2 -->
+                        <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
+                            <div class="skeleton-container">
+                                <!-- Skeleton Placeholders -->
+                                <div class="skeleton skeleton-image"></div>
+                                <div class="skeleton skeleton-small"></div>
+                                <div class="skeleton skeleton-icon"></div>
+
+                                <!-- Real Content -->
+                                <div class="real-content">
+                                    <a class="product-item" href="{{ $shopUrl }}">
+                                        <img src="{{ $imageUrl }}" class="img-fluid product-thumbnail"
+                                            style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
+                                        <h3 class="product-title">{{ $showcase->title }}</h3>
+                                        <strong class="product-price">{{ $showcase->description }}3</strong>
+
+                                        <span class="icon-cross">
+                                            <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid"
+                                                loading="lazy">
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <!-- End Column 2 -->
+                        <!-- End Column 2 -->
+                    @empty
+                        @php
+                            $MAX_RECOMMENDATIONS = 3;
+                            $collected = [];
+                            $allProducts = [];
 
-                <!-- Start Column 3 -->
-                <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
-                    <div class="skeleton-container">
-                        <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-image"></div>
-                        <div class="skeleton skeleton-small"></div>
-                        <div class="skeleton skeleton-icon"></div>
+                            if (!empty($finalRanking)) {
+                                foreach ($finalRanking as $rank => $productIds) {
+                                    foreach ($productIds as $pid) {
+                                        $allProducts[] = $pid;
+                                    }
+                                }
+                            }
 
-                        <!-- Real Content -->
-                        <div class="real-content">
-                            <a class="product-item" href="cart.html">
-                                <img src="{{ asset('images/assets/product-bed.jpg') }}"
-                                    class="img-fluid product-thumbnail"
-                                    style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
-                                <h3 class="product-title">Nordic Chair</h3>
-                                <strong class="product-price">123</strong>
+                            if (!empty($remainingProducts)) {
+                                foreach ($remainingProducts as $product) {
+                                    $pid = is_object($product) ? $product->product_id : $product;
+                                    $allProducts[] = $pid;
+                                }
+                            }
+                        @endphp
+                        @foreach ($allProducts as $pid)
+                            @php
+                                $product = App\Models\Product::where('product_id', $pid)->first();
+                                $product_id = $product->product_id;
+                                $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
 
-                                <span class="icon-cross">
-                                    <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid" loading="lazy">
-                                </span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Column 3 -->
+                                $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
 
-                <!-- Start Column 4 -->
-                <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
-                    <div class="skeleton-container">
-                        <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-image"></div>
-                        <div class="skeleton skeleton-small"></div>
-                        <div class="skeleton skeleton-icon"></div>
+                                $thumbnailPath = $folderPath
+                                    ? collect(Storage::disk('public')->files($folderPath))
+                                        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                        ->first()
+                                    : null;
 
-                        <!-- Real Content -->
-                        <div class="real-content">
-                            <a class="product-item" href="cart.html">
-                                <img src="{{ asset('images/assets/product-bed.jpg') }}"
-                                    class="img-fluid product-thumbnail"
-                                    style="width: 400px; height: 500px; object-fit: cover;" loading="lazy">
-                                <h3 class="product-title">Nordic Chair</h3>
-                                <strong class="product-price">123</strong>
+                                // Fallback URL if no thumbnail found
+                                $imageUrl = $thumbnailPath
+                                    ? asset('storage/' . $thumbnailPath)
+                                    : asset('images/default/noimage.avif');
 
-                                <span class="icon-cross">
-                                    <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid" loading="lazy">
-                                </span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Column 4 -->
+                                // Fallback route if no product_id
+                                $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                            @endphp
+                            <!-- Start Column 2 -->
+                            <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0" data-aos="fade-up">
+                                <div class="skeleton-container">
+                                    <!-- Skeleton Placeholders -->
+                                    <div class="skeleton skeleton-image"></div>
+                                    <div class="skeleton skeleton-small"></div>
+                                    <div class="skeleton skeleton-icon"></div>
+
+                                    <!-- Real Content -->
+                                    <div class="real-content">
+                                        <a class="product-item" href="{{ $shopUrl }}">
+                                            <img src="{{ $imageUrl }}" class="img-fluid product-thumbnail"
+                                                style="width: 400px; height: 500px; object-fit: cover;"
+                                                loading="lazy">
+                                            <h3 class="product-title">{{ $product->name }}</h3>
+                                            <strong class="product-price">{{ $product->description }}</strong>
+
+                                            <span class="icon-cross">
+                                                <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid"
+                                                    loading="lazy">
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                        <!-- End Column 2 -->
+                    @endforelse
+                @endif
 
             </div>
         </div>
@@ -304,73 +520,141 @@
                         </div>
                     </div>
                 </div>
-
+                @php
+                    $weekly = App\Models\Category::where('type', 'W_4LK')->first();
+                @endphp
                 <!-- Column 2: Hot Deal Image -->
-                <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
-                    <div class="skeleton-container">
-                        <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-image" style="height: 400px; width: 400px;"></div>
-                        <!-- Image -->
-                        <div class="skeleton skeleton-text" style="position: absolute; top: 10px; right: 10px;"></div>
-                        <!-- Sticker -->
+                @if ($weekly)
+                    @php
+                        $product_id = $weekly->product_id;
+                        $discount = App\Models\discount::where('product_id', $product_id)->first();
 
-                        <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
-                            <div class="categories__hot__deal">
-                                <img src="{{ asset('images/assets/deals-table.jpg') }}" alt=""
-                                    style="width: 400px; height: 400px; object-fit: cover;">
-                                <div class="hot__deal__sticker">
-                                    <span>Sale Of</span>
-                                    <h5>123</h5>
+                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                        $thumbnailPath = $folderPath
+                            ? collect(Storage::disk('public')->files($folderPath))
+                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                ->first()
+                            : null;
+
+                        // Fallback URL if no thumbnail found
+                        $imageUrl = $thumbnailPath
+                            ? asset('storage/' . $thumbnailPath)
+                            : asset('images/default/noimage.avif');
+
+                        // Fallback route if no product_id
+                        $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                    @endphp
+                    <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
+                        <div class="skeleton-container">
+                            <!-- Skeleton Placeholders -->
+                            <div class="skeleton skeleton-image" style="height: 400px; width: 400px;"></div>
+                            <!-- Image -->
+                            <div class="skeleton skeleton-text" style="position: absolute; top: 10px; right: 10px;">
+                            </div>
+                            <!-- Sticker -->
+
+                            <!-- Real Content (Hidden Initially) -->
+                            <div class="real-content">
+                                <div class="categories__hot__deal">
+                                    <img src="{{ $imageUrl }}" alt=""
+                                        style="width: 400px; height: 400px; object-fit: cover;">
+                                    <div class="hot__deal__sticker">
+                                        <span>Sale Of</span>
+                                        <h5>{{ $discount->discount_value }}</h5>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Column 3: Countdown -->
-                <div class="col-lg-4 offset-lg-1">
-                    <div class="skeleton-container">
-                        <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-medium"></div> <!-- "Deal Of The Week" span -->
-                        <div class="skeleton skeleton-large"></div> <!-- h2 -->
-                        <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;"></div>
-                        <!-- Days -->
-                        <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;"></div>
-                        <!-- Hours -->
-                        <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;"></div>
-                        <!-- Minutes -->
-                        <div class="skeleton skeleton-small" style="display: inline-block;"></div> <!-- Seconds -->
-                        <div class="skeleton skeleton-button"></div> <!-- Button -->
+                    <!-- Column 3: Countdown -->
+                    <div class="col-lg-4 offset-lg-1">
+                        <div class="skeleton-container">
+                            <!-- Skeleton Placeholders -->
+                            <div class="skeleton skeleton-medium"></div> <!-- "Deal Of The Week" span -->
+                            <div class="skeleton skeleton-large"></div> <!-- h2 -->
+                            <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                            </div>
+                            <!-- Days -->
+                            <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                            </div>
+                            <!-- Hours -->
+                            <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                            </div>
+                            <!-- Minutes -->
+                            <div class="skeleton skeleton-small" style="display: inline-block;"></div>
+                            <!-- Seconds -->
+                            <div class="skeleton skeleton-button"></div> <!-- Button -->
 
-                        <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
-                            <div class="categories__deal__countdown">
-                                <span data-aos="fade-left">Deal Of The Week</span>
-                                <h2 data-aos="fade-left">Multi-pocket Chest Bag Black</h2>
-                                <div class="categories__deal__countdown__timer" id="countdown" data-aos="fade-left">
-                                    <div class="cd-item">
-                                        <span>3</span>
-                                        <p>Days</p>
+                            <!-- Real Content (Hidden Initially) -->
+                            <div class="real-content">
+                                <div class="categories__deal__countdown">
+                                    <span data-aos="fade-left">Deal Of The Week</span>
+                                    <h2 data-aos="fade-left">{{ $weekly->title }}</h2>
+                                    <input type="text" id="couponDate"
+                                        value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') }}"
+                                        style="display:none">
+                                    <div class="categories__deal__countdown__timer" id="countdown"
+                                        data-aos="fade-left">
+                                        <div class="cd-item">
+                                            <span id="days"></span>
+                                            <p>Days</p>
+                                        </div>
+                                        <div class="cd-item">
+                                            <span id="hours"></span>
+                                            <p>Hours</p>
+                                        </div>
+                                        <div class="cd-item">
+                                            <span id="minutes"></span>
+                                            <p>Minutes</p>
+                                        </div>
+                                        <div class="cd-item">
+                                            <span id="seconds"></span>
+                                            <p>Seconds</p>
+                                        </div>
                                     </div>
-                                    <div class="cd-item">
-                                        <span>1</span>
-                                        <p>Hours</p>
-                                    </div>
-                                    <div class="cd-item">
-                                        <span>50</span>
-                                        <p>Minutes</p>
-                                    </div>
-                                    <div class="cd-item">
-                                        <span>18</span>
-                                        <p>Seconds</p>
-                                    </div>
+                                    <a href="{{ $shopUrl }}" class="primary-btn" data-aos="fade-up">Shop
+                                        now</a>
                                 </div>
-                                <a href="#" class="primary-btn" data-aos="fade-up">Shop now</a>
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function() {
+
+                                        const countdownTarget = new Date("{{ $discount->ends_at->toIso8601String() }}").getTime();
+
+                                        const countdown = setInterval(() => {
+                                            const now = new Date().getTime();
+                                            const distance = countdownTarget - now;
+
+                                            if (distance < 0) {
+                                                clearInterval(countdown);
+                                                document.getElementById("days").textContent = '00';
+                                                document.getElementById("hours").textContent = '00';
+                                                document.getElementById("minutes").textContent = '00';
+                                                document.getElementById("seconds").textContent = '00';
+                                                return;
+                                            }
+
+                                            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                            document.getElementById("days").textContent = String(days).padStart(2, '0');
+                                            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                                            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                                            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+                                        }, 1000);
+
+                                    });
+                                </script>
                             </div>
                         </div>
                     </div>
-                </div>
+                @endif
+
             </div>
         </div>
     </section>
@@ -385,9 +669,9 @@
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="skeleton-container">
                         <!-- Skeleton Placeholders -->
-                        <div class="skeleton skeleton-large"></div> <!-- h2 title -->
-                        <div class="skeleton skeleton-medium"></div> <!-- Intro paragraph -->
-                        <div class="skeleton skeleton-medium"></div> <!-- (Optional: If paragraph is long) -->
+                        <div class="skeleton skeleton-large"></div>
+                        <div class="skeleton skeleton-medium"></div>
+                        <div class="skeleton skeleton-medium"></div>
 
                         <!-- Feature 1 Skeletons -->
                         <div class="skeleton skeleton-icon"></div>

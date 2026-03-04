@@ -18,6 +18,7 @@ use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\RestrictByIP;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\Users\Admin\Collection;
 
 
 Route::middleware(['ip.restrict'])->group(function () {
@@ -139,11 +140,22 @@ Route::middleware(['ip.restrict'])->group(function () {
                 route::post('/shipOrder/{id}/{order_number}', [OrderController::class, 'shipOrder'])->name('shipOrder');
                 route::post('/pickupOrder/{id}/{order_number}', [OrderController::class, 'pickupOrder'])->name('pickupOrder');
             });
+
+
+            Route::prefix('collection')->name('collection.')->group(function () {
+                route::post('/addHero', [Collection::class, 'hero'])->name('hero');
+                route::delete('/deleteHero/{id}/', [Collection::class, 'deletehero'])->name('deletehero');
+                route::post('/shop', [Collection::class, 'shop'])->name('shop');
+                route::post('/showcase', [Collection::class, 'showcase'])->name('showcase');
+                route::post('/weekly', [Collection::class, 'weekly'])->name('weekly');
+                route::delete('/deleteWeekly/{id}/', [Collection::class, 'deleteweekly'])->name('deleteweekly');
+            });
             // ============================================== POST METHOD ===================================================== //
 
             // ============================================== DELETE METHOD ===================================================== //
             Route::prefix('category')->name('category.')->group(function () {
                 Route::delete('/category/{type}/{id}', [Section::class, 'destroy'])->name('category.destroy');
+                Route::get('/category/edit', [Section::class, 'edit'])->name('edit');
             });
             // ============================================== DELETE METHOD ===================================================== //
     });
