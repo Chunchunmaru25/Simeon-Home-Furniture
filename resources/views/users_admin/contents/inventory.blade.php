@@ -17,9 +17,15 @@
     $pivots_slugs = Pivot_Slug::all();
     $pivots_types = Pivot_Type::all();
 @endphp
-
+<style>
+    @media(max-width: 768px) {
+        .table {
+            display: none;
+        }
+    }
+</style>
 <div class="w-full overflow-x-auto bg-white rounded-xl shadow">
-    <table class="hidden md:table min-w-full text-sm text-left text-gray-700">
+    <table class="table md:table min-w-full text-sm text-left text-gray-700">
 
 
         <!-- HEADER -->
@@ -66,8 +72,8 @@
                         $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
                             ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
                             ->values()
-                            ->all();
-                        $firstThumbnail = $thumbnails[0] ?? null;
+                            ->first();
+                        $thumbnailUrl = 'storage/' . $thumbnails;
 
                         $sku = Inventory::where('product_id', $product_id)->value('sku');
                         $decryptSKU = Crypt::decryptString($sku);
@@ -92,9 +98,9 @@
 
                         <!-- Image -->
                         <td class="px-4 py-3">
-                            @if ($firstThumbnail)
+                            @if ($thumbnails)
                                 <img class="w-14 h-14 object-cover rounded-lg border"
-                                    src="{{ asset('storage/' . $firstThumbnail) }}">
+                                    src="{{ asset('storage/' . $thumbnails) }}">
                             @else
                                 <img class="w-14 h-14 object-cover rounded-lg border"
                                     src="{{ asset('images/default/noimage.png') }}">
@@ -130,7 +136,9 @@
 
                         <!-- Action -->
                         <td class="px-4 py-3 text-center">
-                            <button class="p-2 rounded-lg hover:bg-gray-200 transition">
+                            <button
+                                onclick="editInventory('{{ $product_id }}', '{{ $price }}', '{{ $thumbnails }}', '{{ $sku }}', '{{ $status }}', '{{ $decryptSKU }}')"
+                                class="editBtn p-2 rounded-lg hover:bg-gray-200 transition">
                                 <svg class="w-4 h-4 text-gray-600 hover:text-black" xmlns="http://www.w3.org/2000/svg"
                                     fill="currentColor" viewBox="0 0 16 16">
                                     <path
@@ -165,8 +173,7 @@
                 $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
                     ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
                     ->values()
-                    ->all();
-                $firstThumbnail = $thumbnails[0] ?? null;
+                    ->first();
 
                 $inventory = Inventory::where('product_id', $product_id)->first();
 
@@ -183,9 +190,9 @@
                     <div class="flex items-center gap-3">
                         <input type="checkbox" class="w-4 h-4 text-black border-gray-300 rounded focus:ring-black">
 
-                        @if ($firstThumbnail)
+                        @if ($thumbnails)
                             <img class="w-16 h-16 object-cover rounded-lg border"
-                                src="{{ asset('storage/' . $firstThumbnail) }}">
+                                src="{{ asset('storage/' . $thumbnails) }}">
                         @else
                             <img class="w-16 h-16 object-cover rounded-lg border"
                                 src="{{ asset('images/default/noimage.png') }}">
@@ -222,6 +229,7 @@
                 <!-- Action Button -->
                 <div class="pt-2">
                     <button
+                        onclick="editInventory('{{ $product_id }}', '{{ $price }}', '{{ $thumbnails }}', '{{ $sku }}', '{{ $status }}', '{{ $decryptSKU }}')"
                         class="w-full bg-gray-100 hover:bg-gray-200 text-sm font-medium py-2 rounded-lg transition flex items-center justify-center gap-2">
                         <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
                             <path
@@ -239,3 +247,88 @@
         </div>
     @endif
 </div>
+
+
+<script>
+    function editInventory(product_id, price, thumbnailUrl, sku, status, decryptSKU) {
+        document.getElementById('modal-item-id').value = product_id;
+        document.getElementById('price').value = price;
+        document.getElementById('sku').value = sku;
+        document.getElementById('status').value = status;
+        document.getElementById('decryptSKU').value = decryptSKU;
+        const defaultThumbnail = "{{ asset('images/default/noimage.avif') }}";
+        const preview = document.getElementById('thumbnailPreview');
+        if (thumbnailUrl) {
+            preview.src = `storage/${thumbnailUrl}`;
+            preview.classList.remove('hidden');
+        } else {
+            preview.src = defaultThumbnail;
+            preview.classList.remove('hidden');
+        }
+
+        document.getElementById('inventoryDetails').classList.remove('hidden');
+    }
+</script>
+<x-modal id="inventoryDetails" title="Inventory" action="{{ route('inventory.edit') }}" primaryBtn="Submit"
+    secondaryBtn="Cancel">
+    <div class="space-y-4">
+        <!-- Thumbnail  -->
+        <div>
+            <img id="thumbnailPreview" src="" alt="Thumbnail Preview"
+                class="mt-2 w-full h-32 object-cover rounded-lg border border-gray-300">
+        </div>
+
+        <!-- SKU -->
+        <div>
+            <input type="hidden" name="sku" id="sku"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50">
+        </div>
+        <div>
+            <label for="sku" class="block text-sm font-medium text-gray-700">SKU</label>
+            <input type="text" name="decryptSKU" id="decryptSKU"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50"
+                readonly>
+        </div>
+
+        <!-- Product ID -->
+        <div>
+            {{-- <label for="modal-item-id" class="block text-sm font-medium text-gray-700">Product ID</label> --}}
+            <input type="hidden" name="product_id" id="modal-item-id"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50"
+                readonly>
+        </div>
+
+        <!-- Price -->
+        <div>
+            <label for="price" class="block text-sm font-medium text-gray-700">Price</label>
+            <input type="number" name="price" id="price"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50">
+        </div>
+
+
+        <!-- Status -->
+        <div>
+            <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
+            <select name="status" id="status"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50">
+                <option value="pre-order">Pre-Order</option>
+                <option value="in-stock">In-Stock</option>
+                <option value="out-of-stock">Out-Of-Stock</option>
+            </select>
+            {{-- <input type="text" name="status" id="status"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500
+                       sm:text-sm bg-gray-50"> --}}
+        </div>
+    </div>
+</x-modal>

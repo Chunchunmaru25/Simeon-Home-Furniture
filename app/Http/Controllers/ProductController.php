@@ -258,10 +258,14 @@ class ProductController extends Controller
 
         // DISCOUNT TABLE
         $discountInput = $request->input('discountInput');
+        $starts_at = $request->input('startsInput');
+        $ends_at = $request->input('endsInput');
         if ($discountInput !== null && $discountInput !== '' && $discountInput > 0) {
             $SaveDiscount = Discount::create([
                 'product_id' => $encryptedProductId,
                 'discount_value' => $discountInput,
+                'starts_at' => $starts_at,
+                'ends_at' => $ends_at,
             ]);
         }else {
             $SaveDiscount = Discount::create([
