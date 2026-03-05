@@ -59,49 +59,51 @@
                 </div>
             @empty
                 @php
-                    $MAX_RECOMMENDATIONS = 3;
-                    $collected = [];
+                    // Max per page
+                    $MAX_RECOMMENDATIONS = 5;
                     $allProducts = [];
 
+                    // 1. UBCF finalRecommendations
+                    if (!empty($finalRecommendations)) {
+                        foreach ($finalRecommendations as $pid => $score) {
+                            $allProducts[] = $pid;
+                        }
+                    }
+
+                    // 2. finalRanking fallback
                     if (!empty($finalRanking)) {
                         foreach ($finalRanking as $rank => $productIds) {
                             foreach ($productIds as $pid) {
-                                $allProducts[] = $pid;
+                                if (!in_array($pid, $allProducts)) {
+                                    $allProducts[] = $pid;
+                                }
                             }
                         }
                     }
 
+                    // 3. remainingProducts fallback
                     if (!empty($remainingProducts)) {
                         foreach ($remainingProducts as $product) {
                             $pid = is_object($product) ? $product->product_id : $product;
-                            $allProducts[] = $pid;
+                            if (!in_array($pid, $allProducts)) {
+                                $allProducts[] = $pid;
+                            }
                         }
                     }
+                    $allProducts = array_values(array_unique($allProducts));
                 @endphp
-                @foreach ($allProducts as $pid)
+                @foreach ($allProducts as $product_id)
                     @php
-                        $product = App\Models\Product::where('product_id', $pid)->first();
-                        $product_id = $product->product_id;
-                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
-
-                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
-
-                        $thumbnailPath = $folderPath
-                            ? collect(Storage::disk('public')->files($folderPath))
-                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
-                                ->first()
-                            : null;
-
-                        // Fallback URL if no thumbnail found
-                        $imageUrl = $thumbnailPath
-                            ? asset('storage/' . $thumbnailPath)
-                            : asset('images/default/noimage.avif');
-
-                        // Fallback route if no product_id
-                        $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+                        $product = App\Models\Product::where('product_id', $product_id)->first();
+                        $decryptId = Crypt::decryptString($product_id);
+                        $folderPath = 'product_list/' . $decryptId . '/thumbnail';
+                        $thumbnailPath = collect(Storage::disk('public')->files($folderPath))
+                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                            ->values()
+                            ->first();
                     @endphp
-                    <!-- Start Column 2 -->
-                    <div class="hero__items set-bg skeleton-container" data-setbg="{{ $imageUrl }}">
+                    <div class="hero__items set-bg skeleton-container"
+                        data-setbg="{{ asset('storage/' . $thumbnailPath) }}">
                         <div class="skeleton skeleton-bg"></div>
 
                         <div class="container">
@@ -124,8 +126,8 @@
                                             <h6>Collection</h6>
                                             <h2>{{ $product->name }}</h2>
                                             <p>{{ $product->description }}</p>
-                                            <a href="{{ $shopUrl }}" class="primary-btn">Shop now <span
-                                                    class="arrow_right"></span></a>
+                                            <a href="{{ route('shop.details', ['product_id' => $product_id]) }}"
+                                                class="primary-btn">Shop now <span class="arrow_right"></span></a>
                                             <div class="hero__social">
                                                 <a href="{{ route('admin.auth') }}"><i class="fa fa-facebook"></i></a>
                                                 <a href="#"><i class="fa fa-twitter"></i></a>
@@ -201,6 +203,93 @@
                                     </div>
                                 </div>
                             @else
+                                @php
+                                    // Max per page
+                                    $MAX_RECOMMENDATIONS = 1;
+                                    $allProducts = [];
+
+                                    // 1. UBCF finalRecommendations
+                                    if (!empty($finalRecommendations)) {
+                                        foreach ($finalRecommendations as $pid => $score) {
+                                            $allProducts[] = $pid;
+                                        }
+                                    }
+
+                                    // 2. finalRanking fallback
+                                    if (!empty($finalRanking)) {
+                                        foreach ($finalRanking as $rank => $productIds) {
+                                            foreach ($productIds as $pid) {
+                                                if (!in_array($pid, $allProducts)) {
+                                                    $allProducts[] = $pid;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // 3. remainingProducts fallback
+                                    if (!empty($remainingProducts)) {
+                                        foreach ($remainingProducts as $product) {
+                                            $pid = is_object($product) ? $product->product_id : $product;
+                                            if (!in_array($pid, $allProducts)) {
+                                                $allProducts[] = $pid;
+                                            }
+                                        }
+                                    }
+                                    $allProducts = array_values(array_unique($allProducts));
+
+                                    $products = App\Models\Product::whereIn('product_id', $allProducts)->get();
+
+                                    $firstSofa = $products
+                                        ->filter(function ($product) {
+                                            return str_contains(strtolower($product->name), 'sofa') ||
+                                                str_contains(strtolower($product->description), 'sofa');
+                                        })
+                                        ->shuffle()
+                                        ->first();
+
+                                    if ($firstSofa) {
+                                        $sofas = $firstSofa->product_id;
+                                    } else {
+                                        $sofas = null;
+                                    }
+                                @endphp
+                                @if ($sofas)
+                                    @php
+                                        $product_id = $sofas ?? null;
+                                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                        $thumbnailPath = $folderPath
+                                            ? collect(Storage::disk('public')->files($folderPath))
+                                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                                ->first()
+                                            : null;
+
+                                        // Fallback URL if no thumbnail
+                                        $imageUrl = $thumbnailPath
+                                            ? asset('storage/' . $thumbnailPath)
+                                            : asset('images/default/noimage.avif');
+
+                                        // Fallback route
+                                        $shopUrl = $product_id
+                                            ? route('shop.details', ['product_id' => $product_id])
+                                            : '#';
+                                    @endphp
+
+                                    <div class="banner__item">
+                                        <div class="banner__item__pic" data-aos="fade-left">
+                                            <img src="{{ $imageUrl }}"
+                                                style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                                loading="lazy">
+                                        </div>
+                                        <div class="banner__item__text" data-aos="fade-right">
+                                            <h2>SOFA</h2>
+                                            <a href="{{ $shopUrl }}">Shop now</a>
+                                        </div>
+                                    </div>
+                                @else
+                                @endif
                             @endif
                         </div>
                     </div>
@@ -257,18 +346,93 @@
                                     </div>
                                 </div>
                             @else
-                                <!-- Optional: fallback when no matching category/product is found -->
-                                {{-- <div class="banner__item banner__item--middle">
-                                    <div class="banner__item__pic" data-aos="fade-right">
-                                        <img src="{{ asset('images/default/noimage.avif') }}"
-                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
-                                            loading="lazy" alt="Tables">
+                                @php
+                                    // Max per page
+                                    $MAX_RECOMMENDATIONS = 1;
+                                    $allProducts = [];
+
+                                    // 1. UBCF finalRecommendations
+                                    if (!empty($finalRecommendations)) {
+                                        foreach ($finalRecommendations as $pid => $score) {
+                                            $allProducts[] = $pid;
+                                        }
+                                    }
+
+                                    // 2. finalRanking fallback
+                                    if (!empty($finalRanking)) {
+                                        foreach ($finalRanking as $rank => $productIds) {
+                                            foreach ($productIds as $pid) {
+                                                if (!in_array($pid, $allProducts)) {
+                                                    $allProducts[] = $pid;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // 3. remainingProducts fallback
+                                    if (!empty($remainingProducts)) {
+                                        foreach ($remainingProducts as $product) {
+                                            $pid = is_object($product) ? $product->product_id : $product;
+                                            if (!in_array($pid, $allProducts)) {
+                                                $allProducts[] = $pid;
+                                            }
+                                        }
+                                    }
+                                    $allProducts = array_values(array_unique($allProducts));
+
+                                    $products = App\Models\Product::whereIn('product_id', $allProducts)->get();
+
+                                    $firstTable = $products
+                                        ->filter(function ($product) {
+                                            return str_contains(strtolower($product->name), 'table') ||
+                                                str_contains(strtolower($product->description), 'table');
+                                        })
+                                        ->shuffle()
+                                        ->first();
+
+                                    if ($firstTable) {
+                                        $tables = $firstTable->product_id;
+                                    } else {
+                                        $tables = null;
+                                    }
+                                @endphp
+                                @if ($tables)
+                                    @php
+                                        $product_id = $tables ?? null;
+                                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                        $thumbnailPath = $folderPath
+                                            ? collect(Storage::disk('public')->files($folderPath))
+                                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                                ->first()
+                                            : null;
+
+                                        // Fallback URL if no thumbnail
+                                        $imageUrl = $thumbnailPath
+                                            ? asset('storage/' . $thumbnailPath)
+                                            : asset('images/default/noimage.avif');
+
+                                        // Fallback route
+                                        $shopUrl = $product_id
+                                            ? route('shop.details', ['product_id' => $product_id])
+                                            : '#';
+                                    @endphp
+
+                                    <div class="banner__item banner__item--middle">
+                                        <div class="banner__item__pic" data-aos="fade-right">
+                                            <img src="{{ $imageUrl }}"
+                                                style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                                loading="lazy" alt="Tables">
+                                        </div>
+                                        <div class="banner__item__text" data-aos="fade-right">
+                                            <h2>TABLES</h2>
+                                            <a href="{{ $shopUrl }}">Shop now</a>
+                                        </div>
                                     </div>
-                                    <div class="banner__item__text" data-aos="fade-right">
-                                        <h2>TABLES</h2>
-                                        <a href="#">Shop now</a>
-                                    </div>
-                                </div> --}}
+                                @else
+                                @endif
                             @endif
                         </div>
                     </div>
@@ -326,18 +490,93 @@
                                     </div>
                                 </div>
                             @else
-                                <!-- Fallback when no matching category/product is found -->
-                                {{-- <div class="banner__item banner__item--last">
-                                    <div class="banner__item__pic" data-aos="fade-left">
-                                        <img src="{{ asset('images/default/noimage.avif') }}"
-                                            style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
-                                            loading="lazy" alt="Chairs">
+                                @php
+                                    // Max per page
+                                    $MAX_RECOMMENDATIONS = 1;
+                                    $allProducts = [];
+
+                                    // 1. UBCF finalRecommendations
+                                    if (!empty($finalRecommendations)) {
+                                        foreach ($finalRecommendations as $pid => $score) {
+                                            $allProducts[] = $pid;
+                                        }
+                                    }
+
+                                    // 2. finalRanking fallback
+                                    if (!empty($finalRanking)) {
+                                        foreach ($finalRanking as $rank => $productIds) {
+                                            foreach ($productIds as $pid) {
+                                                if (!in_array($pid, $allProducts)) {
+                                                    $allProducts[] = $pid;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // 3. remainingProducts fallback
+                                    if (!empty($remainingProducts)) {
+                                        foreach ($remainingProducts as $product) {
+                                            $pid = is_object($product) ? $product->product_id : $product;
+                                            if (!in_array($pid, $allProducts)) {
+                                                $allProducts[] = $pid;
+                                            }
+                                        }
+                                    }
+                                    $allProducts = array_values(array_unique($allProducts));
+
+                                    $products = App\Models\Product::whereIn('product_id', $allProducts)->get();
+
+                                    $firstChair = $products
+                                        ->filter(function ($product) {
+                                            return str_contains(strtolower($product->name), 'chair') ||
+                                                str_contains(strtolower($product->description), 'chair');
+                                        })
+                                        ->shuffle()
+                                        ->first();
+
+                                    if ($firstChair) {
+                                        $chairs = $firstChair->product_id;
+                                    } else {
+                                        $chairs = null;
+                                    }
+                                @endphp
+                                @if ($chairs)
+                                    @php
+                                        $product_id = $chairs ?? null;
+                                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+                                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+                                        $thumbnailPath = $folderPath
+                                            ? collect(Storage::disk('public')->files($folderPath))
+                                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                                ->first()
+                                            : null;
+
+                                        // Fallback URL if no thumbnail
+                                        $imageUrl = $thumbnailPath
+                                            ? asset('storage/' . $thumbnailPath)
+                                            : asset('images/default/noimage.avif');
+
+                                        // Fallback route
+                                        $shopUrl = $product_id
+                                            ? route('shop.details', ['product_id' => $product_id])
+                                            : '#';
+                                    @endphp
+
+                                    <div class="banner__item banner__item--last">
+                                        <div class="banner__item__pic" data-aos="fade-left">
+                                            <img src="{{ $imageUrl }}"
+                                                style="width: 500px; height: 700px; object-fit: cover; border-radius: 8px;"
+                                                loading="lazy" alt="Chairs">
+                                        </div>
+                                        <div class="banner__item__text" data-aos="fade-left">
+                                            <h2>CHAIRS</h2>
+                                            <a href="{{ $shopUrl }}">Shop now</a>
+                                        </div>
                                     </div>
-                                    <div class="banner__item__text" data-aos="fade-left">
-                                        <h2>CHAIRS</h2>
-                                        <a href="#">Shop now</a>
-                                    </div>
-                                </div> --}}
+                                @else
+                                @endif
                             @endif
                         </div>
                     </div>
@@ -428,28 +667,10 @@
                         <!-- End Column 2 -->
                     @empty
                         @php
-                            $MAX_RECOMMENDATIONS = 3;
-                            $collected = [];
-                            $allProducts = [];
-
-                            if (!empty($finalRanking)) {
-                                foreach ($finalRanking as $rank => $productIds) {
-                                    foreach ($productIds as $pid) {
-                                        $allProducts[] = $pid;
-                                    }
-                                }
-                            }
-
-                            if (!empty($remainingProducts)) {
-                                foreach ($remainingProducts as $product) {
-                                    $pid = is_object($product) ? $product->product_id : $product;
-                                    $allProducts[] = $pid;
-                                }
-                            }
+                            $products = App\Models\Product::inRandomOrder()->limit(3)->get();
                         @endphp
-                        @foreach ($allProducts as $pid)
+                        @foreach ($products as $product)
                             @php
-                                $product = App\Models\Product::where('product_id', $pid)->first();
                                 $product_id = $product->product_id;
                                 $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
 
@@ -484,7 +705,7 @@
                                                 style="width: 400px; height: 500px; object-fit: cover;"
                                                 loading="lazy">
                                             <h3 class="product-title">{{ $product->name }}</h3>
-                                            <strong class="product-price">{{ $product->description }}</strong>
+                                            <strong class="product-price">{{ $product->description }}3</strong>
 
                                             <span class="icon-cross">
                                                 <img src="{{ asset('images/svg/plus.svg') }}" class="img-fluid"
@@ -494,8 +715,8 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- End Column 2 -->
                         @endforeach
-                        <!-- End Column 2 -->
                     @endforelse
                 @endif
 
@@ -506,47 +727,48 @@
 
 
     <!-- Deals Section Begin -->
-    <section class="categories spad">
-        <div class="container">
-            <div class="row">
-                <!-- Column 1: Text -->
-                <div class="col-lg-3" data-aos="fade-right">
-                    <div class="skeleton-container">
-                        <div class="skeleton skeleton-large"></div>
-                        <div class="real-content">
-                            <div class="categories__text">
-                                <h2>Sofa<br /> <span>Bed Collection</span> <br /> Accessories</h2>
+    @php
+        $weekly = App\Models\Category::where('type', 'W_4LK')->first();
+    @endphp
+    @if ($weekly)
+        @php
+            $product_id = $weekly->product_id;
+            $discount = App\Models\discount::where('product_id', $product_id)->first();
+            if (!$discount) {
+                return;
+            }
+
+            $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
+
+            $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
+
+            $thumbnailPath = $folderPath
+                ? collect(Storage::disk('public')->files($folderPath))
+                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                    ->first()
+                : null;
+
+            // Fallback URL if no thumbnail found
+            $imageUrl = $thumbnailPath ? asset('storage/' . $thumbnailPath) : asset('images/default/noimage.avif');
+
+            // Fallback route if no product_id
+            $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
+        @endphp
+        <section class="categories spad">
+            <div class="container">
+                <div class="row">
+                    <!-- Column 1: Text -->
+                    <div class="col-lg-3" data-aos="fade-right">
+                        <div class="skeleton-container">
+                            <div class="skeleton skeleton-large"></div>
+                            <div class="real-content">
+                                <div class="categories__text">
+                                    <h2>Sofa<br /> <span>Bed Collection</span> <br /> Accessories</h2>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                @php
-                    $weekly = App\Models\Category::where('type', 'W_4LK')->first();
-                @endphp
-                <!-- Column 2: Hot Deal Image -->
-                @if ($weekly)
-                    @php
-                        $product_id = $weekly->product_id;
-                        $discount = App\Models\discount::where('product_id', $product_id)->first();
-
-                        $decryptId = $product_id ? Crypt::decryptString($product_id) : null;
-
-                        $folderPath = $decryptId ? 'product_list/' . $decryptId . '/thumbnail' : null;
-
-                        $thumbnailPath = $folderPath
-                            ? collect(Storage::disk('public')->files($folderPath))
-                                ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
-                                ->first()
-                            : null;
-
-                        // Fallback URL if no thumbnail found
-                        $imageUrl = $thumbnailPath
-                            ? asset('storage/' . $thumbnailPath)
-                            : asset('images/default/noimage.avif');
-
-                        // Fallback route if no product_id
-                        $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
-                    @endphp
+                    <!-- Column 2: Hot Deal Image -->
                     <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
                         <div class="skeleton-container">
                             <!-- Skeleton Placeholders -->
@@ -563,7 +785,7 @@
                                         style="width: 400px; height: 400px; object-fit: cover;">
                                     <div class="hot__deal__sticker">
                                         <span>Sale Of</span>
-                                        <h5>{{ $discount->discount_value }}</h5>
+                                        <h5>{{ $discount->discount_value ?? null }}</h5>
                                     </div>
                                 </div>
                             </div>
@@ -595,7 +817,7 @@
                                     <span data-aos="fade-left">Deal Of The Week</span>
                                     <h2 data-aos="fade-left">{{ $weekly->title }}</h2>
                                     <input type="text" id="couponDate"
-                                        value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') }}"
+                                        value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') ?? null }}"
                                         style="display:none">
                                     <div class="categories__deal__countdown__timer" id="countdown"
                                         data-aos="fade-left">
@@ -653,11 +875,11 @@
                             </div>
                         </div>
                     </div>
-                @endif
-
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @else
+    @endif
     <!-- Deals Section End -->
 
 
@@ -696,9 +918,11 @@
                         <!-- Real Content (Hidden Initially) -->
                         <div class="real-content">
                             <h2 class="section-title">Why Choose Us</h2>
-                            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem numquam neque sapiente
+                            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem numquam neque
+                                sapiente
                                 animi,
-                                voluptatibus cum velit soluta expedita aspernatur necessitatibus, obcaecati et aliquid
+                                voluptatibus cum velit soluta expedita aspernatur necessitatibus, obcaecati et
+                                aliquid
                                 delectus
                                 accusantium cupiditate, maiores dolorum earum magni.</p>
 
@@ -712,7 +936,8 @@
                                         <h3>Fast &amp; Free Shipping</h3>
                                         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem, fugit!
                                             Eligendi,
-                                            expedita rerum sed voluptatem veniam odit dignissimos. Assumenda quibusdam
+                                            expedita rerum sed voluptatem veniam odit dignissimos. Assumenda
+                                            quibusdam
                                             voluptatibus
                                             obcaecati ratione inventore nam ad cumque consectetur nulla sunt.</p>
                                     </div>
@@ -741,10 +966,12 @@
                                                 class="imf-fluid">
                                         </div>
                                         <h3>24/7 Support</h3>
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis sapiente
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis
+                                            sapiente
                                             placeat
                                             alias
-                                            iusto? Quam, aliquid eveniet magni fugiat magnam culpa numquam blanditiis
+                                            iusto? Quam, aliquid eveniet magni fugiat magnam culpa numquam
+                                            blanditiis
                                             sapiente
                                             a,
                                             omnis, debitis eaque. Eius, odit dignissimos?</p>
@@ -841,24 +1068,31 @@
                                 habitant morbi tristique senectus et netus et malesuada</p>
 
                             <ul class="list-unstyled custom-list my-4">
-                                <li>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis similique laboriosam,
+                                <li>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis similique
+                                    laboriosam,
                                     impedit
-                                    assumenda voluptas nostrum repellendus rem veritatis fugit facilis quam a deleniti,
+                                    assumenda voluptas nostrum repellendus rem veritatis fugit facilis quam a
+                                    deleniti,
                                     quia
                                     beatae
                                     dolorum aspernatur consectetur doloremque eaque?</li>
-                                <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Suscipit a molestias vero
+                                <li>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Suscipit a molestias
+                                    vero
                                     temporibus
-                                    hic voluptas, velit laborum optio consequatur aut modi deleniti culpa perspiciatis,
+                                    hic voluptas, velit laborum optio consequatur aut modi deleniti culpa
+                                    perspiciatis,
                                     voluptate
                                     possimus consectetur perferendis cupiditate cum.</li>
-                                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus architecto
+                                <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus
+                                    architecto
                                     et odio
-                                    nostrum suscipit atque repudiandae sapiente voluptatibus voluptates aliquam nihil
+                                    nostrum suscipit atque repudiandae sapiente voluptatibus voluptates aliquam
+                                    nihil
                                     possimus
                                     quam
                                     fugit temporibus laudantium similique officia, dolor iure?</li>
-                                <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore aspernatur porro
+                                <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore aspernatur
+                                    porro
                                     tempora
                                     dolorum perspiciatis libero modi aut cum neque consequuntur hic, tenetur nulla
                                     impedit,

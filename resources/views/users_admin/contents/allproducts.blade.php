@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/products/allproduct.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/reusable/checkbox.css') }}">
 @php
     use App\Models\Category\Section\Products_Color;
     use App\Models\Category\Section\Products_Material;

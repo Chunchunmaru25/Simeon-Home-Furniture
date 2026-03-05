@@ -27,14 +27,6 @@
         </div>
     </div>
 
-    <div class="input-group suffix">
-        <h6 class="title">DISCOUNT</h6>
-        <div class="input-wrapper">
-            <input type="text" id="discountInput" class="number-only" placeholder="optional" name="discountInput">
-            <span class="sign">%</span>
-        </div>
-    </div>
-
     <div class="input-group prefix">
         <h6 class="title">TOTAL</h6>
         <div class="input-wrapper">
@@ -43,6 +35,51 @@
         </div>
     </div>
 
+</div>
+<!-- From Uiverse.io by PriyanshuGupta28 -->
+<div class="checkbox-wrapper">
+    <input onclick="checkInput()" id="terms-checkbox-37" name="checkbox" type="checkbox">
+    <label class="terms-label" for="terms-checkbox-37">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200" class="checkbox-svg">
+            <mask fill="white" id="path-1-inside-1_476_5-37">
+                <rect height="200" width="200"></rect>
+            </mask>
+            <rect mask="url(#path-1-inside-1_476_5-37)" stroke-width="40" class="checkbox-box" height="200"
+                width="200"></rect>
+            <path stroke-width="15" d="M52 111.018L76.9867 136L149 64" class="checkbox-tick"></path>
+        </svg>
+        <span class="label-text">Discount</span>
+    </label>
+</div>
+<div class="discount_grid hidden">
+    <div class="price-grid">
+        <div class="input-group suffix">
+            <h6 class="title">DISCOUNT</h6>
+            <div class="input-wrapper">
+                <input type="text" id="discountInput" class="number-only" placeholder="optional"
+                    name="discountInput">
+                <span class="sign">%</span>
+            </div>
+        </div>
+    </div>
+    <div class="price-grid">
+        <div class="input-group suffix">
+            <h6 class="title">STARTS_AT</h6>
+            <div class="input-wrapper datetime">
+                <input type="datetime-local" id="startsInput" placeholder="optional" name="startsInput">
+                <span class="sign"></span>
+            </div>
+        </div>
+    </div>
+    <div class="price-grid">
+        <div class="input-group suffix">
+            <h6 class="title">ENDS_AT</h6>
+            <div class="input-wrapper">
+                <input type="datetime-local" id="endsInput" placeholder="optional" name="endsInput">
+                <span class="sign"></span>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="sku">
@@ -115,4 +152,15 @@
             });
         });
     });
+</script>
+<script>
+    function checkInput() {
+        const input = document.getElementById('terms-checkbox-37');
+        const discount = document.querySelector('.discount_grid');
+        if (input.checked) {
+            discount.classList.remove('hidden');
+        } else {
+            discount.classList.add('hidden');
+        }
+    }
 </script>
