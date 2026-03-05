@@ -1,4 +1,7 @@
 /* PRODUCT DETAILS */
+.hidden{
+    display: none;
+}
 .product-details {
     display: flex;
     flex-direction: column;
@@ -102,18 +105,14 @@
     pointer-events: none;
 }
 
-/* Position helpers */
 .prefix .sign { left: 10px; }
 .suffix .sign { right: 10px; }
 
-/* Padding helpers */
 .prefix input { padding-left: 28px; }
 .suffix input { padding-right: 28px; }
 
 
 
-/* --------------------------- */
-/* SKU container */
 .sku {
     position: relative;
     display: flex;
@@ -142,7 +141,7 @@
     position: absolute;
     top: 70%;
     right: 10px;
-    transform: translateY(-50%); /* vertically center inside input */
+    transform: translateY(-50%); 
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -166,7 +165,6 @@
 }
 /* END */
 
-/* ADDITIONAL PRICE DIMENSION */
     .price-dimension {
         position: relative;
         width: 100%;
@@ -175,7 +173,6 @@
         gap: 10px;
     }
 
-    /* 70% / 30% layout */
     .price-dimension .addPrice {
         width: 70%;
         position: relative;
@@ -186,7 +183,6 @@
         position: relative;
     }
 
-    /* Inputs */
     .price-dimension input {
         width: 100%;
         height: 38px;
@@ -196,7 +192,6 @@
         font-size: 14px;
     }
 
-    /* Currency & unit */
     .price-dimension .currency {
         position: absolute;
         left: 8px;
@@ -211,7 +206,6 @@
         pointer-events: none;
     }
 
-    /* Optional separator styling */
     .price-dimension .separator {
         padding-bottom: 8px;
         font-weight: bold;
@@ -256,17 +250,12 @@ border: 1px solid #ddd;
 
 
 /* CATEGORIES */
-/* Base styles for the product categories container */
-
-
-/* Individual category section */
 .categories {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-/* Title for each category */
 .title {
     font-size: 1rem;
     font-weight: 600;
@@ -274,21 +263,19 @@ border: 1px solid #ddd;
     margin-top: 10px
 }
 
-/* Tag input container: flex layout to position tags and button */
 .tag-input {
     display: flex;
     align-items: center;
-    flex-wrap: wrap; /* Allow tags to wrap on smaller screens */
-    gap: 8px; /* Space between tags */
+    flex-wrap: wrap; 
+    gap: 8px; 
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 6px;
     background-color: #fff;
-    position: relative; /* For absolute positioning of dropdown */
-    min-height: 40px; /* Ensure minimum height */
+    position: relative; 
+    min-height: 40px; 
 }
 
-/* Individual tags */
 .tag {
     display: inline-flex;
     align-items: center;
@@ -301,12 +288,10 @@ border: 1px solid #ddd;
     position: relative;
 }
 
-/* Tag value text */
 .tagInput-value {
     flex: 1;
 }
 
-/* Remove button for tags */
 .remove {
     cursor: pointer;
     color: #999;
@@ -315,12 +300,11 @@ border: 1px solid #ddd;
 }
 
 .remove:hover {
-    color: #f00; /* Red on hover for better UX */
+    color: #f00; 
 }
 
-/* Dropdown button: positioned on the right */
 .right-icon {
-    margin-left: auto; /* Push to the right */
+    margin-left: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -333,24 +317,23 @@ border: 1px solid #ddd;
     background-color: #f0f0f0;
 }
 
-/* Icon inside the button */
+
 .icon {
-    transition: transform 0.2s; /* For potential rotation on toggle */
+    transition: transform 0.2s; 
 }
 
-/* Dropdown menu: hidden by default, positioned below the button */
 .right-icon-dropdown {
-    display: none; /* Toggle with JS */
+    display: none; 
     position: absolute;
-    top: 100%; /* Below the tag-input */
+    top: 100%; 
     right: 0;
-    width: 200px; /* Fixed width; adjust as needed */
+    width: 200px; 
     background-color: #fff;
     border: 1px solid #ddd;
     border-radius: 6px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     z-index: 10;
-    max-height: 200px; /* Limit height with scroll */
+    max-height: 200px; 
     overflow-y: auto;
 }
 
@@ -375,7 +358,6 @@ border: 1px solid #ddd;
     border-bottom: none;
 }
 
-/* Conditional sections (e.g., prices container): hidden by default */
 .ifHasColor,
 .ifHasMaterial {
     padding: 10px;
@@ -384,7 +366,6 @@ border: 1px solid #ddd;
     border-radius: 6px;
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
     .product-categories {
         padding: 15px;
@@ -402,7 +383,7 @@ border: 1px solid #ddd;
     }
     
     .right-icon-dropdown {
-        width: 100%; /* Full width on small screens */
+        width: 100%;
         right: auto;
         left: 0;
     }
@@ -419,12 +400,12 @@ border: 1px solid #ddd;
     }
     
     .tag-input {
-        flex-direction: column; /* Stack tags vertically if needed */
+        flex-direction: column; 
         align-items: flex-start;
     }
     
     .right-icon {
-        align-self: flex-end; /* Keep button on right */
+        align-self: flex-end; 
     }
     
     .right-icon-dropdown {
@@ -449,3 +430,4 @@ border: 1px solid #ddd;
     .right-icon-dropdown ul li:hover {
         background-color: #f0f0f0;
     }
+
