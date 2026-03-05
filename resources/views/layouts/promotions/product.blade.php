@@ -1,7 +1,17 @@
 <link rel="stylesheet" href="{{ asset('css/Jerome.css') }}">
 @php
     use Carbon\Carbon;
-    $discounts = App\Models\discount::inRandomOrder()->limit(3)->get();
+
+    $discounts = App\Models\Discount::with([
+        'product' => function ($query) {
+            $query->where('display', true);
+        },
+    ])
+        ->inRandomOrder()
+        ->limit(3)
+        ->get();
+
+    $DisplayProducts = $discounts->pluck('product')->filter();
 @endphp
 <div class="modal fade" id="flashSaleModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -110,17 +120,15 @@
                         <div class="modern-right-header position-relative">
                             <h5 class="fw-bold mb-4 m-3">🔥 Featured Deals</h5>
                         </div>
-                        @forelse($discounts as $discount)
+                        @forelse($DisplayProducts as $discount)
                             @php
                                 $pid = $discount->product_id;
-                                $product_id = Crypt::decryptString($pid);
-
-                                $thumnailpath = 'product_list/' . $product_id . '/' . 'thumbnail';
+                                $decryptId = Crypt::decryptString($pid);
+                                $thumnailpath = 'product_list/' . $decryptId . '/' . 'thumbnail';
                                 $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
                                     ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
                                     ->values()
                                     ->first();
-
                             @endphp
                             <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="bobosikayl">
                                 <div class="deal-card">
@@ -131,7 +139,7 @@
                                         </span>
 
                                         <h6 class="fw-semibold mt-2 mb-1">
-                                            name
+                                            {{ $decryptId }}
                                         </h6>
 
                                         <div>
@@ -146,6 +154,47 @@
                                 </div>
                             </a>
                         @empty
+                            @php
+                                $displayProducts = App\Models\Product::where('display', true)
+                                    ->inRandomOrder()
+                                    ->limit(3)
+                                    ->get();
+                            @endphp
+                            @foreach ($displayProducts as $displayProduct)
+                                @php
+                                    $product_id = $displayProduct->product_id;
+                                    $decryptId = Crypt::decryptString($product_id);
+                                    $thumnailpath = 'product_list/' . $decryptId . '/' . 'thumbnail';
+                                    $thumbnails = collect(Storage::disk('public')->files($thumnailpath))
+                                        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                        ->values()
+                                        ->first();
+                                @endphp
+                                <a href="{{ route('shop.details', ['product_id' => $displayProduct->product_id]) }}"
+                                    class="bobosikayl">
+                                    <div class="deal-card">
+                                        <img src="{{ asset('storage/' . $thumbnails) }}">
+                                        <div class="flex-grow-1 ms-3">
+                                            <span class="discount-badge">
+                                                Feature
+                                            </span>
+
+                                            <h6 class="fw-semibold mt-2 mb-1">
+                                                {{ $displayProduct->name }}
+                                            </h6>
+
+                                            <div>
+                                                <span class="price-modern">
+                                                    {{ $displayProduct->description }}
+                                                </span>
+                                                {{-- <small class="text-muted text-decoration-line-through ms-2">
+                                                    ₱{{ number_format(10000) }}
+                                                </small> --}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            @endforeach
                         @endforelse
                     </div>
 

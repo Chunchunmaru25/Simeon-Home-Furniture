@@ -5,32 +5,31 @@
 
     .modal {
         position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        inset: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         background-color: rgba(0, 0, 0, 0.25);
+        z-index: 9999;
     }
 
     .modal-container {
-        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
         width: 100%;
-        max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
+        max-width: 520px;
+        max-height: 92vh;
+        margin: 1rem;
         background-color: #fff;
         border-radius: 16px;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
     }
 
     @media (max-width: 600px) {
         .modal-container {
-            width: 90%;
+            margin: 0.5rem;
+            max-width: 96%;
         }
     }
 
@@ -40,6 +39,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-shrink: 0;
     }
 
     .modal-container-title {
@@ -58,108 +58,35 @@
     }
 
     .modal-container-body {
-        padding: 24px 32px 51px;
-        max-height: 700px;
+        flex: 1 1 auto;
+        min-height: 0;
         overflow-y: auto;
-        scrollbar-width: 0;
+        padding: 24px 32px;
+        -webkit-overflow-scrolling: touch;
     }
 
     .modal-container-body::-webkit-scrollbar {
-        background-color: transparent;
-        width: 12px;
+        width: 10px;
+    }
+
+    .modal-container-body::-webkit-scrollbar-track {
+        background: transparent;
     }
 
     .modal-container-body::-webkit-scrollbar-thumb {
-        border-radius: 99px;
         background-color: #ddd;
-        border: 4px solid #fff;
-    }
-
-    .rtf {
-        overflow-x: auto;
-    }
-
-    .rtf h1,
-    .rtf h2,
-    .rtf h3,
-    .rtf h4,
-    .rtf h5,
-    .rtf h6 {
-        font-weight: 700;
-    }
-
-    .rtf h1 {
-        font-size: 1.5rem;
-        line-height: 1.125;
-    }
-
-    .rtf h2 {
-        font-size: 1.25rem;
-        line-height: 1.25;
-    }
-
-    .rtf h3 {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-
-    .rtf>*+* {
-        margin-top: 1em;
-    }
-
-    .rtf>*+ :is(h1, h2, h3) {
-        margin-top: 2em;
-    }
-
-    .rtf> :is(h1, h2, h3)+* {
-        margin-top: 0.75em;
-    }
-
-    .rtf ul,
-    .rtf ol {
-        margin-left: 20px;
-        list-style-position: inside;
-    }
-
-    .rtf ol {
-        list-style: numeric;
-    }
-
-    .rtf ul {
-        list-style: disc;
-    }
-
-    .rtf img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    .rtf table {
-        width: 100%;
-        border-collapse: collapse;
+        border-radius: 9999px;
+        border: 3px solid #fff;
     }
 
     .modal-container-footer {
         padding: 20px 32px;
+        border-top: 1px solid #ddd;
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        border-top: 1px solid #ddd;
         gap: 12px;
-        position: relative;
-    }
-
-    .modal-container-footer:after {
-        content: "";
-        display: block;
-        position: absolute;
-        top: -51px;
-        left: 24px;
-        right: 24px;
-        height: 50px;
         flex-shrink: 0;
-        background-image: linear-gradient(to top, rgba(255, 255, 255, 0.75), transparent);
-        pointer-events: none;
     }
 
     .button {
@@ -233,12 +160,14 @@
                 </svg>
             </button>
         </header>
-        <form method="POST" action="{{ $action }}">
+
+        <form method="POST" action="{{ $action }}" class="flex flex-col flex-1 min-h-0">
             @csrf
             <section class="modal-container-body rtf">
-                {{-- CONTENT --}}
+                <!-- CONTENT -->
                 {{ $slot }}
             </section>
+
             <footer class="modal-container-footer">
                 <button type="button" class="button is-ghost"
                     onclick="closeModal('{{ $id }}')">{{ $secondaryBtn }}</button>
@@ -247,6 +176,7 @@
         </form>
     </article>
 </div>
+
 <script>
     function closeModal(id) {
         document.getElementById(id).classList.add('hidden');

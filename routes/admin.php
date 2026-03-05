@@ -88,6 +88,7 @@ Route::middleware(['ip.restrict'])->group(function () {
 
              Route::prefix('inventory')->name('inventory.')->group(function () {
                 Route::post('/edit', [InventoryController::class, 'edit'])->name('edit');
+                Route::post('/discount', [InventoryController::class, 'discount'])->name('discount');
             });
             // ============================================== PREFIX SIDEBAR ===================================================== //
 

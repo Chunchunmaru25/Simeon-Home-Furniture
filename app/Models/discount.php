@@ -19,4 +19,8 @@ class discount extends Model
          'starts_at' => 'datetime',
         'ends_at' => 'datetime',
     ];
+     public function product()
+     {
+     return $this->belongsTo(Product::class, 'product_id', 'product_id');
+     }
 }
