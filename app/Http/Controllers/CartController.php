@@ -195,7 +195,6 @@ public function addToCart(Request $request)
 
 
     public function UpdateOrder(Request $request, $id, $orderNumber, $status){
-        $admin = Auth::user();
 
         $order = Order::where('id', $id)
             ->where('order_number', $orderNumber)
@@ -236,7 +235,7 @@ public function addToCart(Request $request)
                 $order->email,
                 'Order Declined',
                 "Hi, {$order->firstname}!",
-                "Your order (#{$orderNumber}) has been declined.",
+                "Your order (#{$orderNumber}) has been $status.",
                 route('MyAccount.orders', ['order_number' => $orderNumber]),
                 "View Order Details"
             );
@@ -255,5 +254,9 @@ public function addToCart(Request $request)
 
             return back()->with('error', 'Failed to decline order. Please try again.');
         }
+    }
+
+    public function cancelOrder($id, $order_number){
+ return view('users_customers\contents\MyAccount\components\cancelOrder', compact('id', 'order_number'));
     }
 }

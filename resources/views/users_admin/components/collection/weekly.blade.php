@@ -18,9 +18,11 @@
                 ->values()
                 ->first();
             $discount = App\Models\discount::where('product_id', $product_id)->first();
+
+            $endsIn = $discount?->ends_at ?? null;
         @endphp
         <div class="hero-center">
-            <span class="sale-badge">Sale Off<br><strong>{{ $discount->discount_value }}</strong></span>
+            <span class="sale-badge">Sale Off<br><strong>{{ $discount->discount_value ?? null }}</strong></span>
             <img src="{{ asset('storage/' . $thumbnailPath) }}" alt="Product">
         </div>
 
@@ -29,10 +31,7 @@
             <h1>{{ $weekly->description }}</h1>
 
             <div class="countdown">
-                @php
-                    $endsIn = $discount?->ends_at;
-                @endphp
-                <input type="text" id="couponDate" value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') }}"
+                <input type="text" id="couponDate" value="{{ $endsIn->format('Y-m-d\TH:i:s') ?? null }}"
                     style="display:none">
                 <div><strong id="days"></strong><span>Days</span></div>
                 <div><strong id="hours"></strong><span>Hours</span></div>

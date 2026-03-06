@@ -98,6 +98,7 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                     $product_details = Product::where('product_id', $product_id)->first();
                                     $inventory_details = Inventory::where('product_id', $product_id)->first();
                                     $ProductName = $product_details->name;
+                                    $ProductDescription = $product_details->description;
                                     $cartQuantity = $cart->quantity;
                                     $cartInfo = Carts_Information::where('cart_number', $cart->cart_number)->first();
                                     $ProductPrice = $inventory_details->price;
@@ -135,10 +136,11 @@ $groupedCarts = $carts->groupBy('cart_number')->map(function ($group) {
                                                 alt="">
                                         </div>
                                         <div class="product__cart__item__text">
-                                            <h6>#{{ $cart->cart_number }}</h6>
-                                            <br>
+                                            {{-- <h6>#{{ $cart->cart_number }}</h6>
+                                            <br> --}}
                                             <h6>{{ $ProductName }}</h6>
-                                            <h5>{{ number_format($ProductPrice, 2) }}</h5>
+                                            <span style="font-size: smaller">{{ $ProductDescription }}</span>
+                                            {{-- <h5>{{ number_format($ProductPrice, 2) }}</h5> --}}
                                         </div>
                                     </td>
                                     <td class="quantity__item">
