@@ -25,7 +25,7 @@ return new class extends Migration
                 'C_8MV',      // card
                 'I_1NB',      // instagram
                 'B_5GF',      // blog
-            ])->default('')->nullable();
+            ])->nullable();
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->string('updated_by')->nullable();

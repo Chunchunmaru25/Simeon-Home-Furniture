@@ -20,6 +20,12 @@
     $currentPage = request()->query('page', 1);
     $MAX_RECOMMENDATIONS = PHP_INT_MAX;
 
+    $allProducts = isset($allProducts) && is_array($allProducts) ? $allProducts : [];
+
+    if (empty($allProducts)) {
+        $allProducts = Product::where('display', 1)->latest()->limit(24)->pluck('product_id')->toArray();
+    }
+
     $totalProducts = count($allProducts);
 
     // Step 2: Paginate manually
@@ -89,204 +95,218 @@ finalRanking: {{ json_encode($finalRanking) }}
 remainingProducts count: {{ count($remainingProducts) }}
 </pre> --}}
 <!-- Shop Section Begin -->
-<div class="shop-container">
+@if ($totalProducts != 0)
+    <div class="shop-container">
 
-    <div class="filter-container">
-        <div class="shop-filter custom-buttons">
-            <div class="filter-btn js-show-filter">
-                <i class="icon-filter zmdi zmdi-filter-list"></i>
-                <i class="icon-close-filter zmdi zmdi-close dis-none"></i>
-                Filter
-            </div>
+        <div class="filter-container">
+            <div class="shop-filter custom-buttons">
+                <div class="filter-btn js-show-filter">
+                    <i class="icon-filter zmdi zmdi-filter-list"></i>
+                    <i class="icon-close-filter zmdi zmdi-close dis-none"></i>
+                    Filter
+                </div>
 
-            <div class="search-btn js-show-search">
-                <i class="icon-search zmdi zmdi-search"></i>
-                <i class="icon-close-search zmdi zmdi-close dis-none"></i>
-                Search
+                <div class="search-btn js-show-search">
+                    <i class="icon-search zmdi zmdi-search"></i>
+                    <i class="icon-close-search zmdi zmdi-close dis-none"></i>
+                    Search
+                </div>
             </div>
         </div>
-    </div>
 
-    <div>
-        <div class="shop-header">
-            <p>Showing {{ $paginator->firstItem() ?? 0 }}–{{ $paginator->lastItem() ?? 0 }} of {{ $paginator->total() }}
-                results</p>
+        <div>
+            <div class="shop-header">
+                <p>Showing {{ $paginator->firstItem() ?? 0 }}–{{ $paginator->lastItem() ?? 0 }} of
+                    {{ $paginator->total() }}
+                    results</p>
+            </div>
         </div>
-    </div>
 
-    @include('users_customers.components.shop-filter')
-    <div class="products-container">
+        @include('users_customers.components.shop-filter')
+        <div class="products-container">
 
-        @foreach ($paginator as $pid)
-            @if (count($collected) >= $MAX_RECOMMENDATIONS)
-                @break
-            @endif
+            @foreach ($paginator as $pid)
+                @if (count($collected) >= $MAX_RECOMMENDATIONS)
+                    @break
+                @endif
 
-            @php
-                $collected[] = $pid;
-                $decryptedPid = Crypt::decryptString($pid);
+                @php
+                    $collected[] = $pid;
+                    $decryptedPid = Crypt::decryptString($pid);
 
-                // Thumbnail
-                $thumbnailPath = 'product_list/' . $decryptedPid . '/thumbnail';
-                $thumbnailFile = collect(Storage::disk('public')->files($thumbnailPath ?? ''))
-                    ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
-                    ->first();
-
-                $thumbnailUrl = $thumbnailFile ? Storage::url($thumbnailFile) : null;
-
-                // Models
-                $productDetails = Product::where('product_id', $pid)->first();
-                $inventoryDetails = Inventory::where('product_id', $pid)->first();
-                $Discount = Discount::where('product_id', $pid)->first();
-
-                if (!$productDetails || $productDetails->display == 0) {
-                    continue;
-                }
-
-                $HasModel = !empty($productDetails->HasModel) && $productDetails->HasModel > 0;
-
-                $hasdiscount = false;
-                $displayPrice = $inventoryDetails->price ?? 0;
-                $originalPrice = $inventoryDetails->price ?? 0;
-                $discountRate = 0;
-
-                if ($Discount && $Discount->discount_value > 0) {
-                    $tz = 'Asia/Manila';
-                    $now = Carbon::now($tz);
-
-                    $startsAt = $Discount->starts_at ? Carbon::parse($Discount->starts_at)->setTimezone($tz) : null;
-
-                    $endsAt = $Discount->ends_at ? Carbon::parse($Discount->ends_at)->setTimezone($tz) : null;
-
-                    $isActive = true;
-
-                    if ($startsAt) {
-                        $isActive = $isActive && $now->gte($startsAt);
-                    }
-
-                    if ($endsAt) {
-                        $isActive = $isActive && $now->lt($endsAt);
-                    }
-
-                    if ($isActive) {
-                        $hasdiscount = true;
-                        $discountRate = $Discount->discount_value;
-                        $displayPrice = $originalPrice * (1 - $discountRate / 100);
-                    }
-                }
-
-                // Model folder
-                $ModelFileUrl = null;
-                $modelFolder = 'product_list/' . $decryptedPid . '/Model/';
-
-                if (Storage::disk('public')->exists($modelFolder)) {
-                    $ModelFile = collect(Storage::disk('public')->files($modelFolder))
-                        ->filter(fn($file) => preg_match('/\.(glb)$/i', $file))
+                    // Thumbnail
+                    $thumbnailPath = 'product_list/' . $decryptedPid . '/thumbnail';
+                    $thumbnailFile = collect(Storage::disk('public')->files($thumbnailPath ?? ''))
+                        ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
                         ->first();
 
-                    if ($ModelFile) {
-                        $ModelFileUrl = asset('storage/' . $ModelFile);
+                    $thumbnailUrl = $thumbnailFile ? Storage::url($thumbnailFile) : null;
+
+                    // Models
+                    $productDetails = Product::where('product_id', $pid)->first();
+                    $inventoryDetails = Inventory::where('product_id', $pid)->first();
+                    $Discount = Discount::where('product_id', $pid)->first();
+
+                    if (!$productDetails || $productDetails->display == 0) {
+                        continue;
                     }
-                }
-            @endphp
 
-            <div class="product-card-wrapper skeleton-container">
+                    $HasModel = !empty($productDetails->HasModel) && $productDetails->HasModel > 0;
 
-                <div style="padding:15px;">
-                    <div class="skeleton skeleton-medium"></div>
-                    <div class="skeleton skeleton-small"></div>
+                    $hasdiscount = false;
+                    $displayPrice = $inventoryDetails->price ?? 0;
+                    $originalPrice = $inventoryDetails->price ?? 0;
+                    $discountRate = 0;
 
-                    <div class="mt-2">
-                        <span class="skeleton skeleton-icon"></span>
-                        <span class="skeleton skeleton-icon"></span>
-                        <span class="skeleton skeleton-icon"></span>
-                        <span class="skeleton skeleton-icon"></span>
-                        <span class="skeleton skeleton-icon"></span>
+                    if ($Discount && $Discount->discount_value > 0) {
+                        $tz = 'Asia/Manila';
+                        $now = Carbon::now($tz);
+
+                        $startsAt = $Discount->starts_at ? Carbon::parse($Discount->starts_at)->setTimezone($tz) : null;
+
+                        $endsAt = $Discount->ends_at ? Carbon::parse($Discount->ends_at)->setTimezone($tz) : null;
+
+                        $isActive = true;
+
+                        if ($startsAt) {
+                            $isActive = $isActive && $now->gte($startsAt);
+                        }
+
+                        if ($endsAt) {
+                            $isActive = $isActive && $now->lt($endsAt);
+                        }
+
+                        if ($isActive) {
+                            $hasdiscount = true;
+                            $discountRate = $Discount->discount_value;
+                            $displayPrice = $originalPrice * (1 - $discountRate / 100);
+                        }
+                    }
+
+                    // Model folder
+                    $ModelFileUrl = null;
+                    $modelFolder = 'product_list/' . $decryptedPid . '/Model/';
+
+                    if (Storage::disk('public')->exists($modelFolder)) {
+                        $ModelFile = collect(Storage::disk('public')->files($modelFolder))
+                            ->filter(fn($file) => preg_match('/\.(glb)$/i', $file))
+                            ->first();
+
+                        if ($ModelFile) {
+                            $ModelFileUrl = asset('storage/' . $ModelFile);
+                        }
+                    }
+                @endphp
+
+                <div class="product-card-wrapper skeleton-container">
+
+                    <div style="padding:15px;">
+                        <div class="skeleton skeleton-medium"></div>
+                        <div class="skeleton skeleton-small"></div>
+
+                        <div class="mt-2">
+                            <span class="skeleton skeleton-icon"></span>
+                            <span class="skeleton skeleton-icon"></span>
+                            <span class="skeleton skeleton-icon"></span>
+                            <span class="skeleton skeleton-icon"></span>
+                            <span class="skeleton skeleton-icon"></span>
+                        </div>
+
+                        <div class="skeleton skeleton-small mt-2"></div>
                     </div>
 
-                    <div class="skeleton skeleton-small mt-2"></div>
-                </div>
 
+                    <!-- REAL CONTENT -->
+                    <div class="real-content">
+                        <div class="product__item">
 
-                <!-- REAL CONTENT -->
-                <div class="real-content">
-                    <div class="product__item">
+                            <div class="product__item__pic set-bg"
+                                data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
 
-                        <div class="product__item__pic set-bg"
-                            data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
+                                @if ($hasdiscount)
+                                    <span class="label">{{ $discountRate }}% Off</span>
+                                @endif
 
-                            @if ($hasdiscount)
-                                <span class="label">{{ $discountRate }}% Off</span>
-                            @endif
-
-                            <ul class="product__hover">
-                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
-                                    <a href="{{ route('shop.details', ['product_id' => $pid]) }}">
-                                        <img src="{{ asset('images/svg/view.svg') }}">
-                                        <span>Details</span>
-                                    </a>
-                                </li>
-
-                                @if ($HasModel)
-                                    <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
-                                        <a href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}">
-                                            <img src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}">
-                                            <span>AR</span>
-                                        </a>
-                                    </li>
-                                @else
+                                <ul class="product__hover">
                                     <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
                                         <a href="{{ route('shop.details', ['product_id' => $pid]) }}">
-                                            <img src="{{ asset('images/svg/no-Ar.svg') }}">
-                                            <span>AR</span>
+                                            <img src="{{ asset('images/svg/view.svg') }}">
+                                            <span>Details</span>
                                         </a>
                                     </li>
-                                @endif
-                            </ul>
 
-                        </div>
+                                    @if ($HasModel)
+                                        <li class="track-behavior" data-product="{{ $pid }}"
+                                            data-action="click">
+                                            <a href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}">
+                                                <img src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}">
+                                                <span>AR</span>
+                                            </a>
+                                        </li>
+                                    @else
+                                        <li class="track-behavior" data-product="{{ $pid }}"
+                                            data-action="click">
+                                            <a href="{{ route('shop.details', ['product_id' => $pid]) }}">
+                                                <img src="{{ asset('images/svg/no-Ar.svg') }}">
+                                                <span>AR</span>
+                                            </a>
+                                        </li>
+                                    @endif
+                                </ul>
 
-                        <div class="product__item__text">
-
-                            <h6>{{ $productDetails->name }}</h6>
-
-                            <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="add-cart">
-                                View Product
-                            </a>
-
-                            <div class="rating">
-                                <i class="fa fa-star-o"></i>
-                                <i class="fa fa-star-o"></i>
-                                <i class="fa fa-star-o"></i>
-                                <i class="fa fa-star-o"></i>
-                                <i class="fa fa-star-o"></i>
                             </div>
 
-                            @if ($hasdiscount)
-                                <div style="display:flex; flex-direction:column; gap:4px;">
-                                    <h5>₱{{ number_format($displayPrice, 2) }}</h5>
-                                    <h5
-                                        style="color:#e74c3c; text-decoration:line-through; font-weight:lighter; font-size:.92em;">
-                                        ₱{{ number_format($originalPrice, 2) }}
-                                    </h5>
-                                </div>
-                            @else
-                                <h5>₱{{ number_format($originalPrice, 2) }}</h5>
-                            @endif
+                            <div class="product__item__text">
 
+                                <h6>{{ $productDetails->name }}</h6>
+
+                                <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="add-cart">
+                                    View Product
+                                </a>
+
+                                <div class="rating">
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+
+                                @if ($hasdiscount)
+                                    <div style="display:flex; flex-direction:column; gap:4px;">
+                                        <h5>₱{{ number_format($displayPrice, 2) }}</h5>
+                                        <h5
+                                            style="color:#e74c3c; text-decoration:line-through; font-weight:lighter; font-size:.92em;">
+                                            ₱{{ number_format($originalPrice, 2) }}
+                                        </h5>
+                                    </div>
+                                @else
+                                    <h5>₱{{ number_format($originalPrice, 2) }}</h5>
+                                @endif
+
+                            </div>
                         </div>
                     </div>
+
                 </div>
+            @endforeach
 
-            </div>
-        @endforeach
+        </div>
 
+        <!-- Pagination Links -->
+        <div class="pagination-container" style="text-align: center; margin: 20px;">
+            {{ $paginator->links('pagination::simple-tailwind') }}
+
+        </div>
+        <script src="{{ asset('js/main.js') }}"></script>
     </div>
+@else
+    <div style="text-align:center; padding:80px;">
+        <h3>No products found</h3>
+        <p>Try searching for another product.</p>
 
-    <!-- Pagination Links -->
-    <div class="pagination-container" style="text-align: center; margin: 20px;">
-        {{ $paginator->links('pagination::simple-tailwind') }}
-
+        <a href="{{ route('shop.index') }}" class="primary-btn">
+            Browse Products
+        </a>
     </div>
-    <script src="{{ asset('js/main.js') }}"></script>
-</div>
+@endif

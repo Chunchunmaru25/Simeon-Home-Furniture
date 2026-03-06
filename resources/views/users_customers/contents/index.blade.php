@@ -921,112 +921,134 @@
             $product = App\Models\Product::where('product_id', $product_id)->first();
         @endphp
         @if ($highestDiscount)
-            <!-- Column 2: Hot Deal Image -->
-            <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
-                <div class="skeleton-container">
-                    <!-- Skeleton Placeholders -->
-                    <div class="skeleton skeleton-image" style="height: 400px; width: 400px;"></div>
-                    <!-- Image -->
-                    <div class="skeleton skeleton-text" style="position: absolute; top: 10px; right: 10px;">
-                    </div>
-                    <!-- Sticker -->
+            <section class="categories spad">
+                <div class="container">
+                    <div class="row">
+                        <!-- Column 1: Text -->
+                        <div class="col-lg-3" data-aos="fade-right">
+                            <div class="skeleton-container">
+                                <div class="skeleton skeleton-large"></div>
+                                <div class="real-content">
+                                    <div class="categories__text">
+                                        <h2>Sofa<br /> <span>Bed Collection</span> <br /> Accessories</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Column 2: Hot Deal Image -->
+                        <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
+                            <div class="skeleton-container">
+                                <!-- Skeleton Placeholders -->
+                                <div class="skeleton skeleton-image" style="height: 400px; width: 400px;"></div>
+                                <!-- Image -->
+                                <div class="skeleton skeleton-text"
+                                    style="position: absolute; top: 10px; right: 10px;">
+                                </div>
+                                <!-- Sticker -->
 
-                    <!-- Real Content (Hidden Initially) -->
-                    <div class="real-content">
-                        <div class="categories__hot__deal">
-                            <img src="{{ $imageUrl }}" alt=""
-                                style="width: 400px; height: 400px; object-fit: cover;">
-                            <div class="hot__deal__sticker">
-                                <span>Sale Of</span>
-                                <h5>{{ $discount->discount_value ?? null }}</h5>
+                                <!-- Real Content (Hidden Initially) -->
+                                <div class="real-content">
+                                    <div class="categories__hot__deal">
+                                        <img src="{{ $imageUrl }}" alt=""
+                                            style="width: 400px; height: 400px; object-fit: cover;">
+                                        <div class="hot__deal__sticker">
+                                            <span>Sale Of</span>
+                                            <h5>{{ $discount->discount_value ?? null }}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Countdown -->
+                        <div class="col-lg-4 offset-lg-1">
+                            <div class="skeleton-container">
+                                <!-- Skeleton Placeholders -->
+                                <div class="skeleton skeleton-medium"></div> <!-- "Deal Of The Week" span -->
+                                <div class="skeleton skeleton-large"></div> <!-- h2 -->
+                                <div class="skeleton skeleton-small"
+                                    style="display: inline-block; margin-right: 10px;">
+                                </div>
+                                <!-- Days -->
+                                <div class="skeleton skeleton-small"
+                                    style="display: inline-block; margin-right: 10px;">
+                                </div>
+                                <!-- Hours -->
+                                <div class="skeleton skeleton-small"
+                                    style="display: inline-block; margin-right: 10px;">
+                                </div>
+                                <!-- Minutes -->
+                                <div class="skeleton skeleton-small" style="display: inline-block;"></div>
+                                <!-- Seconds -->
+                                <div class="skeleton skeleton-button"></div> <!-- Button -->
+
+                                <!-- Real Content (Hidden Initially) -->
+                                <div class="real-content">
+                                    <div class="categories__deal__countdown">
+                                        <span data-aos="fade-left">Deal Of The Week</span>
+                                        <h2 data-aos="fade-left">{{ $product->name }}</h2>
+                                        <input type="text" id="couponDate"
+                                            value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') ?? null }}"
+                                            style="display:none">
+                                        <div class="categories__deal__countdown__timer" id="countdown"
+                                            data-aos="fade-left">
+                                            <div class="cd-item">
+                                                <span id="days"></span>
+                                                <p>Days</p>
+                                            </div>
+                                            <div class="cd-item">
+                                                <span id="hours"></span>
+                                                <p>Hours</p>
+                                            </div>
+                                            <div class="cd-item">
+                                                <span id="minutes"></span>
+                                                <p>Minutes</p>
+                                            </div>
+                                            <div class="cd-item">
+                                                <span id="seconds"></span>
+                                                <p>Seconds</p>
+                                            </div>
+                                        </div>
+                                        <a href="{{ $shopUrl }}" class="primary-btn" data-aos="fade-up">Shop
+                                            now</a>
+                                    </div>
+                                    <script>
+                                        document.addEventListener("DOMContentLoaded", function() {
+
+                                            const countdownTarget = new Date("{{ $discount->ends_at->toIso8601String() }}").getTime();
+
+                                            const countdown = setInterval(() => {
+                                                const now = new Date().getTime();
+                                                const distance = countdownTarget - now;
+
+                                                if (distance < 0) {
+                                                    clearInterval(countdown);
+                                                    document.getElementById("days").textContent = '00';
+                                                    document.getElementById("hours").textContent = '00';
+                                                    document.getElementById("minutes").textContent = '00';
+                                                    document.getElementById("seconds").textContent = '00';
+                                                    return;
+                                                }
+
+                                                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                                document.getElementById("days").textContent = String(days).padStart(2, '0');
+                                                document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                                                document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                                                document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+                                            }, 1000);
+
+                                        });
+                                    </script>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Column 3: Countdown -->
-            <div class="col-lg-4 offset-lg-1">
-                <div class="skeleton-container">
-                    <!-- Skeleton Placeholders -->
-                    <div class="skeleton skeleton-medium"></div> <!-- "Deal Of The Week" span -->
-                    <div class="skeleton skeleton-large"></div> <!-- h2 -->
-                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
-                    </div>
-                    <!-- Days -->
-                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
-                    </div>
-                    <!-- Hours -->
-                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
-                    </div>
-                    <!-- Minutes -->
-                    <div class="skeleton skeleton-small" style="display: inline-block;"></div>
-                    <!-- Seconds -->
-                    <div class="skeleton skeleton-button"></div> <!-- Button -->
-
-                    <!-- Real Content (Hidden Initially) -->
-                    <div class="real-content">
-                        <div class="categories__deal__countdown">
-                            <span data-aos="fade-left">Deal Of The Week</span>
-                            <h2 data-aos="fade-left">{{ $product->name }}</h2>
-                            <input type="text" id="couponDate"
-                                value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') ?? null }}"
-                                style="display:none">
-                            <div class="categories__deal__countdown__timer" id="countdown" data-aos="fade-left">
-                                <div class="cd-item">
-                                    <span id="days"></span>
-                                    <p>Days</p>
-                                </div>
-                                <div class="cd-item">
-                                    <span id="hours"></span>
-                                    <p>Hours</p>
-                                </div>
-                                <div class="cd-item">
-                                    <span id="minutes"></span>
-                                    <p>Minutes</p>
-                                </div>
-                                <div class="cd-item">
-                                    <span id="seconds"></span>
-                                    <p>Seconds</p>
-                                </div>
-                            </div>
-                            <a href="{{ $shopUrl }}" class="primary-btn" data-aos="fade-up">Shop
-                                now</a>
-                        </div>
-                        <script>
-                            document.addEventListener("DOMContentLoaded", function() {
-
-                                const countdownTarget = new Date("{{ $discount->ends_at->toIso8601String() }}").getTime();
-
-                                const countdown = setInterval(() => {
-                                    const now = new Date().getTime();
-                                    const distance = countdownTarget - now;
-
-                                    if (distance < 0) {
-                                        clearInterval(countdown);
-                                        document.getElementById("days").textContent = '00';
-                                        document.getElementById("hours").textContent = '00';
-                                        document.getElementById("minutes").textContent = '00';
-                                        document.getElementById("seconds").textContent = '00';
-                                        return;
-                                    }
-
-                                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                                    document.getElementById("days").textContent = String(days).padStart(2, '0');
-                                    document.getElementById("hours").textContent = String(hours).padStart(2, '0');
-                                    document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
-                                    document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
-                                }, 1000);
-
-                            });
-                        </script>
-                    </div>
-                </div>
-            </div>
+            </section>
         @else
             <div style="display:none">
                 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsam culpa esse natus delectus accusantium
