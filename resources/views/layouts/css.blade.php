@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="{{ asset('css/auth-modal.css') }}">
     <link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
     <link rel="stylesheet" href="{{ asset('css/btn.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/skeleton.css') }}">
 
     {{-- AOS --}}
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">

@@ -62,6 +62,7 @@ Route::middleware([ClientAuth::class])->group(function () {
             Route::post('/update', [CartController::class, 'update'])->name('update'); 
      });
       Route::prefix('c_Order')->name('c_Order.')->group(function () {
+        Route::get('/client/cancel/order/{id}/{order_number}', [CartController::class, 'cancelOrder'])->name('CancelOrder');
         Route::post('/client/update/{id}/{order_number}/{status}', [CartController::class, 'UpdateOrder'])->name('UpdateOrder');
       });
 })->name('cart.cart');

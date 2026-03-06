@@ -90,6 +90,11 @@
                             }
                         }
                     }
+
+                    if (empty($finalRecommendations) && empty($finalRanking) && empty($remainingProducts)) {
+                        $product_id = App\Models\Product::inRandomOrder()->limit(5)->value('product_id');
+                        $allProducts[] = $product_id;
+                    }
                     $allProducts = array_values(array_unique($allProducts));
                 @endphp
                 @foreach ($allProducts as $product_id)
@@ -235,6 +240,16 @@
                                             }
                                         }
                                     }
+                                    if (
+                                        empty($finalRecommendations) &&
+                                        empty($finalRanking) &&
+                                        empty($remainingProducts)
+                                    ) {
+                                        $product_id = App\Models\Product::inRandomOrder()
+                                            ->limit(5)
+                                            ->value('product_id');
+                                        $allProducts[] = $product_id;
+                                    }
                                     $allProducts = array_values(array_unique($allProducts));
 
                                     $products = App\Models\Product::whereIn('product_id', $allProducts)->get();
@@ -377,6 +392,16 @@
                                                 $allProducts[] = $pid;
                                             }
                                         }
+                                    }
+                                    if (
+                                        empty($finalRecommendations) &&
+                                        empty($finalRanking) &&
+                                        empty($remainingProducts)
+                                    ) {
+                                        $product_id = App\Models\Product::inRandomOrder()
+                                            ->limit(5)
+                                            ->value('product_id');
+                                        $allProducts[] = $product_id;
                                     }
                                     $allProducts = array_values(array_unique($allProducts));
 
@@ -521,6 +546,16 @@
                                                 $allProducts[] = $pid;
                                             }
                                         }
+                                    }
+                                    if (
+                                        empty($finalRecommendations) &&
+                                        empty($finalRanking) &&
+                                        empty($remainingProducts)
+                                    ) {
+                                        $product_id = App\Models\Product::inRandomOrder()
+                                            ->limit(5)
+                                            ->value('product_id');
+                                        $allProducts[] = $product_id;
                                     }
                                     $allProducts = array_values(array_unique($allProducts));
 
@@ -879,6 +914,126 @@
             </div>
         </section>
     @else
+        @php
+            $discount = App\Models\Discount::orderBy('discount_value', 'desc')->first();
+            $highestDiscount = $discount->discount_value ?? null;
+            $product_id = $discount->product_id ?? null;
+            $product = App\Models\Product::where('product_id', $product_id)->first();
+        @endphp
+        @if ($highestDiscount)
+            <!-- Column 2: Hot Deal Image -->
+            <div class="col-lg-4" data-aos="flip-right" data-aos-anchor-placement="top-bottom">
+                <div class="skeleton-container">
+                    <!-- Skeleton Placeholders -->
+                    <div class="skeleton skeleton-image" style="height: 400px; width: 400px;"></div>
+                    <!-- Image -->
+                    <div class="skeleton skeleton-text" style="position: absolute; top: 10px; right: 10px;">
+                    </div>
+                    <!-- Sticker -->
+
+                    <!-- Real Content (Hidden Initially) -->
+                    <div class="real-content">
+                        <div class="categories__hot__deal">
+                            <img src="{{ $imageUrl }}" alt=""
+                                style="width: 400px; height: 400px; object-fit: cover;">
+                            <div class="hot__deal__sticker">
+                                <span>Sale Of</span>
+                                <h5>{{ $discount->discount_value ?? null }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: Countdown -->
+            <div class="col-lg-4 offset-lg-1">
+                <div class="skeleton-container">
+                    <!-- Skeleton Placeholders -->
+                    <div class="skeleton skeleton-medium"></div> <!-- "Deal Of The Week" span -->
+                    <div class="skeleton skeleton-large"></div> <!-- h2 -->
+                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                    </div>
+                    <!-- Days -->
+                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                    </div>
+                    <!-- Hours -->
+                    <div class="skeleton skeleton-small" style="display: inline-block; margin-right: 10px;">
+                    </div>
+                    <!-- Minutes -->
+                    <div class="skeleton skeleton-small" style="display: inline-block;"></div>
+                    <!-- Seconds -->
+                    <div class="skeleton skeleton-button"></div> <!-- Button -->
+
+                    <!-- Real Content (Hidden Initially) -->
+                    <div class="real-content">
+                        <div class="categories__deal__countdown">
+                            <span data-aos="fade-left">Deal Of The Week</span>
+                            <h2 data-aos="fade-left">{{ $product->name }}</h2>
+                            <input type="text" id="couponDate"
+                                value="{{ $discount->ends_at->format('Y-m-d\TH:i:s') ?? null }}"
+                                style="display:none">
+                            <div class="categories__deal__countdown__timer" id="countdown" data-aos="fade-left">
+                                <div class="cd-item">
+                                    <span id="days"></span>
+                                    <p>Days</p>
+                                </div>
+                                <div class="cd-item">
+                                    <span id="hours"></span>
+                                    <p>Hours</p>
+                                </div>
+                                <div class="cd-item">
+                                    <span id="minutes"></span>
+                                    <p>Minutes</p>
+                                </div>
+                                <div class="cd-item">
+                                    <span id="seconds"></span>
+                                    <p>Seconds</p>
+                                </div>
+                            </div>
+                            <a href="{{ $shopUrl }}" class="primary-btn" data-aos="fade-up">Shop
+                                now</a>
+                        </div>
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function() {
+
+                                const countdownTarget = new Date("{{ $discount->ends_at->toIso8601String() }}").getTime();
+
+                                const countdown = setInterval(() => {
+                                    const now = new Date().getTime();
+                                    const distance = countdownTarget - now;
+
+                                    if (distance < 0) {
+                                        clearInterval(countdown);
+                                        document.getElementById("days").textContent = '00';
+                                        document.getElementById("hours").textContent = '00';
+                                        document.getElementById("minutes").textContent = '00';
+                                        document.getElementById("seconds").textContent = '00';
+                                        return;
+                                    }
+
+                                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                    document.getElementById("days").textContent = String(days).padStart(2, '0');
+                                    document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                                    document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                                    document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+                                }, 1000);
+
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        @else
+            <div style="display:none">
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsam culpa esse natus delectus accusantium
+                dolorem maxime quas alias, expedita quam, magni optio. Veniam possimus dolorem, explicabo praesentium
+                porro placeat veritatis?
+            </div>
+        @endif
     @endif
     <!-- Deals Section End -->
 
@@ -1031,7 +1186,7 @@
 
                         <!-- Real Content (Hidden Initially) -->
                         <div class="real-content">
-                            <div class="imgs-grid">
+                            <div class="imgs-grid" data-aos="fade-up" data-aos-duration="3000">
                                 <div class="grid grid-1"><img src="{{ asset('images/assets/interior-bed.jpg') }}"
                                         alt="">
                                 </div>
@@ -1059,7 +1214,7 @@
                         <div class="skeleton skeleton-button"></div> <!-- Button -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-left" data-aos-duration="3000">
                             <h2 class="section-title mb-4">We Help You Make Modern Interior Design</h2>
                             <p>Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus
                                 malesuada.
@@ -1125,7 +1280,7 @@
                         <div class="skeleton skeleton-small"></div> <!-- a link -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-up">
                             <div class="product-item-sm d-flex">
                                 <div class="thumbnail">
                                     <img src="{{ asset('images/assets/popular-bed.jpg') }}" alt="Image"
@@ -1153,7 +1308,7 @@
                         <div class="skeleton skeleton-small"></div> <!-- a link -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-up">
                             <div class="product-item-sm d-flex">
                                 <div class="thumbnail">
                                     <img src="{{ asset('images/assets/popular-sofa.jpg') }}" alt="Image"
@@ -1181,7 +1336,7 @@
                         <div class="skeleton skeleton-small"></div> <!-- a link -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-up">
                             <div class="product-item-sm d-flex">
                                 <div class="thumbnail">
                                     <img src="{{ asset('images/assets/popular-table.jpg') }}" alt="Image"
@@ -1215,7 +1370,7 @@
                         <div class="skeleton skeleton-image"></div> <!-- Item 1 -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-up">
                             <div class="instagram__pic">
                                 <div class="instagram__pic__item set-bg"
                                     data-setbg="{{ asset('images/assets/inst-bed.jpg') }}">
@@ -1246,7 +1401,7 @@
                         <div class="skeleton skeleton-text"></div> <!-- h3 -->
 
                         <!-- Real Content (Hidden Initially) -->
-                        <div class="real-content">
+                        <div class="real-content" data-aos="fade-up">
                             <div class="instagram__text">
                                 <h2>Instagram</h2>
                                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor

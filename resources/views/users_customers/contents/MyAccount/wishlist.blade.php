@@ -68,7 +68,7 @@
                         </div>
 
                         <div class="row g-3">
-                            @foreach ($wishlists as $wishlist)
+                            @forelse ($wishlists as $wishlist)
                                 @php
                                     $product_details = App\Models\Product::where(
                                         'product_id',
@@ -119,7 +119,9 @@
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
+                            @empty
+                                <span>No Wishlist</span>
+                            @endforelse
                         </div>
 
 

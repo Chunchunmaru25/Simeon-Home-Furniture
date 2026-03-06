@@ -84,7 +84,7 @@ class AuthController extends Controller
             $finalRecommendations = [];
             $finalRanking = [];
             $remainingProducts = [];
-            return view('users_customers.navigations.shop', compact('finalRecommendations', 'finalRanking', 'remainingProducts'));
+            return view('welcome', compact('finalRecommendations', 'finalRanking', 'remainingProducts'));
         }
 
         // =========================================================================

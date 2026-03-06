@@ -90,6 +90,7 @@ window.addEventListener('load', () => {  // Use addEventListener for better prac
         if (realContent) {
             realContent.style.display = 'block';
             container.classList.add('loaded');
+            AOS.refresh();
         }
     }
 

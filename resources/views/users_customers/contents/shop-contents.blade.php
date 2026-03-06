@@ -4,43 +4,22 @@
     use App\Models\Product;
     use Carbon\Carbon;
     use Illuminate\Pagination\LengthAwarePaginator;
+    use App\Models\Category\Section\Products_Color;
+    use App\Models\Category\Section\Products_Material;
+    use App\Models\Category\Section\Products_Slug;
+    use App\Models\Category\Section\Products_Type;
+    use App\Models\Category\Section\Products_Room;
 
-    // Max per page
-    $MAX_RECOMMENDATIONS = PHP_INT_MAX;
+    use App\Models\Category\Pivot\Pivot_Color;
+    use App\Models\Category\Pivot\Pivot_Material;
+    use App\Models\Category\Pivot\Pivot_Type;
+    use App\Models\Category\Pivot\Pivot_Slug;
+    use App\Models\Category\Pivot\Pivot_Room;
+
     $perPage = 24;
-    $currentPage = request()->get('page', 1);
+    $currentPage = request()->query('page', 1);
+    $MAX_RECOMMENDATIONS = PHP_INT_MAX;
 
-    $allProducts = [];
-
-    // 1. UBCF finalRecommendations
-    if (!empty($finalRecommendations)) {
-        foreach ($finalRecommendations as $pid => $score) {
-            $allProducts[] = $pid;
-        }
-    }
-
-    // 2. finalRanking fallback
-    if (count($allProducts) < $perPage && !empty($finalRanking)) {
-        foreach ($finalRanking as $rank => $productIds) {
-            foreach ($productIds as $pid) {
-                if (!in_array($pid, $allProducts)) {
-                    $allProducts[] = $pid;
-                }
-            }
-        }
-    }
-
-    // 3. remainingProducts fallback
-    if (count($allProducts) < $perPage && !empty($remainingProducts)) {
-        foreach ($remainingProducts as $product) {
-            $pid = is_object($product) ? $product->product_id : $product;
-            if (!in_array($pid, $allProducts)) {
-                $allProducts[] = $pid;
-            }
-        }
-    }
-
-    $allProducts = array_values(array_unique($allProducts));
     $totalProducts = count($allProducts);
 
     // Step 2: Paginate manually
@@ -52,6 +31,7 @@
     ]);
 
     $collected = [];
+
 @endphp
 <style>
     .product__hover li a {
@@ -210,61 +190,94 @@ remainingProducts count: {{ count($remainingProducts) }}
                 }
             @endphp
 
-            <div class="product-card-wrapper">
-                <div class="product__item">
-                    <div class="product__item__pic set-bg"
-                        data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
-                        @if ($hasdiscount)
-                            <span class="label">{{ $discountRate }}% Off</span>
-                        @endif
-                        <ul class="product__hover">
-                            <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
-                                    href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
-                                        src="{{ asset('images/svg/view.svg') }}" alt=""><span>Details</span></a>
-                            </li>
-                            @if ($HasModel)
-                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
-                                        href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}"><img
-                                            src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}"
-                                            alt=""><span>AR</span></a>
-                                </li>
-                            @else
-                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click"><a
-                                        href="{{ route('shop.details', ['product_id' => $pid]) }}"><img
-                                            src="{{ asset('images/svg/no-Ar.svg') }}"
-                                            alt=""><span>AR</span></a>
-                                </li>
-                            @endif
-                        </ul>
+            <div class="product-card-wrapper skeleton-container">
+
+                <div style="padding:15px;">
+                    <div class="skeleton skeleton-medium"></div>
+                    <div class="skeleton skeleton-small"></div>
+
+                    <div class="mt-2">
+                        <span class="skeleton skeleton-icon"></span>
+                        <span class="skeleton skeleton-icon"></span>
+                        <span class="skeleton skeleton-icon"></span>
+                        <span class="skeleton skeleton-icon"></span>
+                        <span class="skeleton skeleton-icon"></span>
                     </div>
-                    <div class="product__item__text">
-                        <h6>{{ $productDetails->name }}</h6>
-                        <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="add-cart">View Product</a>
-                        <div class="rating">
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
-                            <i class="fa fa-star-o"></i>
+
+                    <div class="skeleton skeleton-small mt-2"></div>
+                </div>
+
+
+                <!-- REAL CONTENT -->
+                <div class="real-content">
+                    <div class="product__item">
+
+                        <div class="product__item__pic set-bg"
+                            data-setbg="{{ $thumbnailUrl ?? asset('images/default/noimage.avif') }}">
+
+                            @if ($hasdiscount)
+                                <span class="label">{{ $discountRate }}% Off</span>
+                            @endif
+
+                            <ul class="product__hover">
+                                <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
+                                    <a href="{{ route('shop.details', ['product_id' => $pid]) }}">
+                                        <img src="{{ asset('images/svg/view.svg') }}">
+                                        <span>Details</span>
+                                    </a>
+                                </li>
+
+                                @if ($HasModel)
+                                    <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
+                                        <a href="{{ route('shop.detailsAR', ['product_id' => $pid]) }}">
+                                            <img src="{{ asset('images/svg/ar-symbol-svgrepo-com.svg') }}">
+                                            <span>AR</span>
+                                        </a>
+                                    </li>
+                                @else
+                                    <li class="track-behavior" data-product="{{ $pid }}" data-action="click">
+                                        <a href="{{ route('shop.details', ['product_id' => $pid]) }}">
+                                            <img src="{{ asset('images/svg/no-Ar.svg') }}">
+                                            <span>AR</span>
+                                        </a>
+                                    </li>
+                                @endif
+                            </ul>
+
                         </div>
-                        @if ($hasdiscount)
-                            <div style="display: flex; flex-direction: column; gap: 4px;">
-                                <h5>₱{{ number_format($displayPrice, 2) }}</h5>
-                                <h5
-                                    style="color: #e74c3c; text-decoration: line-through; font-weight: lighter; font-size: 0.92em;">
-                                    ₱{{ number_format($originalPrice, 2) }}
-                                </h5>
+
+                        <div class="product__item__text">
+
+                            <h6>{{ $productDetails->name }}</h6>
+
+                            <a href="{{ route('shop.details', ['product_id' => $pid]) }}" class="add-cart">
+                                View Product
+                            </a>
+
+                            <div class="rating">
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
                             </div>
-                        @else
-                            <h5>₱{{ number_format($originalPrice, 2) }}</h5>
-                        @endif
-                        {{-- <div class="product__color__select">
-                            <label for="pc-4"><input type="radio" id="pc-4"></label>
-                            <label class="active black" for="pc-5"><input type="radio" id="pc-5"></label>
-                            <label class="grey" for="pc-6"><input type="radio" id="pc-6"></label>
-                        </div> --}}
+
+                            @if ($hasdiscount)
+                                <div style="display:flex; flex-direction:column; gap:4px;">
+                                    <h5>₱{{ number_format($displayPrice, 2) }}</h5>
+                                    <h5
+                                        style="color:#e74c3c; text-decoration:line-through; font-weight:lighter; font-size:.92em;">
+                                        ₱{{ number_format($originalPrice, 2) }}
+                                    </h5>
+                                </div>
+                            @else
+                                <h5>₱{{ number_format($originalPrice, 2) }}</h5>
+                            @endif
+
+                        </div>
                     </div>
                 </div>
+
             </div>
         @endforeach
 
@@ -275,5 +288,5 @@ remainingProducts count: {{ count($remainingProducts) }}
         {{ $paginator->links('pagination::simple-tailwind') }}
 
     </div>
-
+    <script src="{{ asset('js/main.js') }}"></script>
 </div>
