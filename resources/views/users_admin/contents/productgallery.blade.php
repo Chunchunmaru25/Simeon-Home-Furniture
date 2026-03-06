@@ -18,9 +18,11 @@
         @php
             $decryptId = Crypt::decryptString($product->product_id);
         @endphp
-        <div class="gallery-title">Name: {{ $product->name }}</div>
-        <div class="gallery-title">Description: {{ $product->description }}</div>
-        <div class="gallery-title">Id: {{ $decryptId }}</div>
+        <div class="product-info">
+            <div class="gallery-title" style="font-size:18px;">{{ $product->name }}</div>
+            <div class="gallery-title">Id: {{ $decryptId }}</div>
+            <div class="gallery-title">Description: {{ $product->description }}</div>
+        </div>
         <div class="gallery-outer">
             <button class="g-nav g-prev" aria-label="Scroll left">‹</button>
 

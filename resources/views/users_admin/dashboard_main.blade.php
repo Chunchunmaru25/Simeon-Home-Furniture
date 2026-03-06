@@ -54,13 +54,14 @@
         <!-- Sidebar -->
         <nav id="sidebar" class="sidebar collapsed">
             <div class="sidebar-header">
-                <img src="{{ asset('images/runvali_logo.jpg') }}" alt="Logo" class="logo-img" />
-                <div class="logo-text">
-                    <p>
-                        COZIER
-                    </p>
-                    <small class="logo-subtext">HEHEHE</small>
-                </div>
+                <img src="{{ asset('images/main/logo.png') }}"      
+                    alt="Logo" 
+                    class="rounded-circle" 
+                    width="50" height="50">
+                    <div class="logo-text leading-tight">
+                        <p class="m-0">Simeon</p>
+                        <small class="block">Home Furniture</small>
+                    </div>
             </div>
 
             <ul class="menu">
@@ -81,65 +82,65 @@
                     </svg>
                 </div>
 
-                <div class="header-text">
-                    <h1>
-                        WELCOME, {{ $user->firstname }}!
-                    </h1>
-                    <p>
-                        @if ($user->role === 'Admin')
-                            DITO KA ADMIN
-                        @elseif($user->role === 'Client')
-                            DITO KA CLIENT
-                        @endif
-                    </p>
-                </div>
-
-                @yield('header-search')
-                @include('layouts\header\notification')
-
-                <div class="header-profile">
-                    <div class="profile text-header">
-                        <h1 class="profile-name">
-                            {{ $user->firstname }} {{ $user->middlename }} {{ $user->lastname }}
-                        </h1>
-                        <p class="profile-subname">
+                <div class="d-flex align-items-center">
+                    <div class="header-text">
+                        <h1>WELCOME, {{ $user->firstname }}!</h1>
+                        <p>
                             @if ($user->role === 'Admin')
-                                ADMIN
                             @elseif($user->role === 'Client')
-                                USER
+                                DITO KA CLIENT
                             @endif
                         </p>
                     </div>
-                    <div class="profile image-header" id="profileToggle" tabindex="0">
-                        @if ($user->profile_image)
-                            <img src="data:image/jpeg;base64,{{ base64_encode($user->profile_image) }}" alt="DB">
-                        @elseif ($user->image_name && Storage::disk('public')->exists($storagePath))
-                            <img src="{{ asset('storage/' . $storagePath) }}" alt="ST">
-                        @else
-                            <img src="{{ asset('images/profile.jpg') }}" alt="Default">
-                        @endif
+                </div>
+                <div class="header-right">
+                    @yield('header-search')
+                    @include('layouts\header\notification')
 
-                        @if ($user->profile_verified_at && $user->email_verified_at)
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="blue"
-                                class="info bi bi-patch-check-fill" viewBox="0 0 16 16">
-                                <path
-                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708" />
-                            </svg>
-                        @else
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="yellow"
-                                class="info bi bi-patch-exclamation-fill" viewBox="0 0 16 16">
-                                <path
-                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zM8 4c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995A.905.905 0 0 1 8 4m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
-                            </svg>
-                        @endif
+                    <div class="header-profile">
+                        <div class="profile text-header">
+                            <h1 class="profile-name">
+                                {{ $user->firstname }} {{ $user->middlename }} {{ $user->lastname }}
+                            </h1>
+                            <p class="profile-subname">
+                                @if ($user->role === 'Admin')
+                                    ADMIN
+                                @elseif($user->role === 'Client')
+                                    USER
+                                @endif
+                            </p>
+                        </div>
+                        <div class="profile image-header" id="profileToggle" tabindex="0">
+                            @if ($user->profile_image)
+                                <img src="data:image/jpeg;base64,{{ base64_encode($user->profile_image) }}" alt="DB">
+                            @elseif ($user->image_name && Storage::disk('public')->exists($storagePath))
+                                <img src="{{ asset('storage/' . $storagePath) }}" alt="ST">
+                            @else
+                                <img src="{{ asset('images/profile.jpg') }}" alt="Default">
+                            @endif
 
-                        <svg class="arrowdown" xmlns="http://www.w3.org/2000/svg" height="24px"
-                            viewBox="0 -960 960 960" width="24px">
-                            <path d="M480-360 280-560h400L480-360Z" />
-                        </svg>
-                    </div>
-                    <div class="profile-dropdown" id="profileDropdown">
-                        @yield('profile-dropdown')
+                            @if ($user->profile_verified_at && $user->email_verified_at)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="blue"
+                                    class="info bi bi-patch-check-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708" />
+                                </svg>
+                            @else
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="yellow"
+                                    class="info bi bi-patch-exclamation-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zM8 4c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995A.905.905 0 0 1 8 4m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                                </svg>
+                            @endif
+
+                            <svg class="arrowdown" xmlns="http://www.w3.org/2000/svg" height="24px"
+                                viewBox="0 -960 960 960" width="24px">
+                                <path d="M480-360 280-560h400L480-360Z" />
+                            </svg>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            @yield('profile-dropdown')
+                        </div>
                     </div>
                 </div>
             </header>
@@ -152,7 +153,6 @@
                     @yield('card-container')
                 </div>
             </main>
-
 
             <!-- Overlay -->
             <div class="overlay" id="overlay"></div>
