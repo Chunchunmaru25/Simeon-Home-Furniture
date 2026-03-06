@@ -2,7 +2,24 @@
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+<nav aria-label="breadcrumb"> 
+<ol class="breadcrumb mb-0">
+
+    <li class="breadcrumb-item">
+        <a href="#">Products</a>
+    </li>
+
+    @if(str_contains(url()->previous(), 'allproducts'))
+        <li class="breadcrumb-item">
+            <a href="{{ route('products.allproducts') }}">All Products</a>
+        </li>
+    @endif
+
+    <li class="breadcrumb-item active" aria-current="page">
+        Gallery
+    </li>
+
+</ol>
 @endsection
 
 @section('header-search')

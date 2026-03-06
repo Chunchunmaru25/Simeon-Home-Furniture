@@ -1,8 +1,19 @@
 @extends('users_admin.dashboard_main')
 
 @section('breadcrumb')
-    {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+            <a href="#">Products</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ route('products.allproducts') }}">All Products</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Product Details
+        </li>
+    </ol>
+</nav>
 @endsection
 
 @section('header-search')

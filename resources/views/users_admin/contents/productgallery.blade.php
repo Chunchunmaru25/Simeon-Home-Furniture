@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
 <!-- Dropzone JS -->
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
@@ -11,7 +12,14 @@
 
     $products = Product::all();
 @endphp
-<h1>Gallery</h1>
+<h1 class="flex items-center gap-3 text-2xl font-bold">
+
+    <button onclick="window.history.back()" 
+        class="p-2 flex items-center justify-center hover:bg-gray-100 transition rounded">
+        <i class="bi bi-arrow-left"></i>
+    </button>
+</h1>
+
 <div class="gallery-divider"></div>
 <div class="gallery-section">
     @foreach ($products as $product)

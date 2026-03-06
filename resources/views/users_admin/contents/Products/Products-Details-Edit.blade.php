@@ -81,6 +81,12 @@
 @endphp
 <div class="main-wrapper">
     <div class="productColor-container">
+        <h1 class="flex items-center gap-3 text-2xl font-bold -mt-4">
+            <button onclick="window.history.back()" 
+                class="flex items-center justify-center hover:bg-gray-100 transition">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+        </h1>
         <div class="productColor-header">
             {{-- HEADER --}}
         </div>
