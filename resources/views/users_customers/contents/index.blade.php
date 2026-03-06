@@ -63,7 +63,6 @@
                     $guestUserId = Illuminate\Support\Facades\Cookie::get('guest_user_id');
                     $allProducts = [];
                     if ($guestUserId) {
-                        // 1. UBCF finalRecommendations
                         if (!empty($finalRecommendations)) {
                             foreach ($finalRecommendations as $pid => $score) {
                                 $allProducts[] = $pid;
@@ -649,7 +648,7 @@
                                 sunt ducimus voluptatibus quisquam aut mollitia obcaecati, quae, ipsam vel fugiat? Quia
                                 inventore
                                 hic aliquid cupiditate quaerat.</p>
-                            <p><a href="#" class="explore-btn">Explore</a></p>
+                            <p><a href="{{ route('shop.index') }}" class="explore-btn">Explore</a></p>
                         </div>
                     </div>
                 </div>

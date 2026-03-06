@@ -250,7 +250,7 @@
                 <p class="notification-time">{{ $notification->created_at->diffForHumans() }}</p>
             </a>
         @empty
-            <div class="notification-item text-center py-10 text-gray-500">
+            <div class="notification-item text-center py-10 text-gray-500" style="color:#000">
                 No notifications yet
             </div>
         @endforelse
