@@ -1,107 +1,296 @@
-<link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
-<script src="https://cdn.tailwindcss.com"></script>
-@include('layouts.additional-sessions')
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="en">
 
-    <form method="POST" action="{{ route('admin.auth') }}">
-        @csrf
-        <div>
-            <button type="button" onclick="history.back()"
-                class="inline-block text-gray-700 hover:text-blue-600 transition">
-                <i class="fa-solid fa-arrow-left p-2 hover:bg-gray-100 rounded-full"></i>
-            </button>
-        </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphism Login</title>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
-                required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/session-notification.css') }}">
+    @include('layouts.additional-sessions')
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required
-                autocomplete="current-password" />
+        body {
+            background: #080710;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            position: relative;
+        }
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+        .background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox"
-                    class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800"
-                    name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        .background .shape {
+            position: absolute;
+            border-radius: 50%;
+        }
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
-                    href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+        .shape:first-child {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(#1845ad, #23a2f6);
+            left: -80px;
+            top: -80px;
+        }
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+        .shape:last-child {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(to right, #ff512f, #f09819);
+            right: -30px;
+            bottom: -80px;
+        }
 
-<div id="successModal" class="hidden fixed inset-0 bg-black/50 z-50">
-    <div
-        class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 
-           bg-white rounded-xl shadow-lg p-6 w-96">
+        .login-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            max-width: 90%;
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+            padding: 50px 35px;
+            z-index: 10;
+        }
 
-        <h2 class="text-xl font-semibold text-center text-green-600 mb-2">
-            {{ session('success') ?? 'Login Successful!' }}
-        </h2>
-        <p class="text-gray-600 text-center mb-4">
-            Please enter your verification code below:
-        </p>
+        .login-container h3 {
+            font-size: 32px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
 
-        <form id="codeForm" action="{{ route('admin.verify') }}" method="POST">
+        .login-container label {
+            display: block;
+            margin-top: 30px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .login-container input {
+            width: 100%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.07);
+            border: none;
+            border-radius: 3px;
+            padding: 0 10px;
+            margin-top: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .login-container input::placeholder {
+            color: #e5e5e5;
+        }
+
+        .login-container button {
+            margin-top: 50px;
+            width: 100%;
+            background: white;
+            color: #080710;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Your nice checkbox */
+        .checkbox-wrapper input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkbox-wrapper .terms-label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+            font-size: 14px;
+        }
+
+        .checkbox-wrapper .checkbox-svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .checkbox-wrapper .checkbox-box {
+            fill: rgba(207, 205, 205, 0.425);
+            stroke: #8c00ff;
+            stroke-width: 40;
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+            transition: stroke-dashoffset 0.6s ease-in;
+        }
+
+        .checkbox-wrapper .checkbox-tick {
+            stroke: #8c00ff;
+            stroke-width: 15;
+            stroke-dasharray: 172;
+            stroke-dashoffset: 172;
+            transition: stroke-dashoffset 0.6s ease-in;
+        }
+
+        .checkbox-wrapper input:checked+.terms-label .checkbox-box,
+        .checkbox-wrapper input:checked+.terms-label .checkbox-tick {
+            stroke-dashoffset: 0;
+        }
+
+        /* ──────────────────────────────────────── */
+        /*             Modal improvements            */
+        /* ──────────────────────────────────────── */
+
+        #successModal {
+            transition: opacity 0.3s ease;
+        }
+
+        #successModal:not(.hidden) {
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 35, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            color: white;
+        }
+
+        .modal-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .modal-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="login-container">
+        <form method="POST" action="{{ route('admin.auth') }}">
             @csrf
-            <input type="password" name="code" id="codeInput" placeholder="Enter code"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 
-               focus:outline-none focus:ring-2 focus:ring-green-500 mb-4"
-                required />
 
-            <div class="flex justify-center gap-3">
-                <button type="submit" class="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
-                    Submit
-                </button>
-                <button type="button" onclick="closeModal()"
-                    class="px-5 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400">
-                    Cancel
-                </button>
+            <h3>Login Here</h3>
+
+            <label for="username">Username / Email</label>
+            <input type="email" name="email" id="username" placeholder="Email or Phone" required
+                value="{{ old('email') }}">
+
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" placeholder="Password" required>
+
+            <a href="{{ route('password.request') }}"
+                class="block mt-3 text-sm text-gray-300 hover:text-white underline">
+                Forgot your password?
+            </a>
+
+            <div class="checkbox-wrapper">
+                <input id="remember" name="remember" type="checkbox" {{ old('remember') ? 'checked' : '' }}>
+                <label class="terms-label" for="remember">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 200 200" class="checkbox-svg">
+                        <mask fill="white" id="path-1-inside-1_476_5-37">
+                            <rect height="200" width="200"></rect>
+                        </mask>
+                        <rect mask="url(#path-1-inside-1_476_5-37)" stroke-width="40" class="checkbox-box"
+                            height="200" width="200"></rect>
+                        <path stroke-width="15" d="M52 111.018L76.9867 136L149 64" class="checkbox-tick"></path>
+                    </svg>
+                    <span>Remember me</span>
+                </label>
             </div>
+
+            <button type="submit">Log In</button>
         </form>
     </div>
-</div>
 
-<script>
-    function showModal() {
-        document.getElementById('successModal').classList.remove('hidden');
-    }
+    <!-- ─── 2FA Modal ──────────────────────────────────────────────── -->
+    <div id="successModal"
+        class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 transition-opacity duration-300 {{ session('openModal') ? '' : 'hidden opacity-0' }}">
+        <div class="modal-content p-8 w-full max-w-md mx-4">
 
-    function closeModal() {
-        document.getElementById('successModal').classList.add('hidden');
-        document.getElementById('codeForm').reset();
-    }
+            <h2 class="text-2xl font-semibold text-center mb-2 text-green-400">
+                {{ session('success') ?? 'Login Successful!' }}
+            </h2>
 
-    @if (session('openModal'))
-        window.addEventListener('DOMContentLoaded', () => {
-            showModal();
-        });
-    @endif
-</script>
+            <p class="text-center text-gray-300 mb-6">
+                Please enter your verification code
+            </p>
+
+            <form id="codeForm" action="{{ route('admin.verify') }}" method="POST">
+                @csrf
+
+                <input type="password" name="code" id="codeInput" placeholder="Enter verification code"
+                    class="modal-input block w-full px-4 py-3 rounded-lg text-center text-xl tracking-widest focus:outline-none focus:ring-2 focus:ring-green-500 mb-6"
+                    required autocomplete="one-time-code">
+
+                <div class="flex justify-center gap-4">
+                    <button type="submit"
+                        class="px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition">
+                        Verify
+                    </button>
+
+                    <button type="button" onclick="closeModal()"
+                        class="px-8 py-3 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        function showModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.getElementById('codeInput')?.focus();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+            document.getElementById('codeForm')?.reset();
+        }
+
+        // Auto-open if coming from successful login
+        @if (session('openModal'))
+            document.addEventListener('DOMContentLoaded', () => {
+                showModal();
+            });
+        @endif
+    </script>
+
+</body>
+
+</html>
