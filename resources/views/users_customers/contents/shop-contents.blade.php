@@ -21,7 +21,7 @@
     $MAX_RECOMMENDATIONS = PHP_INT_MAX;
 
     $allProducts = isset($allProducts) && is_array($allProducts) ? $allProducts : [];
-
+    // BAKIR WALAT OTAOAWOTWAOTAWOTAWTOAWOTAWOT ANL,ALALALA
     if (empty($allProducts)) {
         $allProducts = Product::where('display', 1)->latest()->limit(24)->pluck('product_id')->toArray();
     }
