@@ -59,21 +59,32 @@
                 </div>
             @empty
                 @php
-                    // Max per page
-                    $MAX_RECOMMENDATIONS = 5;
+
+                    $guestUserId = Illuminate\Support\Facades\Cookie::get('guest_user_id');
                     $allProducts = [];
-
-                    // 1. UBCF finalRecommendations
-                    if (!empty($finalRecommendations)) {
-                        foreach ($finalRecommendations as $pid => $score) {
-                            $allProducts[] = $pid;
+                    if ($guestUserId) {
+                        // 1. UBCF finalRecommendations
+                        if (!empty($finalRecommendations)) {
+                            foreach ($finalRecommendations as $pid => $score) {
+                                $allProducts[] = $pid;
+                            }
                         }
-                    }
 
-                    // 2. finalRanking fallback
-                    if (!empty($finalRanking)) {
-                        foreach ($finalRanking as $rank => $productIds) {
-                            foreach ($productIds as $pid) {
+                        // 2. finalRanking fallback
+                        if (!empty($finalRanking)) {
+                            foreach ($finalRanking as $rank => $productIds) {
+                                foreach ($productIds as $pid) {
+                                    if (!in_array($pid, $allProducts)) {
+                                        $allProducts[] = $pid;
+                                    }
+                                }
+                            }
+                        }
+
+                        // 3. remainingProducts fallback
+                        if (!empty($remainingProducts)) {
+                            foreach ($remainingProducts as $product) {
+                                $pid = is_object($product) ? $product->product_id : $product;
                                 if (!in_array($pid, $allProducts)) {
                                     $allProducts[] = $pid;
                                 }
@@ -81,20 +92,13 @@
                         }
                     }
 
-                    // 3. remainingProducts fallback
-                    if (!empty($remainingProducts)) {
-                        foreach ($remainingProducts as $product) {
-                            $pid = is_object($product) ? $product->product_id : $product;
-                            if (!in_array($pid, $allProducts)) {
-                                $allProducts[] = $pid;
-                            }
-                        }
+                    // If no guest_user_id OR no recommendations available, fallback to random products
+                    if (!$guestUserId || empty($allProducts)) {
+                        $randomProducts = App\Models\Product::inRandomOrder()->limit(5)->pluck('product_id')->toArray();
+                        $allProducts = array_merge($allProducts, $randomProducts);
                     }
 
-                    if (empty($finalRecommendations) && empty($finalRanking) && empty($remainingProducts)) {
-                        $product_id = App\Models\Product::inRandomOrder()->limit(5)->value('product_id');
-                        $allProducts[] = $product_id;
-                    }
+                    // Remove duplicates and reindex
                     $allProducts = array_values(array_unique($allProducts));
                 @endphp
                 @foreach ($allProducts as $product_id)
