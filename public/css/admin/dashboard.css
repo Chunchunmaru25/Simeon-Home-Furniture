@@ -1,11 +1,11 @@
 :root {
     --body-bgcolor: #f4f6f9;
-    --sidebar-bgcolor: #132213;
+    --sidebar-bgcolor: #1e1b4b;
     --sidebar-color: rgb(255, 255, 255);
     --menu-a-color: white;
     --menu-a-hover-bgcolor: #f3f4f649;
     --menu-a-active-bgcolor: #e5e7eb38;
-    --topbar-bglincolor: linear-gradient(to right, #243d29, #406236);
+    --topbar-bglincolor: #f8fafc;
     --white-color: white;
     --black-color: black;
     --profile-dropdown-hover: #a1a1a1;
@@ -289,9 +289,10 @@ li.active::after {
 
 /* ==== TOPBAR ==== */
 .topbar {
-    background: var(--topbar-bglincolor);
+        background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
     color:white;
-    padding:10px 20px;
+    padding: 10px 20px;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -300,38 +301,54 @@ li.active::after {
     position: relative;
     z-index: 10;
 
-    box-shadow: 0px 5px 10px #888888;
-    
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
 }
 
 .header-text {
+
     margin-right: auto;
     transition: font-size 0.4s ease;
     display:flex;
     flex-direction:column;
     justify-content:center;
-    min-width:0;
+    gap: 2px; 
 }
 
 .header-text h1 {
-    font-family: "Cinzel Decorative", serif;
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Inter', sans-serif; /* clean, modern header */
+    font-weight: 700; /* bolder for emphasis */
+    font-size: 26px;
+    color: #08011d;
     transition: font-size 0.4s ease;
-    font-size: 25px;
+
 }
 
 .header-text p {
-    font-family: "Carrois Gothic SC", sans-serif;
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Inter', sans-serif; /* readable subtext */
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #333;
     transition: font-size 0.4s ease;
-    font-size: 13px;
+
+}
+.header-text h1,
+.header-text p {
+    margin: 0;
 }
 
 .header-menubtn {
     font-size: 24px;
     cursor: pointer;
+}
+
+.header-menubtn svg{
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.header-menubtn:hover svg{
+    transform: scale(1.1);
+    opacity: 0.8;
 }
 
 /* ==== PROFILE ==== */
@@ -343,9 +360,23 @@ li.active::after {
     margin-right: 10px;
     flex-shrink: 0; /* ADD THIS */
 }
-
 .profile.text-header {
     text-align: right;
+    color: #000;
+    display: flex;          /* ADD THIS */
+    flex-direction: column; /* stack h1 and p */
+    gap: 2px;               /* controls space between them */
+}
+
+.profile.text-header h1 {
+    font-family: 'Inter', ui-sans-serif, system-ui;
+    margin: 0;              /* remove default margin */
+}
+
+.profile.text-header p {
+    margin: 0;              /* remove default margin */
+    font-size: 14px;
+    opacity: 0.8;
 }
 
 .image-header {
@@ -358,19 +389,26 @@ li.active::after {
     cursor: pointer;
     transition: transform 0.3s ease;
 }
+/* Wrapper around the image */
+.image-header {
+    width: 48px;       /* image size + 2*border thickness */
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #6B58FE, #8934F8);
+    padding: 4px;      /* border thickness */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
 
-
+/* The actual profile image */
 .image-header img {
-    width: 50px;
-    height: 50px;
+    width: 70px;       /* new image size */
+    height: 70px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #00ffdd;
-    cursor: pointer;
     display: block;
-    transition: transform 0.5s ease, box-shadow 0.5s ease;
-
-    flex-shrink: 0;
 }
 
 #profileToggle {
@@ -381,7 +419,7 @@ li.active::after {
 }
 
 #profileToggle .arrowdown {
-    fill: var(--white-color);
+    fill: var(--black-color);
 }
 
 #profileToggle:hover .arrowdown {
@@ -473,7 +511,7 @@ a.has-icon .icon {
     display: flex;  
     align-items: center;
     gap: 8px;
-    background-color: var(--white-color);
+    background-color: #eeeeee; /* light purple */
     border: 1px solid #ccc;
     border-radius: 10px;
     padding: 6px 12px;     /* space inside the input */
@@ -639,6 +677,7 @@ a.has-icon .icon {
     opacity: 1;
     visibility: visible;
 }
+
 
 /*STATUS BOX */ /* TEST CHANGE */
 #ordersLegend {

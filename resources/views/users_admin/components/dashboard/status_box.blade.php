@@ -15,8 +15,8 @@
     <div class="row g-3 mb-3 mt-0">
             <!-- Total Order -->
         <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100 status-card-hover"
-            style="background:#f0fdf4; border-left:4px solid #22c55e;">
+        <div class="card border-0 h-100 status-card-hover"
+            style="background:#f0fdf4; border-left:4px solid #22c55e; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.08);">
 
             <div class="card-body d-flex justify-content-between align-items-center py-3">
 
@@ -58,8 +58,8 @@
 
             <!-- Total Product -->
         <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100 status-card-hover"
-            style="background:#fefce8; border-left:4px solid #eab308;">
+        <div class="card border-0 h-100 status-card-hover"
+            style="background:#fefce8; border-left:4px solid #eab308; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.08);">
 
             <div class="card-body d-flex justify-content-between align-items-center py-3">
 
@@ -89,11 +89,11 @@
 
             <!-- Total User-->
         <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100 status-card-hover"
-            style="background:#fdf2f8; border-left:4px solid #ec4899;">
-
+        <div class="card border-0 h-100 status-card-hover"
+            style="background:#ffe4f0; border-left:4px solid #ec4899; box-shadow:0 1px 2px rgba(0,0,0,0.05),0 4px 12px rgba(0,0,0,0.08);">
+        
             <div class="card-body d-flex justify-content-between align-items-center py-3">
-
+            
             <div>
                 <h6 class="text-muted fw-semibold mb-1">New Users</h6>
                 <h4 class="fw-bold mb-1">{{ $todayUsers }}</h4>
@@ -117,9 +117,9 @@
             </div>
 
             <div class="rounded-circle d-flex align-items-center justify-content-center"
-                style="width:45px; height:45px; background:#fce7f3;">
+                style="width:45px; height:45px; background:#ffdef0;">
                 <svg width="20" height="20" fill="none" stroke="#db2777" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M5.121 17.804A9 9 0 1118.9 17.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path d="M5.121 17.804A9 9 0 1118.9 17.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                 </svg>
             </div>
 
@@ -129,11 +129,11 @@
 
             <!-- Total Revenue-->
         <div class="col-md-6 col-xl-3">
-        <div class="card shadow-sm border-0 h-100 status-card-hover"
-            style="background:#faf5ff; border-left:4px solid #a855f7;">
-
+        <div class="card border-0 h-100 status-card-hover"
+            style="background:#f7f0ff; border-left:4px solid #6d1eb7; box-shadow:0 1px 2px rgba(0,0,0,0.05),0 4px 12px rgba(0,0,0,0.08);">
+        
             <div class="card-body d-flex justify-content-between align-items-center py-3">
-
+            
             <div>
                 <h6 class="text-muted fw-semibold mb-1">Daily Sales</h6>
                 <h4 class="fw-bold mb-1">₱ {{ number_format($todayRevenue, 2) }}</h4>
@@ -149,9 +149,9 @@
             </div>
 
             <div class="rounded-circle d-flex align-items-center justify-content-center"
-                style="width:45px; height:45px; background:#ede9fe;">
+                style="width:45px; height:45px; background:#ede0ff;">
                 <svg width="20" height="20" fill="none" stroke="#9333ea" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v2"/>
+                    <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v2"/>
                 </svg>
             </div>
 
@@ -405,9 +405,6 @@
         </div>
 
     </div>
-
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
     window.dashboardData = {

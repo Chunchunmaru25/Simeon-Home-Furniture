@@ -1,6 +1,6 @@
 <style>
     .bell-icon {
-        border: 2.17px solid white;
+        border: 2.17px solid #000;
         border-radius: 10px 10px 0 0;
         width: 15px;
         height: 17px;
@@ -13,7 +13,7 @@
     .bell-icon::before,
     .bell-icon::after {
         content: "";
-        background: white;
+        background: black;
         display: block;
         position: absolute;
         left: 50%;
