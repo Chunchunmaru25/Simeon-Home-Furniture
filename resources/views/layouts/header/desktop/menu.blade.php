@@ -32,9 +32,9 @@
         <li class="{{ in_array($currentRoute, ['shop/details', 'shop/cart', 'shop/checkout']) ? 'active-menu' : '' }}">
             <a href="">Pages</a>
             <ul class="sub-menu">
-                <li class="label1 {{ $currentRoute === 'shop/details' ? 'active-menu' : '' }}" data-label1="hot">
+                {{-- <li class="label1 {{ $currentRoute === 'shop/details' ? 'active-menu' : '' }}" data-label1="hot">
                     <a href="{{ route('shop.details') }}">Shop Details</a>
-                </li>
+                </li> --}}
                 <li class="{{ $currentRoute === 'shop/cart' ? 'active-menu' : '' }}">
                     <a href="{{ route('shop.cart') }}">Shop Cart</a>
                 </li>

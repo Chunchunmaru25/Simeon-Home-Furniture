@@ -5,7 +5,7 @@
     --menu-a-color: white;
     --menu-a-hover-bgcolor: #f3f4f649;
     --menu-a-active-bgcolor: #e5e7eb38;
-    --topbar-bglincolor: linear-gradient(to right, #243d29, #406236);
+    --topbar-bglincolor: linear-gradient(to right, #000000, #3a3636);
     --white-color: white;
     --black-color: black;
     --profile-dropdown-hover: #a1a1a1;
@@ -34,7 +34,7 @@ body {
 }
 
 .sidebar {
-    background-color: var(--sidebar-bgcolor);
+    background: var(--topbar-bglincolor);
     color: var(--sidebar-color);
     width: 250px;
     min-width: 70px;
@@ -75,19 +75,20 @@ body {
 }
 
 .logo-text p {
+    text-transform: uppercase;
     font-family: "Playfair Display", serif;
     font-optical-sizing: auto;
     font-style: normal;
-    letter-spacing: 3px;
+    letter-spacing: 5px;
     font-size: 18px;
+    justify-content: center;
 }
 
 .logo-text .logo-subtext {
-    font-family: "Alumni Sans SC", sans-serif;
+    font-family: "Poiret One", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
-    margin-left: 5px;
-
+    letter-spacing: 2px;
 }
 
 .sidebar.collapsed .logo-text {
@@ -589,36 +590,6 @@ a.has-icon .icon {
     color: #c6c7c7;
     vertical-align: middle;
 }
-
-
-/* .cards-container {
-    display: grid;
-    grid-template-columns: 100px 100px 100px 100px 100px;
-    grid-template-rows: 100px 100px 100px 100px 100px 100px;
-    gap: 10px;
-}
-
-.card1 {
-    grid-row-start: 1;
-    grid-row-end: 6;
-    grid-column-start: 1;
-    grid-column-end: 5;
-    background-color: saddlebrown;
-}
-
-.card2 {
-    grid-row-start: 1;
-    grid-row-end: 6;
-    grid-column-start: 5;
-    grid-column-end: 12;
-    background-color: white;
-    border: 2px solid rgb(223, 223, 223);
-    border-radius: 10px;
-    padding: 20px 20px 20px 20px;
-} */
-
-
-
 
 .overlay {
     position: fixed;
