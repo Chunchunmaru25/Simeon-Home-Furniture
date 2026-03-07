@@ -7,7 +7,17 @@
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+            <a href="#">Orders</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Orders History
+        </li>
+    </ol>
+</nav>
 @endsection
 
 @section('header-search')
@@ -20,7 +30,7 @@
     @include('users_admin/components/sidebar-link')
 @endsection
 
-@section('profile-dropdown')
+@section('profile-dropdown')a
     {{-- AS IS --}}
     @include('users_admin/components/profiledropdown')
 @endsection

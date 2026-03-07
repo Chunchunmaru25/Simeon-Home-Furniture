@@ -7,7 +7,17 @@
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+            <a href="#">Orders</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Orders List
+        </li>
+    </ol>
+</nav>
 @endsection
 
 @section('header-search')

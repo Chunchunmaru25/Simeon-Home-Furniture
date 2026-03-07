@@ -7,7 +7,7 @@
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+    <a href="#">Promotions</a>
 @endsection
 
 @section('header-search')
