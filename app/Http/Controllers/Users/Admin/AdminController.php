@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\Product;
 use App\Models\UserEvent;
 use Illuminate\Support\Facades\DB;
+use App\Models\Feedback;
 
 class AdminController extends Controller
 {
@@ -293,7 +294,17 @@ class AdminController extends Controller
         ));
     }
 
-    
+    public function feedbackReply(Request $request){
+        $id = $request->input('id');
+        $reply = $request->input('replyInput');
+        $update = Feedback::where('id', $id)->update([
+            'admin_reply' => $reply,
+        ]);
+        if(!$update){
+            return redirect()->back()->with('error', 'Reply not sent');
+        }
+         return redirect()->back()->with('success', 'Reply Sent');
+    }
 }
 // $totalOrders = Order::count();
 // $completed = Order::where('status', 'completed')->count();

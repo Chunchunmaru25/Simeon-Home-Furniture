@@ -264,12 +264,48 @@ remainingProducts count: {{ count($remainingProducts) }}
                                     View Product
                                 </a>
 
+                                @php
+                                    $feedbacks = \App\Models\Feedback::where('product_id', $pid)->get();
+                                    $feedbackCount = $feedbacks->count();
+
+                                    $feedbackSum = $feedbacks->sum('rating');
+                                    $average = $feedbackCount > 0 ? round($feedbackSum / $feedbackCount, 1) : 0;
+
+                                    $breakdown = [
+                                        5 => 0,
+                                        4 => 0,
+                                        3 => 0,
+                                        2 => 0,
+                                        1 => 0,
+                                    ];
+
+                                    foreach ($feedbacks as $feedback) {
+                                        if (isset($breakdown[$feedback->rating])) {
+                                            $breakdown[$feedback->rating]++;
+                                        }
+                                    }
+
+                                    $breakdownPercent = [];
+                                    foreach ($breakdown as $rating => $count) {
+                                        $breakdownPercent[$rating] =
+                                            $feedbackCount > 0 ? round(($count / $feedbackCount) * 100) : 0;
+                                    }
+                                @endphp
                                 <div class="rating">
-                                    <i class="fa fa-star-o"></i>
-                                    <i class="fa fa-star-o"></i>
-                                    <i class="fa fa-star-o"></i>
-                                    <i class="fa fa-star-o"></i>
-                                    <i class="fa fa-star-o"></i>
+                                    @php
+                                        $fullStars = floor($average);
+                                        $halfStar = $average - $fullStars >= 0.5;
+                                    @endphp
+                                    @for ($i = 0; $i < 5; $i++)
+                                        @if ($i < $fullStars)
+                                            <i class="fas fa-star" style=" color: #fbbf24; font-size: 1.2rem;"></i>
+                                        @elseif ($i == $fullStars && $halfStar)
+                                            <i class="fas fa-star-half-alt"
+                                                style=" color: #fbbf24; font-size: 1.2rem;"></i>
+                                        @else
+                                            <i class="far fa-star" style=" color: #fbbf24; font-size: 1.2rem;"></i>
+                                        @endif
+                                    @endfor
                                 </div>
 
                                 @if ($hasdiscount)

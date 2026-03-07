@@ -82,7 +82,7 @@
 <div class="main-wrapper">
     <div class="productColor-container">
         <h1 class="flex items-center gap-3 text-2xl font-bold -mt-4">
-            <button onclick="window.history.back()" 
+            <button onclick="window.history.back()"
                 class="flex items-center justify-center hover:bg-gray-100 transition">
                 <i class="bi bi-arrow-left"></i>
             </button>
@@ -214,33 +214,10 @@
         <div class="safe-checkout">Guaranteed Safe Checkout</div>
         <div class="product-meta">
             SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span><br>
-            @include('users_admin\components\Products\AddCategory')
         </div>
     </section>
-
-    <div class="container">
-        <!-- Tabs -->
-        <div class="tabs">
-            <button class="tab active" data-tab="description">Description</button>
-            <button class="tab" data-tab="reviews">Customer Previews(5)</button>
-            <button class="tab" data-tab="additional">Additional information</button>
-        </div>
-
-        <!-- Tab Content -->
-        <div class="tab-content active" id="description">
-            <p> {{ $product->description }}</p>
-        </div>
-
-        <div class="tab-content" id="reviews">
-            <p>Customer reviews will appear here.</p>
-        </div>
-
-        <div class="tab-content" id="additional">
-            <p>Additional product information goes here.</p>
-        </div>
-
-    </div>
 </form>
+@include('users_admin\components\Products\AddCategory')
 
 <div id="imageModal" class="image-modal">
     <span class="image-modal-close">&times;</span>

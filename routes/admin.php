@@ -75,6 +75,9 @@ Route::middleware(['ip.restrict'])->group(function () {
                 Route::get('/admin/orders/details/history/{id}', [OrderController::class, 'showHistory']);
                 Route::get('/Model/View', [OrderController::class, 'OrderModel'])->name('OrderModel');
 
+
+                // routes/web.php
+                Route::get('customer-orders/{userId}', [OrderController::class, 'passId']);
             });
 
             Route::prefix('notifications')->name('notifications.')->group(function () {
@@ -124,11 +127,17 @@ Route::middleware(['ip.restrict'])->group(function () {
             Route::prefix('a')->name('a.')->group(function () {
                 // ADD NEW CATEGORY
                 Route::post('/UploadModel', [ModelController::class, 'UploadModel'])->name('UploadModel');
+
+
                 Route::post('/SaveAddColor', [InsertController::class, 'SaveAddColor'])->name('saveaddcolor');
                 Route::post('/SaveAddMaterial', [InsertController::class, 'SaveAddMaterial'])->name('saveaddmaterial');
                 route::post('/SaveAddSlug', [InsertController::class, 'SaveAddSlug'])->name('saveaddslug');
                 route::post('/SaveAddType', [InsertController::class, 'SaveAddType'])->name('saveaddtype');
                 route::post('/SaveAddRoom', [InsertController::class, 'SaveAddRoom'])->name('saveaddroom');
+
+                route::post('/DeleteColor', [InsertController::class, 'DeleteColor'])->name('DeleteColor');
+                route::post('/addNewColor', [InsertController::class, 'addNewColor'])->name('addNewColor');
+
                 // ADD NEW PRODUCT
                 route::post('/SaveNewProduct', [ProductController::class, 'SaveNewProduct'])->name('SaveNewProduct');
                 // GALLERY PRODUCT
@@ -140,10 +149,13 @@ Route::middleware(['ip.restrict'])->group(function () {
                 route::post('/displayProduct/{product_id}', [ProductController::class, 'displayProduct'])->name('displayProduct');
 
 
-                route::post('/declineOrder/{id}/{order_number}', [OrderController::class, 'declineOrder'])->name('declineOrder');
+                route::post('/declineOrder', [OrderController::class, 'declineOrder'])->name('declineOrder');
                 route::post('/approveOrder/{id}/{order_number}', [OrderController::class, 'approveOrder'])->name('approveOrder');
                 route::post('/shipOrder/{id}/{order_number}', [OrderController::class, 'shipOrder'])->name('shipOrder');
                 route::post('/pickupOrder/{id}/{order_number}', [OrderController::class, 'pickupOrder'])->name('pickupOrder');
+
+
+                route::post('/feedback/reply', [AdminController::class, 'feedbackReply'])->name('feedbackReply');
             });
 
 

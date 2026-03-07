@@ -4,6 +4,11 @@ namespace App\Http\Controllers\Users\Admin;
 use App\Models\t_addproduct;
 use App\Models\Category\Section\Products_Color;
 use App\Http\Controllers\Controller;
+use App\Models\Category\Pivot\Pivot_Color;
+use App\Models\Category\Pivot\Pivot_Material;
+use App\Models\Category\Pivot\Pivot_Room;
+use App\Models\Category\Pivot\Pivot_Slug;
+use App\Models\Category\Pivot\Pivot_Type;
 use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
 use Illuminate\Support\Str;
@@ -35,7 +40,13 @@ class DashboardController extends Controller
     }
 
     public function productdetailsedit(){
-        return view ('users_admin/navigations/Products/ProductsDetailsEdit');
+        $request = request('product_id');
+        $Pivotcolors = Pivot_Color::where('product_id', $request)->get();
+        $Pivotmaterials = Pivot_Material::where('product_id', $request)->get();
+        $Pivottypes = Pivot_Type::where('product_id', $request)->get();
+        $Pivotrooms = Pivot_Room::where('product_id', $request)->get();
+        $Pivotslugs = Pivot_Slug::where('product_id', $request)->get();
+        return view ('users_admin/navigations/Products/ProductsDetailsEdit', compact('Pivotcolors','Pivotmaterials','Pivotrooms','Pivotslugs','Pivottypes'));
     }
 
     public function ColorProductDetails(){

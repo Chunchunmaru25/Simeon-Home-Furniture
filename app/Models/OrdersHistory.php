@@ -32,4 +32,9 @@ class OrdersHistory extends Model
         'reason',
         'orderStatus',
     ];
+
+     public function orderDetailsHistory()
+{
+    return $this->hasMany(OrderDetailsHistory::class, 'order_number', 'order_number');
+}
 }

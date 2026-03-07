@@ -1,25 +1,25 @@
 // IMAGE PREVIEW ADD
-document.addEventListener('DOMContentLoaded', function () {
-    const previewImageAdd = document.querySelector('#previewImage');
-    const previewImgAdd = document.querySelector('.previewImgAdd');
+// document.addEventListener('DOMContentLoaded', function () {
+//     const previewImageAdd = document.querySelector('#previewImage');
+//     const previewImgAdd = document.querySelector('.previewImgAdd');
 
-    previewImageAdd.addEventListener('click', function (event) {
-        event.stopPropagation();
+//     previewImageAdd.addEventListener('click', function (event) {
+//         event.stopPropagation();
 
-        if (previewImgAdd.style.display === 'block') {
-            previewImgAdd.style.display = 'none';
-            previewImageAdd.classList.remove('active');
-        } else {
-            previewImgAdd.style.display = 'block';
-            previewImageAdd.classList.add('active');
-        }
-    });
+//         if (previewImgAdd.style.display === 'block') {
+//             previewImgAdd.style.display = 'none';
+//             previewImageAdd.classList.remove('active');
+//         } else {
+//             previewImgAdd.style.display = 'block';
+//             previewImageAdd.classList.add('active');
+//         }
+//     });
 
-    document.addEventListener('click', function () {
-        previewImgAdd.style.display = 'none';
-        previewImageAdd.classList.remove('active');
-    });
-});
+//     document.addEventListener('click', function () {
+//         previewImgAdd.style.display = 'none';
+//         previewImageAdd.classList.remove('active');
+//     });
+// });
 
 // GALLERY IMAGES AND MODAL
 const previewImageGallery = document.getElementById('previewImage');

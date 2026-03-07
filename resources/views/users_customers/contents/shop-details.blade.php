@@ -584,7 +584,7 @@
     </div>
 
     <div class="content-panel" id="reviews">
-        <p>Customer reviews will appear here.</p>
+        @include('layouts\feedback\feedback')
     </div>
 
     <div class="content-panel" id="additional">

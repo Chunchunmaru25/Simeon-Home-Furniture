@@ -30,6 +30,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'profile_image',
         'image_name',
+        'email_verified_at',
     ];
 
     protected $hidden = [

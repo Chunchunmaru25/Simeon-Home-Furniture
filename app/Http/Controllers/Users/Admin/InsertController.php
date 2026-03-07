@@ -31,6 +31,7 @@ use Intervention\Image\Facades\Image;
 use Illuminate\Validation\ValidationException;
 use function Symfony\Component\Translation\t;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\DB;
 
 
 class InsertController extends Controller
@@ -287,5 +288,58 @@ class InsertController extends Controller
 
         return redirect()->back()
             ->with('success', 'Room saved successfully: ' . implode(', ', $toInsert));
+    }
+
+
+   public function DeleteColor(Request $request)
+{
+    $id = $request->input('id');
+    $name = $request->input('name');
+
+    $color = Pivot_Color::find($id);
+
+    if (!$color) {
+        return redirect()->back()->with('error', 'Color not found');
+    }
+
+    $delete = $color->delete();
+
+    if (!$delete) {
+        return redirect()->back()->with('error', 'Failed to delete');
+    }
+
+    return redirect()->back()->with('success', 'Color Deleted');
+}
+     public function addNewColor(Request $request)
+    {
+        // Validate input
+        $validated = $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'colors' => 'nullable|array',
+            'colors.*' => 'exists:products_colors,id',
+        ]);
+
+        $productId = $validated['product_id'];
+        $colors = $validated['colors'] ?? [];
+
+        // Optional: remove previous pivot entries for this product to avoid duplicates
+        Pivot_Color::where('product_id', $productId)->delete();
+
+        // Insert new selections
+        $insertData = [];
+        foreach ($colors as $colorId) {
+            $insertData[] = [
+                'product_id' => $productId,
+                'color_id' => $colorId,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
+        if (!empty($insertData)) {
+            Pivot_Color::insert($insertData);
+        }
+
+        return redirect()->back()->with('success', 'Colors updated successfully!');
     }
 }
