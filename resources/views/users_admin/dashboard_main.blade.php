@@ -29,6 +29,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Alumni+Sans+SC:ital,wght@0,100..900;1,100..900&family=Carrois+Gothic+SC&family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
         rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poiret+One&display=swap"
+        rel="stylesheet">
 
     {{-- PUBLIC CSS --}}
     <link rel="stylesheet" href="{{ asset('css/admin/dashboard.css') }}">
@@ -55,14 +58,12 @@
         <!-- Sidebar -->
         <nav id="sidebar" class="sidebar collapsed">
             <div class="sidebar-header">
-                <img src="{{ asset('images/main/logo.png') }}"      
-                    alt="Logo" 
-                    class="rounded-circle" 
-                    width="50" height="50">
-                    <div class="logo-text leading-tight">
-                        <p class="m-0">Simeon</p>
-                        <small class="block">Home Furniture</small>
-                    </div>
+                <img src="{{ asset('images/main/logo.png') }}" alt="Logo" class="rounded-circle" width="50"
+                    height="50">
+                <div class="logo-text leading-tight">
+                    <p class="m-0">Simeon</p>
+                    <small class="block logo-subtext">Home Furniture</small>
+                </div>
             </div>
 
             <ul class="menu">
@@ -111,7 +112,8 @@
                         </div>
                         <div class="profile image-header" id="profileToggle" tabindex="0">
                             @if ($user->profile_image)
-                                <img src="data:image/jpeg;base64,{{ base64_encode($user->profile_image) }}" alt="DB">
+                                <img src="data:image/jpeg;base64,{{ base64_encode($user->profile_image) }}"
+                                    alt="DB">
                             @elseif ($user->image_name && Storage::disk('public')->exists($storagePath))
                                 <img src="{{ asset('storage/' . $storagePath) }}" alt="ST">
                             @else

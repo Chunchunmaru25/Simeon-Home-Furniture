@@ -40,6 +40,10 @@
         user-select: none;
         flex: 0 0 auto;
     }
+    .h1{
+        margin-top: -15px;
+
+    }
 
     .g-nav:active {
         transform: scale(.98);

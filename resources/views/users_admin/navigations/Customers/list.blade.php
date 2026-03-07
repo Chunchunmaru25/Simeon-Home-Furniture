@@ -6,8 +6,20 @@
 @endsection
 
 @section('breadcrumb')
+@section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+    <ol class="breadcrumb mb-0">
+
+    <li class="breadcrumb-item">
+        <a href="#">Customers</a>
+    </li>
+
+    <li class="breadcrumb-item active" aria-current="page">
+        Record List
+    </li>
+
+</ol>
+@endsection
 @endsection
 
 @section('header-search')

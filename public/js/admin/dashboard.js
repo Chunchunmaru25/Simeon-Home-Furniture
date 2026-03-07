@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             colorBox.style.borderRadius = '3px';
             colorBox.style.flexShrink = '0';
-            
+
             const text = document.createElement('span');
             text.innerText = `${label} → ${value} (${percentage}%)`;
 
@@ -258,13 +258,13 @@ document.addEventListener("DOMContentLoaded", function () {
         new Chart(insightsCtx, {
             type: "line",
             data: {
-                labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
                 datasets: [
                     {
                         label: "Active Users",
                         data: activeData,
                         borderColor: "#3b82f6",
-                        
+
                         tension: 0.4,
                         fill: true
                     },
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         label: "New Users",
                         data: newData,
                         borderColor: "#10b981",
-                        
+
                         tension: 0.4,
                         fill: true
                     },
@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         label: "Guest Users",
                         data: guestData,
                         borderColor: "#f59e0b",
-                       
+
                         tension: 0.4,
                         fill: true
                     }
@@ -295,16 +295,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         display: true,
                         position: "bottom",
                         labels: {
-                                font: {
-                                    size: 11
-                                },
-                                boxWidth: 10,   // width of color box
-                                boxHeight: 10,  // height (important for line charts)
-                            }
+                            font: {
+                                size: 11
+                            },
+                            boxWidth: 10,   // width of color box
+                            boxHeight: 10,  // height (important for line charts)
+                        }
                     }
                 },
                 scales: {
-                     x: {
+                    x: {
                         ticks: {
                             font: {
                                 size: 9
@@ -317,33 +317,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             }
         });
-            }
-        });
-    
-    
-    /* SALES COMPARISON */
+    }
+});
 
-    const comparisonEl = document.getElementById("salesComparison");
-    if (comparisonEl) {
 
-        const today = salesData[0] || 0;
-        const yesterday = salesData[1] || 0;
+/* SALES COMPARISON */
 
-        let difference = today - yesterday;
-        let percent = 0;
+const comparisonEl = document.getElementById("salesComparison");
+if (comparisonEl) {
 
-        if (yesterday > 0) {
-            percent = ((difference / yesterday) * 100).toFixed(1);
-        }
+    const today = salesData[0] || 0;
+    const yesterday = salesData[1] || 0;
 
-        if (difference > 0) {
-            comparisonEl.innerHTML =
-                `<span class="text-green-600">▲ Increased by ${percent}% compared to yesterday</span>`;
-        } else if (difference < 0) {
-            comparisonEl.innerHTML =
-                `<span class="text-red-600">▼ Decreased by ${Math.abs(percent)}% compared to yesterday</span>`;
-        } else {
-            comparisonEl.innerHTML =
-                `<span class="text-gray-600">No change compared to yesterday</span>`;
-        }
-    };
+    let difference = today - yesterday;
+    let percent = 0;
+
+    if (yesterday > 0) {
+        percent = ((difference / yesterday) * 100).toFixed(1);
+    }
+
+    if (difference > 0) {
+        comparisonEl.innerHTML =
+            `<span class="text-green-600">▲ Increased by ${percent}% compared to yesterday</span>`;
+    } else if (difference < 0) {
+        comparisonEl.innerHTML =
+            `<span class="text-red-600">▼ Decreased by ${Math.abs(percent)}% compared to yesterday</span>`;
+    } else {
+        comparisonEl.innerHTML =
+            `<span class="text-gray-600">No change compared to yesterday</span>`;
+    }
+};

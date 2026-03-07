@@ -11,15 +11,40 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Wishlist;
 use App\Services\MailerService;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
+use App\Services\ProductRecommendationService;
+use App\Models\Category\Section\Products_Color;
+use App\Models\Category\Section\Products_Material;
+use App\Models\Category\Section\Products_Slug;
+use App\Models\Category\Section\Products_Type;
+use App\Models\Category\Section\Products_Room;
+use Illuminate\Pagination\LengthAwarePaginator;
+use App\Models\Category\Pivot\Pivot_Color;
+use App\Models\Category\Pivot\Pivot_Material;
+use App\Models\Category\Pivot\Pivot_Type;
+use App\Models\Category\Pivot\Pivot_Slug;
+use App\Models\Category\Pivot\Pivot_Room;
+use App\Services\RecommendationService;
+use App\Services\ProductSearch;
 
 class ShopController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    
+public function index()
     {
-        return view ('users_customers.navigations.shop');
+        $searchQuery = request()->query('search');
+        $allProducts = [];
+        if ($searchQuery !== null && trim($searchQuery) !== '') {
+            $allProducts = app(ProductSearch::class)->search($searchQuery);
+        return view('users_customers.navigations.shop', compact('allProducts'));
+    } else {
+        $allProducts = app(RecommendationService::class)->recommendation();
+        return view('users_customers.navigations.shop', compact('allProducts'));
+    }
     }
 
     public function shopdetails()

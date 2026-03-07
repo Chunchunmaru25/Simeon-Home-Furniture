@@ -32,9 +32,9 @@
         <a href="">Pages</a>
 
         <ul class="sub-menu-m">
-            <li class="{{ $currentRoute === 'shop/details' ? 'active-menu' : '' }}">
+            {{-- <li class="{{ $currentRoute === 'shop/details' ? 'active-menu' : '' }}">
                 <a href="{{ route('shop.details') }}">Shop Details</a>
-            </li>
+            </li> --}}
 
             <li class="{{ $currentRoute === 'shop/cart' ? 'active-menu' : '' }}">
                 <a href="{{ route('shop.cart') }}">Shop Cart</a>

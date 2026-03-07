@@ -15,6 +15,8 @@
         content="Shop premium furniture with modern designs for your living room, bedroom, and office. Explore sofas, tables, and chairs in 3D with augmented reality.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('layouts.css')
+    <link rel="stylesheet" href="{{ asset('myacc/Menu.css') }}">
+    <link rel="stylesheet" href="{{ asset('myacc/Myaccount/Order.css') }}">
 </head>
 
 
@@ -97,7 +99,6 @@
                                 $groupedCarts = $orderGroup->groupBy('cart_number');
                                 $statusModel = App\Models\Order::where('order_number', $orderNumber)->first();
                                 $statusRaw = $statusModel->status ?? 'topay';
-
                                 $statusMap = [
                                     'topay' => 'to_pay',
                                     'toprocess' => 'to_process',
@@ -141,6 +142,13 @@
                                             $product_id,
                                         )->first();
                                         $order_table = App\Models\Order::where('order_number', $orderNumber)->first();
+
+                                        $decryptId = Crypt::decryptString($product_id);
+                                        $folderPath = 'product_list/' . $decryptId . '/thumbnail';
+                                        $thumbnailPath = collect(Storage::disk('public')->files($folderPath))
+                                            ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
+                                            ->values()
+                                            ->first();
                                     @endphp
 
                                     <div class="order-body">
@@ -150,12 +158,12 @@
                                             Cart #: {{ $cartNumber }}
                                         </div> --}}
 
-                                        <img src="{{ $order->image ?? asset('images/sample-chair.jpg') }}"
+                                        <img src="{{ asset('storage/' . $thumbnailPath) ?? asset('images/default/noimage.avif') }}"
                                             class="order-img">
 
                                         <div class="order-info">
                                             <h6 class="product-name">
-                                                {{ $product->name ?? 'Sample Product Name' }}
+                                                {{ $product->name ?? 'Product Name' }}
                                             </h6>
 
                                             <div class="product-meta">
@@ -179,39 +187,9 @@
 
                                 <!-- ACTIONS -->
                                 <div class="order-actions">
-                                    <style>
-                                        .cancelModal {
-                                            position: fixed;
-                                            top: 50%;
-                                            left: 50%;
-                                            transform: translate(-50%, -50%);
-                                            background: white;
-                                            border: 1px solid #ccc;
-                                            padding: 20px;
-                                            z-index: 1000;
-                                            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-                                        }
-
-                                        .cancelModal input {
-                                            display: block;
-                                            width: 100%;
-                                            margin-bottom: 10px;
-                                            padding: 5px;
-                                        }
-
-                                        .cancelModal button {
-                                            margin-right: 10px;
-                                        }
-                                    </style>
                                     @if ($statusRaw === 'topay' || $statusRaw === 'toprocess')
-                                        <button class="btn-cancel" type="button" id="CancelBtn"
-                                            data-id="{{ $order_table->id }}">Cancel</button>
-
-                                        <form method="post"
-                                            action="{{ route('c_Order.UpdateOrder', [$order_table->id, $order_table->order_number, 'cancelled']) }}">
-                                            @csrf
-                                            <div id="cancelModalInput"></div>
-                                        </form>
+                                        <a
+                                            href="{{ route('c_Order.CancelOrder', [$order_table->id, $order_table->order_number]) }}">Cancel</a>
                                     @elseif ($statusRaw === 'toreceive')
                                         <form method="post"
                                             action="{{ route('Update.receivedOrder', [$order_table->id, $order_table->order_number]) }}">
@@ -335,52 +313,6 @@
 
                                 <!-- ACTIONS -->
                                 <div class="order-actions">
-                                    <style>
-                                        .cancelModal {
-                                            position: fixed;
-                                            top: 50%;
-                                            left: 50%;
-                                            transform: translate(-50%, -50%);
-                                            background: white;
-                                            border: 1px solid #ccc;
-                                            padding: 20px;
-                                            z-index: 1000;
-                                            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-                                        }
-
-                                        .cancelModal input {
-                                            display: block;
-                                            width: 100%;
-                                            margin-bottom: 10px;
-                                            padding: 5px;
-                                        }
-
-                                        .cancelModal button {
-                                            margin-right: 10px;
-                                        }
-                                    </style>
-                                    @if ($statusRaw === 'topay' || $statusRaw === 'toprocess')
-                                        <button class="btn-cancel" type="button" id="CancelBtn"
-                                            data-id="{{ $order_table->id }}">Cancel</button>
-
-                                        <form method="post"
-                                            action="{{ route('c_Order.UpdateOrder', [$order_table->id, $order_table->order_number, 'cancelled']) }}">
-                                            @csrf
-                                            <div id="cancelModalInput"></div>
-                                        </form>
-                                    @elseif ($statusRaw === 'toreceive')
-                                        <form method="post"
-                                            action="{{ route('Update.receivedOrder', [$order_table->id, $order_table->order_number]) }}">
-                                            @csrf
-                                            <button type="submit" class="btn-feedback">Received</button>
-                                        </form>
-                                    @elseif ($statusRaw === 'torate')
-                                        <a
-                                            href="{{ route('MyAccount.rateProduct', ['order_number' => Crypt::encryptString($orderNumber)]) }}">Write
-                                            a feedback</a>
-                                        <button class="btn-feedback" data-id="{{ $firstOrder->id ?? '' }}">Request
-                                            Refund</button>
-                                    @endif
                                     <a href="{{ route('MyAccount.OrderDetails', ['orderHistory' => Crypt::encryptString($orderNumber)]) }}"
                                         class="btn-details" data-order="{{ $orderNumber }}">Order Details</a>
                                     <button class="btn-cancel" data-id="{{ $firstOrder->id ?? '' }}">Contact
@@ -402,42 +334,6 @@
             </div>
         </div>
     </section>
-
-    <script>
-        const CancelBtn = document.getElementById('CancelBtn');
-        const cancelModalInput = document.getElementById('cancelModalInput');
-
-        CancelBtn.addEventListener('click', () => {
-            cancelModalInput.innerHTML = '';
-
-            const modal = document.createElement('div');
-            modal.classList.add('cancelModal');
-
-            const input = document.createElement('input');
-            input.setAttribute('type', 'text');
-            input.setAttribute('name', 'reasonInput');
-            input.setAttribute('placeholder', 'Enter cancellation reason');
-
-            const submitBtn = document.createElement('button');
-            submitBtn.setAttribute('type', 'submit');
-            submitBtn.textContent = 'Submit';
-
-            const closeBtn = document.createElement('button');
-            closeBtn.setAttribute('type', 'button');
-            closeBtn.textContent = 'Close';
-            closeBtn.addEventListener('click', () => {
-                cancelModalInput.innerHTML = '';
-            });
-
-            modal.appendChild(input);
-            modal.appendChild(submitBtn);
-            modal.appendChild(closeBtn);
-
-            cancelModalInput.appendChild(modal);
-        });
-    </script>
-    <link rel="stylesheet" href="{{ asset('myacc/Menu.css') }}">
-    <link rel="stylesheet" href="{{ asset('myacc/Myaccount/Order.css') }}">
 
     <script>
         document.querySelectorAll('.tab-btn').forEach(button => {

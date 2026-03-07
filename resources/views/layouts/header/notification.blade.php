@@ -1,4 +1,8 @@
 <style>
+    .hidden {
+        display: none;
+    }
+
     .bell-icon {
         border: 2.17px solid #000;
         border-radius: 10px 10px 0 0;
@@ -109,7 +113,7 @@
         max-height: 300px;
         overflow: hidden;
         flex-direction: column;
-        display: flex;
+        /* display: flex; */
     }
 
     .bell-modal-header {
@@ -212,8 +216,11 @@
     $user = Auth::user();
     $user_id = $user->getRawOriginal('user_id');
     $notifications = \App\Models\Notification::where('user_id', $user_id)->orderBy('created_at', 'desc')->get();
-    $notificationCount = $notifications->count();
-    $newNotificationCount = $notifications->where('created_at', '>=', now()->subDay())->count();
+    $notificationCount = $notifications->where('is_read', false)->count();
+    $newNotificationCount = $notifications
+        ->where('created_at', '>=', now()->subDay())
+        ->where('is_read', false)
+        ->count();
 @endphp
 
 <div class="bell-notification" id="bell-notification">
@@ -225,7 +232,7 @@
     @endif
 </div>
 
-<div class="bell-modal" id="bell-modal">
+<div class="bell-modal hidden" id="bell-modal">
     <div class="bell-modal-header">
         <h3 class="bell-modal-title">Notifications</h3>
         <p class="bell-modal-summary">You have {{ $newNotificationCount }} new notification</p>
@@ -243,7 +250,7 @@
                 <p class="notification-time">{{ $notification->created_at->diffForHumans() }}</p>
             </a>
         @empty
-            <div class="notification-item text-center py-10 text-gray-500">
+            <div class="notification-item text-center py-10 text-gray-500" style="color:#000">
                 No notifications yet
             </div>
         @endforelse
@@ -259,7 +266,7 @@
 
         bell.addEventListener('click', (e) => {
             e.stopPropagation();
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+            modal.style.display = 'block';
         });
 
         closeBtn.addEventListener('click', (e) => {

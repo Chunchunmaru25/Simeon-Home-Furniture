@@ -12,5 +12,15 @@ class discount extends Model
         'discount_value',
         'created_at',
         'updated_at',
+         'starts_at',
+         'ends_at',
     ];
+    protected $casts = [
+         'starts_at' => 'datetime',
+        'ends_at' => 'datetime',
+    ];
+     public function product()
+     {
+     return $this->belongsTo(Product::class, 'product_id', 'product_id');
+     }
 }

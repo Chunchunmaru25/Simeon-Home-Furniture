@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/products/allproduct.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/reusable/checkbox.css') }}">
 @php
     use App\Models\Category\Section\Products_Color;
     use App\Models\Category\Section\Products_Material;
@@ -77,10 +78,15 @@
                     {{-- CONTENT --}}
                     @include('users_admin\components\all-products\categories')
                 </section>
-                <footer class="modal-container-footer">
-                    <button class="button is-ghost">Cancel</button>
-                    <button class="button is-primary" type="submit">Submit</button>
-                </footer>
+                    <footer class="modal-container-footer">
+                        <button type="button" class="button is-ghost"
+                                onclick="window.location='{{ route('products.allproducts') }}'">
+                            Cancel
+                        </button>
+                        <button type="submit" class="button is-primary">
+                            Submit
+                        </button>
+                    </footer>
             </div>
         </article>
     </div>

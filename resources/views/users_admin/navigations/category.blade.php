@@ -1,13 +1,16 @@
 @extends('users_admin.dashboard_main')
 
-@section('title')
-    {{-- EDITABLE --}}
-    CATEGORY
-@endsection
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+            <a href="#">Products</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Category
+        </li>
+    </ol>
 @endsection
 
 @section('header-search')

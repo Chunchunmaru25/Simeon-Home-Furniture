@@ -2,13 +2,22 @@
 
 @section('title')
     {{-- EDITABLE --}}
-    CATEGORY
+    REVIEWS
 @endsection
 
 @section('breadcrumb')
     {{-- EDITABLE --}}
-    <a href="#">Dashboard</a>
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+            <a href="#">Products</a>
+        </li>
+
+        <li class="breadcrumb-item active" aria-current="page">
+            Customer Product Reviews
+        </li>
+    </ol>
 @endsection
+
 
 @section('header-search')
     {{-- AS IS --}}

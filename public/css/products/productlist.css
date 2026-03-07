@@ -105,8 +105,8 @@
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     display: none; 
     z-index: 10;
-    max-height: 200px;
-    overflow-y: scroll;
+    max-height: 150px;
+    overflow-y: auto;
     min-width: 120px; 
 }
 .popup-menu.show {
