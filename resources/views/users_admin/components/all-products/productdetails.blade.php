@@ -19,6 +19,10 @@
         <h6 class="title">Product Description <span class="required-inputs" style="color: red">*</span></h6>
         <textarea name="product_description" required></textarea>
     </div>
+    <div class="product-description">
+        <h6 class="title">Additional Information</h6>
+        <textarea name="additional_information"></textarea>
+    </div>
 </div>
 
 {{-- <div class="product-categories">

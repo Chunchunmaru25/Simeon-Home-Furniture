@@ -137,6 +137,19 @@ Route::middleware(['ip.restrict'])->group(function () {
 
                 route::post('/DeleteColor', [InsertController::class, 'DeleteColor'])->name('DeleteColor');
                 route::post('/addNewColor', [InsertController::class, 'addNewColor'])->name('addNewColor');
+                
+                                // Routes for Materials
+                Route::post('/DeleteMaterial', [InsertController::class, 'DeleteMaterial'])->name('DeleteMaterial');
+                Route::post('/addNewMaterial', [InsertController::class, 'addNewMaterial'])->name('addNewMaterial');
+
+                Route::post('/DeleteType', [InsertController::class, 'DeleteType'])->name('DeleteType');
+                Route::post('/addNewType', [InsertController::class, 'addNewType'])->name('addNewType');
+
+                Route::post('/DeleteRoom', [InsertController::class, 'DeleteRoom'])->name('DeleteRoom');
+                Route::post('/addNewRoom', [InsertController::class, 'addNewRoom'])->name('addNewRoom');
+
+                Route::post('/DeleteSlug', [InsertController::class, 'DeleteSlug'])->name('DeleteSlug');
+                Route::post('/addNewSlug', [InsertController::class, 'addNewSlug'])->name('addNewSlug');
 
                 // ADD NEW PRODUCT
                 route::post('/SaveNewProduct', [ProductController::class, 'SaveNewProduct'])->name('SaveNewProduct');

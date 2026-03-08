@@ -15,6 +15,9 @@
 
         @include('users_admin\components\Products\deleteCategory\color')
         @include('users_admin\components\Products\deleteCategory\material')
+        @include('users_admin\components\Products\deleteCategory\type')
+        @include('users_admin\components\Products\deleteCategory\room')
+        @include('users_admin\components\Products\deleteCategory\slug')
     </div>
 </body>
 

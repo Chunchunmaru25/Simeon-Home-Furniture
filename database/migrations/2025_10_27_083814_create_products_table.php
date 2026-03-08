@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('product_id')->primary(); 
             $table->string('name');
             $table->text('description')->nullable();
+            $table->text('additional_information')->nullable();
             $table->boolean('display')->default(false);
              $table->boolean('HasModel')->default(false);
             $table->timestamps();

@@ -18,6 +18,7 @@ use Illuminate\Database\QueryException;
 use OpenAI\Laravel\Facades\OpenAI;
 use Illuminate\Support\Facades\Cache;
 use OpenAI\Exceptions\ErrorException; 
+use App\Models\feedback;
 
 class DashboardController extends Controller
 {
@@ -80,33 +81,7 @@ class DashboardController extends Controller
         return view ('users_admin.navigations.ArModel.ArModelUpdate');
     }
     public function reviews(){
-        $reviews = collect([
-            (object)[
-                'id' => 1,
-                'date' => '2026-01-12',
-                'fullname' => 'jerome',
-                'product_name' => 'Sofa',
-                'product_image' => 'https://images.unsplash.com/photo-1582582429416-8c3c5d0b7a2e',
-                'rating' => 4,
-                'review' => 'Damnawdwadwadwadawdwadwadawdawd',
-                'helpful' => 12
-               
-            ],
-            (object)[
-                'id' => 2,
-                'date' => '2026-01-12',
-                'fullname' => 'Panget',
-                'product_name' => 'Sofa',
-                'product_image' => 'https://images.unsplash.com/photo-1582582429416-8c3c5d0b7a2e',
-                'rating' => 4,
-                'review' => 'Damnawdawdawdawdawda
-            awdawdawdawdawdawdawdawdawdaawdawdawdawdawdawdawdawdawda',
-                'helpful' => 5
-                
-            ]
-        ]);
-
-
+        $reviews = feedback::all();
         return view('users_admin.navigations.reviews', compact('reviews'));
     }
     // ORDERS

@@ -133,7 +133,7 @@ class ProductController extends Controller
             'quantityInput' => 'required|numeric|min:0',
 
             // STATUS
-            'statusInput' => 'required|string|max:255'
+            'statusInput' => 'required|string|max:255',
         ], [
             // COLORS
             'color-code.required' => 'Please select at least one color.',
@@ -238,6 +238,7 @@ class ProductController extends Controller
             'product_id' => $encryptedProductId, 
             'name' => $request->product_name,
             'description' => $request->product_description,
+            'additional_information' => $request->additional_information,
         ]);
         // PRODUCT TABLE
 
