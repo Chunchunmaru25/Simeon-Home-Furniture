@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Mail;
 use App\Services\MailerService;
 use App\Models\Notification;
 use App\Models\User;
+use App\Models\Product;
+use App\Models\Inventory;
 
 class OrderController extends Controller
 {
@@ -221,10 +223,12 @@ class OrderController extends Controller
     }
 
 
-    public function declineOrder(Request $request, $id, $orderNumber)
+    public function declineOrder(Request $request)
     {
         $admin = Auth::user();
 
+        $id = $request->input('id');
+        $orderNumber = $request->input('order');
         $order = Order::where('id', $id)
             ->where('order_number', $orderNumber)
             ->first();
@@ -374,5 +378,64 @@ class OrderController extends Controller
         $notification->update(['is_read' => true]);
         
         return response()->json(['success' => true]);
+    }
+
+    public function passId($userId)
+    {
+        $orders = Order::where('user_id', $userId)
+            ->with(['orderDetails']) 
+            ->get()
+            ->map(function ($order) {
+                return [
+                    'id'            => $order->order_number,
+                    'firstname'     => $order->firstname ?? '—',
+                    'lastname'      => $order->lastname ?? '—',
+                    'subtotal'      => number_format($order->subtotal ?? 0, 2),
+                    'additionalCost'=> number_format($order->additionalCost ?? 0, 2),
+                    'totalBill'     => number_format($order->totalBill ?? 0, 2),
+                    'paymentMethod' => $order->paymentMethod ?? '—',
+                    'paymentStatus' => $order->PaymentStatus ?? '—',
+                    'date'          => $order->created_at?->format('Y-m-d') ?? '—',
+                    'status'        => $order->status ?? 'Unknown',
+                    'status_class'  => match($order->status) {
+                        'topay'       => 'bg-success',
+                        'toprocess'   => 'bg-success',
+                        'toship'      => 'bg-success',
+                        'toreceive'   => 'bg-success',
+                        'torate'      => 'bg-success',
+                        default       => 'bg-secondary',
+                    },
+                ];
+            });
+
+        $orderHistory = OrdersHistory::where('user_id', $userId)
+            ->with(['orderDetailsHistory']) 
+            ->get()
+            ->map(function ($order) {
+                return [
+                    'id'            => $order->order_number,
+                    'firstname'     => $order->firstname ?? '—',
+                    'lastname'      => $order->lastname ?? '—',
+                    'subtotal'      => number_format($order->subtotal ?? 0, 2),
+                    'additionalCost'=> number_format($order->additionalCost ?? 0, 2),
+                    'totalBill'     => number_format($order->totalBill ?? 0, 2),
+                    'paymentMethod' => $order->paymentMethod ?? '—',
+                    'paymentStatus' => $order->PaymentStatus ?? '—',
+                    'date'          => $order->created_at?->format('Y-m-d') ?? '—',
+                    'status'        => $order->ordeStatus ?? 'Unknown',
+                    'status_class'  => match($order->ordeStatus) {
+                        'cancelled'   => 'bg-error',
+                        'denied'      => 'bg-error',
+                        'rejected'    => 'bg-error',
+                        'declined'    => 'bg-error',
+                        'completed'   => 'bg-success',
+                        default       => 'bg-secondary',
+                    },
+                ];
+            });
+        return response()->json([
+            'currentOrders' => $orders,
+            'orderHistory'  => $orderHistory
+        ]);
     }
 }

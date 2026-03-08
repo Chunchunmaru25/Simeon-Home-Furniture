@@ -5,7 +5,7 @@
     --menu-a-color: white;
     --menu-a-hover-bgcolor: #f3f4f649;
     --menu-a-active-bgcolor: #e5e7eb38;
-    --topbar-bglincolor: linear-gradient(to right, #000000, #3a3636);
+    --topbar-bglincolor: #f8fafc;
     --white-color: white;
     --black-color: black;
     --profile-dropdown-hover: #a1a1a1;
@@ -34,7 +34,7 @@ body {
 }
 
 .sidebar {
-    background: var(--topbar-bglincolor);
+    background: var(--sidebar-bgcolor);
     color: var(--sidebar-color);
     width: 250px;
     min-width: 70px;

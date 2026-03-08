@@ -73,3 +73,72 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+// SEARCH ORDER_NUMBER
+
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('input[placeholder="Search orders..."]');
+
+    if (!searchInput) {
+        console.warn("Search input not found");
+        return;
+    }
+    const orderCards = document.querySelectorAll(
+        '.bg-white.border.border-gray-200.rounded-xl.p-5.shadow-sm');
+    searchInput.addEventListener('input', filterOrders);
+
+    searchInput.addEventListener('change', filterOrders);
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            filterOrders();
+        }
+    });
+
+    function filterOrders() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query === '') {
+            orderCards.forEach(card => {
+                card.style.display = '';
+            });
+            return;
+        }
+
+        let found = false;
+
+        orderCards.forEach(card => {
+            const orderNumberEl = card.querySelector('.text-xs.text-gray-500.mt-1');
+
+            if (!orderNumberEl) {
+                card.style.display = 'none';
+                return;
+            }
+
+            const text = orderNumberEl.textContent || '';
+
+            const orderNum = extractOrderNumber(text);
+
+            if (orderNum.toLowerCase().includes(query) ||
+                orderNum.toLowerCase() === query) {
+                card.style.display = '';
+                found = true;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (!found && query !== '') {
+            console.log("No matching orders found for:", query);
+        }
+    }
+
+    function extractOrderNumber(str) {
+        str = str.replace(/order\s*#?:\s*/i, '').trim();
+        return str;
+    }
+
+    if (searchInput.value.trim() !== '') {
+        filterOrders();
+    }
+
+});

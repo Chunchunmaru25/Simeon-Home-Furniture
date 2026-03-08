@@ -14,7 +14,7 @@
 @endphp
 <h1 class="flex items-center gap-3 text-2xl font-bold">
 
-    <button onclick="window.history.back()" 
+    <button onclick="window.history.back()"
         class="p-2 flex items-center justify-center hover:bg-gray-100 transition rounded">
         <i class="bi bi-arrow-left"></i>
     </button>
@@ -28,7 +28,7 @@
         @endphp
         <div class="product-info">
             <div class="gallery-title" style="font-size:18px;">{{ $product->name }}</div>
-            <div class="gallery-title">Id: {{ $decryptId }}</div>
+            {{-- <div class="gallery-title">Id: {{ $decryptId }}</div> --}}
             <div class="gallery-title">Description: {{ $product->description }}</div>
         </div>
         <div class="gallery-outer">

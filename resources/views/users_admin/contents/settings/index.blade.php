@@ -1,4 +1,6 @@
 <?php
+use Carbon\Carbon;
+
 $user = Auth::user();
 
 $user_id = $user->user_id;
@@ -31,7 +33,7 @@ $timenow = now();
                     <a href="#" class="hover:underline">{{ $user->email }}</a>
                 </p>
                 <p class="text-gray-400 text-xs mt-1">
-                    Last logged in: Today at 2:18pm
+                    Last logged in: Today {{ Carbon::now()->format('Y-m-d') }}
                 </p>
             </div>
             <!-- Menu -->

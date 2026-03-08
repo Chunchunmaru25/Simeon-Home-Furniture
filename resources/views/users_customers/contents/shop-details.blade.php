@@ -46,19 +46,17 @@
     )->get(['id', 'hex_code', 'image', 'name']);
     // ===========================COLORS=========================== //
 
-    // ===================TYPE, ROOM, MATERIAL=================== //
+    // ===================TYPE, ROOM, MATERIAL, COLORS, SLUGS=================== //
+    $colors = App\Models\Category\Pivot\Pivot_Color::where('product_id', $product_id)->pluck('colors_code');
+    $Color_Names = App\Models\Category\Section\Products_Color::whereIn('id', $colors)->pluck('name');
+    $slugs = App\Models\Category\Pivot\Pivot_Slug::where('product_id', $product_id)->pluck('slugs_code');
+    $Slug_Names = App\Models\Category\Section\Products_Slug::whereIn('id', $slugs)->pluck('name');
     $types = App\Models\Category\Pivot\Pivot_Type::where('product_id', $product_id)->pluck('types_code');
-    foreach ($types as $type) {
-        $Type_Name = App\Models\Category\Section\Products_Type::where('id', $type)->pluck('name');
-    }
+    $Type_Names = App\Models\Category\Section\Products_Type::whereIn('id', $types)->pluck('name');
     $rooms = App\Models\Category\Pivot\Pivot_Room::where('product_id', $product_id)->pluck('rooms_code');
-    foreach ($rooms as $room) {
-        $Room_Name = App\Models\Category\Section\Products_Room::where('id', $room)->pluck('name');
-    }
+    $Room_Names = App\Models\Category\Section\Products_Room::whereIn('id', $rooms)->pluck('name');
     $materials = App\Models\Category\Pivot\Pivot_Material::where('product_id', $product_id)->pluck('materials_code');
-    foreach ($materials as $material) {
-        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $material)->pluck('name');
-    }
+    $Material_Names = App\Models\Category\Section\Products_Material::whereIn('id', $materials)->pluck('name');
     // ===================TYPE, ROOM, MATERIAL=================== //
 
     // ===========================IMAGES STORAGE=========================== //
@@ -89,6 +87,30 @@
 
     $ModelFileUrl = asset('storage/' . $ModelFile);
     // ===========================IMAGES STORAGE=========================== //
+    $feedbacks = \App\Models\Feedback::where('product_id', $product_id)->get();
+    $feedbackCount = $feedbacks->count();
+
+    $feedbackSum = $feedbacks->sum('rating');
+    $average = $feedbackCount > 0 ? round($feedbackSum / $feedbackCount, 1) : 0;
+
+    $breakdown = [
+        5 => 0,
+        4 => 0,
+        3 => 0,
+        2 => 0,
+        1 => 0,
+    ];
+
+    foreach ($feedbacks as $feedback) {
+        if (isset($breakdown[$feedback->rating])) {
+            $breakdown[$feedback->rating]++;
+        }
+    }
+
+    $breakdownPercent = [];
+    foreach ($breakdown as $rating => $count) {
+        $breakdownPercent[$rating] = $feedbackCount > 0 ? round(($count / $feedbackCount) * 100) : 0;
+    }
 @endphp
 <!-- Shop Details Section Begin -->
 <section class="shop-details">
@@ -177,8 +199,23 @@
         <h1>{{ $products->name }}</h1>
 
         <div class="review-stars">
-            <span class="star-icons">★★★★★</span> 5 Reviews
+            <span class="star-icons">
+                @php
+                    $fullStars = floor($average);
+                    $halfStar = $average - $fullStars >= 0.5;
+                @endphp
+                @for ($i = 0; $i < 5; $i++)
+                    @if ($i < $fullStars)
+                        <i class="fas fa-star"></i>
+                    @elseif ($i == $fullStars && $halfStar)
+                        <i class="fas fa-star-half-alt"></i>
+                    @else
+                        <i class="far fa-star"></i>
+                    @endif
+                @endfor
+            </span> {{ $feedbackCount }} Reviews
         </div>
+
 
         <div class="pricing-info">
             @if ($discountedPrice)
@@ -542,31 +579,43 @@
 
         <div class="security-notice">Guaranteed Safe Checkout</div>
 
-        <div class="item-details">
-            Sku: <span>{{ $DecryptSKU }}</span><br>
-            Type:
-            <span>
-                @foreach ($Type_Name as $Type_Names)
-                    {{ $Type_Names }}@if (!$loop->last)
-                        ,
-                    @endif
-                @endforeach
-            </span><br>
-            Room: <span>
-                @foreach ($Room_Name as $Room_Names)
-                    {{ $Room_Names }}@if (!$loop->last)
-                        ,
-                    @endif
-                @endforeach
-            </span><br>
-            Material: <span>
-                @foreach ($Material_Name as $Material_Names)
-                    {{ $Material_Names }}@if (!$loop->last)
+        <div class="product-meta">
+            SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span>
+        </div>
+
+        <div class="product-meta">
+            Materials: <span>
+                @foreach ($Material_Names as $Material_Name)
+                    {{ $Material_Name }}
+                    @if (!$loop->last)
                         ,
                     @endif
                 @endforeach
             </span>
         </div>
+
+        <div class="product-meta">
+            Types: <span>
+                @foreach ($Type_Names as $Type_Name)
+                    {{ $Type_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
+        <div class="product-meta">
+            Rooms: <span>
+                @foreach ($Room_Names as $Room_Name)
+                    {{ $Room_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
     </section>
 </section>
 <!-- Shop Details Section End -->
@@ -584,11 +633,17 @@
     </div>
 
     <div class="content-panel" id="reviews">
-        <p>Customer reviews will appear here.</p>
+        @include('layouts\feedback\feedback')
     </div>
 
     <div class="content-panel" id="additional">
-        <p>Additional product information goes here.</p>
+        @php
+            $text = $products->additional_information;
+
+            $text = str_replace('<next>', '<br><br>•', $text);
+        @endphp
+
+        {!! $text !!}
     </div>
 
 </div>

@@ -11,7 +11,7 @@ if (!empty($requestId)) {
     try {
         $CryptRequestId = decrypt($requestId);
     } catch (\Exception $e) {
-        $CryptRequestId = null; // prevent crash if invalid
+        $CryptRequestId = $requestId; // prevent crash if invalid
     }
 }
 
@@ -205,7 +205,6 @@ if (!empty($requestId)) {
 
             <!--Details Modal-->
             @include('users_admin\components\orders\DetailsModal')
-
             {{-- VIEW --}}
             <div id="view-modal"
                 class="fixed inset-0 hidden z-50 flex items-center justify-center px-4 sm:px-6 lg:px-8">

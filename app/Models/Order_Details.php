@@ -23,13 +23,17 @@ class Order_Details extends Model
         'quantity'
     ];
 
-    public function product()
-{
-    return $this->belongsTo(t_addproduct::class, 'product_id', 'id');
-}
-
     public function order()
-{
-    return $this->belongsTo(Order::class, 'order_number', 'order_number');
-}
+    {
+        return $this->belongsTo(Order::class, 'order_number', 'order_number');
+    }
+
+    public function product() {
+        return $this->belongsTo(Product::class, 'product_id', 'product_id');
+    }
+
+    public function inventory() {
+        return $this->hasOne(Inventory::class, 'product_id', 'product_id');
+    }
+
 }

@@ -51,19 +51,17 @@
             : null;
     // ===================PRICE, DISCOUNT, INVENTORY=================== //
 
-    // ===================TYPE, ROOM, MATERIAL=================== //
+    // ===================TYPE, ROOM, MATERIAL, COLORS, SLUGS=================== //
+    $colors = App\Models\Category\Pivot\Pivot_Color::where('product_id', $product_id)->pluck('colors_code');
+    $Color_Names = App\Models\Category\Section\Products_Color::whereIn('id', $colors)->pluck('name');
+    $slugs = App\Models\Category\Pivot\Pivot_Slug::where('product_id', $product_id)->pluck('slugs_code');
+    $Slug_Names = App\Models\Category\Section\Products_Slug::whereIn('id', $slugs)->pluck('name');
     $types = App\Models\Category\Pivot\Pivot_Type::where('product_id', $product_id)->pluck('types_code');
-    foreach ($types as $type) {
-        $Type_Name = App\Models\Category\Section\Products_Type::where('id', $type)->pluck('name');
-    }
+    $Type_Names = App\Models\Category\Section\Products_Type::whereIn('id', $types)->pluck('name');
     $rooms = App\Models\Category\Pivot\Pivot_Room::where('product_id', $product_id)->pluck('rooms_code');
-    foreach ($rooms as $room) {
-        $Room_Name = App\Models\Category\Section\Products_Room::where('id', $room)->pluck('name');
-    }
+    $Room_Names = App\Models\Category\Section\Products_Room::whereIn('id', $rooms)->pluck('name');
     $materials = App\Models\Category\Pivot\Pivot_Material::where('product_id', $product_id)->pluck('materials_code');
-    foreach ($materials as $material) {
-        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $room)->pluck('name');
-    }
+    $Material_Names = App\Models\Category\Section\Products_Material::whereIn('id', $materials)->pluck('name');
     // ===================TYPE, ROOM, MATERIAL=================== //
 
     $ImagesPath = 'product_list/' . $decryptId;
@@ -82,7 +80,7 @@
 <div class="main-wrapper">
     <div class="productColor-container">
         <h1 class="flex items-center gap-3 text-2xl font-bold -mt-4">
-            <button onclick="window.history.back()" 
+            <button onclick="window.history.back()"
                 class="flex items-center justify-center hover:bg-gray-100 transition">
                 <i class="bi bi-arrow-left"></i>
             </button>
@@ -213,34 +211,67 @@
 
         <div class="safe-checkout">Guaranteed Safe Checkout</div>
         <div class="product-meta">
-            SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span><br>
-            @include('users_admin\components\Products\AddCategory')
+            SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span>
         </div>
+
+        <div class="product-meta">
+            Colors: <span>
+                @foreach ($Color_Names as $Color_Name)
+                    {{ $Color_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
+        <div class="product-meta">
+            Materials: <span>
+                @foreach ($Material_Names as $Material_Name)
+                    {{ $Material_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
+        <div class="product-meta">
+            Types: <span>
+                @foreach ($Type_Names as $Type_Name)
+                    {{ $Type_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
+        <div class="product-meta">
+            Rooms: <span>
+                @foreach ($Room_Names as $Room_Name)
+                    {{ $Room_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
+        <div class="product-meta">
+            Slugs: <span>
+                @foreach ($Slug_Names as $Slug_Name)
+                    {{ $Slug_Name }}
+                    @if (!$loop->last)
+                        ,
+                    @endif
+                @endforeach
+            </span>
+        </div>
+
     </section>
-
-    <div class="container">
-        <!-- Tabs -->
-        <div class="tabs">
-            <button class="tab active" data-tab="description">Description</button>
-            <button class="tab" data-tab="reviews">Customer Previews(5)</button>
-            <button class="tab" data-tab="additional">Additional information</button>
-        </div>
-
-        <!-- Tab Content -->
-        <div class="tab-content active" id="description">
-            <p> {{ $product->description }}</p>
-        </div>
-
-        <div class="tab-content" id="reviews">
-            <p>Customer reviews will appear here.</p>
-        </div>
-
-        <div class="tab-content" id="additional">
-            <p>Additional product information goes here.</p>
-        </div>
-
-    </div>
 </form>
+@include('users_admin\components\Products\AddCategory')
 
 <div id="imageModal" class="image-modal">
     <span class="image-modal-close">&times;</span>

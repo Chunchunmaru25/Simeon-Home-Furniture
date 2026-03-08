@@ -1,7 +1,7 @@
 <div class="flex flex-wrap">
     <div class="w-full">
         <strong class="text-lg font-semibold">Information</strong><br>
-        <div class="overflow-x-auto mt-4">
+        <div class="mt-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Left Table -->
                 <table class="min-w-full divide-y divide-gray-200">
@@ -31,23 +31,12 @@
                         <tr>
                             <td class="px-4 py-2">
                                 <strong class="text-blue-600">
-                                    <i class="fas fa-cloud mr-2"></i>
-                                    Lastname
+                                    <i class="fas fa-eye mr-2"></i>
+                                    Role
                                 </strong>
                             </td>
                             <td class="px-4 py-2 text-blue-600">
-                                Bootstrap
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="px-4 py-2">
-                                <strong class="text-blue-600">
-                                    <i class="fas fa-bookmark mr-2"></i>
-                                    Username
-                                </strong>
-                            </td>
-                            <td class="px-4 py-2 text-blue-600">
-                                bootnipets
+                                {{ $user->role }}
                             </td>
                         </tr>
                     </tbody>
@@ -59,22 +48,11 @@
                             <td class="px-4 py-2">
                                 <strong class="text-blue-600">
                                     <i class="fas fa-eye mr-2"></i>
-                                    Role
+                                    Verified
                                 </strong>
                             </td>
                             <td class="px-4 py-2 text-blue-600">
-                                {{ $user->role }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="px-4 py-2">
-                                <strong class="text-blue-600">
-                                    <i class="fas fa-envelope mr-2"></i>
-                                    Email
-                                </strong>
-                            </td>
-                            <td class="px-4 py-2 text-blue-600">
-                                noreply@email.com
+                                {{ $user->email_verified_at }}
                             </td>
                         </tr>
                         <tr>
@@ -85,7 +63,7 @@
                                 </strong>
                             </td>
                             <td class="px-4 py-2 text-blue-600">
-                                20 jul 20014
+                                {{ $user->created_at }}
                             </td>
                         </tr>
                         <tr>
@@ -96,7 +74,7 @@
                                 </strong>
                             </td>
                             <td class="px-4 py-2 text-blue-600">
-                                20 jul 20014 20:00:00
+                                {{ $user->updated_at }}
                             </td>
                         </tr>
                     </tbody>
@@ -118,6 +96,7 @@
                 <select
                     class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option selected="">Select country</option>
+                    <option>Philippines</option>
                     <option>Belgium</option>
                     <option>Canada</option>
                     <option>Denmark</option>
@@ -129,15 +108,17 @@
         <div class="md:flex md:items-center">
             <label class="md:w-1/3 block text-sm font-medium text-gray-700">Company name</label>
             <div class="md:w-2/3 mt-1 md:mt-0">
-                <input type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="text" value="{{ env('APP_NAME') }}"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    readonly>
             </div>
         </div>
         <div class="md:flex md:items-center">
             <label class="md:w-1/3 block text-sm font-medium text-gray-700">Position</label>
             <div class="md:w-2/3 mt-1 md:mt-0">
-                <input type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="text" value="{{ Illuminate\Support\Str::UPPER($user->role) }}"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    readonly>
             </div>
         </div>
     </div>

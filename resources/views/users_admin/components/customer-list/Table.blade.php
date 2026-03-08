@@ -65,11 +65,15 @@
 
                 <!-- Action Button -->
                 <div class="mt-4 flex justify-end">
+                    @php
+                        $enID = $customer->getRawOriginal('user_id');
+                    @endphp
                     <button type="button"
                         class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium transition"
                         data-bs-toggle="modal" data-bs-target="#viewCustomerModal" data-id="{{ $customer->user_id }}"
-                        data-firstname="{{ $customer->firstname }}" data-lastname="{{ $customer->lastname }}"
-                        data-email="{{ $customer->email }}" data-date="{{ $customer->created_at->format('Y-m-d') }}"
+                        data-en="{{ $enID }}" data-firstname="{{ $customer->firstname }}"
+                        data-lastname="{{ $customer->lastname }}" data-email="{{ $customer->email }}"
+                        data-date="{{ $customer->created_at->format('Y-m-d') }}"
                         data-status="{{ $customer->status }}">
 
                         <img src="{{ asset('customerlist/vieww.png') }}" class="w-4 h-4">

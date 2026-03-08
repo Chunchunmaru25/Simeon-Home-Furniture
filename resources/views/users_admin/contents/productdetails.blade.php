@@ -33,6 +33,9 @@
     )->get(['id', 'hex_code', 'image', 'name']);
 
     $product = Product::where('product_id', $product_id)->first();
+    if (!$product) {
+        dd('Product Id not exist');
+    }
     // ===================PRICE, DISCOUNT, INVENTORY=================== //
     $discount = discount::where('product_id', $product_id)->first();
     $inventory = inventory::where('product_id', $product_id)->first();
@@ -46,19 +49,17 @@
             : null;
     // ===================PRICE, DISCOUNT, INVENTORY=================== //
 
-    // ===================TYPE, ROOM, MATERIAL=================== //
+    // ===================TYPE, ROOM, MATERIAL, COLORS, SLUGS=================== //
+    $colors = App\Models\Category\Pivot\Pivot_Color::where('product_id', $product_id)->pluck('colors_code');
+    $Color_Names = App\Models\Category\Section\Products_Color::whereIn('id', $colors)->pluck('name');
+    $slugs = App\Models\Category\Pivot\Pivot_Slug::where('product_id', $product_id)->pluck('slugs_code');
+    $Slug_Names = App\Models\Category\Section\Products_Slug::whereIn('id', $slugs)->pluck('name');
     $types = App\Models\Category\Pivot\Pivot_Type::where('product_id', $product_id)->pluck('types_code');
-    foreach ($types as $type) {
-        $Type_Name = App\Models\Category\Section\Products_Type::where('id', $type)->pluck('name');
-    }
+    $Type_Names = App\Models\Category\Section\Products_Type::whereIn('id', $types)->pluck('name');
     $rooms = App\Models\Category\Pivot\Pivot_Room::where('product_id', $product_id)->pluck('rooms_code');
-    foreach ($rooms as $room) {
-        $Room_Name = App\Models\Category\Section\Products_Room::where('id', $room)->pluck('name');
-    }
+    $Room_Names = App\Models\Category\Section\Products_Room::whereIn('id', $rooms)->pluck('name');
     $materials = App\Models\Category\Pivot\Pivot_Material::where('product_id', $product_id)->pluck('materials_code');
-    foreach ($materials as $material) {
-        $Material_Name = App\Models\Category\Section\Products_Material::where('id', $room)->pluck('name');
-    }
+    $Material_Names = App\Models\Category\Section\Products_Material::whereIn('id', $materials)->pluck('name');
     // ===================TYPE, ROOM, MATERIAL=================== //
 
     $ImagesPath = 'product_list/' . $decryptId;
@@ -73,15 +74,40 @@
     $firstImage = collect(Storage::disk('public')->files($ImagesPath))
         ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
         ->first();
+
+    $feedbacks = \App\Models\Feedback::where('product_id', $product_id)->get();
+    $feedbackCount = $feedbacks->count();
+
+    $feedbackSum = $feedbacks->sum('rating');
+    $average = $feedbackCount > 0 ? round($feedbackSum / $feedbackCount, 1) : 0;
+
+    $breakdown = [
+        5 => 0,
+        4 => 0,
+        3 => 0,
+        2 => 0,
+        1 => 0,
+    ];
+
+    foreach ($feedbacks as $feedback) {
+        if (isset($breakdown[$feedback->rating])) {
+            $breakdown[$feedback->rating]++;
+        }
+    }
+
+    $breakdownPercent = [];
+    foreach ($breakdown as $rating => $count) {
+        $breakdownPercent[$rating] = $feedbackCount > 0 ? round(($count / $feedbackCount) * 100) : 0;
+    }
 @endphp
 <div class="main-wrapper">
     <div class="productColor-container">
-            <h1 class="flex items-center gap-3 text-2xl font-bold -mt-4">
-                <button onclick="window.history.back()"  
-                    class="flex items-center justify-center hover:bg-gray-100 transition">
-                    <i class="bi bi-arrow-left"></i>
-                </button>
-            </h1>
+        <h1 class="flex items-center gap-3 text-2xl font-bold -mt-4">
+            <button onclick="window.history.back()"
+                class="flex items-center justify-center hover:bg-gray-100 transition">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+        </h1>
         <div class="productColor-header">
             {{-- HEADER --}}
         </div>
@@ -125,8 +151,22 @@
 <section class="shop-details">
     <h1>{{ $product->name }}</h1>
 
-    <div class="product-rating">
-        <span class="stars">★★★★★</span> 5 Reviews
+    <div class="review-stars">
+        <span class="star-icons">
+            @php
+                $fullStars = floor($average);
+                $halfStar = $average - $fullStars >= 0.5;
+            @endphp
+            @for ($i = 0; $i < 5; $i++)
+                @if ($i < $fullStars)
+                    <i class="fas fa-star"></i>
+                @elseif ($i == $fullStars && $halfStar)
+                    <i class="fas fa-star-half-alt"></i>
+                @else
+                    <i class="far fa-star"></i>
+                @endif
+            @endfor
+        </span> {{ $feedbackCount }} Reviews
     </div>
 
     <div class="product-price">
@@ -191,25 +231,36 @@
     <div class="safe-checkout">Guaranteed Safe Checkout</div>
 
     <div class="product-meta">
-        SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span><br>
-        Type:
-        <span>
-            @foreach ($Type_Name as $Type_Names)
-                {{ $Type_Names }}@if (!$loop->last)
+        SKU: <span>{{ Crypt::decryptString($inventory->sku) }}</span>
+    </div>
+
+    <div class="product-meta">
+        Materials: <span>
+            @foreach ($Material_Names as $Material_Name)
+                {{ $Material_Name }}
+                @if (!$loop->last)
                     ,
                 @endif
             @endforeach
-        </span><br>
-        Room: <span>
-            @foreach ($Room_Name as $Room_Names)
-                {{ $Room_Names }}@if (!$loop->last)
+        </span>
+    </div>
+
+    <div class="product-meta">
+        Types: <span>
+            @foreach ($Type_Names as $Type_Name)
+                {{ $Type_Name }}
+                @if (!$loop->last)
                     ,
                 @endif
             @endforeach
-        </span><br>
-        Material: <span>
-            @foreach ($Material_Name as $Material_Names)
-                {{ $Material_Names }}@if (!$loop->last)
+        </span>
+    </div>
+
+    <div class="product-meta">
+        Rooms: <span>
+            @foreach ($Room_Names as $Room_Name)
+                {{ $Room_Name }}
+                @if (!$loop->last)
                     ,
                 @endif
             @endforeach
@@ -231,11 +282,11 @@
     </div>
 
     <div class="tab-content" id="reviews">
-        <p>Customer reviews will appear here.</p>
+        @include('layouts\feedback\adminFeedback')
     </div>
 
     <div class="tab-content" id="additional">
-        <p>Additional product information goes here.</p>
+        <p> {{ $product->additional_information }}</p>
     </div>
 
 </div>

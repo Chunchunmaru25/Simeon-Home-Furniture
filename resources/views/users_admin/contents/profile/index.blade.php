@@ -12,18 +12,7 @@
                                     class="w-48 h-48 rounded-full border-2 border-gray-300 mx-auto object-cover"
                                     title="" src="https://bootdey.com/img/Content/avatar/avatar7.png"
                                     data-original-title="Usuario">
-                                {{-- <ul class="flex justify-center space-x-1 mt-4">
-                                    <li><a href="#" class="text-yellow-400 hover:text-yellow-500"><i
-                                                class="fas fa-star"></i></a></li>
-                                    <li><a href="#" class="text-yellow-400 hover:text-yellow-500"><i
-                                                class="fas fa-star"></i></a></li>
-                                    <li><a href="#" class="text-yellow-400 hover:text-yellow-500"><i
-                                                class="fas fa-star"></i></a></li>
-                                    <li><a href="#" class="text-yellow-400 hover:text-yellow-500"><i
-                                                class="fas fa-star"></i></a></li>
-                                    <li><a href="#" class="text-yellow-400 hover:text-yellow-500"><i
-                                                class="fas fa-star"></i></a></li>
-                                </ul> --}}
+
                             </div>
                             <div class="w-full md:w-2/3">
                                 <strong class="text-lg font-semibold">Information</strong><br>

@@ -72,7 +72,7 @@
                     <div class="subscription-form">
                         <h3 class="d-flex align-items-center">
                             <span class="me-1">
-                                <img src="images/envelope-outline.svg" class="img-fluid">
+                                <img src="{{ asset('images/svg/envelope.svg') }}" class="img-fluid">
                             </span>
                             <span>Subscribe to Newsletter</span>
                         </h3>
@@ -81,16 +81,18 @@
                             @csrf
 
                             <div class="col-auto">
-                                <input type="text" name="name" class="form-control" placeholder="Enter your name">
+                                <input type="text" name="name" class="form-control" placeholder="Enter your name"
+                                    required>
                             </div>
 
                             <div class="col-auto">
-                                <input type="email" name="email" class="form-control"
-                                    placeholder="Enter your email">
+                                <input type="email" name="email" class="form-control" placeholder="Enter your email"
+                                    required>
                             </div>
 
                             <div class="col-auto">
-                                <button id="submit" type="submit" class="btn btn-primary">
+                                <button id="submit" type="submit" class="btn btn-primary"
+                                    style="background-color: black;">
                                     <span class="fa fa-paper-plane"></span>
                                 </button>
                             </div>

@@ -4,6 +4,11 @@ namespace App\Http\Controllers\Users\Admin;
 use App\Models\t_addproduct;
 use App\Models\Category\Section\Products_Color;
 use App\Http\Controllers\Controller;
+use App\Models\Category\Pivot\Pivot_Color;
+use App\Models\Category\Pivot\Pivot_Material;
+use App\Models\Category\Pivot\Pivot_Room;
+use App\Models\Category\Pivot\Pivot_Slug;
+use App\Models\Category\Pivot\Pivot_Type;
 use Illuminate\Http\Request;
 use Symfony\Polyfill\Uuid\Uuid;
 use Illuminate\Support\Str;
@@ -13,6 +18,7 @@ use Illuminate\Database\QueryException;
 use OpenAI\Laravel\Facades\OpenAI;
 use Illuminate\Support\Facades\Cache;
 use OpenAI\Exceptions\ErrorException; 
+use App\Models\feedback;
 
 class DashboardController extends Controller
 {
@@ -35,7 +41,13 @@ class DashboardController extends Controller
     }
 
     public function productdetailsedit(){
-        return view ('users_admin/navigations/Products/ProductsDetailsEdit');
+        $request = request('product_id');
+        $Pivotcolors = Pivot_Color::where('product_id', $request)->get();
+        $Pivotmaterials = Pivot_Material::where('product_id', $request)->get();
+        $Pivottypes = Pivot_Type::where('product_id', $request)->get();
+        $Pivotrooms = Pivot_Room::where('product_id', $request)->get();
+        $Pivotslugs = Pivot_Slug::where('product_id', $request)->get();
+        return view ('users_admin/navigations/Products/ProductsDetailsEdit', compact('Pivotcolors','Pivotmaterials','Pivotrooms','Pivotslugs','Pivottypes'));
     }
 
     public function ColorProductDetails(){
@@ -69,33 +81,7 @@ class DashboardController extends Controller
         return view ('users_admin.navigations.ArModel.ArModelUpdate');
     }
     public function reviews(){
-        $reviews = collect([
-            (object)[
-                'id' => 1,
-                'date' => '2026-01-12',
-                'fullname' => 'jerome',
-                'product_name' => 'Sofa',
-                'product_image' => 'https://images.unsplash.com/photo-1582582429416-8c3c5d0b7a2e',
-                'rating' => 4,
-                'review' => 'Damnawdwadwadwadawdwadwadawdawd',
-                'helpful' => 12
-               
-            ],
-            (object)[
-                'id' => 2,
-                'date' => '2026-01-12',
-                'fullname' => 'Panget',
-                'product_name' => 'Sofa',
-                'product_image' => 'https://images.unsplash.com/photo-1582582429416-8c3c5d0b7a2e',
-                'rating' => 4,
-                'review' => 'Damnawdawdawdawdawda
-            awdawdawdawdawdawdawdawdawdaawdawdawdawdawdawdawdawdawda',
-                'helpful' => 5
-                
-            ]
-        ]);
-
-
+        $reviews = feedback::all();
         return view('users_admin.navigations.reviews', compact('reviews'));
     }
     // ORDERS

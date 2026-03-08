@@ -14,6 +14,7 @@ class Product extends Model
         'product_id',
         'name',
         'description',
+        'additional_information',
         'HasModel',
         'display',
         'created_at',
