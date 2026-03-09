@@ -78,11 +78,13 @@ function closeDeleteModal() {
 function removeModal() {
     document.getElementById('deleteModal')?.remove();
 }
-
-
-
-
-
+// TYPE
+document.getElementById('addType').addEventListener('click', () => {
+    document.getElementById('addTypeModal').style.display = 'block';
+})
+document.getElementById('closeAddTypeModal').addEventListener('click', () => {
+    document.getElementById('addTypeModal').style.display = 'none';
+})
 
 // COLOR MODAL
 document.getElementById('addColor').addEventListener('click', () => {
@@ -116,10 +118,3 @@ document.getElementById('closeAddSlugModal').addEventListener('click', () => {
     document.getElementById('addSlugModal').style.display = 'none';
 })
 
-// TYPE
-document.getElementById('addType').addEventListener('click', () => {
-    document.getElementById('addTypeModal').style.display = 'block';
-})
-document.getElementById('closeAddTypeModal').addEventListener('click', () => {
-    document.getElementById('addTypeModal').style.display = 'none';
-})
