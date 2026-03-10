@@ -207,13 +207,9 @@
                                     ->filter(fn($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file))
                                     ->first()
                                 : null;
-
-                            // Fallback URL if no thumbnail found
                             $imageUrl = $thumbnailPath
                                 ? asset('storage/' . $thumbnailPath)
                                 : asset('images/default/noimage.avif');
-
-                            // Fallback route if no product_id
                             $shopUrl = $product_id ? route('shop.details', ['product_id' => $product_id]) : '#';
                         @endphp
                         <a href="{{ $shopUrl }}">
