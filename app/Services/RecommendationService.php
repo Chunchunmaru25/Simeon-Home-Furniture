@@ -36,7 +36,7 @@ class RecommendationService
     }
 
     public function recommendation(){
-        // ─── Pearson Correlation ────────────────────────────────
+               // ─── Pearson Correlation ────────────────────────────────
         $allProducts = [];
          if (!function_exists('pearson_correlation')) {
             function pearson_correlation(array $ratingsA, array $ratingsB): float
@@ -175,180 +175,120 @@ class RecommendationService
                 arsort($predictions);
                 $finalRecommendations = array_slice($predictions, 0, 10, true);
 
-                if (empty($finalRecommendations)) {
-                    $finalRecommendations = [];
-                }
+                return $finalRecommendations ?: [];
             }
         }
+    }
+    public function ContentBased(){
+            if (Auth::check()) {
+        $user = Auth::user();
+        $user_id = $user->getAttributes()['user_id'];
+        $userType = 'logged_in';
+    } else {
+        $user_id = request()->cookie('guest_user_id');
+        $userType = 'guest';
+    }
 
-        // =========================================================================
-        // Content-Based Logic
-        // =========================================================================
-        if (Auth::check()) {
-            $user = Auth::user();
-            $encryptId = $user->getAttributes()['user_id'];
-            $user_id = $encryptId;
-            $userType = 'logged_in';
-        } else {
-            $guest_user_id = request()->cookie('guest_user_id');
-            $user_id = $guest_user_id;
-            $userType = 'guest';
+    $events = UserEvent::query()
+        ->where($userType === 'logged_in' ? 'user_id' : 'guest_user_id', $user_id)
+        ->get(['product_id', 'weight', 'action'])
+        ->toArray();
+
+    $productsRaw = UserEvent::query()
+        ->select('product_id', 'category', DB::raw('SUM(weight) as total_weight'))
+        ->groupBy('product_id', 'category')
+        ->get()
+        ->toArray();
+
+    $categories = array_unique(array_column($productsRaw, 'category'));
+    sort($categories);
+    $numCategories = count($categories);
+    $catIndexMap = array_flip($categories);
+
+    $allWeights = array_column($productsRaw, 'total_weight');
+    $maxWeight = max($allWeights) ?: 1;
+    $products = [];
+    foreach ($productsRaw as $prod) {
+        $oneHot = array_fill(0, $numCategories, 0.0);
+        $catIdx = $catIndexMap[$prod['category']];
+        $oneHot[$catIdx] = 1.0;
+
+        $normalizedWeight = (float) $prod['total_weight'] / $maxWeight;
+        $vector = array_merge($oneHot, [$normalizedWeight]);
+
+        $products[$prod['product_id']] = $vector;
+    }
+
+    function cosine_similarity(array $vecA, array $vecB): float
+    {
+        if (count($vecA) !== count($vecB)) {
+            return 0.0;
         }
 
-        $eventsQuery = UserEvent::query();
-        $events = $eventsQuery
-            ->where($userType === 'logged_in' ? 'user_id' : 'guest_user_id', $user_id)
-            ->get(['id', 'product_id', 'weight', 'action'])
-            ->toArray();
+        $dot = 0.0;
+        $normA = 0.0;
+        $normB = 0.0;
 
-        $mergedEvents = [];
-        foreach ($events as $event) {
-            $key = $event['product_id'] . '_' . $event['action'];
-            if (!isset($mergedEvents[$key])) {
-                $mergedEvents[$key] = [
-                    'product_id' => $event['product_id'],
-                    'action' => $event['action'],
-                    'weight' => $event['weight'],
-                    'original_ids' => [$event['id']],
-                ];
-            } else {
-                $mergedEvents[$key]['weight'] += $event['weight'];
-                $mergedEvents[$key]['original_ids'][] = $event['id'];
-            }
-        }
-        $mergedEvents = array_values($mergedEvents);
-
-        $groupedByProduct = [];
-        foreach ($mergedEvents as $event) {
-            $groupedByProduct[$event['product_id']][] = $event;
+        foreach ($vecA as $i => $valA) {
+            $valB = $vecB[$i];
+            $dot += $valA * $valB;
+            $normA += $valA ** 2;
+            $normB += $valB ** 2;
         }
 
-        $totalWeightPerProduct = [];
-        foreach ($groupedByProduct as $productId => $events) {
-            $totalWeight = array_sum(array_column($events, 'weight'));
-            $totalWeightPerProduct[$productId] = $totalWeight;
-        }
-        arsort($totalWeightPerProduct);
+        $normA = sqrt($normA);
+        $normB = sqrt($normB);
 
-        $groupedPivotCodes = [];
-        foreach (Pivot_Color::all(['product_id', 'colors_code']) as $item) {
-            $groupedPivotCodes[$item->product_id]['colors'][] = $item->colors_code;
-        }
-        foreach (Pivot_Material::all(['product_id', 'materials_code']) as $item) {
-            $groupedPivotCodes[$item->product_id]['materials'][] = $item->materials_code;
-        }
-        foreach (Pivot_Type::all(['product_id', 'types_code']) as $item) {
-            $groupedPivotCodes[$item->product_id]['types'][] = $item->types_code;
-        }
-        foreach (Pivot_Slug::all(['product_id', 'slugs_code']) as $item) {
-            $groupedPivotCodes[$item->product_id]['slugs'][] = $item->slugs_code;
-        }
-        foreach (Pivot_Room::all(['product_id', 'rooms_code']) as $item) {
-            $groupedPivotCodes[$item->product_id]['rooms'][] = $item->rooms_code;
+        return $normA > 0 && $normB > 0 ? $dot / ($normA * $normB) : 0.0;
+    }
+
+    $userVector = array_fill(0, $numCategories + 1, 0.0);
+    $totalUserWeight = 0.0;
+    $userProducts = [];
+
+    foreach ($events as $event) {
+        $productId = $event['product_id'];
+        $eventWeight = (float) $event['weight'];
+
+        if (!isset($products[$productId])) {
+            continue;
         }
 
-        $rank = 1;
-        $rankedRecommendations = [];
+        $userProducts[] = $productId;
 
-        foreach ($totalWeightPerProduct as $currentProductId => $totalWeight) {
-            $alreadyRecommended = [];
-            $currentColors = $groupedPivotCodes[$currentProductId]['colors'] ?? [];
-            $currentMaterials = $groupedPivotCodes[$currentProductId]['materials'] ?? [];
-            $currentTypes = $groupedPivotCodes[$currentProductId]['types'] ?? [];
-            $currentSlugs = $groupedPivotCodes[$currentProductId]['slugs'] ?? [];
-            $currentRooms = $groupedPivotCodes[$currentProductId]['rooms'] ?? [];
-            $matches = [];
-            foreach ($groupedPivotCodes as $otherProductId => $codes) {
-                if ($otherProductId === $currentProductId || in_array($otherProductId, $alreadyRecommended)) {
-                    continue;
-                }
-                $similarities = [];
-                foreach (
-                    [
-                        'colors' => [$currentColors, $codes['colors'] ?? []],
-                        'materials' => [$currentMaterials, $codes['materials'] ?? []],
-                        'types' => [$currentTypes, $codes['types'] ?? []],
-                        'slugs' => [$currentSlugs, $codes['slugs'] ?? []],
-                        'rooms' => [$currentRooms, $codes['rooms'] ?? []],
-                    ]
-                    as $key => [$current, $other]
-                ) {
-                    $common = array_intersect($current, $other);
-                    if (!empty($common)) {
-                        $similarities[$key] = $common;
-                    }
-                }
-                $score = array_sum(array_map('count', $similarities));
-                if ($score > 0) {
-                    $matches[$otherProductId] = ['score' => $score, 'similarities' => $similarities];
-                }
-            }
-            uasort($matches, fn($a, $b) => $b['score'] <=> $a['score']);
-            $MAX_RECOMMENDATIONS = PHP_INT_MAX;
-            $topMatches = array_slice($matches, 0, $MAX_RECOMMENDATIONS, true);
-            if (!empty($topMatches)) {
-                foreach ($topMatches as $recProductId => $data) {
-                    $alreadyRecommended[] = $recProductId;
-                    $rankedRecommendations[$rank][] = $recProductId;
-                }
-            }
-            $rank++;
+        foreach ($products[$productId] as $i => $component) {
+            $userVector[$i] += $component * $eventWeight;
         }
 
-        $alreadyShown = []; 
-        $finalRanking = []; 
+        $totalUserWeight += $eventWeight;
+    }
 
-        foreach ($rankedRecommendations as $rank => $products) {
-            $newProducts = array_filter($products, fn($pid) => !in_array($pid, $alreadyShown));
+    if ($totalUserWeight > 0) {
+        foreach ($userVector as $i => $val) {
+            $userVector[$i] /= $totalUserWeight;
+        }
+    } else {
+        $finalRecommendations = [];
+        return $finalRecommendations;
+    }
 
-            $finalRanking[$rank] = $newProducts; 
+    $recommendations = [];
+    $SIMILARITY_THRESHOLD = 0.5;
 
-            foreach ($newProducts as $pid) {
-                $alreadyShown[] = $pid;
-            }
+    foreach ($products as $productId => $productVec) {
+        if (in_array($productId, $userProducts)) {
+            continue;
         }
 
-        // Merge
-        $ubcfPids = array_keys($finalRecommendations ?? []);
-        $excludedProductIds = array_unique(array_merge($ubcfPids, $alreadyShown));
+        $sim = cosine_similarity($productVec, $userVector);
 
-        // Remaining Products 
-        if (empty($finalRecommendations) && empty($finalRanking)) {
-            $remainingProducts = Product::inRandomOrder()->get();
-        } else {
-            $remainingProducts = Product::whereNotIn('product_id', $excludedProductIds)->get();
+        if ($sim >= $SIMILARITY_THRESHOLD) {
+            $recommendations[$productId] = $sim;
         }
+    }
+    arsort($recommendations);
+    $ContentRecommendations = array_slice($recommendations, 0, 10, true);
 
-        $allProducts =[];
-
-        if (!empty($finalRecommendations)) {
-            foreach ($finalRecommendations as $pid => $score) {
-                $allProducts[] = $pid;
-            }
-        }
-
-        // 2. finalRanking fallback
-        if (!empty($finalRanking)) {
-            foreach ($finalRanking as $rank => $productIds) {
-                foreach ($productIds as $pid) {
-                    if (!in_array($pid, $allProducts)) {
-                        $allProducts[] = $pid;
-                    }
-                }
-            }
-        }
-
-        // 3. remainingProducts fallback
-        if (!empty($remainingProducts)) {
-            foreach ($remainingProducts as $product) {
-                $pid = is_object($product) ? $product->product_id : $product;
-                if (!in_array($pid, $allProducts)) {
-                    $allProducts[] = $pid;
-                }
-            }
-        }
-        $allProducts = array_values(array_unique($allProducts));
- 
-        return $allProducts;
+    return $ContentRecommendations ?: [];
     }
 }
