@@ -23,12 +23,11 @@
     $allProducts = isset($allProducts) && is_array($allProducts) ? $allProducts : [];
 
     if (empty($allProducts)) {
-        $allProducts = Product::where('display', 1)->latest()->limit(24)->pluck('product_id')->toArray();
+        $allProducts = Product::where('display', 1)->latest()->inRandomOrder()->pluck('product_id')->toArray();
     }
 
     $totalProducts = count($allProducts);
 
-    // Step 2: Paginate manually
     $paginatedProducts = array_slice($allProducts, ($currentPage - 1) * $perPage, $perPage);
 
     $paginator = new LengthAwarePaginator($paginatedProducts, $totalProducts, $perPage, $currentPage, [
@@ -89,12 +88,28 @@
     </div>
 </section>
 <!-- Breadcrumb Section End -->
-{{-- <pre>
-finalRecommendations: {{ json_encode($finalRecommendations) }}
-finalRanking: {{ json_encode($finalRanking) }}
-remainingProducts count: {{ count($remainingProducts) }}
-</pre> --}}
+
 <!-- Shop Section Begin -->
+{{-- @foreach ($allProducts as $allProduct)
+    {{ $allProduct }}
+@endforeach
+@if (!empty($UBCF))
+    @foreach ($UBCF as $UBCFs)
+        {{ $UBCFs }}
+    @endforeach
+@endif
+<br>
+<br>
+@if (!empty($ContentBased))
+    @foreach ($ContentBased as $ContentBaseds)
+        {{ $ContentBaseds }}
+    @endforeach
+@endif
+@if (!empty($remaining))
+    @foreach ($remaining as $remainings)
+        {{ $remainings }}
+    @endforeach
+@endif --}}
 @if ($totalProducts != 0)
     <div class="shop-container">
 

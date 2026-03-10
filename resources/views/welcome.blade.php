@@ -29,7 +29,7 @@
 
     @include('layouts.header')
 
-    @include('users_customers.contents.index');
+    @include('users_customers.contents.index', ['Products' => $Products])
 
     <script>
         window.APP = {

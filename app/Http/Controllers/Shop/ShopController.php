@@ -42,8 +42,27 @@ public function index()
             $allProducts = app(ProductSearch::class)->search($searchQuery);
         return view('users_customers.navigations.shop', compact('allProducts'));
     } else {
-        $allProducts = app(RecommendationService::class)->recommendation();
-        return view('users_customers.navigations.shop', compact('allProducts'));
+        $UBCF = app(RecommendationService::class)->recommendation(); 
+        $ContentBased = app(RecommendationService::class)->ContentBased(); 
+
+        $UBCF = is_array($UBCF) ? array_keys($UBCF) : [];        
+        $ContentBased = is_array($ContentBased) ? array_keys($ContentBased) : []; 
+
+        $excludedIds = array_merge($UBCF, $ContentBased);
+
+        $remaining = Product::when(!empty($excludedIds), function ($query) use ($excludedIds) {
+            $query->whereNotIn('product_id', $excludedIds);
+        })->pluck('product_id')->toArray();
+
+        $allProducts = array_merge($UBCF, $ContentBased, $remaining);
+
+        dd([
+            'UBCF' => $UBCF,
+            'ContentBased' => $ContentBased,
+            'Remaining' => $remaining,
+        ]);
+
+        return view('users_customers.navigations.shop', compact('UBCF', 'ContentBased', 'remaining', 'allProducts'));
     }
     }
 
