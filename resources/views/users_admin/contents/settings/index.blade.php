@@ -24,8 +24,7 @@ $timenow = now();
         <div class="lg:w-64 w-full border-b lg:border-b-0 lg:border-r h-full">
             <!-- User Info -->
             <div class="text-center p-8 border-b">
-                <img src="https://bootdey.com/img/Content/avatar/avatar1.png"
-                    class="w-28 h-28 rounded-full mx-auto mb-4 object-cover">
+                <img src="{{ asset('images/profile.jpg') }}" class="w-28 h-28 rounded-full mx-auto mb-4 object-cover">
                 <h2 class="text-gray-700 font-semibold text-lg">
                     {{ $user->firstname }} {{ $user->lastname }}
                 </h2>
