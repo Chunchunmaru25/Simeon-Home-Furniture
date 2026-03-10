@@ -1,61 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="ENV(APP_URL)" target="_blank"><img src="public\images\main\logo.png" width="400" alt="SIMEON LOGO"></a></p>
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<!-- <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a> -->
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Simeon E-Commerce System
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Simeon E-Commerce System is a web-based platform designed to provide users with a seamless online shopping experience. The system integrates a Hybrid Recommendation System using User-Based Collaborative Filtering (UBCF) and Content-Based Filtering to recommend products based on user behavior and product similarity.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Project Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The Simeon E-Commerce System is developed to simulate a modern online store where customers can browse, search, and purchase products. The system also includes an intelligent recommendation engine that suggests relevant products based on user interactions.
 
-## Learning Laravel
+The recommendation system uses a hybrid approach combining:
+- User-Based Collaborative Filtering (UBCF)
+- Content-Based Filtering
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+This helps improve the user shopping experience by displaying personalized product recommendations.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- User Registration and Login
+- Product Browsing and Search
+- Product Categories
+- Shopping Cart System
+- Order Checkout
+- Admin Product Management
+- Product Recommendation System
+- Hybrid Recommendation Algorithm (UBCF + Content-Based)
+- Guest User Tracking
+- Activity Tracking (views, clicks, cart actions)
 
-## Laravel Sponsors
+## Technologies Used
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Frontend:
+- HTML
+- CSS
+- TailwindCSS
+- JavaScript
 
-### Premium Partners
+Backend:
+- PHP
+- Laravel Framework
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Database:
+- MySQL
 
-## Contributing
+Other Tools:
+- Composer
+- Git
+- GitHub
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Recommendation System
 
-## Code of Conduct
+The system uses a Hybrid Recommendation Algorithm composed of:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. User-Based Collaborative Filtering (UBCF)
+   - Recommends products based on similarities between users' behaviors.
+   - Uses cosine similarity to measure similarity between users.
+
+2. Content-Based Filtering
+   - Recommends products based on similarity between product attributes such as category, tags, and interactions.
+
+3. Hybrid Recommendation
+   - Combines both UBCF and Content-Based results to generate final recommendations.
+
+   ## Installation Guide
+
+1. Clone the repository
+
+git clone https://github.com/Chunchunmaru25/Furniture.git
+
+2. Navigate to the project folder
+
+cd simeon-ecommerce
+
+3. Install dependencies
+
+composer install
+npm install
+    - npm audit
+    - npm audit fix
+
+4. Copy environment file
+
+cp .env.example .env
+
+5. Configure database in `.env`
+
+DB_DATABASE=Simeon_Home_Furniture
+DB_USERNAME=root
+DB_PASSWORD=
+
+6. Run migrations
+
+php artisan migrate
+
+7. Start the server
+
+php artisan serve
+npm run dev
+
+## Collaborators
+
+Project Developers:
+
+- Keith Clarence T. Duerme – Database Designer, Backend Developer, Frontend Developer
+- Mira Flor Godilo – Documentation, Frontend Designer
+- Jerome Oliviaga – Documentaion, Frontend Designer
+
+Adviser:
+
+- Doc. Liza Villanueva
 
 ## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+If you discover a security vulnerability within the system, please send an e-mail to Kayn Moya via [kaynmoya@gmail.com](mailto:kaynmoya@gmail.com). All security vulnerabilities will be promptly addressed.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is developed for academic purposes and is not intended for commercial use.
