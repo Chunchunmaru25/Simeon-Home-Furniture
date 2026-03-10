@@ -9,17 +9,64 @@
 
 # Simeon E-Commerce System
 
-Simeon E-Commerce System is a web-based platform designed to provide users with a seamless online shopping experience. The system integrates a Hybrid Recommendation System using User-Based Collaborative Filtering (UBCF) and Content-Based Filtering to recommend products based on user behavior and product similarity.
+Simeon E-Commerce System is a web-based platform designed to provide users with a seamless online shopping experience. The system integrates a Hybrid Recommendation System using User-Based Collaborative Filtering (UBCF) and Content-Based Filtering to recommend products based on user behavior and product similarity. In addition, the platform includes an Augmented Reality (AR) feature that allows users to visualize furniture products in their real-world environment using their device camera before making a purchase.
 
 ## Project Overview
 
-The Simeon E-Commerce System is developed to simulate a modern online store where customers can browse, search, and purchase products. The system also includes an intelligent recommendation engine that suggests relevant products based on user interactions.
+The Simeon E-Commerce System is developed to simulate a modern online furniture store where customers can browse, search, and purchase products online. The system enhances the traditional e-commerce experience by integrating intelligent technologies that assist users in making better purchasing decisions.
 
-The recommendation system uses a hybrid approach combining:
+One of the core features of the system is a **Hybrid Recommendation Engine** that suggests relevant products based on user interactions and product characteristics. The recommendation system uses a hybrid approach combining:
+
 - User-Based Collaborative Filtering (UBCF)
 - Content-Based Filtering
 
-This helps improve the user shopping experience by displaying personalized product recommendations.
+This helps improve the user shopping experience by displaying personalized product recommendations based on user behavior and product similarity.
+
+In addition, the system includes an **Augmented Reality (AR) product visualization feature**. This allows users to view 3D models of furniture items and place them virtually in their real-world environment using their device camera. Through this feature, customers can better understand the product's size, design, and placement inside their room before making a purchase, improving confidence in online furniture shopping.
+
+## Augmented Reality (AR) Product Visualization
+
+The Simeon E-Commerce System includes an **Augmented Reality (AR) feature** that allows users to visualize furniture products directly in their real-world environment using their device camera. This feature enhances the shopping experience by helping customers see how a product will look and fit in their space before purchasing.
+
+### How It Works
+
+1. A user browses a product in the store.
+2. If the product supports AR, a **"View in AR"** option becomes available on the product page.
+3. When the user clicks the AR option, the system loads a **3D model of the furniture**.
+4. The user’s device camera is activated.
+5. The system overlays the **3D furniture model into the real-world environment** using Augmented Reality.
+6. The user can:
+
+   * Move around the object
+   * Resize or reposition the furniture
+   * View the item from different angles
+
+### Purpose of the AR Feature
+
+The AR functionality helps solve common problems in online furniture shopping, such as:
+
+* Difficulty imagining product size
+* Uncertainty about how furniture fits in a room
+* Lack of real-world visualization before purchasing
+
+By allowing customers to **virtually place furniture in their own space**, the system improves purchase confidence and reduces the risk of incorrect product choices.
+
+### Benefits
+
+* Better product visualization
+* Improved user engagement
+* Enhanced customer decision-making
+* Reduced product return rates
+
+### Technologies Used for AR
+
+* Web-based Augmented Reality
+* JavaScript
+* 3D Model Rendering (GLB/GLTF)
+* Browser Camera Access
+
+The AR feature is accessible on **modern mobile devices and supported browsers**, allowing users to experience immersive product visualization without installing additional applications.
+
 
 ## Features
 
