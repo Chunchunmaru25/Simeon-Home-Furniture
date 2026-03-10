@@ -10,7 +10,7 @@
                             <div class="w-full md:w-1/3 text-center">
                                 <img alt=""
                                     class="w-48 h-48 rounded-full border-2 border-gray-300 mx-auto object-cover"
-                                    title="" src="https://bootdey.com/img/Content/avatar/avatar7.png"
+                                    title="" src="{{ asset('images/profile.jpg') }}"
                                     data-original-title="Usuario">
 
                             </div>
