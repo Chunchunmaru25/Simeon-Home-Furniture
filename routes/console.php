@@ -11,7 +11,8 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('app:un-feedback-order')->everyFifteenMinutes();
-
+Schedule::command('queue:work --stop-when-empty')->everyFifteenSeconds();
+Schedule::command('backup:run')->weekly();
 // Schedule::command('app:delete-expired-user-events')->monthly();
 
 // Schedule::call(function () {
@@ -31,5 +32,3 @@ Schedule::command('app:un-feedback-order')->everyFifteenMinutes();
 //             );
 //     }
 // })->hourly();
-
-Schedule::command('queue:work --stop-when-empty')->everyFifteenSeconds();
