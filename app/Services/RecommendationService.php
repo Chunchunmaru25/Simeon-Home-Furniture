@@ -36,7 +36,6 @@ class RecommendationService
     }
 
     public function recommendation(){
-               // ─── Pearson Correlation ────────────────────────────────
         $allProducts = [];
          if (!function_exists('pearson_correlation')) {
             function pearson_correlation(array $ratingsA, array $ratingsB): float
@@ -67,10 +66,7 @@ class RecommendationService
                 return $denominator == 0 ? 0.0 : $numerator / $denominator;
             }
         }
-
-        // =========================================================================
-        // STEP 0: Identify current user
-        // =========================================================================
+        //Identify current user
         $isLoggedIn = Auth::check();
         $currentId = $isLoggedIn
             ? (string) Auth::user()->getAttributes()['user_id']
@@ -79,14 +75,10 @@ class RecommendationService
 
         if (!$currentId) {
             $finalRecommendations = [];
-            $finalRanking = [];
-            $remainingProducts = [];
-            return view('users_customers.navigations.shop', compact('finalRecommendations', 'finalRanking', 'remainingProducts'));
+            return $finalRecommendations ?: [];
         }
 
-        // =========================================================================
-        // STEP 1: Build Rating Matrix for UBCF
-        // =========================================================================
+        // Build Rating Matrix
         $ratingMatrix = [];
         $rows = UserEvent::select($idColumn, 'product_id', DB::raw('SUM(weight) as total_weight'))
             ->whereNotNull('product_id')
@@ -102,21 +94,15 @@ class RecommendationService
             $ratingMatrix[$uid][$pid] = $rating;
         }
 
-        // =========================================================================
-        // STEP 3: Current user's ratings
-        // =========================================================================
+        // Current user's ratings
         $myRatings = $ratingMatrix[$currentId] ?? [];
         if (empty($myRatings)) {
             $finalRecommendations = [];
         } else {
-            // =========================================================================
-            // STEP 4: Current user mean
-            // =========================================================================
+            //user mean
             $myMean = array_sum($myRatings) / count($myRatings);
 
-            // =========================================================================
-            // STEP 5: Similarity computation
-            // =========================================================================
+            // Similarity computation
             $similarity = [];
             foreach ($ratingMatrix as $otherId => $otherRatings) {
                 if ($otherId === $currentId) continue;
@@ -126,18 +112,14 @@ class RecommendationService
                 if ($sim > 0) $similarity[$otherId] = $sim;
             }
 
-            // =========================================================================
-            // STEP 6: Select neighbors
-            // =========================================================================
+            // Select neighbors
             arsort($similarity);
             $k = $isLoggedIn ? 10 : 5;
             $neighbors = array_slice($similarity, 0, $k, true);
             if (empty($neighbors)) {
                 $finalRecommendations = [];
             } else {
-                // =========================================================================
-                // STEP 7: Predictions
-                // =========================================================================
+                // Predictions
                 $neighborMeans = [];
                 foreach ($neighbors as $nid => $sim) {
                     $r = $ratingMatrix[$nid];
@@ -168,10 +150,7 @@ class RecommendationService
                         $predictions[$pid] = $myMean + $num / $den;
                     }
                 }
-
-                // =========================================================================
-                // STEP 8: Final Recommendations (top 10)
-                // =========================================================================
+                // Final Recommendations 
                 arsort($predictions);
                 $finalRecommendations = array_slice($predictions, 0, 10, true);
 
