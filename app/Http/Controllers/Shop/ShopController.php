@@ -56,11 +56,11 @@ public function index()
 
         $allProducts = array_merge($UBCF, $ContentBased, $remaining);
 
-        dd([
-            'UBCF' => $UBCF,
-            'ContentBased' => $ContentBased,
-            'Remaining' => $remaining,
-        ]);
+   dd([
+          'UBCF' => $UBCF,
+          'ContentBased' => $ContentBased,
+           'Remaining' => $remaining,
+       ]);
 
         return view('users_customers.navigations.shop', compact('UBCF', 'ContentBased', 'remaining', 'allProducts'));
     }
