@@ -32,7 +32,7 @@ return new class extends Migration
             $table->integer('totalBill');
             $table->string('order_number');
             $table->string('cart_number');
-            $table->enum('status', ['topay', 'toship', 'toreceive', 'torate'])->default('topay');
+            $table->enum('status', ['topay',  'toprocess', 'toship', 'toreceive', 'torate'])->default('topay');
             $table->enum('PaymentStatus', ['pending', 'authorized', 'paid', 'failed', 'voided', 'refunded', 'chargeback', 'abandoned', 'settled'])->default('pending');
             $table->timestamps();
         });

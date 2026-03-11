@@ -24,7 +24,9 @@ class RestrictByIP
             '192.168.1.7',
             '192.168.1.3',
             '192.168.1.10',
-            '192.168.1.2'   // your LAN / office IP
+            '192.168.1.2',   // your LAN / office IP
+
+            '172.20.10.4'
         ];
 
         if (!in_array($request->ip(), $allowedIps)) {
