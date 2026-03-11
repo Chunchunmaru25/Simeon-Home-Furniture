@@ -25,11 +25,11 @@ class DeleteExpiredUserEvents extends Command
      * Execute the console command.
      */
     // app/Console/Commands/DeleteExpiredUserEvents.php
-    public function handle()
-    {
-        DB::table('user_events')
-            ->where('expires_at', '<=', now())
-            ->delete();
-    }
+    // public function handle()
+    // {
+    //     DB::table('user_events')
+    //         ->where('expires_at', '<=', now())
+    //         ->delete();
+    // }
 
 }

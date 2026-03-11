@@ -1,4 +1,4 @@
-<style>
+{{-- <style>
     .row.row-broken {
         padding-bottom: 0;
     }
@@ -635,4 +635,4 @@
     $(function() {
         $(".chat").niceScroll();
     })
-</script>
+</script> --}}
