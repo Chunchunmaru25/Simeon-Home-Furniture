@@ -185,7 +185,7 @@ class RecommendationService
     $catIndexMap = array_flip($categories);
 
     $allWeights = array_column($productsRaw, 'total_weight');
-    $maxWeight = max($allWeights) ?: 1;
+    //$maxWeight = max($allWeights) ?: 1;
     $products = [];
     foreach ($productsRaw as $prod) {
         $oneHot = array_fill(0, $numCategories, 0.0);
