@@ -54,6 +54,7 @@ Route::get('/dashboard', function () {
 
 
 // ERROR ROUTES
+// ERROR ROUTES
 Route::middleware([])->group(function () {
         Route::get('/401', [Error::class, 'Error_401'])->name('error.401');
         Route::get('/404', [Error::class, 'Error_404'])->name('error.404');
